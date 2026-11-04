@@ -1,0 +1,175 @@
+# 产业链模板（内容层文案模板）
+# ---------------------------------------------------------------------------
+# 来源：对标贴样拆解（某对标账号 锂电池产业链系列 6 页）
+#       拆解报告：output/ANA-锂电产业链贴样拆解-20260914-095652
+# 定位：与「K线模板」并列——K线模板讲「单点概念纵向打透」，
+#       本模板讲「一条产业链横向铺开」，是链条式全景叙事。
+# ---------------------------------------------------------------------------
+
+id: industry-chain
+name: "产业链模板"      # 唯一来源：assets/note-templates/registry.yaml
+version: "1.0"
+status: active
+logic_status: new
+
+# ============ 定位 ============
+positioning:
+  core: "围绕一条产业链的上中下游、核心环节与供需传导做全景梳理"
+  reader_takeaway: "看完能画出这条链：谁供原料、谁做加工、卖给谁、价格和景气度怎么传导"
+  typical_topics:
+    - 产业链全景梳理（锂电 / 光伏 / 半导体 / 机器人 / 创新药等）
+    - 上中下游结构与核心环节解析
+    - 某环节的公司梳理与竞争格局（中性事实陈述，不做投资推荐）
+    - 供需传导、成本传导、价格传导路径
+    - 行业景气度与产能周期解读
+
+# ============ 内容骨架 ============
+outline:
+  description: "链条式全景叙事：先讲为什么值得看，再沿上游→中游→下游走一遍，最后讲传导与总览"
+  sections:
+    - order: 1
+      role: cover
+      name: "封面"
+      content: "一图看懂 X 产业链（上中下游全景）"
+      required: true
+    - order: 2
+      role: drivers
+      name: "为什么热"
+      content: "核心驱动逻辑 3–4 条（需求强度 / 增长斜率 / 竞争格局 / 技术演进）"
+      required: true
+    - order: 3
+      role: upstream
+      name: "上游"
+      content: "资源与原材料：来源分布、成本结构、供给格局、议价能力"
+      required: true
+    - order: 4
+      role: midstream
+      name: "中游·材料与制造"
+      content: "核心环节、关键材料/零部件、技术壁垒、附加值分布"
+      required: true
+    - order: 5
+      role: assembly
+      name: "中游·组装"
+      content: "成品组装流程链、良率与成本生死线（环节较多时启用）"
+      required: false
+    - order: 6
+      role: downstream
+      name: "下游"
+      content: "应用场景、需求天花板、终端结构"
+      required: true
+    - order: 7
+      role: recycle
+      name: "回收与闭环"
+      content: "梯次利用 / 再生提炼（有回收链条时启用）"
+      required: false
+    - order: 8
+      role: transmission
+      name: "供需传导"
+      content: "价格与需求如何沿链条传导，谁先受益、谁承压"
+      required: true
+    - order: 9
+      role: summary
+      name: "总览与总结"
+      content: "上中下游一图流 + 要点 3–5 条 + 固定风险提示（不可删）"
+      required: true
+
+  # 卡片页型序列
+  page_sequence:
+    # 理想序列：待 finance-card-generator 新增结构化页型后启用
+    ideal: [cover, list_numbered, chain, grid, flow, columns, chain, summary]
+    # 当前可用序列：新页型未就绪前，用现有 concept 页承载各链条环节
+    #   降级写法：concept.term 填「上游 / 中游 / 下游」等链条环节名，
+    #             concept.anchor 填该环节的类比词（卖水人 / 加工厂 / 天花板）
+    current: [cover, concept, concept, concept, concept, concept, concept, summary]
+    fallback_note: "新页型 chain/grid/flow/list_numbered/columns 开发完成后，把 current 切换为 ideal，内容骨架与字段不变"
+    min_pages: 6
+    max_pages: 12
+    required: [cover, summary]
+
+# ============ 专属字段 ============
+fields:
+  chain:
+    chain_stage: "链条环节：上游 / 中游 / 下游 / 回收"
+    core_link: "核心环节名（如「正极材料」「电芯制造」）"
+    upstream_of: "本环节的上游输入（可空）"
+    downstream_of: "本环节的下游输出（可空）"
+  drivers:
+    items: "驱动逻辑数组，3–4 条，每条含 title（4–6 字）+ desc（≤40 字）+ icon"
+  transmission:
+    path: "传导路径，用 → 连接（如「终端需求↑ → 电芯排产↑ → 材料订单↑ → 锂盐价格↑」）"
+    first_beneficiary: "最先受益环节"
+    pressure_point: "最先承压环节"
+    lag: "传导时滞描述（可选）"
+  # 通用字段（两个模板共有）
+  common:
+    anchor: "记忆锚点：本页强制 1 个类比词，≤8 字（如 卖水人 / 加工厂 / 天花板 / 智能管家 / 循环密码）"
+    source: "数据引用：来源 + 期间 + 口径（如「EVTank，2025 年，中国锂离子电池出货量」）"
+    footer: "页底总结条：关键：【主体】=【角色类比】，≤30 字（可选）"
+
+# ============ 文案规范（本模板新引入的「页级」规范）============
+# 说明：K线模板因逻辑冻结未引入本节。若本节验证有效，可单独立项回灌 K线模板。
+copy_rules:
+  page_title:
+    formula: "【为什么 / 如何 / 什么是】+【主词】+【？】+【断言短句！】"
+    max_chars: 14
+    good: ["锂从哪里来？上游是源头！", "如何把锂变成电池部件？"]
+    bad: ["锂电池产业链上游介绍", "中游制造环节说明"]
+  subtitle:
+    formula: "【主体】【动词】【结论名词】；结论须是一句话观点，不是名词解释"
+    max_chars: 16
+    highlight: "关键词需标注为高亮（橙色 + 波浪下划线）"
+    good: ["下游需求定天花板", "中游制造是锂电池的『加工厂』"]
+  module_title:
+    max_chars: 10
+    style: "橙色粗体，名词短语"
+  module_body:
+    max_chars: 40
+    style: "动词开头，单条 ≤2 行；禁止长句与从句"
+    good: ["品质高，提锂快", "成本低、储量大"]
+  anchor:
+    required: true
+    max_chars: 8
+    note: "每页必须有，是小白读者的理解杠杆"
+  data_citation:
+    required: true
+    format: "【来源】+【期间】+【口径】三者齐全"
+    good: ["据 EVTank，2025 年中国锂离子电池出货量达 1888.6GWh，同比增长 55.5%"]
+    bad: ["锂电出货量增长很快", "据机构数据，增速超过 50%"]
+  footer:
+    formula: "关键：【主体】=【行业角色类比】"
+    max_chars: 30
+
+# ============ 笔记正文规范 ============
+note_spec:
+  length: "正文 600–800 字；超过 1000 字需提示用户将被折叠"
+  structure_hint: "正文按「总（为什么值得看）→ 分（上中下游）→ 总（传导与结论）」组织，可用小标题分段"
+  keywords: "首段前 100 字内自然埋入 1–2 个目标关键词"
+  tags: "1–2 个大流量词 + 2–3 个精准词 + 1–2 个长尾词，共 5–10 个"
+  cta: "结尾用提问式 CTA 引导评论（如「你最看好哪个环节？评论区聊聊」）"
+  publish_time: "建议工作日 12–14 点 / 18–23 点；周末 10–12 点"
+  title_scoring: "标题六维自评（主题匹配度/结构合规度/利益清晰度/情绪唤醒度/稀缺性感知/合规安全性）"
+
+# ============ 合规要求 ============
+compliance:
+  base:
+    - "禁止个股买卖建议、目标价、点位预测"
+    - "禁止收益承诺类表述（稳赚/保本/翻倍/必涨零容忍）"
+    - "必须附固定风险提示：本内容为投资者教育科普，不构成投资建议。投资有风险，入市需谨慎"
+    - "企微引流仅限投教资料包/服务咨询导向"
+  # 本模板专属风险点（对标样本时尤其注意）
+  specific:
+    - "⚠️ 对标样本（科普向）通篇无风险提示，我方为投教向，风险提示不可省略——这是红线不是差距"
+    - "讲行业可以，讲标的不可以：可讲行业逻辑、材料结构、应用场景，严禁落到具体标的"
+    - "公司梳理仅限中性事实陈述（所属环节、主营范围、产业链位置），不得出现投资价值判断、不得点名推荐"
+    - "「某公司出货量全球第一」类表述须改写为行业整体口径（如「中国企业整体占比达 82.8%」）"
+    - "景气度与产能描述只作历史与现状陈述，禁止推断未来价格或业绩"
+    - "【交付前强制】产业链/公司梳理类选题必须跑 skills/sec-compliance-check/scripts/check_tickers.py，用素材源的公司名单扫 cards/build/*.html —— 卡片上的文字才是读者真正看到的（v1.3.0 新增，首次落地见 WF1-光刻机产业链卡通版）"
+    - "公司名单不可进卡片/正文：素材源的公司映射一律降级为 tmp/raw/ 内部备查文件"
+  check_tool: "skills/sec-compliance-check（R1–R7 全覆盖）+ scripts/check_tickers.py（去标的化目录级扫描）"
+
+# ============ 视觉风格搭配 ============
+style_hint:
+  recommended: [default-institute-blue, cartoon-candy]
+  pending: handdrawn-marker
+  pending_note: "手绘马克笔风（对标样本提炼，见拆解报告 §8.1）尚未开发。开发完成后，产业链科普类选题建议优先搭配该风格"
+  note: "风格与内容模板解耦，可自由组合"

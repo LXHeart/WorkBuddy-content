@@ -1,0 +1,142 @@
+# 卡通糖果风投教卡片 · 面向"零基础小白"的科普版式
+# 状态：active
+# 定位：与 default-institute-blue（机构严肃风）互补——同样的投教内容，用卡通插画 + 大白话讲给完全不懂的人听
+# 特征：奶油底 + 糖果色 + 粗描边手绘感 + 每页一张专属 SVG 卡通插画
+
+name: cartoon-candy
+version: 1.0.0
+status: active
+description: 卡通手绘风投教卡片，奶油底 + 暖橙主色 + 粗黑描边，每页配一张手绘 SVG 插画，适合零基础概念科普
+source: 自研（面向小白科普场景，非对标券商严肃版式）
+
+# 配色
+palette:
+  primary: "#FF7A45"        # 暖橙（主色/标签/描边强调）
+  primary_light: "#FFB088"
+  accent: "#FFC94A"         # 阳光黄（高亮/装饰）
+  background: "#FFF6E9"     # 奶油底
+  card_bg: "#FFFFFF"
+  text_primary: "#2D2A32"   # 深炭（兼作描边色）
+  text_secondary: "#6B6570"
+  text_inverse: "#FFFFFF"
+  risk: "#C0392B"           # 风险提示红
+  # 卡通扩展色
+  mint: "#5BC8AC"           # 薄荷绿（辅助/正向说明）
+  pink: "#FF8FA3"           # 粉（可爱点缀）
+  sky: "#5BA8F5"            # 糖果蓝（辅助）
+  stroke: "#2D2A32"         # 手绘描边
+  # A 股行情约定色（涨红跌绿，不可反用）
+  up: "#E8453C"             # 涨/金叉
+  down: "#2BA84A"           # 跌/死叉
+
+# 字号（1242×1656 画布）
+typography:
+  cover_title: 104          # 封面主标题
+  cover_subtitle: 66
+  concept_title: 74         # 概念页大标题
+  concept_sub: 40
+  body: 44                  # 正文（比机构风更大，小白友好）
+  annotation: 32
+  page_num: 30
+  risk: 29                  # 风险提示：29px 可让固定文案单行排完，避免末字孤行
+  # ---- 高密度页型（chain_map / grid_dense）----
+  # 背景：标准卡通页型单页仅 2-3 个信息点，产业链类选题需要 15-25 个。
+  #       对标贴样拆解（ANA-锂电产业链-20260914）已量化：样本单页 4-8 点，我方差 3-4 倍。
+  #       故另设一套更紧凑的字号，配色与调色板保持一致，只动字号与间距。
+  dense_title: 74           # 页主标题
+  dense_sub: 38             # 结论式副标题（含高亮关键词）
+  dense_section: 32         # 色块阶段标签（上游/中游/配套）
+  dense_card_title: 38      # 环节卡标题
+  dense_anchor: 28          # 记忆锚点（胶囊内文字）
+  dense_desc: 29            # 环节一句话 / 网格卡要点
+  dense_footer: 30          # 页底总结条
+  dense_risk: 26            # 高密度页内的风险提示
+
+# 卡通风格专属视觉规则
+cartoon_rules:
+  stroke_width: 8           # SVG 插画描边宽度（粗描边手绘感）
+  stroke_linecap: round     # 圆头线帽（柔和）
+  border_radius: 40         # 卡片圆角（大圆角=可爱）
+  card_border: "6px solid #2D2A32"   # 卡片粗描边
+  card_shadow: "12px 12px 0 #2D2A32" # 硬阴影（贴纸感，不用高斯模糊）
+  illust_size: 460          # 插画区边长（px）
+
+# 插画策略（2026-09-14 起强制：产业链/行业科普类卡片必须配具象实物插画）
+# 核心是「按类型分流生成方式」——分错了要么形似错误，要么数据画错
+illust_policy:
+  concrete_object:
+    desc: "具象实物（矿石/矿洞/工厂/机床/气瓶/晶圆/地球/工具箱…）——无数据含义，只需「像那个东西」"
+    generator: ai                 # ✅ 用 ImageGen 生成位图
+    dir: "skills/finance-card-generator/assets/illustrations/ai"
+    spec_field: illust_ai
+    format: "PNG 1024×1024；生成后必须跑 cutout_bg.py --global-keys 去背景"
+    required_for: [chain_map]     # chain_map 每环节卡必配 1 张
+    showcase: [litho-machine, litho-optics, litho-mech, litho-chem, litho-mask, litho-facility]
+    why_ai: "手工 SVG 画具象实物极易形似错误（实测：清洗设备像手机、齿轮像太阳），AI 具象表达更强"
+  data_diagram:
+    desc: "数据示意（K线/均线/金叉死叉/柱状图/占比图/涨跌箭头）——承载精确的数量与方向关系"
+    generator: svg                # ⛔ 必须手绘 SVG，禁用 AI
+    dir: "skills/finance-card-generator/assets/illustrations"
+    spec_field: illust
+    format: "SVG 内联（粗描边 stroke-width 6-11 + 仅用调色板色）"
+    why_svg: "AI 会画错数据逻辑（涨跌红绿反、金叉方向错、柱高不对），此类严禁 AI 生成"
+  hard_rules:
+    - "「透明」= 图片无背景色（alpha=0），不是把背景画成马赛克/棋盘格——后者只是软件表示透明的界面提示"
+    - "⚠️ 当前生图模型实测无法输出真透明：即使传 background=transparent 且 prompt 明令「不要棋盘格」，输出仍是 mode=RGB + 画上去的灰白棋盘格（全透明像素占比 0%）。真透明只能靠 cutout_bg.py 后处理实现，调 prompt 无效"
+    - "因此 prompt 里不要写「透明背景」（会诱导模型画棋盘格），改为要求「纯白单色底」，后处理抠掉后即为真透明"
+    - "禁止让 AI 生成任何文字：中文标注必须在 HTML/CSS 层叠加（AI 写中文必出错字，字体也无法统一）"
+    - "AI 插画生成后必须肉眼验收；验收时拼白卡底对照图（插画实际承载在白卡内）"
+    - "单张约 5-10 credits，批量前先出 1 张试点确认风格"
+  layout:
+    chain_map_illust_width: 350   # chain_map 环节卡右侧插画区宽度（px）
+    rule: "chain_map 改为「每环节一段」而非多卡并排，否则插画没横向空间"
+
+# 页型规格
+page_types:
+  cartoon_cover:
+    layout: 顶部系列标签 + 大标题 + 副标题 + 中部大插画 + 底部引导
+    elements: [series_tag, big_title, subtitle, illustration, hint]
+  cartoon_concept:
+    layout: 顶部序号胶囊 + 术语标题 + 插画 + 大白话卡片 + 类比条
+    elements: [step_tag, term, illustration, tagline, analogy]
+  cartoon_summary:
+    layout: 顶部标题 + 插画 + 要点 3-5 条 + 固定风险提示（不可删）
+    elements: [summary_title, illustration, bullets, risk_disclaimer]
+
+  # ---- 高密度页型（2026-09-14 新增，对标样本骨架 B / C）----
+  chain_map:
+    layout: 主标题（马克笔高亮）+ 结论式副标题 + 纵向多段链条（阶段色块标签 + 环节卡）+ 页底总结条 + 风险提示
+    elements: "series / title / subtitle / stages[{label, color, links[{name, anchor, desc}]}] / footer / risk_disclaimer"
+    info_points: "15-20"
+  grid_dense:
+    layout: 主标题 + 副标题 + 3×2 网格卡（序号 + 环节名 + 锚点 + 要点×N）+ 底部核心认知条 + 风险提示
+    elements: "series / title / subtitle / cards[{n, name, anchor, points[]}] / footer / key_notes[] / risk_disclaimer"
+    info_points: "20-28"
+
+# 高密度页型专属规则：描边与阴影减半、间距收紧，换取 4-5 倍信息密度
+dense_rules:
+  card_border: "5px solid #2D2A32"
+  card_radius: 26
+  card_shadow: "7px 7px 0 #2D2A32"
+  gap: 18
+  padding: 60               # 页边距（标准卡通页为 70/74）
+  note: "配色沿用调色板不变；只降描边宽度、阴影位移、字号与间距"
+
+# 节奏
+deck_pattern:
+  min_pages: 6
+  max_pages: 12
+  required_pages: [cartoon_cover, cartoon_summary]
+  recommended_distribution: "1 cover + N concept(6-9) + 1 summary"
+
+# 关键词路由（命中则启用本风格）
+match_keywords:
+  - 卡通
+  - 手绘
+  - 可爱
+  - 小白
+  - 零基础
+  - 通俗易懂
+  - 大白话
+  - 一文搞懂
+  - 图解

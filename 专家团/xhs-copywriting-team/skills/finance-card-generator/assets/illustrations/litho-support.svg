@@ -1,0 +1,58 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ① 洁净室 -->
+    <path d="M62 116 L164 58 L266 116 Z" fill="#FF7A45" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="86" y="116" width="156" height="140" rx="20" fill="#5BC8AC" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#FFFFFF" stroke-width="7" fill="none">
+      <path d="M120 146 L120 208"/>
+      <path d="M164 146 L164 208"/>
+      <path d="M208 146 L208 208"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="7" fill="none">
+      <path d="M110 226 L134 226"/>
+      <path d="M154 226 L178 226"/>
+      <path d="M198 226 L222 226"/>
+    </g>
+    <text x="164" y="306" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">洁净室</text>
+
+    <!-- ② 高精度清洗：喷嘴 → 水流 → 晶圆 -->
+    <rect x="326" y="76" width="66" height="18" rx="9" fill="#FF7A45" stroke="#2D2A32" stroke-width="8"/>
+    <path d="M334 94 L384 94 L374 126 L344 126 Z" fill="#FF7A45" stroke="#2D2A32" stroke-width="8"/>
+    <g stroke="#5BA8F5" stroke-width="8" fill="none">
+      <path d="M351 138 L351 184"/>
+      <path d="M359 140 L359 194"/>
+      <path d="M367 138 L367 184"/>
+    </g>
+    <ellipse cx="359" cy="222" rx="64" ry="20" fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <text x="359" y="306" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">高精度清洗</text>
+
+    <!-- ③ 前后道设备（刻蚀 / 薄膜沉积） -->
+    <rect x="512" y="118" width="72" height="136" rx="18" fill="#FFC94A" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="606" y="118" width="72" height="136" rx="18" fill="#FFC94A" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="526" y="136" width="44" height="40" rx="10" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="620" y="136" width="44" height="40" rx="10" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+    <g stroke="#2D2A32" stroke-width="7">
+      <path d="M526 204 L570 204"/>
+      <path d="M526 226 L570 226"/>
+      <path d="M620 204 L664 204"/>
+      <path d="M620 226 L664 226"/>
+    </g>
+    <text x="595" y="306" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">刻蚀 / 沉积</text>
+
+    <!-- ④ 寄售维修（工具箱） -->
+    <path d="M784 132 Q812 96 840 132" fill="none" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="744" y="132" width="136" height="112" rx="20" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M744 170 L880 170" stroke="#2D2A32" stroke-width="8"/>
+    <rect x="796" y="154" width="32" height="32" rx="9" fill="#FFC94A" stroke="#2D2A32" stroke-width="7"/>
+    <text x="812" y="306" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">寄售维修</text>
+
+    <!-- 底部总结条 -->
+    <rect x="66" y="352" width="828" height="98" rx="32"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="414" font-size="38" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      洁净环境 + 前后道设备 + 维修，缺一不可
+    </text>
+  </g>
+</svg>

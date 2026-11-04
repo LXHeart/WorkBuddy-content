@@ -1,0 +1,28 @@
+# 风格注册表
+
+可用风格一览，按关键词或显式指定加载。
+
+| 名称 | 版本 | 状态 | 适用场景 | 触发关键词 |
+|------|------|------|---------|-----------|
+| `handdrawn-doodle` | 1.0.0 | **default**（2026-09-28 起） | **海报 / 图片文案首选**：行情复盘、热点解读、数据速览（AI 无文字手绘插画 + HTML/CSS 文字层）。finance-card-generator 已支持 poster_cover/metric/reason/ranking/closing 五种页型，填 JSON 出海报；通用涂鸦插画库 `assets/illustrations/ai/doodle/` | 手绘/涂鸦/手账/复盘/大跌/行情/海报/图片文案/图+文 |
+| `cartoon-candy` | 1.0.0 | active | 零基础小白科普/卡通图解（每页配手绘 SVG 插画） | 卡通/可爱/小白/零基础/通俗易懂/大白话/一文搞懂/图解 |
+| `default-institute-blue` | 0.1.0 | active | 投教科普/经济周期/概念入门 | 投教/科普/经济周期/一文读懂/宏观 |
+
+## 加载规则
+
+- 显式指定：`style: <name>` 优先
+- 关键词匹配：根据 `style.yaml` 的 `match_keywords` 命中
+- **默认回退：`handdrawn-doodle`**（2026-09-28 用户指定：小红书海报与图片文案一律以「HTML/CSS 手绘风复刻 + AI 生图」为默认风格）
+- 例外：纯概念科普类（无数字、无行情）仍可显式选 `cartoon-candy`
+
+## 默认风格变更记录
+
+- 近期：`default-institute-blue` → `handdrawn-doodle`。依据：某日大跌复盘海报实战一次通过（6 页，
+  文字/数据 100% 准确），且"手绘涂鸦 + 荧光笔批注"的信息图在小红书的亲和力与完读率优于机构严肃风。
+  原 `default-institute-blue` 保留为显式可选项。
+
+## 迭代流程
+
+1. Phase 0 P0-5：`xhs-copywriting-bench` 用 xiaohongshu-crawler 爬取对标券商号爆款
+2. 拆解结论沉淀为新风格 `styles/<name>/style.yaml` + 在本表登记
+3. 起草 `default-institute-blue` 状态由 `provisional-default` → `archived`（被新风格替代）或 `validated-default`（验证通过）

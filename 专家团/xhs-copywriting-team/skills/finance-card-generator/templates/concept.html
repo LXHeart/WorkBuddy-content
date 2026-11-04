@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TERM__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    position: relative;
+    box-sizing: border-box;
+    padding: 0;
+  }
+  .header {
+    background: __PRIMARY__;
+    color: __TEXT_INVERSE__;
+    padding: 100px 100px 120px 100px;
+    position: relative;
+  }
+  .cycle {
+    font-size: 56px;
+    color: __ACCENT__;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .term {
+    font-size: __CONCEPT_TITLE__px;
+    font-weight: 500;
+    letter-spacing: 6px;
+  }
+  .term-sub {
+    font-size: 36px;
+    color: __ACCENT__;
+    margin-top: 24px;
+    font-weight: 400;
+    letter-spacing: 3px;
+  }
+  .accent-bar {
+    position: absolute;
+    bottom: -3px; left: 100px; right: 100px;
+    height: 6px;
+    background: __ACCENT__;
+  }
+  .card {
+    margin: 90px 100px;
+    background: __CARD_BG__;
+    padding: 70px 60px;
+    border-radius: 16px;
+    box-shadow: 0 12px 48px rgba(10,31,61,0.08);
+  }
+  .tagline {
+    font-size: __CONCEPT_SUB__px;
+    line-height: 1.5;
+    color: __TEXT_PRIMARY__;
+    margin-bottom: 50px;
+    font-weight: 500;
+  }
+  .divider {
+    width: 60px; height: 4px;
+    background: __ACCENT__;
+    margin: 40px 0;
+  }
+  .analogy-label {
+    font-size: 28px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .analogy {
+    font-size: 38px;
+    color: __PRIMARY__;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 80px; right: 100px;
+    font-size: __PAGE_NUM__px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="header">
+      <div class="cycle">__CYCLE__</div>
+      <div class="term">__TERM__</div>
+      <div class="term-sub">__TERM_SUB__</div>
+      <div class="accent-bar"></div>
+    </div>
+    <div class="card">
+      <div class="tagline">__TAGLINE__</div>
+      <div class="divider"></div>
+      <div class="analogy-label">▎生活化类比</div>
+      <div class="analogy">__ANALOGY__</div>
+    </div>
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

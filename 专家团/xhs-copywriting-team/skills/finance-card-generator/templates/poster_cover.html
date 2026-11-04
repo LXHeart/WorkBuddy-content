@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: __PAGE_W__px; height: __PAGE_H__px; }
+  body {
+    font-family: __FONT_FAMILY__;
+    color: __INK__;
+    background: __BACKGROUND__;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(255,255,255,.75), rgba(255,255,255,0) 42%),
+      radial-gradient(circle at 82% 88%, rgba(0,0,0,.05), rgba(0,0,0,0) 48%);
+  }
+  .page { width: __PAGE_W__px; height: __PAGE_H__px; padding: 62px 58px;
+          display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .kicker { display: inline-block; align-self: flex-start; background: __MARKER_GREEN__;
+            color: __INK__; font-size: __KICKER__px; font-weight: 700;
+            padding: 12px 26px; border: __CARD_BORDER__; border-radius: 26px 20px 28px 18px;
+            transform: rotate(-0.6deg); box-shadow: __CARD_SHADOW__; }
+  .title { margin-top: 40px; font-size: __COVER_TITLE__px; font-weight: 800; line-height: 1.28; }
+  .subtitle { margin-top: 20px; font-size: __COVER_SUB__px; color: __TEXT_SECONDARY__; line-height: 1.5; }
+  .hl { background: linear-gradient(transparent 58%, __MARKER_YELLOW__ 58%); padding: 0 4px; }
+  .strip { margin-top: 34px; display: flex; gap: 16px; }
+  .mcard { flex: 1; background: __CARD_BG__; border: __CARD_BORDER__; border-radius: 24px 20px 26px 18px;
+           padding: 20px 16px; box-shadow: __CARD_SHADOW__; text-align: center; }
+  .mcard:nth-child(2) { transform: rotate(0.5deg); }
+  .mcard:nth-child(3) { transform: rotate(-0.4deg); }
+  .mlabel { font-size: __BODY_SMALL__px; color: __TEXT_SECONDARY__; }
+  .mvalue { margin-top: 6px; font-size: __METRIC_SM__px; font-weight: 800; }
+  .mchg { margin-top: 4px; font-size: __BODY__px; font-weight: 700; }
+  .up { color: __UP__; } .down { color: __DOWN__; }
+  .illust { margin-top: 26px; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .illust img { max-width: 78%; max-height: 100%; object-fit: contain; }
+  .breadth { margin-top: 22px; background: __CARD_BG__; border: __CARD_BORDER__;
+             border-radius: 22px 18px 24px 16px; padding: 18px 22px; box-shadow: __CARD_SHADOW__; }
+  .brow { display: flex; align-items: center; justify-content: space-between; font-size: __BODY__px; font-weight: 700; }
+  .bar { margin-top: 10px; height: 20px; display: flex; border: 2px solid __INK__; border-radius: 12px; overflow: hidden; }
+  .bar i { display: block; height: 100%; }
+  .bnote { margin-top: 10px; font-size: __BODY_SMALL__px; color: __TEXT_SECONDARY__; }
+  .doodle { position: absolute; opacity: .5; }
+  .d1 { right: 46px; top: 130px; } .d2 { left: 40px; bottom: 300px; }
+  .pageno { position: absolute; right: 56px; bottom: 34px; font-size: __NOTE__px; color: __TEXT_SECONDARY__; }
+</style>
+</head>
+<body>
+<section class="page">
+  <svg class="doodle d1" width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="__INK__" stroke-width="3" stroke-linecap="round">
+    <path d="M36 8 L42 28 L62 34 L42 40 L36 60 L30 40 L10 34 L30 28 Z"/>
+  </svg>
+  <svg class="doodle d2" width="86" height="46" viewBox="0 0 86 46" fill="none" stroke="__ACCENT_AMBER__" stroke-width="3" stroke-linecap="round">
+    <path d="M4 34 C24 4, 44 44, 82 12"/><path d="M70 6 L82 12 L72 22"/>
+  </svg>
+
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="subtitle">__SUBTITLE__</div>
+
+  <div class="strip">__METRIC_STRIP__</div>
+  <div class="illust">__ILLUST__</div>
+  <div class="breadth">__BREADTH__</div>
+  <div class="pageno">__PAGE_NUM__</div>
+</section>
+</body>
+</html>

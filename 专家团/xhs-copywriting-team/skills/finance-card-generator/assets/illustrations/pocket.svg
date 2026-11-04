@@ -1,0 +1,44 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- 飘出的元素 -->
+    <path d="M286 62 Q330 30 374 52" fill="none" stroke="#FF7A45" stroke-width="9"/>
+    <g fill="#FFC94A" stroke="#2D2A32" stroke-width="4">
+      <path d="M452 34 L460 52 L480 54 L465 67 L469 87 L452 76 L435 87 L439 67 L424 54 L444 52 Z"/>
+      <path d="M196 26 L202 40 L217 42 L206 52 L209 67 L196 59 L183 67 L186 52 L175 42 L190 40 Z"/>
+    </g>
+
+    <!-- 口袋 -->
+    <g>
+      <rect x="238" y="104" width="192" height="156" rx="26" fill="#FF7A45" stroke="#2D2A32" stroke-width="7"/>
+      <rect x="226" y="86" width="216" height="42" rx="16" fill="#E8663A" stroke="#2D2A32" stroke-width="7"/>
+      <rect x="286" y="154" width="96" height="66" rx="14" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <text x="334" y="203" font-size="40" font-weight="800" fill="#2D2A32" text-anchor="middle">MA</text>
+    </g>
+
+    <!-- 卡通小人（竖大拇指） -->
+    <g>
+      <!-- 身体 -->
+      <path d="M74 258 L84 186 Q112 176 140 186 L150 258 Z" fill="#5BC8AC" stroke="#2D2A32" stroke-width="7"/>
+      <!-- 举起手臂 + 拳头 -->
+      <path d="M140 194 Q166 174 172 150" fill="none" stroke="#2D2A32" stroke-width="8"/>
+      <circle cx="176" cy="138" r="16" fill="#FFE0C2" stroke="#2D2A32" stroke-width="6"/>
+      <line x1="176" y1="122" x2="176" y2="108" stroke="#2D2A32" stroke-width="8"/>
+      <!-- 另一只手 -->
+      <path d="M84 198 Q64 220 68 242" fill="none" stroke="#2D2A32" stroke-width="8"/>
+      <!-- 头 -->
+      <circle cx="112" cy="140" r="40" fill="#FFE0C2" stroke="#2D2A32" stroke-width="7"/>
+      <path d="M74 130 Q80 96 112 96 Q144 96 150 130 Q136 112 112 114 Q88 116 74 130 Z" fill="#2D2A32"/>
+      <circle cx="99" cy="141" r="5.5" fill="#2D2A32"/>
+      <circle cx="127" cy="141" r="5.5" fill="#2D2A32"/>
+      <path d="M99 157 Q113 170 127 157" fill="none" stroke="#2D2A32" stroke-width="6"/>
+      <circle cx="85" cy="153" r="7" fill="#FF8FA3" opacity="0.75"/>
+      <circle cx="141" cy="153" r="7" fill="#FF8FA3" opacity="0.75"/>
+    </g>
+
+    <!-- 右侧装饰点 -->
+    <circle cx="504" cy="164" r="13" fill="#5BA8F5" stroke="#2D2A32" stroke-width="5"/>
+    <circle cx="530" cy="216" r="9" fill="#FF8FA3" stroke="#2D2A32" stroke-width="4"/>
+  </g>
+</svg>

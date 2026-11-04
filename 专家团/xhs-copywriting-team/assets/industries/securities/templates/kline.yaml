@@ -1,0 +1,133 @@
+# K线模板（内容层文案模板）
+# ---------------------------------------------------------------------------
+# ⚠️ 逻辑冻结声明（2026-09-14）
+#   本模板是对专家团「既有文案生成逻辑与输出格式」的正式命名与固化，
+#   **不引入任何新规则、新字段、新句式要求**。
+#   已按本逻辑产出的笔记：
+#     · output/WF1-均线MA-20260821-154300（机构版 8 页）
+#     · output/WF1-均线MA卡通版-20260822-112037（卡通版 9 页）
+#     · output/WF1-库存周期-20260822-092247
+#     · output/WF1-四大经济周期-20260821-143548
+#   如需变更本文件内容，必须先确认不会破坏上述产出格式。
+#   后续若要把「产业链模板」验证有效的新规范（页标题句式公式等）回灌本模板，
+#   需单独立项评估，不在本次范围内。
+# ---------------------------------------------------------------------------
+
+id: kline
+name: "K线模板"          # 唯一来源：assets/note-templates/registry.yaml
+version: "1.0"
+status: active
+logic_status: frozen-legacy   # 逻辑冻结，仅命名不改变行为
+
+# ============ 定位 ============
+positioning:
+  core: "围绕单一技术概念、指标或盘面形态做单点深挖"
+  reader_takeaway: "看完能认出这个形态/指标，知道它怎么算、怎么用、什么时候失灵"
+  typical_topics:
+    - 技术指标讲解（均线 / MACD / KDJ / 布林带 / RSI）
+    - K线形态识别（头肩顶 / 双底 / 十字星 / 吞没）
+    - 盘面要素解读（成交量 / 换手率 / 筹码 / 缺口）
+    - 价格走势与趋势判断方法
+
+# ============ 内容骨架（既有逻辑，不变）============
+outline:
+  description: "单点深挖叙事：一个概念从定义到用法到局限，纵向打透"
+  sections:
+    - order: 1
+      role: cover
+      name: "封面"
+      content: "概念名称 + 一句话定位"
+      required: true
+    - order: 2
+      role: concept
+      name: "是什么"
+      content: "术语定义、算法或形态描述"
+      required: true
+    - order: 3
+      role: concept
+      name: "有什么用"
+      content: "解决什么问题、为什么值得看"
+      required: true
+    - order: 4
+      role: concept
+      name: "分类/参数"
+      content: "常见分类、周期划分或参数选择"
+      required: false
+    - order: 5
+      role: concept
+      name: "核心信号"
+      content: "典型买卖信号或识别要点（如金叉/死叉）"
+      required: false
+    - order: 6
+      role: concept
+      name: "怎么用"
+      content: "实操读法，通常是两步法"
+      required: true
+    - order: 7
+      role: concept
+      name: "局限"
+      content: "什么情况下失效、常见误用"
+      required: true
+    - order: 8
+      role: data
+      name: "数据佐证"
+      content: "历史统计或指标读数（可选）"
+      required: false
+    - order: 9
+      role: summary
+      name: "总结"
+      content: "要点 3-5 条 + 固定风险提示（不可删）"
+      required: true
+
+  # 卡片页型序列（既有逻辑，不变）
+  page_sequence:
+    default: [cover, concept, concept, concept, concept, concept, summary]
+    with_data: [cover, concept, concept, concept, data, concept, summary]
+    min_pages: 6
+    max_pages: 12
+    required: [cover, summary]
+
+# ============ 字段规范（沿用既有 writer 规范，不变）============
+fields:
+  concept:
+    cycle: "步骤序号，如 1/4"
+    term: "术语名，机构风 ≤8 字、卡通风 ≤12 字"
+    term_sub: "术语补充（英文/别称），≤26 字符"
+    tagline: "一句大白话，机构风 ≤32 字、卡通风 ≤48 字（3 行内）"
+    analogy: "生活化类比，机构风 ≤24 字、卡通风 ≤22 字（单行）"
+    illust: "卡通风插画名，可省略（缺失仅 WARN 不中断）"
+  cover:
+    series: "系列标签，如「投教科普 · 第01期」"
+    title: "主标题"
+    subtitle: "副标题"
+    hint: "引导语，支持 \\n 换行，建议 ≤2 行"
+  data:
+    title: "数据页标题"
+    kpi_cards: "数据卡片数组"
+    interpretation: "短解读"
+  summary:
+    title: "回顾标题"
+    bullets: "要点 3-5 条，机构风每条 ≤16 字、卡通风每条 ≤13 字"
+
+# ============ 笔记正文规范（沿用既有 writer 硬规范，不变）============
+note_spec:
+  length: "正文 600–800 字；超过 1000 字需提示用户将被折叠"
+  keywords: "首段前 100 字内自然埋入 1–2 个目标关键词"
+  tags: "1–2 个大流量词 + 2–3 个精准词 + 1–2 个长尾词，共 5–10 个"
+  cta: "结尾用提问式 CTA 引导评论"
+  publish_time: "建议工作日 12–14 点 / 18–23 点；周末 10–12 点"
+  title_scoring: "标题六维自评（主题匹配度/结构合规度/利益清晰度/情绪唤醒度/稀缺性感知/合规安全性）"
+
+# ============ 合规要求（沿用既有红线，不变）============
+compliance:
+  - "禁止个股买卖建议、目标价、点位预测"
+  - "禁止收益承诺类表述（稳赚/保本/翻倍/必涨零容忍）"
+  - "必须附固定风险提示：本内容为投资者教育科普，不构成投资建议。投资有风险，入市需谨慎"
+  - "企微引流仅限投教资料包/服务咨询导向"
+  - "教学语境豁免：可讲解金叉买入/死叉卖出/支撑压力等技术术语，但不得落到具体标的或具体点位数字"
+  - "检查工具：skills/sec-compliance-check（R1–R6 全覆盖）"
+
+# ============ 视觉风格搭配（与内容模板解耦，可选）============
+style_hint:
+  recommended: [default-institute-blue, cartoon-candy]
+  note: "专业向读者用机构蓝；零基础小白向用卡通糖果风。二者均与本模板兼容，由用户或场景决定"

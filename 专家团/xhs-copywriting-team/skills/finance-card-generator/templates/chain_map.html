@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    box-sizing: border-box;
+    padding: 60px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .dot { position: absolute; border-radius: 50%; opacity: 0.4; }
+
+  /* ============ 头部 ============ */
+  .head { flex-shrink: 0; z-index: 2; }
+  .series {
+    display: inline-block; background: __MINT__; color: __TEXT_PRIMARY__;
+    font-size: 26px; font-weight: 700; letter-spacing: 2px;
+    padding: 8px 24px; border-radius: 999px;
+    border: 4px solid __STROKE__;
+  }
+  .title {
+    margin-top: 20px;
+    font-size: __DENSE_TITLE__px; font-weight: 800;
+    color: __TEXT_PRIMARY__; letter-spacing: 3px; line-height: 1.2;
+  }
+  /* 马克笔高亮：色块只覆盖文字高度的约 56%（≈字高 68%） */
+  .title-mark {
+    display: inline-block; padding: 0 10px;
+    background: linear-gradient(to top, __ACCENT__ 0 56%, transparent 56%);
+  }
+  .subtitle {
+    margin-top: 18px;
+    font-size: __DENSE_SUB__px; font-weight: 600;
+    color: __TEXT_SECONDARY__; letter-spacing: 1px; line-height: 1.4;
+  }
+  .subtitle em {
+    font-style: normal; color: __PRIMARY__; font-weight: 800;
+    text-decoration: underline wavy __PRIMARY__;
+    text-underline-offset: 8px; text-decoration-thickness: 3px;
+  }
+
+  /* ============ 链条区 ============ */
+  .chain {
+    margin-top: 26px; flex: 1; min-height: 0;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .stage { flex: 1; min-height: 0; display: flex; gap: 18px; }
+  .stage-label {
+    width: 130px; flex-shrink: 0;
+    border: 5px solid __STROKE__; border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFFFFF; font-size: __DENSE_SECTION__px; font-weight: 800;
+    letter-spacing: 4px; line-height: 1.3; text-align: center;
+    box-sizing: border-box; padding: 10px;
+  }
+  .stage-links { flex: 1; min-width: 0; display: flex; gap: 18px; }
+  .link-card {
+    flex: 1; min-width: 0;
+    background: __CARD_BG__; border: 5px solid __STROKE__;
+    border-radius: 26px; box-shadow: 7px 7px 0 __STROKE__;
+    padding: 20px 26px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .link-body { display: flex; flex-direction: column; justify-content: center; }
+  /* 带具象实物插画（AI 生成位图）时转为左右布局：左文字 / 右插图 */
+  .link-card.has-illust { flex-direction: row; align-items: center; gap: 22px; }
+  .link-card.has-illust .link-body { flex: 1; min-width: 0; }
+  .link-illust {
+    width: 350px; height: 100%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .illust-ai { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .link-name {
+    font-size: __DENSE_CARD_TITLE__px; font-weight: 800;
+    color: __TEXT_PRIMARY__; letter-spacing: 2px; line-height: 1.2;
+  }
+  .anchor-tag {
+    align-self: flex-start; margin-top: 12px;
+    background: __ACCENT__; color: __TEXT_PRIMARY__;
+    font-size: __DENSE_ANCHOR__px; font-weight: 700;
+    padding: 4px 16px; border-radius: 999px;
+    border: 3px solid __STROKE__;
+  }
+  /* 要点列表：均匀分布，避免画布拉高后卡片内部发空 */
+  .link-points {
+    margin: 14px 0 0; padding: 0; list-style: none;
+    flex: 1; min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-evenly;
+  }
+  .link-points li {
+    position: relative; padding-left: 22px; margin: 0;
+    font-size: __DENSE_DESC__px; font-weight: 600;
+    color: __TEXT_SECONDARY__; line-height: 1.4;
+  }
+  .link-points li::before {
+    content: ""; position: absolute; left: 0; top: 11px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: __PRIMARY__;
+  }
+  /* 兼容旧字段：无 points 时回退为单段描述 */
+  .link-desc {
+    margin-top: 12px;
+    font-size: __DENSE_DESC__px; font-weight: 600;
+    color: __TEXT_SECONDARY__; line-height: 1.45;
+  }
+
+  /* ============ 页底 ============ */
+  .footer-bar {
+    margin-top: 24px; flex-shrink: 0;
+    background: __CARD_BG__;
+    border: 5px dashed __STROKE__; border-radius: 22px;
+    padding: 16px 26px; box-sizing: border-box;
+    font-size: __DENSE_FOOTER__px; font-weight: 700;
+    color: __TEXT_PRIMARY__; text-align: center; line-height: 1.4;
+  }
+  .risk {
+    margin-top: 12px; text-align: center;
+    font-size: __DENSE_RISK__px; color: __RISK__; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .page-mark {
+    position: absolute; bottom: 14px; right: 44px;
+    font-size: 26px; color: __TEXT_SECONDARY__; letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="dot" style="width:74px;height:74px;background:__MINT__;top:-20px;right:-24px;"></div>
+    <div class="dot" style="width:46px;height:46px;background:__PINK__;bottom:200px;left:-18px;"></div>
+
+    <div class="head">
+      <div class="series">__SERIES__</div>
+      <div class="title"><span class="title-mark">__TITLE__</span></div>
+      <div class="subtitle">__SUBTITLE__</div>
+    </div>
+
+    <div class="chain">__STAGES__</div>
+
+    <div class="footer-bar">__FOOTER__</div>
+    <div class="risk">__RISK_TEXT__</div>
+
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    position: relative;
+    box-sizing: border-box;
+    padding: 100px;
+    display: flex;
+    flex-direction: column;
+  }
+  .title-bar {
+    border-bottom: 6px solid __PRIMARY__;
+    padding-bottom: 30px;
+    margin-bottom: 0;
+    flex: 0 0 auto;
+  }
+  .title {
+    font-size: __CONCEPT_TITLE__px;
+    color: __PRIMARY__;
+    font-weight: 500;
+    letter-spacing: 4px;
+  }
+  .subtitle {
+    font-size: 36px;
+    color: __TEXT_SECONDARY__;
+    margin-top: 16px;
+    letter-spacing: 2px;
+  }
+  .kpi-row {
+    display: flex;
+    gap: 40px;
+    flex: 0 0 auto;
+  }
+  .content-mid {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 70px;
+    padding: 40px 0;
+  }
+  .kpi-card {
+    flex: 1;
+    background: __CARD_BG__;
+    border-radius: 16px;
+    padding: 50px 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(10,31,61,0.08);
+    border-top: 6px solid __ACCENT__;
+  }
+  .kpi-value {
+    font-size: 88px;
+    color: __PRIMARY__;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .kpi-unit {
+    font-size: 36px;
+    color: __ACCENT__;
+    margin-left: 6px;
+  }
+  .kpi-label {
+    font-size: 32px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+  }
+  .interpretation {
+    background: __CARD_BG__;
+    border-radius: 16px;
+    padding: 50px 50px;
+    border-left: 8px solid __ACCENT__;
+  }
+  .interpretation-label {
+    font-size: 32px;
+    color: __ACCENT__;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+  }
+  .interpretation-text {
+    font-size: 38px;
+    color: __TEXT_PRIMARY__;
+    line-height: 1.6;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 80px; right: 100px;
+    font-size: __PAGE_NUM__px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="title-bar">
+      <div class="title">__TITLE__</div>
+      <div class="subtitle">__SUBTITLE__</div>
+    </div>
+    <div class="content-mid">
+      <div class="kpi-row">
+        __KPI_CARDS__
+      </div>
+      <div class="interpretation">
+        <div class="interpretation-label">▎解读</div>
+        <div class="interpretation-text">__INTERPRETATION__</div>
+      </div>
+    </div>
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

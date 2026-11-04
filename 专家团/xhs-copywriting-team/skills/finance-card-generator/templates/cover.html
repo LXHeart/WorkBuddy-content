@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __PRIMARY__;
+    color: __TEXT_INVERSE__;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .accent-line {
+    position: absolute;
+    top: 360px; left: 100px; right: 100px;
+    height: 4px;
+    background: __ACCENT__;
+    opacity: 0.85;
+  }
+  .chart-line {
+    position: absolute;
+    bottom: 120px; left: 100px; right: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, __ACCENT__ 20%, __ACCENT__ 80%, transparent);
+    opacity: 0.5;
+  }
+  .chart-dot {
+    position: absolute;
+    width: 18px; height: 18px;
+    background: __ACCENT__;
+    border-radius: 50%;
+    bottom: 111px;
+  }
+  .series {
+    position: absolute;
+    top: 220px; left: 100px;
+    font-size: 34px; letter-spacing: 4px;
+    color: __ACCENT__; font-weight: 500;
+  }
+  .title {
+    position: absolute;
+    top: 520px; left: 100px; right: 100px;
+    font-size: __COVER_TITLE__px;
+    font-weight: 500; letter-spacing: 8px;
+    line-height: 1.15;
+  }
+  .subtitle {
+    position: absolute;
+    top: 800px; left: 100px; right: 100px;
+    font-size: __COVER_SUBTITLE__px;
+    color: __ACCENT__; font-weight: 400;
+    letter-spacing: 4px;
+  }
+  .hint {
+    position: absolute;
+    bottom: 200px; left: 100px; right: 100px;
+    font-size: 36px; color: __TEXT_INVERSE__;
+    opacity: 0.7; letter-spacing: 3px;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 80px; right: 100px;
+    font-size: __PAGE_NUM__px;
+    color: __ACCENT__;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="accent-line"></div>
+    <div class="chart-line"></div>
+    <div class="chart-dot" style="left: 35%;"></div>
+    <div class="chart-dot" style="left: 55%;"></div>
+    <div class="chart-dot" style="left: 75%;"></div>
+    <div class="series">__SERIES__</div>
+    <div class="title">__TITLE__</div>
+    <div class="subtitle">__SUBTITLE__</div>
+    <div class="hint">__HINT__</div>
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

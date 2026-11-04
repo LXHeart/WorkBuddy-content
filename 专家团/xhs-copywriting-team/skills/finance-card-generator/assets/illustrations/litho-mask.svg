@@ -1,0 +1,48 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ① 掩膜板（底片） -->
+    <rect x="52" y="104" width="212" height="184" rx="24" fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#FFFFFF" stroke-width="8" fill="none">
+      <path d="M92 148 L224 148"/>
+      <path d="M92 196 L224 196"/>
+      <path d="M92 244 L224 244"/>
+      <path d="M124 132 L124 260"/>
+      <path d="M158 132 L158 260"/>
+      <path d="M192 132 L192 260"/>
+    </g>
+    <circle cx="158" cy="196" r="20" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+    <text x="158" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">掩膜板 = 底片</text>
+
+    <!-- ② 光线穿过 -->
+    <path d="M276 148 L640 148 L640 244 L276 244 Z" fill="#FFC94A" opacity="0.5" stroke="none"/>
+    <g stroke="#FF7A45" stroke-width="9" fill="none">
+      <path d="M292 166 L636 166"/>
+      <path d="M292 196 L636 196"/>
+      <path d="M292 226 L636 226"/>
+    </g>
+    <path d="M636 178 L684 196 L636 214 Z" fill="#2D2A32"/>
+    <text x="458" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">光穿过去</text>
+
+    <!-- ③ 硅片（照片） -->
+    <circle cx="800" cy="196" r="100" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#2D2A32" stroke-width="6" fill="none" opacity="0.7">
+      <path d="M726 158 L874 158"/>
+      <path d="M726 196 L874 196"/>
+      <path d="M726 234 L874 234"/>
+      <path d="M758 122 L758 270"/>
+      <path d="M800 122 L800 270"/>
+      <path d="M842 122 L842 270"/>
+    </g>
+    <circle cx="800" cy="196" r="22" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+    <text x="800" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">硅片 = 照片</text>
+
+    <!-- 底部总结条 -->
+    <rect x="86" y="366" width="788" height="92" rx="32"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="424" font-size="38" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      一块掩膜板，对应芯片的一层
+    </text>
+  </g>
+</svg>

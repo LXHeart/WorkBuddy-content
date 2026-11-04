@@ -1,0 +1,214 @@
+# 投教选题库 v1.0
+# 用途：xhs-copywriting-scout 的存量选题弹药；作为公开检索数据的补充基线
+# 维护：每次 WF2 数据复盘后，由 xhs-copywriting-analyst 根据表现回填 performance 字段并调整 priority
+# 合规：所有选题均已通过设计方案 §8 红线预筛（不荐股/不承诺收益）；具体成稿仍须过 sec-compliance-check
+
+meta:
+  version: "1.0"
+  updated: "2026-08-22"
+  total: 24
+  categories: [概念科普, 宏观解读, 热点解读, 行情复盘]
+
+# ============ 一、概念科普（最稳、可批量、搜索长尾价值高）============
+概念科普:
+  - id: C01
+    topic: 一文读懂四大经济周期
+    angle: 康波/朱格拉/库兹涅茨/基钦四层嵌套，用海浪类比
+    pages: [cover, concept, concept, concept, concept, summary]
+    keywords: [经济周期, 康波周期, 一文读懂]
+    priority: P0
+    status: 已产出
+    note: MVP 基线篇，系列开篇
+
+  - id: C02
+    topic: 什么是库存周期？看懂生意的旺衰节奏
+    angle: 基钦周期单点深挖，配 PMI/库存数据页
+    pages: [cover, concept, data, concept, concept, summary]
+    keywords: [库存周期, 基钦周期, PMI]
+    priority: P0
+    status: 已产出
+    compliance_note: PMI 数值只作历史陈述，禁止推断未来点位
+    note: 首个启用 data 页型的产出，验证行情/宏观数据卡片能力
+
+  - id: C03
+    topic: 复苏·繁荣·滞胀·衰退，经济四季怎么看
+    angle: 美林时钟简化版，每阶段配"物价+政策+资产表现"三要素
+    pages: [cover, concept, concept, concept, concept, summary]
+    keywords: [美林时钟, 经济周期, 滞胀]
+    priority: P0
+    compliance_note: 讲各阶段资产类别特征可以，禁止给出"该买什么"的操作建议
+
+  - id: C04
+    topic: 市盈率 PE 到底怎么用？三种算法别搞混
+    angle: 静态/动态/滚动 PE 的差异，用同一家公司举例（不点名个股）
+    pages: [cover, concept, concept, concept, summary]
+    keywords: [市盈率, PE, 估值]
+    priority: P1
+    compliance_note: 严禁出现具体个股代码与估值判断结论
+
+  - id: C05
+    topic: 基金定投为什么能"摊平成本"？数学原理拆解
+    angle: 用具体数字模拟表演示微笑曲线
+    pages: [cover, concept, data, concept, summary]
+    keywords: [基金定投, 摊平成本, 微笑曲线]
+    priority: P0
+
+  - id: C06
+    topic: 债券价格和利率为什么反着走
+    angle: 用"旧债券打折卖"的生活化类比讲清折现逻辑
+    pages: [cover, concept, concept, summary]
+    keywords: [债券, 利率, 反向关系]
+    priority: P1
+
+  - id: C07
+    topic: 什么是金叉死叉？技术分析入门第一课
+    angle: 均线交叉的定义与局限（重点讲"滞后性"和"假信号"）
+    pages: [cover, concept, concept, concept, summary]
+    keywords: [金叉, 死叉, 均线, 技术分析]
+    priority: P1
+    compliance_note: R6 教学语境豁免适用——可讲术语定义，严禁指向具体标的或点位
+    status: 已产出
+    note: 已有机构蓝 7 页版与卡通 9 页版两种形态
+
+  - id: C08
+    topic: ETF 和普通基金差在哪？五个维度对比
+    angle: 交易方式/费率/透明度/门槛/跟踪误差
+    pages: [cover, concept, data, concept, summary]
+    keywords: [ETF, 指数基金, 对比]
+    priority: P0
+
+  - id: C09
+    topic: 什么是"通胀"？为什么钱越来越不经用
+    angle: CPI 篮子构成 + 购买力缩水的复利计算
+    pages: [cover, concept, data, concept, summary]
+    keywords: [通胀, CPI, 购买力]
+    priority: P0
+
+  - id: C10
+    topic: 复利是第八大奇迹？先看清它的三个前提
+    angle: 反套路——讲清复利需要的时间/正收益/不中断三前提
+    pages: [cover, concept, data, concept, summary]
+    keywords: [复利, 长期投资, 时间价值]
+    priority: P1
+    compliance_note: 举例收益率必须标注"假设"，严禁暗示可实现收益
+
+  - id: C11
+    topic: 股票、债券、商品、现金：四大类资产的性格
+    angle: 每类资产的风险收益特征与适配周期
+    pages: [cover, concept, concept, concept, concept, summary]
+    keywords: [大类资产, 资产配置, 风险收益]
+    priority: P1
+
+  - id: C12
+    topic: 什么是无风险利率？它凭什么是资产定价的锚
+    angle: 国债收益率 → 折现率 → 所有资产估值的传导链
+    pages: [cover, concept, concept, summary]
+    keywords: [无风险利率, 国债收益率, 资产定价]
+    priority: P2
+
+# ============ 二、宏观解读（数据驱动，需 tdx/westock 取数）============
+宏观解读:
+  - id: M01
+    topic: CPI 数据出来了，普通人该关注哪三个数
+    angle: 同比/环比/核心 CPI 的区别与看法
+    pages: [cover, data, concept, concept, summary]
+    keywords: [CPI, 通胀数据, 宏观]
+    priority: P0
+    data_source: westock data_macro
+    compliance_note: 只做数据陈述与历史对比，禁止预测下期数值
+
+  - id: M02
+    topic: PMI 站上/跌破 50 意味着什么
+    angle: 荣枯线的经济学含义 + 分项指标（新订单/库存）看法
+    pages: [cover, data, concept, concept, summary]
+    keywords: [PMI, 荣枯线, 制造业]
+    priority: P0
+    data_source: westock data_macro
+
+  - id: M03
+    topic: 社融数据怎么读？它是经济的"血流量"
+    angle: 社融构成拆解 + 与经济活动的领先关系
+    pages: [cover, concept, data, concept, summary]
+    keywords: [社融, 社会融资规模, 信贷]
+    priority: P1
+    data_source: westock data_macro
+
+  - id: M04
+    topic: 央行降息降准，钱是怎么流到市场的
+    angle: 政策工具传导链（央行→银行→企业→实体）
+    pages: [cover, concept, concept, concept, summary]
+    keywords: [降息, 降准, 货币政策]
+    priority: P0
+    compliance_note: 禁止推断降息对具体板块的影响并暗示布局
+
+  - id: M05
+    topic: 汇率涨跌影响你的钱包吗？三条传导路径
+    angle: 进口物价/出海企业/资产配置
+    pages: [cover, concept, concept, concept, summary]
+    keywords: [汇率, 人民币, 传导]
+    priority: P1
+    data_source: westock data_forex
+
+  - id: M06
+    topic: 美债收益率为什么是全球资产的"体温计"
+    angle: 无风险利率外溢 + 资金流向逻辑
+    pages: [cover, concept, data, concept, summary]
+    keywords: [美债收益率, 全球资产, 利率]
+    priority: P2
+
+# ============ 三、热点解读（时效强，需 WebSearch 抓当期事件）============
+热点解读:
+  - id: H01
+    topic: "【模板】XX 政策发布，投教视角三问"
+    angle: 是什么→为什么现在→普通投资者该理解什么（不给操作建议）
+    pages: [cover, concept, concept, concept, summary]
+    keywords: [政策解读, 财经热点]
+    priority: P0
+    template: true
+    note: 事件驱动模板，每次替换具体政策
+    compliance_note: 严禁"利好XX板块"式表述
+
+  - id: H02
+    topic: "【模板】XX 数据创 N 年新高/新低，怎么看"
+    angle: 数据的历史分位 + 背后驱动 + 常见误读
+    pages: [cover, data, concept, concept, summary]
+    keywords: [数据解读, 历史分位]
+    priority: P0
+    template: true
+
+  - id: H03
+    topic: "【模板】市场大幅波动那天，发生了什么"
+    angle: 复盘归因（消息面/资金面/情绪面），只讲已发生
+    pages: [cover, data, concept, concept, summary]
+    keywords: [市场波动, 复盘]
+    priority: P1
+    template: true
+    compliance_note: 只做事后归因，严禁预判后续走势
+
+# ============ 四、行情复盘（周期性栏目，可固定节奏）============
+行情复盘:
+  - id: R01
+    topic: "【周更】本周宏观数据速览"
+    angle: 3-5 个关键指标的数据页 + 一句话解读
+    pages: [cover, data, data, summary]
+    keywords: [周报, 宏观数据]
+    priority: P1
+    cadence: 每周
+    data_source: westock data_macro + tdx
+
+  - id: R02
+    topic: "【月更】主要指数月度表现回顾"
+    angle: 指数涨跌数据陈述 + 风格轮动的事实描述
+    pages: [cover, data, concept, summary]
+    keywords: [月报, 指数表现]
+    priority: P2
+    cadence: 每月
+    data_source: tdx tdx_kline
+    compliance_note: 只陈述已发生涨跌幅，严禁延伸至"下月看好"
+
+  - id: R03
+    topic: 那些年的经典周期案例复盘
+    angle: 历史周期（如 2008/2015）的教科书式回顾
+    pages: [cover, concept, data, concept, summary]
+    keywords: [历史复盘, 经济周期, 案例]
+    priority: P1

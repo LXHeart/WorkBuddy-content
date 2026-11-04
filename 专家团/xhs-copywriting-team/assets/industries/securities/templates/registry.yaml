@@ -1,0 +1,66 @@
+# 证券行业模板注册表（行业专属，内容层）
+# 由 xiaohongshu-write 的模板路由（skills/xiaohongshu-write/scripts/route.py）的 --industry securities 合并加载到通用模板库之上。
+
+meta:
+  version: "1.0"
+  updated: "2026-09-29"
+  default_template: kline
+  total: 2
+  scope: securities
+  note: "证券行业专属模板；与通用模板（assets/note-templates/）合并路由"
+
+templates:
+  - id: kline
+    name: "K线模板"
+    file: kline.yaml
+    status: active
+    version: "1.0"
+    one_line: "围绕单一技术概念/盘面形态的单点深挖叙事"
+    applies_to: [K线与价格走势, 技术指标与形态识别, 盘面行情解读]
+    not_for: [产业链结构梳理, 上下游供需传导]
+
+  - id: industry-chain
+    name: "产业链模板"
+    file: industry-chain.yaml
+    status: active
+    version: "1.0"
+    one_line: "围绕产业链上中下游、核心环节、供需传导的链条式全景叙事"
+    applies_to: [产业链结构梳理, 上中下游关系, 供需传导]
+    not_for: [单一技术指标讲解, 盘面点位判断]
+
+routing:
+  explicit:
+    enabled: true
+    patterns:
+      kline:
+        - '(K线|k线|KLine|kline|技术面|盘面)[^。，；]{0,8}模板'
+        - '模板[^。，；]{0,6}(K线|k线|kline)'
+      industry-chain:
+        - '(产业链|上中下游|行业链|产业地图)[^。，；]{0,8}模板'
+        - '模板[^。，；]{0,6}(产业链|上中下游)'
+    default_patterns:
+      - '(默认|缺省|第一个|第1个)[^。，；]{0,4}模板'
+  semantic:
+    enabled: true
+    strong_weight: 3
+    weak_weight: 1
+    min_score: 2
+    margin: 2
+    keywords:
+      kline:
+        strong: [K线, 均线, MA, MACD, KDJ, RSI, 布林, BOLL, 金叉, 死叉, 成交量, 换手率, 支撑位, 压力位, 阻力位, 技术形态, 突破, 背离, 涨停, 跌停]
+        weak: [盘面, 行情, 走势, 涨跌, 震荡, 趋势, 波段, 短线, 指标, 信号]
+      industry-chain:
+        strong: [产业链, 上中下游, 上游, 中游, 下游, 供应链, 供需, 产能, 渗透率, 原材料, 国产化, 进口替代, 景气度, 赛道, 壁垒]
+        weak: [环节, 格局, 制造, 出货, 客户, 订单, 供给, 需求, 行业, 板块]
+  fallback:
+    policy: confirm
+    default_template: kline
+    ask_template: "这个选题「{topic}」两套证券模板都能承载：{a} 适合讲技术形态与盘面读法，{b} 适合讲产业链结构与供需传导。要用哪一个？"
+    default_note: "（默认模板 · 语义未明确指向）"
+
+output:
+  banner_format: "【本次使用模板：{name}】"
+  banner_position: "笔记/卡片 deck 的最开头"
+  spec_field: "template_id"
+  spec_name_field: "template_name"

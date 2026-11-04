@@ -1,0 +1,54 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ① 工件台 + 刻度尺 -->
+    <ellipse cx="168" cy="128" rx="82" ry="22" fill="#FF8FA3" stroke="#2D2A32" stroke-width="8"/>
+    <rect x="66" y="150" width="204" height="86" rx="20" fill="#5BC8AC" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#FFFFFF" stroke-width="7">
+      <path d="M96 178 L96 208"/>
+      <path d="M136 178 L136 208"/>
+      <path d="M176 178 L176 208"/>
+      <path d="M216 178 L216 208"/>
+      <path d="M256 178 L256 208"/>
+    </g>
+    <g stroke="#2D2A32" stroke-width="8">
+      <path d="M66 268 L270 268"/>
+      <path d="M66 254 L66 268"/>
+      <path d="M117 260 L117 268"/>
+      <path d="M168 252 L168 268"/>
+      <path d="M219 260 L219 268"/>
+      <path d="M270 254 L270 268"/>
+    </g>
+    <text x="168" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">工件台 · 纳米级</text>
+
+    <!-- ② 陶瓷件（六边形）+ 靶材（圆） -->
+    <path d="M436 108 L494 142 L494 210 L436 244 L378 210 L378 142 Z"
+          fill="#FFC94A" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M400 176 L436 152 L472 176 L436 200 Z" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+    <circle cx="590" cy="176" r="62" fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <circle cx="590" cy="176" r="30" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+    <text x="512" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">陶瓷件 / 靶材</text>
+
+    <!-- ③ 控制器芯片 -->
+    <rect x="742" y="122" width="152" height="110" rx="22" fill="#FF7A45" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="770" y="150" width="96" height="54" rx="12" fill="#FFF6E9" stroke="#2D2A32" stroke-width="6"/>
+    <g stroke="#2D2A32" stroke-width="8">
+      <path d="M742 152 L714 152"/>
+      <path d="M742 202 L714 202"/>
+      <path d="M894 152 L922 152"/>
+      <path d="M894 202 L922 202"/>
+    </g>
+    <g stroke="#2D2A32" stroke-width="7" fill="none">
+      <path d="M790 164 L810 164 L810 190 L846 190"/>
+    </g>
+    <text x="818" y="330" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">控制器</text>
+
+    <!-- 底部总结条 -->
+    <rect x="72" y="366" width="816" height="92" rx="32"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="424" font-size="38" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      手抖一纳米，整片硅片就废了
+    </text>
+  </g>
+</svg>

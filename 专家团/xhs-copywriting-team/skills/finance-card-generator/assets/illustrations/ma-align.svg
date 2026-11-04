@@ -1,0 +1,41 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ===== 多头排列 ===== -->
+    <g>
+      <text x="170" y="46" font-size="33" font-weight="800" fill="#E8453C" text-anchor="middle">多头排列 ↑</text>
+      <rect x="34" y="72" width="272" height="232" rx="28" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <path d="M56 262 Q170 224 288 130" fill="none" stroke="#E8453C" stroke-width="10"/>
+      <path d="M56 282 Q170 250 288 168" fill="none" stroke="#FF7A45" stroke-width="9"/>
+      <path d="M56 296 Q170 272 288 210" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <text x="170" y="356" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">短中长依次向上</text>
+      <text x="170" y="400" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">队伍站得齐</text>
+      <text x="170" y="440" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">趋势偏强</text>
+    </g>
+
+    <!-- ===== 空头排列 ===== -->
+    <g>
+      <text x="480" y="46" font-size="33" font-weight="800" fill="#2BA84A" text-anchor="middle">空头排列 ↓</text>
+      <rect x="344" y="72" width="272" height="232" rx="28" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <path d="M366 140 Q480 178 598 288" fill="none" stroke="#2BA84A" stroke-width="10"/>
+      <path d="M366 124 Q480 158 598 252" fill="none" stroke="#FF7A45" stroke-width="9"/>
+      <path d="M366 112 Q480 140 598 218" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <text x="480" y="356" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">短中长依次向下</text>
+      <text x="480" y="400" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">队伍也齐</text>
+      <text x="480" y="440" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">只是朝下走</text>
+    </g>
+
+    <!-- ===== 缠绕 ===== -->
+    <g>
+      <text x="790" y="46" font-size="33" font-weight="800" fill="#6B6570" text-anchor="middle">缠在一起 ～</text>
+      <rect x="654" y="72" width="272" height="232" rx="28" fill="#F7F7F8" stroke="#2D2A32" stroke-width="6"/>
+      <path d="M676 196 Q736 142 796 210 T 906 186" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <path d="M676 220 Q746 244 806 176 T 906 208" fill="none" stroke="#FF7A45" stroke-width="9"/>
+      <path d="M676 176 Q756 208 816 236 T 906 196" fill="none" stroke="#5BA8F5" stroke-width="9"/>
+      <text x="790" y="356" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">互相穿来穿去</text>
+      <text x="790" y="400" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">方向不明</text>
+      <text x="790" y="440" font-size="28" font-weight="600" fill="#6B6570" text-anchor="middle">就是震荡</text>
+    </g>
+  </g>
+</svg>

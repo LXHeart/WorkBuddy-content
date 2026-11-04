@@ -1,0 +1,72 @@
+# 通用文案模板注册表（跨行业，内容层）
+# ---------------------------------------------------------------------------
+# 定位：所有行业通用的「内容骨架」模板。
+# 行业专属模板（如证券的 K线/产业链）放在 assets/industries/<industry>/templates/registry.yaml，
+# 由 xiaohongshu-write 的模板路由（skills/xiaohongshu-write/scripts/route.py）的 --industry 参数按行业合并加载。
+# 名称一致性铁律：模板显示名只在本文档 templates[].name 定义一次，禁止别处手写。
+# ---------------------------------------------------------------------------
+
+meta:
+  version: "2.0"
+  updated: "2026-09-29"
+  default_template: how-to-guide
+  total: 2
+  scope: common
+  note: "通用模板库；行业模板见 assets/industries/<industry>/templates/"
+
+templates:
+  - id: product-review
+    name: "好物测评"
+    file: product-review.yaml
+    status: active
+    version: "1.0"
+    one_line: "围绕一件商品/服务做种草 + 客观测评"
+    applies_to: [商品测评, 好物推荐, 种草拔草, 使用体验]
+    not_for: [步骤化教程, 产业链梳理]
+
+  - id: how-to-guide
+    name: "干货教程"
+    file: how-to-guide.yaml
+    status: active
+    version: "1.0"
+    one_line: "围绕「怎么做」的步骤化拆解"
+    applies_to: [教程攻略, 步骤指南, 新手入门, 实操干货]
+    not_for: [商品种草测评, 产业链梳理]
+
+routing:
+  explicit:
+    enabled: true
+    patterns:
+      product-review:
+        - '(测评|种草|拔草|推荐|值得买)[^。，；]{0,8}模板'
+      how-to-guide:
+        - '(教程|攻略|指南|步骤|怎么做)[^。，；]{0,8}模板'
+    default_patterns:
+      - '(默认|缺省|第一个|第1个)[^。，；]{0,4}模板'
+      - '不用问'
+      - '直接生成'
+    on_conflict: "同一请求同时点名两个模板 → 向用户确认"
+  semantic:
+    enabled: true
+    strong_weight: 3
+    weak_weight: 1
+    min_score: 2
+    margin: 2
+    keywords:
+      product-review:
+        strong: [测评, 种草, 拔草, 开箱, 使用体验, 性价比, 值得买, 好物]
+        weak: [推荐, 好用, 回购, 对比, 分享]
+      how-to-guide:
+        strong: [教程, 攻略, 步骤, 怎么做, 如何, 入门, 新手, 实操, 干货]
+        weak: [指南, 方法, 技巧, 学会, 保姆级]
+  fallback:
+    policy: confirm
+    default_template: how-to-guide
+    ask_template: "这个选题「{topic}」通用模板可能不是最合适的：{a} 适合讲商品种草测评，{b} 适合讲步骤化教程。要不要我按最接近的一个先出一版？"
+    default_note: "（默认模板 · 语义未明确，如需换模板请告知）"
+
+output:
+  banner_format: "【本次使用模板：{name}】"
+  banner_position: "笔记/卡片 deck 的最开头"
+  spec_field: "template_id"
+  spec_name_field: "template_name"

@@ -1,0 +1,66 @@
+# 券商机构号投教卡片 · 默认风格（临时版）
+# 状态：provisional-default
+# 来源：基于公开爆款笔记《一文读懂四大经济周期》（招商证券"财经社牛养成记"等机构号常见形态）的版式归纳
+# 待办：Phase 0 P0-5 由 `xhs-copywriting-bench` 通过公开检索/用户贴样迭代真实爆款风格
+
+name: default-institute-blue
+version: 0.1.0
+status: provisional-default
+description: 券商机构号投教科普卡片的默认版式，深蓝主色 + 金色强调，封面/概念/数据/总结四种页型
+source: provisional（待对标爬取验证）
+
+# 配色
+palette:
+  primary: "#0A1F3D"      # 深海军蓝（封面/页眉）
+  primary_light: "#1A3A6E"
+  accent: "#C9A961"       # 浅金（数字/图标/分隔线）
+  background: "#F5F0E5"   # 暖米白（卡片底）
+  card_bg: "#FFFFFF"
+  text_primary: "#1A1A1A"
+  text_secondary: "#5F5E5A"
+  text_inverse: "#FFFFFF"
+  risk: "#A32D2D"         # 风险提示红
+
+# 字号（1242×1656 画布 / 等比缩放）
+typography:
+  cover_title: 96         # 封面主标题
+  cover_subtitle: 42
+  concept_title: 72       # 概念页大标题
+  concept_sub: 40         # 概念页副标题
+  body: 42                # 正文
+  annotation: 30          # 注释/数据标签
+  page_num: 30
+  risk: 36
+
+# 页型规格（4 种）
+page_types:
+  cover:
+    layout: 居中
+    elements: [series_tag, big_title, subtitle, hint]
+  concept:
+    layout: 顶部标题 + 中部 1-2 句大白话 + 底部生活化类比
+    elements: [cycle_number, term, one_liner, analogy]
+  data:
+    layout: 顶部标题 + 中部数据卡片/数字 + 底部短解读
+    elements: [title, kpi_cards, interpretation]
+  summary:
+    layout: 顶部回顾 + 中部要点 3-5 条 + 底部固定风险提示（不可删）
+    elements: [summary_title, bullets, risk_disclaimer]
+
+# 节奏
+deck_pattern:
+  min_pages: 8
+  max_pages: 12
+  required_pages: [cover, summary]   # 总结页必带，封面必带
+  recommended_distribution: "1 cover + N concept + 0-2 data + 1 summary"
+
+# 关键词路由（命中则启用本风格）
+match_keywords:
+  - 投教
+  - 经济周期
+  - 科普
+  - 概念
+  - 入门
+  - 宏观
+  - 一文读懂
+  - 理财基础

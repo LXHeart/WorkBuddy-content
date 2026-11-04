@@ -1,0 +1,128 @@
+# 手绘涂鸦风 · 小红书海报 / 图片文案的默认风格
+# 状态：default（由用户指定为海报与图片文案的默认风格）
+# 定位：笔记本涂鸦 / 手账风的「图 + 文」信息图。AI 只画无文字插画，HTML/CSS 承载全部文字与数据。
+# 首次实战：某日大跌复盘 6 页海报（1080×1440），一次通过无返工。
+# 与既有风格的关系：
+#   - cartoon-candy   ：卡通糖果科普卡，偏「可爱 + 大字号 + 每页一张贴纸插画」，适合零基础概念科普
+#   - default-institute-blue：机构严肃风投教卡
+#   本风格偏「手账/涂鸦/荧光笔批注」，适合行情复盘、热点解读、数据速览等**带数字、带观点**的内容
+
+name: handdrawn-doodle
+version: 1.0.0
+status: default
+description: 手绘涂鸦手账风信息图。米白纸底 + 手写中文字体 + 荧光笔高亮 + 贴纸卡片 + AI 无文字手绘插画，文字与数据 100% 由 HTML/CSS 渲染
+source: 自研（2026-09-28 A股大跌复盘实战沉淀；用户指定为默认风格）
+
+# 设计画布：本风格 typography 全部按 1080×1440 标定。
+# render.py 会读取该字段作为默认画布（--page-size 可覆盖）。
+canvas: "1080x1440"
+
+# ---------- 配色（米白纸 + 墨黑线 + 马克笔色）----------
+palette:
+  background: "#F5F3EE"       # 米白纸底（可做极轻径向渐变模拟纸纹）
+  paper_shade: "#EAE6DC"      # 纸纹/阴影层
+  card_bg: "#FFFFFF"          # 贴纸卡片白底
+  ink: "#2B2B2B"              # 墨黑（正文/描边主色）
+  text_primary: "#2B2B2B"
+  text_secondary: "#6B655E"
+  text_inverse: "#FFFFFF"
+  marker_yellow: "#FFE08A"    # 荧光笔黄（关键词高亮笔触）
+  marker_pink: "#FFB7C5"      # 荧光笔粉
+  marker_green: "#BEE8CD"     # 荧光笔绿（板块/胶囊底）
+  accent_amber: "#A67B00"     # 小标题琥珀（深黄底上的可读深色）
+  accent_navy: "#1F3A5F"      # 深藏青（强调数字/主标题，仅在浅底上使用）
+  risk: "#8A6D3B"             # 风险提示（浅底可读的暗黄褐）
+  # A 股行情约定色（涨红跌绿，不可反用）
+  up: "#D93025"               # 涨
+  down: "#1E8E3E"             # 跌
+  neutral_line: "#B9B2A2"     # 手绘虚线分隔
+
+# ---------- 字体（手写中文优先，系统自带）----------
+typography:
+  font_family: "'Hanzipen SC', 'HanziPen SC', 'Yuanti SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif"
+  font_family_num: "'Hanzipen SC', 'PingFang SC', 'Helvetica Neue', sans-serif"  # 数字沿用同族，保证风格统一
+  # 画布按 1080×1440 设计（deviceScaleFactor=2 出 2160×2880）
+  cover_title: 76             # 封面主标题
+  cover_sub: 40
+  section_kicker: 34          # 顶部话题胶囊
+  block_title: 40             # 区块小标题
+  body: 30                    # 正文
+  body_small: 27              # 次级说明/手绘小抄
+  metric_num: 46              # 关键数字
+  note: 28                    # 页底注释
+  risk_note: 25               # 风险提示
+  hard_rule: "风险提示与页底注释须单行/两行排完，末字孤行是最高频破版点"
+
+# ---------- 手绘风格专属视觉规则 ----------
+doodle_rules:
+  border_radius: 28           # 卡片圆角（不规则手绘感用 clip-path 或 border-radius 多值模拟）
+  card_border: "3px solid #2B2B2B"
+  card_shadow: "6px 6px 0 rgba(43,43,43,0.85)"   # 硬阴影贴纸感，不用高斯模糊
+  sticker_rotate: "±0.5deg"   # 贴纸微旋转，制造手贴感；整页旋转总量不超过 ±1.2deg
+  highlighter: "关键词用 marker_yellow 做笔触块（不是纯色底，宽度略超字宽，两端参差）"
+  dashed_divider: "2.5px dashed #B9B2A2"
+  emoji_ok: true              # 允许 emoji 作视觉锚点（🔍📉💡🧭）
+  paper_texture: "极轻径向渐变 + 少量手绘涂鸦装饰（星星/箭头/咖啡渍），不喧宾夺主"
+  page_bg_rule: "整套 deck 每页底色必须一致（禁止末页单独换深色做'压轴'）——2026-09-28 实战踩坑"
+
+# ---------- 插画策略（AI 生图，严格无文字）----------
+illust_policy:
+  generator: ai
+  role: "气氛与概念表达，**不承载任何精确数据**"
+  dir: "assets/illustrations/ai/doodle/"
+  naming: "<主题>-<要素>.png（如 crash-curve / fed-temple / ai-robot-unplugged / gold-diving / holiday-run）"
+  spec: "size=1024x1024, quality=medium"
+  prompt_template: |
+    Hand-drawn doodle illustration on warm cream paper background: <主体场景描述>,
+    black ink outlines, marker-style accents in <配色>, minimalist notebook sketch style.
+    ABSOLUTELY NO text, no letters, no numbers, no words anywhere.
+  hard_rules:
+    - "⛔ AI 绝不生成任何文字/数字。中文与数字全部由 HTML/CSS 层叠加——AI 写中文必出错字，财经数字错一位就是事故"
+    - "prompt 里写 'warm cream paper background'（自带手账纸片质感），去背参数实测：cutout_bg.py --tol 45 --global-keys --trim。默认 tol=18 是为棋盘格设计的，清不掉暖色纸底（sat 中位约 30）——tol=45 全局色键清除率 79-93%，主体马克笔色块不受影响（2026-09-28 实测 7 张验证）"
+    - "生成后必须肉眼验收；批量前先出 1 张试点（单张约 5-10 credits）"
+    - "数据示意图（K线/涨跌箭头/占比条）⛔ 禁用 AI，必须 HTML/CSS 或手绘 SVG 精确控制"
+  count_per_deck: "6 页 deck 约需 5-7 张（封面 + 每个论点 1 张 + 收尾 1 张）"
+
+# ---------- 页型（海报流：单文件多 section，逐页截图）----------
+page_types:
+  poster_cover:
+    layout: 顶部话题胶囊 + 手写大标题 + 副标题 + 数据速览条 + 主插画 + 涨跌家数条
+  poster_metric:
+    layout: 顶栏 + 数据表（指数/收盘/涨跌）+ 一句话结论（荧光笔高亮）+ 条形/胶囊补充
+  poster_reason:
+    layout: 论點序号 + 小标题 + 插画 + 要点条（▫️/▪️）+ 结论高亮行
+  poster_ranking:
+    layout: 横向条形榜（涨跌幅）+ 板块胶囊 + 底部手绘小抄
+  poster_closing:
+    layout: 信号清单 + 自问清单 + 风险提示（固定，不可删）
+
+# ---------- deck 节奏 ----------
+deck_pattern:
+  canvas: "1080x1440"
+  export: "deviceScaleFactor=2（2160×2880），不改布局"
+  min_pages: 4
+  max_pages: 9
+  recommended_distribution: "1 封面 + 1 战况数据 + 2-4 论点 + 1 榜单 + 1 收尾"
+  required_pages: [poster_cover, poster_closing]
+
+# ---------- 渲染管线（工程约定）----------
+render_pipeline:
+  - "① 写单文件 HTML：每页一个 <section class='page'>，尺寸 1080×1440，内联 CSS，无外网依赖"
+  - "② Playwright 逐页 element.screenshot()；launch 需 --no-sandbox"
+  - "③ 截图脚本内做溢出自检：scrollHeight > clientHeight 即报错并打印超出 px，禁止目检代替"
+  - "④ 逐张 Read 肉眼验收（尤其 AI 插画是否混入文字、数字是否串行）"
+  - "⑤ 全部通过后才 present_files；不通过则压缩该页字号/间距后重跑，不整组重做"
+
+# ---------- 关键词路由 ----------
+match_keywords:
+  - 手绘
+  - 涂鸦
+  - 手账
+  - 笔记本
+  - 复盘
+  - 大跌
+  - 行情
+  - 热点解读
+  - 海报
+  - 图片文案
+  - 图+文

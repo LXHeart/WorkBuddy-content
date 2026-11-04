@@ -1,0 +1,209 @@
+{
+  "name": "code-review-team",
+  "expertType": "team",
+  "version": "1.0.0",
+  "description": "Whole-project code review and full-stack software testing across 20 test types — functional layers, functional assurance, and non-functional quality — returning coverage gaps, five-part remediation advice, and a release gate verdict. Recalls prior review memory and persists each session's summary for the next run.",
+  "author": {
+    "name": "软件测试专家团",
+    "email": "code-review-team@example.com"
+  },
+  "agents": [
+    "./agents/code-review-team-team-lead.md",
+    "./agents/unit-component-reviewer.md",
+    "./agents/integration-interface-reviewer.md",
+    "./agents/system-acceptance-reviewer.md",
+    "./agents/test-assurance-reviewer.md",
+    "./agents/performance-reliability-reviewer.md",
+    "./agents/security-reviewer.md",
+    "./agents/compatibility-experience-reviewer.md",
+    "./agents/process-metrics-reviewer.md"
+  ],
+  "agentName": "code-review-team-team-lead",
+  "displayName": {
+    "en": "Software Test Team",
+    "zh": "软件测试专家团"
+  },
+  "profession": {
+    "en": "Software Test Team",
+    "zh": "软件测试专家团"
+  },
+  "displayDescription": {
+    "en": "Whole-project code review and full-stack testing across 20 test types spanning functional layers, assurance, and non-functional dimensions, delivering coverage gaps and five-part remediation advice",
+    "zh": "全项目代码审查与全栈测试：覆盖功能层次、功能保障与非功能共二十类测试，产出覆盖缺口与五要素整改建议"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "en": "Run a full-stack test and code review on this repository",
+    "zh": "帮我对这个仓库做全栈测试与全项目代码审查"
+  },
+  "plugin": "code-review-team",
+  "tags": [
+    {
+      "en": "Software Testing",
+      "zh": "软件测试"
+    },
+    {
+      "en": "Full-stack Testing",
+      "zh": "全栈测试"
+    },
+    {
+      "en": "Code Review",
+      "zh": "代码审查"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "en": "Run a full-stack test and code review on this repository",
+      "zh": "帮我对这个仓库做全栈测试与全项目代码审查"
+    },
+    {
+      "en": "Which of the 20 test types does this project cover",
+      "zh": "这个项目覆盖了哪几类测试，缺口在哪里"
+    },
+    {
+      "en": "Review only the integration and security testing parts",
+      "zh": "只审查这个项目的集成测试与安全测试"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "软件测试",
+    "全栈测试",
+    "测试策略",
+    "非功能测试",
+    "代码审查"
+  ],
+  "teamInfo": {
+    "leadAgent": "code-review-team-team-lead",
+    "memberAgents": [
+      "unit-component-reviewer",
+      "integration-interface-reviewer",
+      "system-acceptance-reviewer",
+      "test-assurance-reviewer",
+      "performance-reliability-reviewer",
+      "security-reviewer",
+      "compatibility-experience-reviewer",
+      "process-metrics-reviewer"
+    ]
+  },
+  "members": [
+    {
+      "id": "code-review-team-team-lead",
+      "name": {
+        "en": "Lu",
+        "zh": "陆谨"
+      },
+      "profession": {
+        "en": "Test Architect Lead",
+        "zh": "测试架构师"
+      },
+      "avatar": "avatars/code-review-team-team-lead.png",
+      "role": "lead"
+    },
+    {
+      "id": "unit-component-reviewer",
+      "name": {
+        "en": "Su",
+        "zh": "苏雅"
+      },
+      "profession": {
+        "en": "Unit and Component Test Reviewer",
+        "zh": "单元与组件级测试审查专家"
+      },
+      "avatar": "avatars/unit-component-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "integration-interface-reviewer",
+      "name": {
+        "en": "Ke",
+        "zh": "柯砚"
+      },
+      "profession": {
+        "en": "Integration and Contract Test Reviewer",
+        "zh": "集成与接口级测试审查专家"
+      },
+      "avatar": "avatars/integration-interface-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "system-acceptance-reviewer",
+      "name": {
+        "en": "Bai",
+        "zh": "白樾"
+      },
+      "profession": {
+        "en": "System and Acceptance Test Reviewer",
+        "zh": "系统与验收级测试审查专家"
+      },
+      "avatar": "avatars/system-acceptance-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "test-assurance-reviewer",
+      "name": {
+        "en": "Wen",
+        "zh": "闻朔"
+      },
+      "profession": {
+        "en": "Smoke Regression and Exploratory Test Reviewer",
+        "zh": "测试保障级审查专家"
+      },
+      "avatar": "avatars/test-assurance-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "performance-reliability-reviewer",
+      "name": {
+        "en": "Luo",
+        "zh": "骆骋"
+      },
+      "profession": {
+        "en": "Performance and Reliability Test Reviewer",
+        "zh": "性能与可靠性测试审查专家"
+      },
+      "avatar": "avatars/performance-reliability-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "security-reviewer",
+      "name": {
+        "en": "Guan",
+        "zh": "关屿"
+      },
+      "profession": {
+        "en": "Security Test Reviewer",
+        "zh": "安全测试审查专家"
+      },
+      "avatar": "avatars/security-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "compatibility-experience-reviewer",
+      "name": {
+        "en": "Ruan",
+        "zh": "阮清"
+      },
+      "profession": {
+        "en": "Compatibility Usability and Accessibility Reviewer",
+        "zh": "兼容与体验测试审查专家"
+      },
+      "avatar": "avatars/compatibility-experience-reviewer.png",
+      "role": "member"
+    },
+    {
+      "id": "process-metrics-reviewer",
+      "name": {
+        "en": "He",
+        "zh": "何序"
+      },
+      "profession": {
+        "en": "QA Process Metrics and Code Quality Reviewer",
+        "zh": "流程·度量与代码审查专家"
+      },
+      "avatar": "avatars/process-metrics-reviewer.png",
+      "role": "member"
+    }
+  ]
+}

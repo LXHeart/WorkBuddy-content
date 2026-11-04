@@ -1,0 +1,43 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ① 光刻胶瓶 -->
+    <rect x="104" y="78" width="66" height="30" rx="14" fill="#FF7A45" stroke="#2D2A32" stroke-width="8"/>
+    <rect x="120" y="106" width="34" height="44" fill="#FF8FA3" stroke="#2D2A32" stroke-width="8"/>
+    <rect x="62" y="146" width="150" height="164" rx="30" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M74 226 L200 226 L200 282 Q200 298 184 298 L90 298 Q74 298 74 282 Z"
+          fill="#FF7A45" stroke="none"/>
+    <rect x="86" y="180" width="102" height="26" rx="13" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+    <text x="137" y="352" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">光刻胶</text>
+
+    <!-- ② 硅片涂布（旋转） -->
+    <circle cx="480" cy="194" r="96" fill="#5BC8AC" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M480 104 C504 148, 520 170, 480 196 C440 170, 456 148, 480 104 Z"
+          fill="#FFC94A" stroke="#2D2A32" stroke-width="7"/>
+    <g stroke="#FFFFFF" stroke-width="7" fill="none" opacity="0.85">
+      <path d="M416 194 A 64 64 0 0 1 544 194"/>
+      <path d="M416 240 A 64 64 0 0 0 544 240"/>
+    </g>
+    <!-- 圆内旋转箭头（避开下方标注文字） -->
+    <path d="M544 124 L560 140 L538 152 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M416 264 L400 248 L422 236 Z" fill="#FFFFFF" stroke="none"/>
+    <text x="480" y="352" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">均匀涂布</text>
+
+    <!-- ③ 电子特气钢瓶 -->
+    <circle cx="812" cy="98" r="28" fill="none" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="798" y="124" width="28" height="34" rx="8" fill="#FF7A45" stroke="#2D2A32" stroke-width="8"/>
+    <path d="M736 164 Q736 148 812 148 Q888 148 888 164 L888 288 Q888 312 812 312 Q736 312 736 288 Z"
+          fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M746 226 Q746 212 812 212 Q878 212 878 226 L878 288 Q878 300 812 300 Q746 300 746 288 Z"
+          fill="#FFFFFF" stroke="none" opacity="0.55"/>
+    <text x="812" y="352" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">电子特气</text>
+
+    <!-- 底部总结条 -->
+    <rect x="66" y="382" width="828" height="80" rx="28"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="435" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      一个负责感光成像，一个负责点亮光源
+    </text>
+  </g>
+</svg>

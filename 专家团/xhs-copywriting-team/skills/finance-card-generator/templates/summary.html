@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    position: relative;
+    box-sizing: border-box;
+    padding: 100px;
+  }
+  .title {
+    font-size: __CONCEPT_TITLE__px;
+    color: __PRIMARY__;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .accent-line {
+    width: 120px; height: 6px;
+    background: __ACCENT__;
+    margin: 0 auto 60px auto;
+  }
+  .bullets {
+    background: __CARD_BG__;
+    border-radius: 16px;
+    padding: 60px 60px;
+    margin-bottom: 50px;
+    box-shadow: 0 12px 48px rgba(10,31,61,0.08);
+  }
+  .bullet {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+  }
+  .bullet:last-child { margin-bottom: 0; }
+  .bullet-num {
+    flex: 0 0 56px;
+    width: 56px; height: 56px;
+    background: __PRIMARY__;
+    color: __ACCENT__;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 56px;
+    font-size: 32px;
+    font-weight: 500;
+    margin-right: 30px;
+    margin-top: 6px;
+  }
+  .bullet-text {
+    flex: 1;
+    font-size: 42px;
+    color: __TEXT_PRIMARY__;
+    line-height: 1.6;
+  }
+  .risk-box {
+    background: #FBF3F3;
+    border: 3px solid __RISK__;
+    border-radius: 12px;
+    padding: 36px 40px;
+  }
+  .risk-label {
+    font-size: 30px;
+    color: __RISK__;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .risk-text {
+    font-size: __RISK_SIZE__px;
+    color: __RISK__;
+    line-height: 1.6;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 60px; right: 100px;
+    font-size: __PAGE_NUM__px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="title">__TITLE__</div>
+    <div class="accent-line"></div>
+    <div class="bullets">
+      __BULLETS__
+    </div>
+    <div class="risk-box">
+      <div class="risk-label">⚠ 风险提示</div>
+      <div class="risk-text">__RISK_TEXT__</div>
+    </div>
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ① 电路设计图 -->
+    <rect x="46" y="92" width="204" height="172" rx="28" fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#FFFFFF" stroke-width="8" fill="none">
+      <path d="M76 132 L148 132 L148 178 L220 178"/>
+      <path d="M76 216 L124 216 L124 176"/>
+      <path d="M196 132 L220 132 L220 216 L172 216"/>
+    </g>
+    <circle cx="76" cy="132" r="11" fill="#FFFFFF" stroke="none"/>
+    <circle cx="220" cy="216" r="11" fill="#FFFFFF" stroke="none"/>
+    <text x="148" y="312" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">电路设计图</text>
+
+    <!-- 箭头 ①→② -->
+    <path d="M262 178 L344 178" stroke="#2D2A32" stroke-width="10" fill="none"/>
+    <path d="M340 160 L372 178 L340 196 Z" fill="#2D2A32"/>
+
+    <!-- ② 光刻机 -->
+    <rect x="428" y="86" width="60" height="58" rx="16" fill="#FF7A45" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="382" y="136" width="152" height="152" rx="28" fill="#FFC94A" stroke="#2D2A32" stroke-width="9"/>
+    <rect x="404" y="166" width="62" height="52" rx="14" fill="#FFFFFF" stroke="#2D2A32" stroke-width="7"/>
+    <circle cx="502" cy="192" r="15" fill="#5BC8AC" stroke="#2D2A32" stroke-width="6"/>
+    <circle cx="502" cy="240" r="15" fill="#FF8FA3" stroke="#2D2A32" stroke-width="6"/>
+    <text x="458" y="312" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">光刻机</text>
+
+    <!-- 箭头 ②→③ -->
+    <path d="M546 178 L628 178" stroke="#2D2A32" stroke-width="10" fill="none"/>
+    <path d="M624 160 L656 178 L624 196 Z" fill="#2D2A32"/>
+
+    <!-- ③ 印好的硅片（晶圆） -->
+    <circle cx="768" cy="178" r="92" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#2D2A32" stroke-width="6" fill="none" opacity="0.75">
+      <path d="M700 140 L836 140"/>
+      <path d="M700 178 L836 178"/>
+      <path d="M700 216 L836 216"/>
+      <path d="M730 122 L730 234"/>
+      <path d="M768 122 L768 234"/>
+      <path d="M806 122 L806 234"/>
+    </g>
+    <path d="M768 86 L782 70 L758 70 Z" fill="#2D2A32"/>
+    <text x="768" y="312" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">印好的硅片</text>
+
+    <!-- 底部总结条 -->
+    <rect x="112" y="352" width="736" height="98" rx="32"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="414" font-size="40" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      设计图 → 缩小投影 → 硅片成像
+    </text>
+  </g>
+</svg>

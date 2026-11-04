@@ -1,0 +1,51 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ===== 左：后视镜（滞后） ===== -->
+    <g>
+      <text x="240" y="46" font-size="33" font-weight="800" fill="#2D2A32" text-anchor="middle">它天生"慢半拍"</text>
+      <!-- 镜体 -->
+      <rect x="66" y="86" width="352" height="176" rx="66" fill="#FFFFFF" stroke="#2D2A32" stroke-width="7"/>
+      <!-- 镜内：已走过的路 -->
+      <path d="M100 226 C 158 206, 204 168, 250 148 S 344 130, 396 142"
+            fill="none" stroke="#9AA3AE" stroke-width="9"/>
+      <circle cx="126" cy="218" r="9" fill="#FF7A45"/>
+      <circle cx="196" cy="176" r="7" fill="#FF7A45" opacity="0.7"/>
+      <circle cx="268" cy="146" r="5.5" fill="#FF7A45" opacity="0.45"/>
+      <!-- 高光 -->
+      <path d="M320 116 L392 178" stroke="#DFF0FA" stroke-width="14" opacity="0.9"/>
+      <!-- 镜柄 + 球形支架（区别于显示器底座） -->
+      <line x1="242" y1="262" x2="242" y2="298" stroke="#2D2A32" stroke-width="12"/>
+      <circle cx="242" cy="312" r="17" fill="#2D2A32"/>
+      <text x="240" y="382" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">均线是用"过去的价格"算的</text>
+      <text x="240" y="428" font-size="29" font-weight="600" fill="#6B6570" text-anchor="middle">能看清来路，不保证前路</text>
+    </g>
+
+    <!-- 分隔 -->
+    <line x1="480" y1="70" x2="480" y2="440" stroke="#E5DCCC" stroke-width="6" stroke-dasharray="16 15"/>
+
+    <!-- ===== 右：骗线 ===== -->
+    <g>
+      <text x="722" y="46" font-size="33" font-weight="800" fill="#2D2A32" text-anchor="middle">横盘时还会"骗人"</text>
+      <rect x="524" y="86" width="404" height="204" rx="30" fill="#F7F7F8" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 长期线（近水平） -->
+      <path d="M546 200 L906 196" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <!-- 短期线：上穿→掉回→下穿→又回 -->
+      <path d="M546 250 C 578 234, 604 178, 640 166
+               C 676 154, 694 226, 730 246
+               C 772 268, 812 208, 858 186
+               C 878 176, 892 172, 906 170"
+            fill="none" stroke="#FF7A45" stroke-width="10"/>
+      <!-- 假信号 ✕ -->
+      <g stroke="#E8453C" stroke-width="7">
+        <line x1="606" y1="186" x2="628" y2="208"/>
+        <line x1="628" y1="186" x2="606" y2="208"/>
+        <line x1="694" y1="192" x2="716" y2="214"/>
+        <line x1="716" y1="192" x2="694" y2="214"/>
+      </g>
+      <text x="722" y="382" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">来回穿，信号反复打脸</text>
+      <text x="722" y="428" font-size="29" font-weight="600" fill="#6B6570" text-anchor="middle">别只看一个信号就下判断</text>
+    </g>
+  </g>
+</svg>

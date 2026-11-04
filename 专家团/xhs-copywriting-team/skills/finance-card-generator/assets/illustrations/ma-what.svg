@@ -1,0 +1,35 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+    <!-- 图例 -->
+    <g>
+      <line x1="60" y1="38" x2="112" y2="38" stroke="#9AA3AE" stroke-width="8"/>
+      <text x="124" y="50" font-size="30" font-weight="700" fill="#6B6570">每天的股价（抖）</text>
+      <line x1="430" y1="38" x2="482" y2="38" stroke="#FF7A45" stroke-width="11"/>
+      <text x="494" y="50" font-size="30" font-weight="700" fill="#FF7A45">均线（稳）</text>
+    </g>
+
+    <!-- 坐标底线 -->
+    <line x1="60" y1="322" x2="900" y2="322" stroke="#E5DCCC" stroke-width="5"/>
+
+    <!-- 每天股价：剧烈锯齿 -->
+    <path d="M60 288 L104 250 L148 296 L192 232 L236 272 L280 206 L324 250
+             L368 192 L412 222 L456 160 L500 200 L544 140 L588 176 L632 122
+             L676 158 L720 108 L764 138 L808 96 L852 124 L896 92"
+          fill="none" stroke="#9AA3AE" stroke-width="6"/>
+
+    <!-- 均线：平滑且略滞后 -->
+    <path d="M60 292 C 160 274, 260 258, 368 234 S 560 184, 764 140 S 872 112, 896 104"
+          fill="none" stroke="#FF7A45" stroke-width="13"/>
+    <circle cx="896" cy="104" r="13" fill="#FFC94A" stroke="#2D2A32" stroke-width="5"/>
+
+    <!-- 公式框 -->
+    <g>
+      <rect x="118" y="356" width="724" height="100" rx="34"
+            fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+      <text x="480" y="418" font-size="40" font-weight="700" fill="#2D2A32" text-anchor="middle">
+        MA5 ＝（最近 5 天收盘价相加）÷ 5
+      </text>
+    </g>
+  </g>
+</svg>

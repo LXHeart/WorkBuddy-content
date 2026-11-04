@@ -1,0 +1,39 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- 背景装饰 -->
+    <circle cx="80" cy="90" r="34" fill="#5BC8AC" opacity="0.55"/>
+    <circle cx="830" cy="470" r="26" fill="#FF8FA3" opacity="0.6"/>
+    <path d="M796 92 L808 124 L840 136 L808 148 L796 180 L784 148 L752 136 L784 124 Z"
+          fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+
+    <!-- 光束（底层） -->
+    <path d="M418 400 L482 400 L548 512 L352 512 Z" fill="#FFC94A" opacity="0.65" stroke="none"/>
+
+    <!-- 硅片 -->
+    <ellipse cx="450" cy="516" rx="176" ry="44" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#2D2A32" stroke-width="6" fill="none">
+      <path d="M330 512 L390 512 L390 528 L450 528"/>
+      <path d="M570 512 L510 512 L510 534 L450 534"/>
+      <path d="M450 496 L450 546"/>
+    </g>
+
+    <!-- 机身 -->
+    <rect x="266" y="232" width="368" height="132" rx="36" fill="#FFC94A" stroke="#2D2A32" stroke-width="9"/>
+    <!-- 顶部光源 -->
+    <rect x="392" y="146" width="116" height="104" rx="26" fill="#FF7A45" stroke="#2D2A32" stroke-width="9"/>
+    <!-- 镜头筒 -->
+    <path d="M404 358 L496 358 L480 412 L420 412 Z" fill="#5BC8AC" stroke="#2D2A32" stroke-width="9"/>
+
+    <!-- 机身面板 -->
+    <rect x="304" y="260" width="144" height="80" rx="20" fill="#FFFFFF" stroke="#2D2A32" stroke-width="7"/>
+    <path d="M322 304 L344 282 L366 308 L388 284 L410 304 L432 292"
+          fill="none" stroke="#FF7A45" stroke-width="8"/>
+    <circle cx="580" cy="280" r="18" fill="#5BC8AC" stroke="#2D2A32" stroke-width="6"/>
+    <circle cx="580" cy="326" r="18" fill="#FF8FA3" stroke="#2D2A32" stroke-width="6"/>
+
+    <!-- 底部文字 -->
+    <text x="450" y="588" font-size="32" font-weight="700" fill="#6B6570" text-anchor="middle">硅片 · 一个个芯片在这儿诞生</text>
+  </g>
+</svg>

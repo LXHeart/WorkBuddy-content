@@ -1,0 +1,21 @@
+# 干货教程模板（通用，跨行业）
+id: how-to-guide
+name: "干货教程"
+version: "1.0"
+status: active
+
+positioning:
+  core: "围绕一个「怎么做」的问题做步骤化拆解"
+  reader_takeaway: "看完能照着做，解决一个具体问题"
+
+outline:
+  sections:
+    - {order: 1, role: cover, name: "封面", content: "问题 + 结果承诺", required: true}
+    - {order: 2, role: concept, name: "为什么", content: "痛点 + 常见误区", required: true}
+    - {order: 3, role: concept, name: "怎么做", content: "步骤 1-2-3（每步可配图）", required: true}
+    - {order: 4, role: concept, name: "注意事项", content: "避坑 + 常见翻车点", required: false}
+    - {order: 5, role: summary, name: "总结", content: "要点回顾 + 互动引导", required: true}
+
+compliance:
+  - "教程类内容若涉及专业领域（医疗/法律/理财）须加「仅供参考，不构成专业建议」类提示"
+  - "禁止绝对化用语与虚假功效承诺"

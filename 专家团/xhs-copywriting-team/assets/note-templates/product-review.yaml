@@ -1,0 +1,23 @@
+# 好物测评模板（通用，跨行业）
+id: product-review
+name: "好物测评"
+version: "1.0"
+status: active
+
+positioning:
+  core: "围绕一件商品/服务做「种草 + 客观测评」的单点叙事"
+  reader_takeaway: "看完知道这东西是什么、好在哪、值不值得买"
+
+outline:
+  sections:
+    - {order: 1, role: cover, name: "封面", content: "商品名 + 一句话种草点", required: true}
+    - {order: 2, role: concept, name: "是什么", content: "品类/品牌/规格/价格带", required: true}
+    - {order: 3, role: concept, name: "好在哪里", content: "3 个核心卖点（配真实使用场景）", required: true}
+    - {order: 4, role: concept, name: "适合谁", content: "目标人群画像 + 使用场景", required: false}
+    - {order: 5, role: concept, name: "不足/避坑", content: "客观局限、不适合的人群", required: true}
+    - {order: 6, role: summary, name: "总结", content: "推荐结论 + 互动引导", required: true}
+
+compliance:
+  - "测评类内容禁止绝对化用语（全网最好/第一/顶级）"
+  - "带货/推广内容须符合广告法，含商业合作的须显著标注"
+  - "涉及功效宣称须有依据，禁用医疗/保健功效话术（视行业）"

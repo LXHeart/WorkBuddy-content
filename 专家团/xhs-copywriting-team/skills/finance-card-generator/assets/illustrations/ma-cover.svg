@@ -1,0 +1,87 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- 网格参考线 -->
+    <g stroke="#E5DCCC" stroke-width="4" stroke-dasharray="12 14">
+      <line x1="150" y1="180" x2="860" y2="180"/>
+      <line x1="150" y1="290" x2="860" y2="290"/>
+      <line x1="150" y1="400" x2="860" y2="400"/>
+      <line x1="150" y1="510" x2="860" y2="510"/>
+    </g>
+
+    <!-- K 线（涨红跌绿） -->
+    <g stroke="#2D2A32" stroke-width="4">
+      <!-- 1 涨 -->
+      <line x1="330" y1="420" x2="330" y2="490" stroke-width="5"/>
+      <rect x="313" y="440" width="34" height="35" fill="#E8453C"/>
+      <!-- 2 涨 -->
+      <line x1="400" y1="395" x2="400" y2="475" stroke-width="5"/>
+      <rect x="383" y="415" width="34" height="45" fill="#E8453C"/>
+      <!-- 3 跌 -->
+      <line x1="470" y1="380" x2="470" y2="455" stroke-width="5"/>
+      <rect x="453" y="398" width="34" height="42" fill="#2BA84A"/>
+      <!-- 4 涨 -->
+      <line x1="540" y1="330" x2="540" y2="430" stroke-width="5"/>
+      <rect x="523" y="352" width="34" height="58" fill="#E8453C"/>
+      <!-- 5 跌 -->
+      <line x1="610" y1="315" x2="610" y2="400" stroke-width="5"/>
+      <rect x="593" y="334" width="34" height="46" fill="#2BA84A"/>
+      <!-- 6 涨 -->
+      <line x1="680" y1="250" x2="680" y2="370" stroke-width="5"/>
+      <rect x="663" y="274" width="34" height="70" fill="#E8453C"/>
+      <!-- 7 涨 -->
+      <line x1="750" y1="205" x2="750" y2="320" stroke-width="5"/>
+      <rect x="733" y="228" width="34" height="66" fill="#E8453C"/>
+      <!-- 8 跌 -->
+      <line x1="820" y1="180" x2="820" y2="290" stroke-width="5"/>
+      <rect x="803" y="206" width="34" height="52" fill="#2BA84A"/>
+    </g>
+
+    <!-- 均线（橙色平滑曲线） -->
+    <path d="M300 470 C 380 452, 440 430, 520 396 S 660 320, 760 262 S 840 222, 866 210"
+          fill="none" stroke="#FF7A45" stroke-width="13"/>
+    <!-- 均线末端小圆点 -->
+    <circle cx="866" cy="210" r="14" fill="#FFC94A" stroke="#2D2A32" stroke-width="5"/>
+
+    <!-- 卡通小学徒 -->
+    <g>
+      <!-- 身体 -->
+      <path d="M112 545 L124 448 Q160 434 196 448 L208 545 Z" fill="#5BA8F5" stroke="#2D2A32" stroke-width="7"/>
+      <!-- 左腿右腿 -->
+      <line x1="140" y1="545" x2="136" y2="580" stroke="#2D2A32" stroke-width="9"/>
+      <line x1="180" y1="545" x2="184" y2="580" stroke="#2D2A32" stroke-width="9"/>
+      <!-- 举起的手臂（连到放大镜） -->
+      <path d="M196 462 Q232 430 246 396" fill="none" stroke="#2D2A32" stroke-width="9"/>
+      <!-- 另一只手 -->
+      <path d="M122 466 Q100 494 106 522" fill="none" stroke="#2D2A32" stroke-width="9"/>
+      <!-- 头 -->
+      <circle cx="160" cy="392" r="46" fill="#FFE0C2" stroke="#2D2A32" stroke-width="7"/>
+      <!-- 头发 -->
+      <path d="M116 380 Q124 340 160 340 Q196 340 204 380 Q188 360 160 362 Q132 364 116 380 Z"
+            fill="#2D2A32"/>
+      <!-- 眼睛 -->
+      <circle cx="145" cy="392" r="6" fill="#2D2A32"/>
+      <circle cx="176" cy="392" r="6" fill="#2D2A32"/>
+      <!-- 微笑 -->
+      <path d="M144 410 Q160 424 176 410" fill="none" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 腮红 -->
+      <circle cx="129" cy="404" r="8" fill="#FF8FA3" opacity="0.75"/>
+      <circle cx="192" cy="404" r="8" fill="#FF8FA3" opacity="0.75"/>
+    </g>
+
+    <!-- 放大镜（罩住一段均线） -->
+    <g>
+      <line x1="252" y1="404" x2="238" y2="424" stroke="#2D2A32" stroke-width="14"/>
+      <circle cx="292" cy="358" r="62" fill="#FFFFFF" fill-opacity="0.55" stroke="#2D2A32" stroke-width="9"/>
+      <!-- 镜内放大的均线片段 -->
+      <path d="M250 386 Q292 366 334 336" fill="none" stroke="#FF7A45" stroke-width="11"/>
+      <!-- 高光 -->
+      <path d="M262 332 Q276 314 296 310" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.9"/>
+    </g>
+
+    <!-- 装饰星星 -->
+    <g fill="#FFC94A" stroke="#2D2A32" stroke-width="4">
+      <path d="M770 92 L782 122 L814 126 L790 148 L797 180 L770 163 L743 180 L750 148 L726 126 L758 122 Z"/>
+    </g>
+    <circle cx="666" cy="140" r="11" fill="#FF8FA3" stroke="#2D2A32" stroke-width="4"/>
+  </g>
+</svg>

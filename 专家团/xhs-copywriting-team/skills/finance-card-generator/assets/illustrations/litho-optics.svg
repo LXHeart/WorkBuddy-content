@@ -1,0 +1,53 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- 光束（底层，逐渐收窄） -->
+    <path d="M182 140 L676 162 L676 186 L182 208 Z" fill="#FFC94A" opacity="0.6" stroke="none"/>
+
+    <!-- ① 光源 -->
+    <circle cx="118" cy="174" r="66" fill="#FF7A45" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#2D2A32" stroke-width="7">
+      <path d="M118 78 L118 96"/>
+      <path d="M186 106 L174 118"/>
+      <path d="M214 174 L196 174"/>
+      <path d="M186 242 L174 230"/>
+      <path d="M50 106 L62 118"/>
+      <path d="M22 174 L40 174"/>
+      <path d="M50 242 L62 230"/>
+    </g>
+    <text x="118" y="300" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">光源</text>
+
+    <!-- ② 透镜组（三片双凸） -->
+    <path d="M382 96 C414 136, 414 212, 382 252 C350 212, 350 136, 382 96 Z"
+          fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M498 100 C528 138, 528 210, 498 248 C468 210, 468 138, 498 100 Z"
+          fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <path d="M614 106 C642 142, 642 206, 614 242 C586 206, 586 142, 614 106 Z"
+          fill="#5BA8F5" stroke="#2D2A32" stroke-width="9"/>
+    <text x="498" y="300" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">透镜组</text>
+
+    <!-- ③ 会聚成极细一点 -->
+    <circle cx="700" cy="174" r="16" fill="#FF7A45" stroke="#2D2A32" stroke-width="6"/>
+    <g stroke="#FF7A45" stroke-width="7">
+      <path d="M700 138 L700 122"/>
+      <path d="M700 210 L700 226"/>
+    </g>
+
+    <!-- ④ 硅片 -->
+    <rect x="742" y="120" width="116" height="108" rx="22" fill="#FF8FA3" stroke="#2D2A32" stroke-width="9"/>
+    <g stroke="#2D2A32" stroke-width="6" fill="none">
+      <path d="M762 150 L838 150"/>
+      <path d="M762 174 L838 174"/>
+      <path d="M762 198 L838 198"/>
+    </g>
+    <text x="800" y="300" font-size="34" font-weight="700" fill="#2D2A32" text-anchor="middle">硅片</text>
+
+    <!-- 底部总结条 -->
+    <rect x="92" y="352" width="776" height="98" rx="32"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="16 13"/>
+    <text x="480" y="414" font-size="40" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      波长越短 → 能刻的线越细
+    </text>
+  </g>
+</svg>

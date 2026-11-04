@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE____SUBTITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    box-sizing: border-box;
+    padding: 74px 80px 64px 80px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+  }
+  /* 背景装饰：波点 + 圆环 */
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 7px solid __PRIMARY_LIGHT__;
+    opacity: 0.45;
+  }
+  .top { display: flex; flex-direction: column; align-items: center; z-index: 2; }
+  .series {
+    display: inline-block;
+    background: __PRIMARY__;
+    color: __TEXT_INVERSE__;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    padding: 16px 40px;
+    border-radius: 999px;
+    border: 5px solid __STROKE__;
+    box-shadow: 7px 7px 0 __STROKE__;
+    margin-bottom: 46px;
+  }
+  .title {
+    font-size: __COVER_TITLE__px;
+    font-weight: 800;
+    color: __TEXT_PRIMARY__;
+    letter-spacing: 8px;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .subtitle-wrap { margin-top: 26px; }
+  .subtitle {
+    display: inline-block;
+    font-size: __COVER_SUBTITLE__px;
+    font-weight: 800;
+    color: __TEXT_PRIMARY__;
+    letter-spacing: 6px;
+    background: __ACCENT__;
+    padding: 10px 34px 14px 34px;
+    border-radius: 18px;
+    border: 5px solid __STROKE__;
+    box-shadow: 8px 8px 0 __STROKE__;
+    transform: rotate(-1.6deg);
+  }
+  /* 插画卡 */
+  .illust-card {
+    width: 760px; height: 640px;
+    background: __CARD_BG__;
+    border: 6px solid __STROKE__;
+    border-radius: 44px;
+    box-shadow: 12px 12px 0 __STROKE__;
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box;
+    padding: 26px;
+    z-index: 2;
+  }
+  .illust-card svg { width: 100%; height: 100%; display: block; }
+  .illust-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* 底部引导 */
+  .hint {
+    width: 940px;
+    box-sizing: border-box;
+    background: __CARD_BG__;
+    border: 6px solid __STROKE__;
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 __PRIMARY__;
+    padding: 30px 40px;
+    font-size: 40px;
+    font-weight: 600;
+    color: __TEXT_PRIMARY__;
+    text-align: center;
+    line-height: 1.45;
+    z-index: 2;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 26px; right: 84px;
+    font-size: __PAGE_NUM__px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="dot" style="width:120px;height:120px;background:__PINK__;top:120px;left:-40px;"></div>
+    <div class="dot" style="width:70px;height:70px;background:__MINT__;top:390px;right:44px;"></div>
+    <div class="dot" style="width:44px;height:44px;background:__ACCENT__;bottom:300px;left:40px;"></div>
+    <div class="ring" style="width:190px;height:190px;top:36px;right:-58px;"></div>
+    <div class="ring" style="width:120px;height:120px;bottom:150px;right:80px;"></div>
+
+    <div class="top">
+      <div class="series">__SERIES__</div>
+      <div class="title">__TITLE__</div>
+      <div class="subtitle-wrap"><span class="subtitle">__SUBTITLE__</span></div>
+    </div>
+
+    <div class="illust-card">__ILLUST__</div>
+
+    <div class="hint">__HINT__</div>
+
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

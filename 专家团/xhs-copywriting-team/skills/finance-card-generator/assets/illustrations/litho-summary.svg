@@ -1,0 +1,66 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- 环节方块（宽 70 / 间距 26，避免粘连） -->
+    <rect x="25" y="44" width="70" height="76" rx="19" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="121" y="44" width="70" height="76" rx="19" fill="#5BA8F5" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="217" y="44" width="70" height="76" rx="19" fill="#5BC8AC" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="313" y="44" width="70" height="76" rx="19" fill="#FF8FA3" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="409" y="44" width="70" height="76" rx="19" fill="#FF7A45" stroke="#2D2A32" stroke-width="6"/>
+    <rect x="505" y="44" width="70" height="76" rx="19" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+
+    <!-- 图标：整机（机器 + 底座） -->
+    <rect x="40" y="58" width="40" height="32" rx="9" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <ellipse cx="60" cy="100" rx="20" ry="6" fill="#2D2A32"/>
+    <!-- 图标：光学（眼睛） -->
+    <ellipse cx="156" cy="82" rx="26" ry="17" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <circle cx="156" cy="82" r="8" fill="#2D2A32"/>
+    <!-- 图标：机械（六边形螺母） -->
+    <path d="M252 57 L273.7 69.5 L273.7 94.5 L252 107 L230.3 94.5 L230.3 69.5 Z"
+          fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <circle cx="252" cy="82" r="10" fill="#5BC8AC" stroke="#2D2A32" stroke-width="4"/>
+    <!-- 图标：材料（试剂瓶） -->
+    <rect x="341" y="48" width="14" height="8" rx="3" fill="#2D2A32"/>
+    <rect x="344" y="56" width="8" height="10" fill="#FFFFFF" stroke="#2D2A32" stroke-width="4"/>
+    <rect x="332" y="66" width="32" height="40" rx="10" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <rect x="336" y="84" width="24" height="18" rx="7" fill="#FF7A45"/>
+    <!-- 图标：掩膜（网格） -->
+    <rect x="420" y="58" width="48" height="44" rx="9" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <g stroke="#2D2A32" stroke-width="4">
+      <path d="M436 60 L436 100"/>
+      <path d="M452 60 L452 100"/>
+      <path d="M422 74 L466 74"/>
+      <path d="M422 88 L466 88"/>
+    </g>
+    <!-- 图标：配套（厂房） -->
+    <path d="M518 84 L540 62 L562 84 Z" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+    <rect x="524" y="84" width="32" height="28" rx="6" fill="#FFFFFF" stroke="#2D2A32" stroke-width="5"/>
+
+    <!-- 连接箭头 -->
+    <g fill="#FF7A45">
+      <path d="M101 74 L115 82 L101 90 Z"/>
+      <path d="M197 74 L211 82 L197 90 Z"/>
+      <path d="M293 74 L307 82 L293 90 Z"/>
+      <path d="M389 74 L403 82 L389 90 Z"/>
+      <path d="M485 74 L499 82 L485 90 Z"/>
+    </g>
+
+    <!-- 环节名 -->
+    <g font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      <text x="60" y="152">整机</text>
+      <text x="156" y="152">光学</text>
+      <text x="252" y="152">机械</text>
+      <text x="348" y="152">材料</text>
+      <text x="444" y="152">掩膜</text>
+      <text x="540" y="152">配套</text>
+    </g>
+
+    <!-- 底部总结条 -->
+    <rect x="26" y="178" width="548" height="86" rx="26"
+          fill="#FFF6E9" stroke="#2D2A32" stroke-width="6" stroke-dasharray="14 11"/>
+    <text x="300" y="232" font-size="32" font-weight="700" fill="#2D2A32" text-anchor="middle">
+      环环相扣，缺一不可
+    </text>
+  </g>
+</svg>

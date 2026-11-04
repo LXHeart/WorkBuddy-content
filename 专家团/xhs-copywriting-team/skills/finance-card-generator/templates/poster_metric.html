@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: __PAGE_W__px; height: __PAGE_H__px; }
+  body {
+    font-family: __FONT_FAMILY__;
+    color: __INK__;
+    background: __BACKGROUND__;
+    background-image:
+      radial-gradient(circle at 22% 80%, rgba(255,255,255,.75), rgba(255,255,255,0) 44%),
+      radial-gradient(circle at 78% 18%, rgba(0,0,0,.05), rgba(0,0,0,0) 46%);
+  }
+  .page { width: __PAGE_W__px; height: __PAGE_H__px; padding: 58px 56px;
+          display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .kicker { display: inline-block; align-self: flex-start; background: __MARKER_PINK__;
+            color: __INK__; font-size: __KICKER__px; font-weight: 700;
+            padding: 12px 26px; border: __CARD_BORDER__; border-radius: 24px 28px 20px 26px;
+            transform: rotate(0.5deg); box-shadow: __CARD_SHADOW__; }
+  .title { margin-top: 32px; font-size: __BLOCK_TITLE__px; font-weight: 800; line-height: 1.3; }
+  .table { margin-top: 26px; background: __CARD_BG__; border: __CARD_BORDER__;
+           border-radius: 26px 22px 28px 20px; box-shadow: __CARD_SHADOW__; overflow: hidden; }
+  .row { display: flex; align-items: center; padding: 17px 26px; border-bottom: __DASHED__; }
+  .row:last-child { border-bottom: none; }
+  .rname { flex: 1.15; font-size: __BODY__px; font-weight: 700; }
+  .rclose { flex: 1; font-size: __BODY__px; text-align: right; font-weight: 700; }
+  .rchg { flex: .7; font-size: __BODY__px; text-align: right; font-weight: 800; }
+  .up { color: __UP__; } .down { color: __DOWN__; }
+  .conclusion { margin-top: 28px; background: __CARD_BG__; border: __CARD_BORDER__;
+                border-radius: 22px 26px 20px 24px; padding: 22px 26px;
+                box-shadow: __CARD_SHADOW__; font-size: __BODY__px; line-height: 1.6;
+                transform: rotate(-0.4deg); }
+  .hl { background: linear-gradient(transparent 58%, __MARKER_YELLOW__ 58%); padding: 0 4px; font-weight: 800; }
+  .notes { margin-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .note { font-size: __BODY_SMALL__px; color: __TEXT_SECONDARY__; line-height: 1.55; }
+  .illust { margin-top: 22px; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .illust img { max-width: 62%; max-height: 100%; object-fit: contain; }
+  .pageno { position: absolute; right: 54px; bottom: 32px; font-size: __NOTE__px; color: __TEXT_SECONDARY__; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="kicker">__KICKER__</div>
+  <div class="title">__TITLE__</div>
+  <div class="table">__ROWS__</div>
+  <div class="conclusion"><span class="hl">__CONCLUSION__</span></div>
+  <div class="notes">__NOTES__</div>
+  <div class="illust">__ILLUST__</div>
+  <div class="pageno">__PAGE_NUM__</div>
+</section>
+</body>
+</html>

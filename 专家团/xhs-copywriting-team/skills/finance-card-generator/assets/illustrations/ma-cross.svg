@@ -1,0 +1,46 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- ===== 金叉 ===== -->
+    <g>
+      <text x="240" y="46" font-size="34" font-weight="800" fill="#E8453C" text-anchor="middle">金叉 · 短线上穿长线</text>
+      <rect x="36" y="72" width="408" height="242" rx="30" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 长期线 -->
+      <path d="M62 240 C 160 232, 300 216, 420 198" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <!-- 短期线（下→上） -->
+      <path d="M62 296 C 178 290, 250 236, 420 122" fill="none" stroke="#E8453C" stroke-width="11"/>
+      <!-- 交叉点 -->
+      <circle cx="284" cy="216" r="18" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 上箭头 -->
+      <path d="M396 132 L424 118 L420 148" fill="none" stroke="#E8453C" stroke-width="9"/>
+      <text x="240" y="366" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">短期均线从下方穿到上方</text>
+      <text x="240" y="412" font-size="29" font-weight="600" fill="#6B6570" text-anchor="middle">常被看作转强的提示</text>
+    </g>
+
+    <!-- ===== 中间：信号灯 ===== -->
+    <g>
+      <rect x="458" y="72" width="46" height="120" rx="16" fill="#2D2A32"/>
+      <circle cx="481" cy="98"  r="13" fill="#E8453C"/>
+      <circle cx="481" cy="132" r="13" fill="#FFC94A"/>
+      <circle cx="481" cy="166" r="13" fill="#2BA84A"/>
+      <line x1="481" y1="192" x2="481" y2="240" stroke="#2D2A32" stroke-width="9"/>
+    </g>
+
+    <!-- ===== 死叉 ===== -->
+    <g>
+      <text x="756" y="46" font-size="34" font-weight="800" fill="#2BA84A" text-anchor="middle">死叉 · 短线下穿长线</text>
+      <rect x="552" y="72" width="372" height="242" rx="30" fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 长期线 -->
+      <path d="M576 212 C 664 218, 800 232, 900 248" fill="none" stroke="#7A8899" stroke-width="9"/>
+      <!-- 短期线（上→下） -->
+      <path d="M576 132 C 680 142, 752 216, 900 296" fill="none" stroke="#2BA84A" stroke-width="11"/>
+      <!-- 交叉点 -->
+      <circle cx="754" cy="226" r="18" fill="#FFC94A" stroke="#2D2A32" stroke-width="6"/>
+      <!-- 下箭头 -->
+      <path d="M872 282 L902 300 L874 312" fill="none" stroke="#2BA84A" stroke-width="9"/>
+      <text x="738" y="366" font-size="30" font-weight="700" fill="#2D2A32" text-anchor="middle">短期均线从上方穿到下方</text>
+      <text x="738" y="412" font-size="29" font-weight="600" fill="#6B6570" text-anchor="middle">常被看作转弱的提示</text>
+    </g>
+  </g>
+</svg>

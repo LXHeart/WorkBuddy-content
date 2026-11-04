@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: __PAGE_W__px; height: __PAGE_H__px; }
+  body {
+    font-family: __FONT_FAMILY__;
+    color: __INK__;
+    background: __BACKGROUND__;
+    background-image:
+      radial-gradient(circle at 30% 18%, rgba(255,255,255,.7), rgba(255,255,255,0) 40%),
+      radial-gradient(circle at 70% 82%, rgba(0,0,0,.05), rgba(0,0,0,0) 44%);
+  }
+  .page { width: __PAGE_W__px; height: __PAGE_H__px; padding: 56px 54px;
+          display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .kicker { display: inline-block; align-self: flex-start; background: __MARKER_YELLOW__;
+            color: __INK__; font-size: __KICKER__px; font-weight: 700;
+            padding: 12px 26px; border: __CARD_BORDER__; border-radius: 24px 20px 26px 18px;
+            transform: rotate(-0.5deg); box-shadow: __CARD_SHADOW__; }
+  .sec-title { margin-top: 30px; font-size: __BLOCK_TITLE__px; font-weight: 800; }
+  .panel { margin-top: 20px; background: __CARD_BG__; border: __CARD_BORDER__;
+           border-radius: 26px 22px 28px 20px; box-shadow: __CARD_SHADOW__; padding: 24px 28px; }
+  .item { display: flex; gap: 14px; margin-bottom: 14px; }
+  .item:last-child { margin-bottom: 0; }
+  .inum { width: 42px; height: 42px; flex: none; display: flex; align-items: center; justify-content: center;
+          background: __ACCENT_NAVY__; color: __TEXT_INVERSE__; font-size: __BODY_SMALL__px;
+          font-weight: 800; border-radius: 50%; border: 2.5px solid __INK__; }
+  .itext { flex: 1; font-size: __BODY_SMALL__px; line-height: 1.55; }
+  .question { display: flex; gap: 12px; margin-bottom: 12px; }
+  .question:last-child { margin-bottom: 0; }
+  .qmark { color: __ACCENT_AMBER__; font-size: __BODY__px; font-weight: 800; }
+  .footer { margin-top: 22px; font-size: __BODY_SMALL__px; color: __TEXT_SECONDARY__; line-height: 1.5; }
+  .spacer { flex: 1; }
+  .risk { margin-top: 20px; border-top: __DASHED__; padding-top: 18px;
+          font-size: __RISK_SIZE__px; color: __RISK__; line-height: 1.5; }
+  .hl { background: linear-gradient(transparent 58%, __MARKER_YELLOW__ 58%); padding: 0 4px; font-weight: 800; }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="kicker">__KICKER__</div>
+  <div class="sec-title">__TITLE__</div>
+  <div class="panel">__SIGNALS__</div>
+  <div class="sec-title" style="margin-top:26px;">__QTITLE__</div>
+  <div class="panel">__QUESTIONS__</div>
+  <div class="footer">__FOOTER__</div>
+  <div class="spacer"></div>
+  <div class="risk">__RISK_TEXT__</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,156 @@
+{
+  "name": "xhs-copywriting-team",
+  "version": "1.8.0",
+  "description": "Multi-industry Xiaohongshu copywriting team: viral notes, catchy titles, cover design, topic scouting and compliance checks — full topic-to-publish workflow.",
+  "author": {
+    "name": "大厂FDE",
+    "email": "11431347@qq.com"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "copywriting",
+    "content-creation",
+    "note-writing",
+    "content-marketing",
+    "compliance",
+    "multi-industry"
+  ],
+  "agents": [
+    "./agents/xhs-copywriting-lead.md",
+    "./agents/xhs-copywriting-scout.md",
+    "./agents/xhs-copywriting-writer.md",
+    "./agents/xhs-copywriting-analyst.md",
+    "./agents/xhs-copywriting-bench.md"
+  ],
+  "skills": [
+    "./skills/topic-scout",
+    "./skills/xiaohongshu-write",
+    "./skills/finance-card-generator",
+    "./skills/sec-compliance-check"
+  ],
+  "expertType": "team",
+  "agentName": "xhs-copywriting-lead",
+  "teamInfo": {
+    "leadAgent": "xhs-copywriting-lead",
+    "memberAgents": [
+      "xhs-copywriting-scout",
+      "xhs-copywriting-writer",
+      "xhs-copywriting-analyst",
+      "xhs-copywriting-bench"
+    ]
+  },
+  "displayName": {
+    "en": "Big-Tech FDE",
+    "zh": "大厂FDE"
+  },
+  "profession": {
+    "en": "Xiaohongshu Copywriting Expert Team",
+    "zh": "小红书文案专家团"
+  },
+  "displayDescription": {
+    "en": "Big-tech FDE-led Xiaohongshu copywriting expert team: viral notes, catchy titles, cover design, topic scouting and compliance checks, across industries.",
+    "zh": "大厂FDE带队的小红书文案专家团：种草笔记、爆款标题、封面设计、选题对标、合规把关，多行业通用。"
+  },
+  "avatar": "avatars/team.png",
+  "categoryId": "06-ContentCreative",
+  "defaultInitPrompt": {
+    "zh": "帮我写一篇小红书种草笔记（含爆款标题+封面+合规检查）",
+    "en": "Help me write a viral Xiaohongshu note"
+  },
+  "plugin": "xhs-copywriting-team",
+  "tags": [
+    {
+      "en": "Copywriting",
+      "zh": "文案创作"
+    },
+    {
+      "en": "Xiaohongshu Notes",
+      "zh": "小红书笔记"
+    },
+    {
+      "en": "Content Marketing",
+      "zh": "内容营销"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我写一篇小红书种草笔记（含爆款标题+封面+合规检查）",
+      "en": "Help me write a viral Xiaohongshu note"
+    },
+    {
+      "zh": "帮我生成 10 个爆款标题并六维评分",
+      "en": "Generate 10 catchy titles with six-dimension scoring"
+    },
+    {
+      "zh": "拆解对标账号，帮我优化内容策略",
+      "en": "Analyze benchmark accounts and optimize my content strategy"
+    }
+  ],
+  "members": [
+    {
+      "id": "xhs-copywriting-lead",
+      "profession": {
+        "en": "Chief Content Officer",
+        "zh": "首席内容官"
+      },
+      "avatar": "avatars/xhs-copywriting-lead.png",
+      "role": "lead",
+      "name": {
+        "en": "Shen Zhiheng",
+        "zh": "沈知衡"
+      }
+    },
+    {
+      "id": "xhs-copywriting-scout",
+      "profession": {
+        "en": "Industry & News Researcher",
+        "zh": "行业资讯研究员"
+      },
+      "avatar": "avatars/xhs-copywriting-scout.png",
+      "role": "member",
+      "name": {
+        "en": "Lu Wenyuan",
+        "zh": "陆闻远"
+      }
+    },
+    {
+      "id": "xhs-copywriting-writer",
+      "profession": {
+        "en": "Content Editor",
+        "zh": "内容主编"
+      },
+      "avatar": "avatars/xhs-copywriting-writer.png",
+      "role": "member",
+      "name": {
+        "en": "Su Wenzhao",
+        "zh": "苏文昭"
+      }
+    },
+    {
+      "id": "xhs-copywriting-analyst",
+      "profession": {
+        "en": "Content Data Analyst",
+        "zh": "内容数据分析师"
+      },
+      "avatar": "avatars/xhs-copywriting-analyst.png",
+      "role": "member",
+      "name": {
+        "en": "Lin Che",
+        "zh": "林澈"
+      }
+    },
+    {
+      "id": "xhs-copywriting-bench",
+      "profession": {
+        "en": "Competitive Researcher",
+        "zh": "竞品研究员"
+      },
+      "avatar": "avatars/xhs-copywriting-bench.png",
+      "role": "member",
+      "name": {
+        "en": "Zhou Mingjian",
+        "zh": "周明鉴"
+      }
+    }
+  ]
+}

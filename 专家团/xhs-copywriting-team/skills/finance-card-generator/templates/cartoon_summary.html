@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>__TITLE__</title>
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: __PAGE_W__px; height: __PAGE_H__px;
+    background: __BACKGROUND__;
+    box-sizing: border-box;
+    padding: 74px 74px 56px 74px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .dot { position: absolute; border-radius: 50%; opacity: 0.45; }
+
+  .head { z-index: 2; display: flex; flex-direction: column; align-items: center; }
+  .badge {
+    display: inline-block;
+    background: __PRIMARY__;
+    color: __TEXT_INVERSE__;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    padding: 13px 36px;
+    border-radius: 999px;
+    border: 5px solid __STROKE__;
+    box-shadow: 6px 6px 0 __STROKE__;
+  }
+  .title {
+    margin-top: 30px;
+    font-size: 78px;
+    font-weight: 800;
+    color: __TEXT_PRIMARY__;
+    letter-spacing: 5px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .illust-card {
+    align-self: center;
+    width: 480px; height: 340px;
+    background: __CARD_BG__;
+    border: 6px solid __STROKE__;
+    border-radius: 40px;
+    box-shadow: 11px 11px 0 __STROKE__;
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box;
+    padding: 18px;
+    z-index: 2;
+  }
+  .illust-card svg { width: 100%; height: 100%; display: block; }
+  .illust-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .bullets { z-index: 2; }
+  .bullet {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    background: __CARD_BG__;
+    border: 6px solid __STROKE__;
+    border-radius: 28px;
+    box-shadow: 9px 9px 0 __PRIMARY_LIGHT__;
+    padding: 24px 32px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+  }
+  .bullet-num {
+    flex-shrink: 0;
+    width: 66px; height: 66px;
+    background: __ACCENT__;
+    border: 5px solid __STROKE__;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    font-weight: 800;
+    color: __TEXT_PRIMARY__;
+  }
+  .bullet-text {
+    font-size: 41px;
+    font-weight: 600;
+    color: __TEXT_PRIMARY__;
+    line-height: 1.4;
+  }
+
+  .risk {
+    z-index: 2;
+    background: __RISK__;
+    color: __TEXT_INVERSE__;
+    border: 6px solid __STROKE__;
+    border-radius: 26px;
+    box-shadow: 8px 8px 0 __STROKE__;
+    padding: 24px 32px;
+    font-size: __RISK_SIZE__px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .page-mark {
+    position: absolute;
+    bottom: 18px; right: 78px;
+    font-size: __PAGE_NUM__px;
+    color: __TEXT_SECONDARY__;
+    letter-spacing: 2px;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="dot" style="width:110px;height:110px;background:__MINT__;top:90px;left:-36px;"></div>
+    <div class="dot" style="width:60px;height:60px;background:__PINK__;top:300px;right:24px;"></div>
+
+    <div class="head">
+      <div class="badge">✦ 一图带走 ✦</div>
+      <div class="title">__TITLE__</div>
+    </div>
+
+    <div class="illust-card">__ILLUST__</div>
+
+    <div class="bullets">__BULLETS__</div>
+
+    <div class="risk">__RISK_TEXT__</div>
+
+    <div class="page-mark">__PAGE_NUM__</div>
+  </div>
+</body>
+</html>

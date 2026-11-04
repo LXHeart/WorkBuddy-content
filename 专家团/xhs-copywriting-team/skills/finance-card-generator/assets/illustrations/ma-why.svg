@@ -1,0 +1,46 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <g stroke-linecap="round" stroke-linejoin="round"
+     font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+
+    <!-- 左：杂乱的日常波动 -->
+    <g>
+      <rect x="40" y="96" width="248" height="212" rx="30"
+            fill="#F2F2F4" stroke="#2D2A32" stroke-width="6"/>
+      <path d="M68 250 L92 176 L110 262 L132 150 L152 244 L172 164 L192 268 L212 152 L234 236 L258 168"
+            fill="none" stroke="#9AA3AE" stroke-width="7"/>
+      <path d="M68 214 L96 268 L118 158 L142 252 L166 172 L190 240 L216 166 L240 258 L258 200"
+            fill="none" stroke="#C4C9D0" stroke-width="6"/>
+      <text x="164" y="352" font-size="31" font-weight="700" fill="#6B6570" text-anchor="middle">每天涨涨跌跌</text>
+      <text x="164" y="392" font-size="31" font-weight="700" fill="#6B6570" text-anchor="middle">看得眼花</text>
+    </g>
+
+    <!-- 箭头 1 -->
+    <path d="M306 202 L352 202" fill="none" stroke="#2D2A32" stroke-width="8"/>
+    <path d="M338 186 L356 202 L338 218" fill="none" stroke="#2D2A32" stroke-width="8"/>
+
+    <!-- 中：均线漏斗 -->
+    <g>
+      <path d="M378 112 L578 112 L500 244 L500 302 L456 302 L456 244 Z"
+            fill="#FF7A45" stroke="#2D2A32" stroke-width="7"/>
+      <text x="478" y="176" font-size="36" font-weight="800" fill="#FFFFFF" text-anchor="middle">均线</text>
+      <!-- 滤出的小滴 -->
+      <circle cx="478" cy="330" r="9" fill="#FF7A45" stroke="#2D2A32" stroke-width="4"/>
+      <text x="478" y="392" font-size="31" font-weight="700" fill="#FF7A45" text-anchor="middle">帮你抹平噪音</text>
+    </g>
+
+    <!-- 箭头 2 -->
+    <path d="M606 202 L652 202" fill="none" stroke="#2D2A32" stroke-width="8"/>
+    <path d="M638 186 L656 202 L638 218" fill="none" stroke="#2D2A32" stroke-width="8"/>
+
+    <!-- 右：清晰趋势 -->
+    <g>
+      <rect x="676" y="96" width="244" height="212" rx="30"
+            fill="#FFFFFF" stroke="#2D2A32" stroke-width="6"/>
+      <path d="M704 268 C 760 250, 810 214, 856 158"
+            fill="none" stroke="#E8453C" stroke-width="13"/>
+      <path d="M834 154 L862 148 L858 178" fill="none" stroke="#E8453C" stroke-width="11"/>
+      <text x="798" y="352" font-size="31" font-weight="700" fill="#2D2A32" text-anchor="middle">方向一眼看清</text>
+      <text x="798" y="392" font-size="31" font-weight="700" fill="#2D2A32" text-anchor="middle">是涨、是跌、还是横</text>
+    </g>
+  </g>
+</svg>

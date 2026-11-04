@@ -1,0 +1,21 @@
+# 证券行业画像
+industry: securities
+display_name: "证券"
+
+description: "证券投教内容：行情解读、宏观数据、技术分析、产业链科普"
+
+signal_sources:
+  - name: tdx-connector
+    purpose: 行情数据
+  - name: westock-mcp
+    purpose: 宏观数据
+  - name: WebSearch
+    purpose: 热点资讯
+
+terminology: [金叉, 死叉, 均线, MACD, KDJ, RSI, 布林带, 支撑位, 压力位, 阻力位, 多头排列, 空头排列, 成交量, 换手率, 顶背离, 底背离, 估值, 市盈率, 市净率]
+
+style_suggestion: "专业向用 default-institute-blue，零基础小白向用 cartoon-candy，海报/复盘用 handdrawn-doodle"
+
+compliance_note: "强监管行业：需叠加证券专属红线（荐股/收益承诺/教学语境/标的评价），固定风险提示必附"
+
+data_note: "行情/宏观数据须标注「来源+期间+口径」，无来源数字不引用；公司梳理类选题走去标的化范式"

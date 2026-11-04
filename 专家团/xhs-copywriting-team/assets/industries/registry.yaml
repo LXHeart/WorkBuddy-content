@@ -1,0 +1,20 @@
+# 行业注册表（多行业化核心）
+# ---------------------------------------------------------------------------
+# 每个行业一个子目录（assets/industries/<industry>/），包含：
+#   profile.yaml    行业画像：名称、信号源、术语、风格建议、合规提示
+#   compliance.yaml 行业合规包：本行业专属规则 + 词库 + 固定提示文案
+#   topics.yaml     选题库
+#   templates/      行业内容模板（<id>.yaml）
+# 通用层（所有行业共用）：广告法极限词 + 平台违禁词，内置于 sec-compliance-check。
+# ---------------------------------------------------------------------------
+
+meta:
+  version: "1.0"
+  default_industry: securities
+
+industries:
+  - id: securities
+    name: "证券"
+    dir: securities
+    display_name: "证券投教"
+    note: "成熟落地场景：行情/宏观/技术分析/产业链科普，强监管需叠加 R1-R7 证券红线"

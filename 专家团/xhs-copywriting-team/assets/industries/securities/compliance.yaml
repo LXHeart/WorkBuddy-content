@@ -1,0 +1,38 @@
+# 证券行业合规包
+# 通用层（R5 广告法极限词 + 平台违禁词）由 sec-compliance-check 内置，所有行业都查；
+# 本文件声明证券行业**专属**的强监管规则。
+industry: securities
+display_name: "证券"
+
+# 本行业专属规则（通用层 R5 之外追加）
+rules:
+  - id: R1
+    name: "荐股识别"
+    severity: block
+    desc: "个股代码 + 买卖动词共现 / 目标价 / 点位预测（带具体数字）"
+  - id: R2
+    name: "收益承诺"
+    severity: block
+    desc: "稳赚/保本/翻倍/必涨/躺赢/无风险收益等承诺词"
+  - id: R3
+    name: "风险提示完整性"
+    severity: block
+    desc: "固定提示语必须出现"
+  - id: R4
+    name: "引流话术"
+    severity: block
+    desc: "仅允许投教资料/服务咨询导向，严禁荐股导流"
+  - id: R6
+    name: "教学语境判定"
+    severity: block
+    desc: "技术术语裸出现放行；与个股指向/点位数字共现才阻断"
+  - id: R7
+    name: "标的评价用语"
+    severity: block
+    desc: "龙头/领军企业/单项冠军/市占率第一等对具体标的的定性评价"
+
+# 证券词库（R1-R7 完整词表）
+lexicon: "skills/sec-compliance-check/references/redline-lexicon.yaml"
+
+# 固定风险提示（不可由用户覆盖）
+risk_disclaimer: "本内容为投资者教育科普，不构成投资建议。投资有风险，入市需谨慎。"
