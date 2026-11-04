@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/README.md",
+    "snapshot": "README.md",
+    "sha256": "5379580ee733b17dcdc0357c14a2488376e9570cff693cff1a4065f591f16d39"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/README.md",
+    "snapshot": "融合/README.md",
+    "sha256": "7633ea7b90627a9da0abb27cf491ae3e34f48891e38e6ecb8c8c9326290f8488"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/专家与专家团逆向介绍.md",
+    "snapshot": "专家与专家团逆向介绍.md",
+    "sha256": "552ad554a3ab0573126ba0e1e09e8698a4e04ef1051dea427ba74a2ae5e72628"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/miniprogram-requirements-prototype-team/README.md",
+    "snapshot": "融合/miniprogram-requirements-prototype-team/README.md",
+    "sha256": "2e56492a0975a4da28d43a756c7f85416171cbe01d2eb385ef8841ba53758300"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/miniprogram-requirements-prototype-team/WORKING-CONTEXT.md",
+    "snapshot": "融合/miniprogram-requirements-prototype-team/WORKING-CONTEXT.md",
+    "sha256": "9a77d1b4f70a03db13cac089ba3dbba175c6568f1553566c6a7c9da898219797"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/miniprogram-requirements-prototype-team/history/decisions.md",
+    "snapshot": "融合/miniprogram-requirements-prototype-team/history/decisions.md",
+    "sha256": "6f9e13ac660a0564892998be0137619150920a406cad4b20b0c86a639fb514e6"
+  }
+]

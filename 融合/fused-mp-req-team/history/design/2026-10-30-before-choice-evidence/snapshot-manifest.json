@@ -1,0 +1,21 @@
+{
+  "source/提示词设计稿/mp-req-lead.md": "acc81b85cbb752fe8fcea34b957ac3847d49b0c6e5c8f9943918ed23d5c787d1",
+  "source/提示词设计稿/mp-req-designer.md": "3711cf8dc2674ad90ee01eeb4bd95a667cbdb3bb3ca26a5cd3b9cc93d4aebe59",
+  "source/提示词设计稿/mp-req-reviewer.md": "9cd8df73806d886d9dda18c884707eb0c6de4ebb11431b43ed788b84c2678f3e",
+  "source/提示词设计稿/mp-req-prototyper.md": "7f82c2cbc67a9bee4624e681a28eb5e817de2ed2a999c7b57dcd990e79ad7c65",
+  "source/references/visual-design.md": "480817038b4a01850db0c262260ea71bb9d7e2f69cc02abd7c6bed2b337ea3af",
+  "source/references/discussion.md": "70143eac9e4b9c6a0d6061b608ad197f41b83566de28289a2fe45cceebe0ca49",
+  "source/references/continuity.md": "732c466b99578334ba3b618b1baeee05715a2597bc6532a604eb18f6a1fd5bdd",
+  "source/references/review.md": "caf7994c87ae8fa8e85834e6ed9b4bd090db1aceec31aca5f16ce8f5c2495f00",
+  "source/templates/design-direction.md": "233b185771d9877f3272438f266854759741364fcc097e91c3f437dea6041013",
+  "source/templates/records.md": "ae0a16709f206e0f91b90e09a146ec69e146437fe05c6aaaf9a567d765487bb4",
+  "source/WORKING-CONTEXT.md": "eb8cd1043c88beac27654244dc2c2f00bfdd5171b778761b599fabf82a345a99",
+  "source/README.md": "560d726e45ec1eb579a3251a1a4406346a46206c7386129b49aa95db4a640aa1",
+  "source/移植zcode/安装说明.md": "47f38a575cfc45cdeefc3596d0632ad78a8b0919ceed9d7d1f4ce7866cf1971c",
+  "installed/skills/fused-mp-req-team/SKILL.md": "01e8618bf3070b62bcf81bc1e5d2965436c34a72594a979aac9d0409d55356cf",
+  "installed/agents/fused-mp-req-designer.md": "7d0ee3bea5f1c82434b2b5165da19ac987af58014313b69e616dfe89b36cabdf",
+  "installed/agents/fused-mp-req-platform.md": "a2468efe931b16996dcd9768fcc0acd76ace17dee997ce5ed9998e7dc55c719c",
+  "installed/agents/fused-mp-req-analyst.md": "f40a65f5b79453d06816d65d47fc07b301d46c4a85c82c4400827e6f5f5a9845",
+  "installed/agents/fused-mp-req-reviewer.md": "313bebb10bea4ef577d5cf0ecba6d5f7c7dfba2a9ecccd264981368f582a8fbc",
+  "installed/agents/fused-mp-req-prototyper.md": "480a6b2f098a7bcbee90cc980b17176e188a1635808946e39967c8380e21f177"
+}

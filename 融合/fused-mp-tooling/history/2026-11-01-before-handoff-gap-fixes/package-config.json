@@ -1,0 +1,85 @@
+{
+  "version": "2026-10-31-workflow-v1",
+  "teams": {
+    "req": {
+      "description": "小程序需求与原型专家团。用于团队模式的需求澄清、PRD、可走查原型和开发前评审；止于开发前。入口 /fused-mp-req-team。",
+      "agents": {
+        "mp-req-analyst": {
+          "description": "需求分析师「写明白」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Glob, Grep, WebSearch, WebFetch",
+          "label": "需求分析师 写明白"
+        },
+        "mp-req-designer": {
+          "description": "视觉与交互设计专家「有格调」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "视觉与交互设计专家 有格调"
+        },
+        "mp-req-platform": {
+          "description": "小程序平台把关「守得住」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, WebSearch, WebFetch",
+          "label": "小程序平台把关 守得住"
+        },
+        "mp-req-prototyper": {
+          "description": "原型师「造得出」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "原型师 造得出"
+        },
+        "mp-req-reviewer": {
+          "description": "评审官「挑得准」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "评审官 挑得准"
+        }
+      }
+    },
+    "dev": {
+      "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
+      "agents": {
+        "mp-dev-adjudicator": {
+          "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "评审官 裁得准"
+        },
+        "mp-dev-admin-frontend": {
+          "description": "后台前端工程师「摆得平」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "后台前端工程师 摆得平"
+        },
+        "mp-dev-architect": {
+          "description": "系统架构师「立得住」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, WebSearch, WebFetch",
+          "label": "系统架构师 立得住"
+        },
+        "mp-dev-backend": {
+          "description": "后端工程师「撑得起」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "后端工程师 撑得起"
+        },
+        "mp-dev-mini-frontend": {
+          "description": "小程序前端工程师「跑得顺」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "小程序前端工程师 跑得顺"
+        },
+        "mp-dev-qa": {
+          "description": "QA 工程师「测得全」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "QA 工程师 测得全"
+        },
+        "mp-dev-reviewer-correct": {
+          "description": "正确性审查员「挑得细」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "正确性审查员 挑得细"
+        },
+        "mp-dev-reviewer-security": {
+          "description": "安全合规审查员「守得牢」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, Bash",
+          "label": "安全合规审查员 守得牢"
+        },
+        "mp-dev-reviewer-testing": {
+          "description": "测试有效性审查员「疑得深」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, Bash",
+          "label": "测试有效性审查员 疑得深"
+        }
+      }
+    }
+  }
+}

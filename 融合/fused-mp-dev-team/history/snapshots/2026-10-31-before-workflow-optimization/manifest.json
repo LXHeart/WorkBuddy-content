@@ -1,0 +1,457 @@
+[
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/WORKING-CONTEXT.md",
+    "backup": "source/WORKING-CONTEXT.md",
+    "sha256": "527acb2dc4f155feedb7c527286c1933e24257b1619f457df014eeb954ddc25e"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/README.md",
+    "backup": "source/README.md",
+    "sha256": "3e415a1d131c5c2b5cd61626a0b93e0e910306b86ca0d07860f5c2462a8858fe"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-backend.md",
+    "backup": "source/提示词设计稿/mp-dev-backend.md",
+    "sha256": "64debf69f1f24a3f11ef82d20954700c370bc92f40f6388d58bee5fd92916cae"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-security.md",
+    "backup": "source/提示词设计稿/mp-dev-reviewer-security.md",
+    "sha256": "29c4901ebecdb30ec0d7e51fd6bcfb35cee6102557df88ce6792f3d6710b89bf"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+    "backup": "source/提示词设计稿/mp-dev-reviewer-testing.md",
+    "sha256": "97a2bc362a8262a6be14a8ad11e6d2fadf8cc06fafd3f23db4b8051ec0b036a0"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-admin-frontend.md",
+    "backup": "source/提示词设计稿/mp-dev-admin-frontend.md",
+    "sha256": "9704fb59f5808ee966fe7978df2dde75480df0ccc1b3bb3cd6276c2862a3bfcf"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-correct.md",
+    "backup": "source/提示词设计稿/mp-dev-reviewer-correct.md",
+    "sha256": "536b6029e333bfe34b371bea62dcbd913e7e0dbb51924191c9a6f04d6b917c8f"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-lead.md",
+    "backup": "source/提示词设计稿/mp-dev-lead.md",
+    "sha256": "832e176a96a5d774d3a8fd808756448f711909c9789f03216de8a4147ebe4556"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-adjudicator.md",
+    "backup": "source/提示词设计稿/mp-dev-adjudicator.md",
+    "sha256": "54ef4ea92a576f8a537f4f4fd16f3a53fd9f49cd7935e1967fa5ba7f7e42f553"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-mini-frontend.md",
+    "backup": "source/提示词设计稿/mp-dev-mini-frontend.md",
+    "sha256": "d757713259c5c6916124ff48a1c3f8d03d8d08b81091fa7a00a73aabeb5033bc"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-qa.md",
+    "backup": "source/提示词设计稿/mp-dev-qa.md",
+    "sha256": "da66b62b96d70ef0be2f4fb1b61c5d63a619ff98b0dafec2347e0e9ad6a38b68"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-architect.md",
+    "backup": "source/提示词设计稿/mp-dev-architect.md",
+    "sha256": "cafcb91e4c09ac2bace0a43b920328232b5efb6c1a9e6288cd3af8522ba21a26"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/visual.md",
+    "backup": "source/references/visual.md",
+    "sha256": "dab7fc03b0e960e68ef23c2ac785343180df544f7531ff92c6afa52fbb030af8"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/orchestration.md",
+    "backup": "source/references/orchestration.md",
+    "sha256": "48703e7666ea13ae2c56070618433dc92ab4028421f76791fef5173ef7cb49f2"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/arch-grill.md",
+    "backup": "source/references/arch-grill.md",
+    "sha256": "17ccd020f286937669756a2d1185117dd5a55fe8b666ef175a8fb3ac1edc5e87"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/sources.md",
+    "backup": "source/references/sources.md",
+    "sha256": "48774527bfb38eb43152076b3facf95df158f09d06ebe81e7383b7886ec59b5f"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/testing.md",
+    "backup": "source/references/testing.md",
+    "sha256": "77c3c07c67ddd0b97d8723b11b2f9ab8b0684cb0d4ec4762c1711e8cdc830490"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/coding.md",
+    "backup": "source/references/coding.md",
+    "sha256": "1928f33278c402562a253b7567de36e547880e3dcab39e27d48a602bf45b6e37"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/delivery.md",
+    "backup": "source/references/delivery.md",
+    "sha256": "6fb68fbcc63aa52f18bcca43f1ca173f63d526239eaa4fa7a2e9abe545d77f3c"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/runtime.md",
+    "backup": "source/references/runtime.md",
+    "sha256": "3cda35a257743a63dd43f343ae05106e24ee2b6a226b84f7edf1acd50d64c3a0"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/review.md",
+    "backup": "source/references/review.md",
+    "sha256": "0902add0ad69c56faf923cf5b8724b2a26616606ac12a1f2790b691630126c5c"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/documents.md",
+    "backup": "source/references/documents.md",
+    "sha256": "93bd8d45e67e186f59e8c0caa65b4260f456ed1200ca27e28958840368988a9d"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/安装说明.md",
+    "backup": "source/移植zcode/安装说明.md",
+    "sha256": "15ea62db0631ddd067fe24205d0215bcb6ba668105c97e610a178c568681887f"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/dispatch-brief.md",
+    "backup": "source/templates/dispatch-brief.md",
+    "sha256": "3999097f0d72705ec0f34a47654ac38bda8259700961c27b1c941804d05e20c1"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/architecture.md",
+    "backup": "source/templates/architecture.md",
+    "sha256": "aa4a2d4d2686089e2709cd07594e08b1c756978416abfbf9f8298b00bcb987b0"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/visual-check.md",
+    "backup": "source/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/api-contract.md",
+    "backup": "source/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/task-brief.md",
+    "backup": "source/templates/task-brief.md",
+    "sha256": "04d15d4e7cb57ae8404d4509bb4de7051655bf981bda1bfd66049d6e23f25286"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/data-model.md",
+    "backup": "source/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/review-round.md",
+    "backup": "source/templates/review-round.md",
+    "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/test-record.md",
+    "backup": "source/templates/test-record.md",
+    "sha256": "2bb27c4b6746c5efa1e25370fbfc4278f3ef07e513ec67c5be39e37b41e4487a"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/dev-handoff.md",
+    "backup": "source/templates/dev-handoff.md",
+    "sha256": "ab18126173b15a6246d5544f623459370e47db4112f54dbaf000e0d40b3eb891"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-mini-frontend.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-mini-frontend.md",
+    "sha256": "d706117abfa47c0faf44e931e4c9f0525f4b852fcf5d02a0f7320596c85698f9"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-backend.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-backend.md",
+    "sha256": "33447a68f91cce7db9ef96a163df8ca51fe61453c39a33414436ac186064002e"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-reviewer-testing.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-reviewer-testing.md",
+    "sha256": "4546ffbfa68f66268c208829f4aa55e2d831a6cb5c0dcfbef6c7197b5bb70c3a"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-adjudicator.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-adjudicator.md",
+    "sha256": "91a84c20fd25719083f62959a32382e65419e4e0bd3ceaeb756c70d3f9bbe355"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-reviewer-correct.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-reviewer-correct.md",
+    "sha256": "d7a35e0241685ecd0bd688af88bb43d7517c517342436e4103defd9b6d367eb7"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-qa.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-qa.md",
+    "sha256": "e45a01aa84275c354202ba7f259d1ef65f954209dc20864c5e6b3c7daba5829b"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-admin-frontend.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-admin-frontend.md",
+    "sha256": "cb9f7071598c4e114c9f70ef57859b3660a226c066ccf23908b353f5b7b77576"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-architect.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-architect.md",
+    "sha256": "c19afdb17ffcdc7b830e96b5885cdd7760a43dd6f5747f94b5603543f4dacb54"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/agents/fused-mp-dev-reviewer-security.md",
+    "backup": "source/移植zcode/agents/fused-mp-dev-reviewer-security.md",
+    "sha256": "871d306077e67db54e3f3c4a1643a8e1cdc8c7b838e88d2be21c7d556e6970d1"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/SKILL.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/SKILL.md",
+    "sha256": "07390731d85e6594935cdda22bc79feff0d31d64ae1aa097fab90869b1e154a7"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/visual.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/visual.md",
+    "sha256": "4dce9674d93742e590e6aa4c91e392a376331aaa8fe1714fd6bcfe8b90f39bfe"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "sha256": "851ecb03a048a7dd9c1c3660df17e633fbcf8ea0671146c4ca96f42904aff2a6"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/arch-grill.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/arch-grill.md",
+    "sha256": "dc0ab5c82e732ced6de0fbde979c7c88660e18f3ac6bbbc38ef929c36ddfac5e"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/sources.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/sources.md",
+    "sha256": "4ced37583475ae2b67a0c82f051c73127bc08974a5da2eddeaae6d52704f9c29"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/testing.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/testing.md",
+    "sha256": "727a8f9367f7fd6704192a9ac95b424645572eda8456380ef6b70aac82562fa7"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/coding.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/coding.md",
+    "sha256": "83a668367423b5cb445e75217753c79803905625b29c4bafa81884b43a365803"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/delivery.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/delivery.md",
+    "sha256": "9c7611fd6eb999d41e50a640f4c5ecbb782f9742db51a7714e21f03588beee4b"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "sha256": "c73444fec1c5f43b7cc2b95f76d973b354948a8f5e6dd54b86c421d2baf7725a"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/review.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/review.md",
+    "sha256": "f1374c48c54590ecea4dc26a97c44e64b4b14d0a9f1326a089e5d3d5dd5f6e20"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/references/documents.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/references/documents.md",
+    "sha256": "c29b58a241b4bb77486f275e08387ecbfc3343c0b0a676c644bfba46acd9c910"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "sha256": "3999097f0d72705ec0f34a47654ac38bda8259700961c27b1c941804d05e20c1"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/architecture.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/architecture.md",
+    "sha256": "aa4a2d4d2686089e2709cd07594e08b1c756978416abfbf9f8298b00bcb987b0"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/visual-check.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/api-contract.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/task-brief.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/task-brief.md",
+    "sha256": "04d15d4e7cb57ae8404d4509bb4de7051655bf981bda1bfd66049d6e23f25286"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/data-model.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/review-round.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/review-round.md",
+    "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/test-record.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/test-record.md",
+    "sha256": "2bb27c4b6746c5efa1e25370fbfc4278f3ef07e513ec67c5be39e37b41e4487a"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植zcode/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "backup": "source/移植zcode/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "ab18126173b15a6246d5544f623459370e47db4112f54dbaf000e0d40b3eb891"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/history/decisions.md",
+    "backup": "source/history/decisions.md",
+    "sha256": "43b8f5533c5954318342df6bb4179d8e48f7d6166d16d586bb13d04d10a39619"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/SKILL.md",
+    "backup": "installed/skills/fused-mp-dev-team/SKILL.md",
+    "sha256": "07390731d85e6594935cdda22bc79feff0d31d64ae1aa097fab90869b1e154a7"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/visual.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/visual.md",
+    "sha256": "4dce9674d93742e590e6aa4c91e392a376331aaa8fe1714fd6bcfe8b90f39bfe"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/orchestration.md",
+    "sha256": "851ecb03a048a7dd9c1c3660df17e633fbcf8ea0671146c4ca96f42904aff2a6"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/arch-grill.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/arch-grill.md",
+    "sha256": "dc0ab5c82e732ced6de0fbde979c7c88660e18f3ac6bbbc38ef929c36ddfac5e"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/sources.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/sources.md",
+    "sha256": "4ced37583475ae2b67a0c82f051c73127bc08974a5da2eddeaae6d52704f9c29"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/testing.md",
+    "sha256": "727a8f9367f7fd6704192a9ac95b424645572eda8456380ef6b70aac82562fa7"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/coding.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/coding.md",
+    "sha256": "83a668367423b5cb445e75217753c79803905625b29c4bafa81884b43a365803"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/delivery.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/delivery.md",
+    "sha256": "9c7611fd6eb999d41e50a640f4c5ecbb782f9742db51a7714e21f03588beee4b"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/runtime.md",
+    "sha256": "c73444fec1c5f43b7cc2b95f76d973b354948a8f5e6dd54b86c421d2baf7725a"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/review.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/review.md",
+    "sha256": "f1374c48c54590ecea4dc26a97c44e64b4b14d0a9f1326a089e5d3d5dd5f6e20"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md",
+    "backup": "installed/skills/fused-mp-dev-team/references/documents.md",
+    "sha256": "c29b58a241b4bb77486f275e08387ecbfc3343c0b0a676c644bfba46acd9c910"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "sha256": "3999097f0d72705ec0f34a47654ac38bda8259700961c27b1c941804d05e20c1"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/architecture.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/architecture.md",
+    "sha256": "aa4a2d4d2686089e2709cd07594e08b1c756978416abfbf9f8298b00bcb987b0"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/visual-check.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/api-contract.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/task-brief.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/task-brief.md",
+    "sha256": "04d15d4e7cb57ae8404d4509bb4de7051655bf981bda1bfd66049d6e23f25286"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/data-model.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/review-round.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/review-round.md",
+    "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/test-record.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/test-record.md",
+    "sha256": "2bb27c4b6746c5efa1e25370fbfc4278f3ef07e513ec67c5be39e37b41e4487a"
+  },
+  {
+    "source": "/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "backup": "installed/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "ab18126173b15a6246d5544f623459370e47db4112f54dbaf000e0d40b3eb891"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-mini-frontend.md",
+    "backup": "installed/agents/fused-mp-dev-mini-frontend.md",
+    "sha256": "d706117abfa47c0faf44e931e4c9f0525f4b852fcf5d02a0f7320596c85698f9"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-backend.md",
+    "backup": "installed/agents/fused-mp-dev-backend.md",
+    "sha256": "33447a68f91cce7db9ef96a163df8ca51fe61453c39a33414436ac186064002e"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-testing.md",
+    "backup": "installed/agents/fused-mp-dev-reviewer-testing.md",
+    "sha256": "4546ffbfa68f66268c208829f4aa55e2d831a6cb5c0dcfbef6c7197b5bb70c3a"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-adjudicator.md",
+    "backup": "installed/agents/fused-mp-dev-adjudicator.md",
+    "sha256": "91a84c20fd25719083f62959a32382e65419e4e0bd3ceaeb756c70d3f9bbe355"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-correct.md",
+    "backup": "installed/agents/fused-mp-dev-reviewer-correct.md",
+    "sha256": "d7a35e0241685ecd0bd688af88bb43d7517c517342436e4103defd9b6d367eb7"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-qa.md",
+    "backup": "installed/agents/fused-mp-dev-qa.md",
+    "sha256": "e45a01aa84275c354202ba7f259d1ef65f954209dc20864c5e6b3c7daba5829b"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-admin-frontend.md",
+    "backup": "installed/agents/fused-mp-dev-admin-frontend.md",
+    "sha256": "cb9f7071598c4e114c9f70ef57859b3660a226c066ccf23908b353f5b7b77576"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-architect.md",
+    "backup": "installed/agents/fused-mp-dev-architect.md",
+    "sha256": "c19afdb17ffcdc7b830e96b5885cdd7760a43dd6f5747f94b5603543f4dacb54"
+  },
+  {
+    "source": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-security.md",
+    "backup": "installed/agents/fused-mp-dev-reviewer-security.md",
+    "sha256": "871d306077e67db54e3f3c4a1643a8e1cdc8c7b838e88d2be21c7d556e6970d1"
+  }
+]

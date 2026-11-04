@@ -1,0 +1,37 @@
+[
+  {
+    "path": "agents/fused-mp-req-platform.md",
+    "old_sha256": "b53a2565eda36bce79a0863f87366b81366503735ee74656b3423c562925caeb",
+    "accepted_sha256": "c40906bcf29ce5af42052189dbd0e856ee5cc39bf44876aab218930019ee7843"
+  },
+  {
+    "path": "agents/fused-mp-req-prototyper.md",
+    "old_sha256": "32af231017ebf235b788f28d2d294f0683e14cef828cabd1100d5319a1e78e08",
+    "accepted_sha256": "1bce03918286a137624bab3d1012cacfcc348f94f2cf140c6651073047945337"
+  },
+  {
+    "path": "agents/fused-mp-req-reviewer.md",
+    "old_sha256": "8b0b08a9098f75e9746fdfc98415d33f8f56da66a6cba3b3c780185177da0c22",
+    "accepted_sha256": "812e17ac0eb04bdf61e4d0fab075b863ded662036abad7c28f1a06576f0537c1"
+  },
+  {
+    "path": "skills/fused-mp-req-team/references/documents.md",
+    "old_sha256": "fc3a4d90259726d75039af2aa46ab4d69040a5c64d3f79ff9b3a1903914fe2a1",
+    "accepted_sha256": "bb4655adb3f2dd27dff457068210c5c7163986ec55dae2e13785ac38bbe2f1ba"
+  },
+  {
+    "path": "skills/fused-mp-req-team/references/prototyping.md",
+    "old_sha256": "b26351e1135d335a15e8a46dfdcbad3e81fb4b2757806e84cf300e4ce7607c5b",
+    "accepted_sha256": "fb575c75619ee432d63dfa52880d2a0abdc4eaea89c867d0af6f4eb5d06c88cf"
+  },
+  {
+    "path": "skills/fused-mp-req-team/references/review.md",
+    "old_sha256": "fb61dec7eb23c2f1ca0ec76879aa6c0a7474393e390ca79133a3f3a497d2a4a5",
+    "accepted_sha256": "032d696cf9564b7618a6541a1012cb185b0414b080f8bb8e479b35b29e9c2617"
+  },
+  {
+    "path": "skills/fused-mp-req-team/references/runtime.md",
+    "old_sha256": "a4c325348dd66a89cc199476fcad473fafdc31b3fa10d5e63bba8b327c61348e",
+    "accepted_sha256": "086df208590203a191b096f05867be6bc7f63d13bd0fcd698d6ee8ca8788afc3"
+  }
+]

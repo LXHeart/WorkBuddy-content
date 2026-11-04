@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-31",
+  "type": "static-document-checks-only",
+  "current_markdown_count": 26,
+  "norms": 9,
+  "templates": 8,
+  "checked_local_links": 99,
+  "link_or_fence_errors": [],
+  "roles_checked": [
+    "mp-test-adjudicator",
+    "mp-test-designer",
+    "mp-test-executor-mini",
+    "mp-test-executor-web",
+    "mp-test-lead"
+  ],
+  "obsolete_rule_matches": [],
+  "snapshot_file_count": 23,
+  "snapshot_hash_errors": [],
+  "original_decision_prefix_preserved": true,
+  "visual_live_snapshot_equal": true,
+  "upstream_installed_snapshot_checks": {
+    "fused-mp-dev-team": {
+      "compared_markdown": 29,
+      "differences": []
+    },
+    "miniprogram-requirements-prototype-team": {
+      "compared_markdown": 6,
+      "differences": []
+    }
+  },
+  "test_team_installed_skill_exists": false,
+  "test_team_installed_agents": [],
+  "mmx_help_exit_code": 0,
+  "live_agent_gui_visual_service_tests": "NOT-RUN",
+  "static_scenario_walkthrough_count": 18,
+  "overview_followup_checks": {
+    "snapshot_sha256_valid": true,
+    "diff_scope": "testing-team directory entry only",
+    "additional_history_links_checked": 8,
+    "link_errors": []
+  }
+}

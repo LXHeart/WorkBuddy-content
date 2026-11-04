@@ -1,0 +1,137 @@
+[
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/WORKING-CONTEXT.md",
+    "backup": "source/WORKING-CONTEXT.md",
+    "sha256": "629645245c5820d04335d3ad0a5a8aa7aeb7e82decb6081196b598fe62de7f00"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/README.md",
+    "backup": "source/README.md",
+    "sha256": "aba09bac7414af91bebd82b8da10d1077f833e042941a40103a1396ebfc77f57"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-adjudicator.md",
+    "backup": "source/提示词设计稿/mp-test-adjudicator.md",
+    "sha256": "513aa958564b8920857a2f2c16253fe11751b144e4be3e9913e390db4586e51d"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-lead.md",
+    "backup": "source/提示词设计稿/mp-test-lead.md",
+    "sha256": "8932fb64b1b2abd09eab7f063e919e22de9f49bc428c45acb6eb227b886b3294"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-web.md",
+    "backup": "source/提示词设计稿/mp-test-executor-web.md",
+    "sha256": "35efef7b85c74134e6942512d31ffbb0447d1189f9e8b29e5eb688214d91cb64"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-mini.md",
+    "backup": "source/提示词设计稿/mp-test-executor-mini.md",
+    "sha256": "d8ba47770a8c73b3c568db6dffbc75b22eea92fc3222244facf4c6d10764babf"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-designer.md",
+    "backup": "source/提示词设计稿/mp-test-designer.md",
+    "sha256": "5f1964df03019a9369f8dc63183489b21bbcdc95f5bbc4132c3d6e0460f6b8fe"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/orchestration.md",
+    "backup": "source/references/orchestration.md",
+    "sha256": "71e926819c549ba2726377c241a9f3321de31bd0c89398ab3ef78acfde2b5168"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/sources.md",
+    "backup": "source/references/sources.md",
+    "sha256": "81e26f8605dfec18b10004e8cb4faa43b5e0dac62899d59ef86638887a22b41e"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/evidence.md",
+    "backup": "source/references/evidence.md",
+    "sha256": "693581391b4f342cb0079aac2e1144238d09b3d3c1aa06489262a7f2932c62bc"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/self-check.md",
+    "backup": "source/references/self-check.md",
+    "sha256": "7c3ee064754946545eb9e6bba4ad5a8f6ef9dc7d3d063113e86e3ede1db119a3"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/discussion.md",
+    "backup": "source/references/discussion.md",
+    "sha256": "7c753d52dd7d80437d3641ec78084e90660a2c3b5fee3bb621c70e07cf1ee965"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/execution.md",
+    "backup": "source/references/execution.md",
+    "sha256": "3fa94c238c340130842247c0f4acd7771b4a04853df9099eb1f3e7751157b4ba"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/runtime.md",
+    "backup": "source/references/runtime.md",
+    "sha256": "970af9cb6f50dea7ca93cca48625ba81389e204e21219cb468da67f81be3e918"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/defects.md",
+    "backup": "source/references/defects.md",
+    "sha256": "baf3db792adb38d95e57e3937ab252ccb2a76ef1796ebb805b778336132a94c2"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/documents.md",
+    "backup": "source/references/documents.md",
+    "sha256": "fc010edb390b9dafbe4bf7b4bbff86f2ad40c11e958fcaa6da5cf4699f04645d"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/dependencies/README.md",
+    "backup": "source/dependencies/README.md",
+    "sha256": "2ae4f34d8ccd93e0fead2242777a8b995a4295d6805bc32161abe42c9fc9d4d2"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/dispatch-brief.md",
+    "backup": "source/templates/dispatch-brief.md",
+    "sha256": "50595bb7871957f067ac154ccc4ce9d4d09d4ef2c5c4f1f9a0cf9edaad9c3ae1"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/defect-report.md",
+    "backup": "source/templates/defect-report.md",
+    "sha256": "f845fbd7b1a66c12f74787315c0d890f9ccc76294c407325e43c77f3761c48be"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/state.md",
+    "backup": "source/templates/state.md",
+    "sha256": "74f1331c91755d43051dda73ef4a0b6083fded623130ee278dc413536e9a1fa9"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/results.md",
+    "backup": "source/templates/results.md",
+    "sha256": "d9e1dddb5776d838db02d6f4f553b8db94efcf4238e62faf255c7bece982eba1"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/coverage.md",
+    "backup": "source/templates/coverage.md",
+    "sha256": "374c4db474c315a7b79d0e49048dfdffdfd593cd199cd94d301e67cae0c9035e"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-cases.md",
+    "backup": "source/templates/test-cases.md",
+    "sha256": "9f17ae10678670d1d41d05d68e0005e1d767f0dd76e86d77b1d58e7963025df9"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/acceptance-report.md",
+    "backup": "source/templates/acceptance-report.md",
+    "sha256": "807e1c218ab249dd6d433ca3e8e63254554a76f5b55e4833c2a8bfef28bf131f"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-plan.md",
+    "backup": "source/templates/test-plan.md",
+    "sha256": "11aee4ebca23c03ffbf0cbf493d0ae0ec883a08eace602c43a44e1188b53dce6"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/dependencies/agents/e2e-visual-judge.md",
+    "backup": "source/dependencies/agents/e2e-visual-judge.md",
+    "sha256": "0f4ac60c41e11fc6c4fdd26fa3846ab2572a169e0dd3233a670b5d9912e0777d"
+  },
+  {
+    "source": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/history/decisions.md",
+    "backup": "source/history/decisions.md",
+    "sha256": "73d23d24938b80c85be78a39a9240b4a5adb39d9cda84304000a8bdb26a1f103"
+  }
+]

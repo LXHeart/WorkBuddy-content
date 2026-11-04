@@ -1,0 +1,66 @@
+# 三团维护工具
+
+维护版本：2026-11-01-handoff-v1。这里是三个融合团共用的维护工具，不是第四个专家团，不参与业务状态写入。Python 3.10+，仅标准库；不安装依赖、不启动服务、不访问网络。按实际工具路径运行；源码在仓库内按相对路径定位，安装根可显式指定。
+
+## 检查包与同步既有安装
+
+```sh
+python3 融合/fused-mp-tooling/team_package.py
+python3 融合/fused-mp-tooling/team_package.py --apply
+python3 -m unittest discover -s 融合/fused-mp-tooling -p 'test_*.py' -v
+```
+
+默认只读：检查三团当前 Markdown 的内联本地链接及角色 name，派生需求/开发/测试团安装产物，比较实际安装和快照。非零退出表示缺失或不一致；不扫描历史快照的旧链接，不检查远程 URL/页内锚点或 Markdown 代码示例语义。
+
+`--apply` 仅更新已存在的需求/开发/测试团安装；先备份将覆盖的文件到各团 history/snapshots，再写生效文件及完整快照。读取既有 manifest 后发现安装文件被单独修改会拒绝覆盖，先人工比较并把需要保留的变化合回源稿。测试团首次纳管无 manifest 时，先逐文件核生效件与已有快照一致，差异未合回前拒绝覆盖；新机器缺少任一配置中的安装时整体拒绝写入。不创建新安装、不删除额外文件、不改全局 AGENTS 或其他技能，复用的 e2e-visual-judge 不纳入写入集合。中途失败时备份仍保留，可排除故障后重跑检查；不宣称跨目录原子事务。
+
+配置见 [package-config.json](package-config.json)：保留原工具白名单，精简发现描述。主理人正文来自源稿并做 ZCode 调度映射，成员正文来自源稿；包内链接映射到安装根，外部出处指向实际源路径。安装包与快照的 package-manifest.json 保存版本、生成器/配置/源文件/产物哈希。任何当前规范改动后先检查差异再同步，不手改生成文件。可用 `--repo`、`--zcode-root` 指定真实根；不把本机路径当跨机器协议。
+
+[三团交接约定](handoff-contract.md) 是路径字段与修复回流的唯一维护源，生成到各技能 references/handoff-contract.md，普通任务仅跨团接入时读取；不是新的 JSON 状态库，也不由 check_handoff.py 自动验证字段映射。测试团原有宿主适配保存在 [适配源](test-zcode-adapter.md)，只供生成器维护。
+
+测试含临时安装根渲染与同步、共享约定分发、测试团接管保护、链接迁移、快照一致性及安装漂移拒绝；只证明这些机械行为。技能注册、成员调度、上下文隔离、GUI、跨会话恢复与业务正确性仍需真实宿主试点。
+
+## 检查已有交接报告的结构化快照
+
+```sh
+python3 融合/fused-mp-tooling/check_handoff.py 项目/docs/development/模块/handoff-dev.md --project-root 项目
+```
+
+在原 handoff-dev / acceptance-report 末尾可附一个 `<!-- team-check:v1 -->` 后紧跟 JSON 代码块。它由本轮权威执行记录与门槛生成，是该报告的只读检查快照；不另建手工维护的状态文件。没有自动导出器，生成者须核对原记录并在输入变化后重新生成；不把此工具包装成自动强制门禁。首次试点可选使用，正常专业交付不因未采用 JSON 而被额外阻塞。
+
+最小结构（示例不可直接作为通过证据；路径和基线要换成实际内容）：
+
+```json
+{
+  "schema": 1,
+  "generated_at": "2026-10-31T15:00:00+08:00",
+  "scope": "full",
+  "completion": "complete",
+  "baseline": {"source": "snapshot-123", "build": "build-123", "environment": "test"},
+  "required_ids": ["AC-01"],
+  "checks": [{
+    "id": "AC-01", "status": "PASS", "assertion_ref": "PRD AC-01",
+    "method": "manual", "executor": "实际执行人", "executed_at": "2026-10-31T14:58:00+08:00",
+    "observed_baseline": {"source": "snapshot-123", "build": "build-123", "environment": "test"},
+    "applicable": true, "origin": "executed", "independent_required": true,
+    "evidence": ["docs/development/模块/tests/实际run.md"]
+  }],
+  "attempts": [], "writes": []
+}
+```
+
+字段规则：
+
+- `scope=limited` 只能声明 partial/blocked；限定任务完成仍在原 task_status 记录，不能冒称全周期 complete。
+- `required_ids` 必须包含所声明范围内的全部必需断言和门槛（例如 CR、平台风险、P0/P1 缺陷、风险接受）；脚本无法从任意自然语言 PRD 推断完整集合，完整性仍由专业席审核。
+- PASS 要有执行人、带时区时间、断言依据、方法、原始证据文件、实际基线与适用性。基线不一致必须给 `applicability_basis` 复核依据；N/A 须 `na_basis`，工具无法证明理由有效。静态方法不适用构建的字段可明确写 `N/A: 理由`，不可借此替代必需运行。
+- `origin=adopted` 不能顶替 `independent_required=true`。接受采信不代表本团已执行；文件存在不证明内容正确。
+- attempts 为计数索引，元素 `{"bug":"BUG-01","id":"fix-01"}`；跨团条目先按交接映射归并到同一缺陷（有 E2E-BUG 时用该主键），id 对应 fix_attempt_id，原记录仍由 attempt_record_ref 定位，脚本不自动推断别名；同一 bug/attempt 重复即报错，多次原始执行证据仍在 results 保留。
+- writes 仅填本轮**同时活动**的 `{"owner":"角色","path":"相对项目根的路径"}`，不同 owner 的同路径/父子路径报冲突；串行移交不并列为同时活动。
+- 可附 expected_contract / actual_contract，二者不一致时报错。工具不推断运行中服务版本或自动改变任何 verdict。
+
+未通过只能说明记录有机械缺口；通过也不代替语义审查、原证据阅读、真实执行或裁决。
+
+## 真实试点与维护边界
+
+试点见各团 [工作流变更记录（需求）](../fused-mp-req-team/history/2026-10-31-workflow-optimization.md)、[开发](../fused-mp-dev-team/history/2026-10-31-workflow-optimization.md)、[测试](../fused-mp-test-team/history/2026-10-31-workflow-optimization.md)。先在明确业务项目和授权环境验证适用场景，记录任务总成本与质量；本工具不自动触发模型、安装、联网或发布。第三方上游按固定版本选择性吸收，更新须审差异，不直接覆盖本地角色、授权和门槛。
