@@ -1,0 +1,45 @@
+{
+  "backup": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/history/snapshots/20261105T135445Z-usage-review-before",
+  "files": [
+    {
+      "path": "/Users/LXH/.zcode/agents/fused-mp-dev-admin-frontend.md",
+      "before_sha256": "b424ba696110b638a711ee540c87d3b849099e573116489a555d833317565b75",
+      "after_sha256": "39adc7410af1e47ea1f45759bd1b74a538076713f57a61a9717951efa32b3285",
+      "live_metadata_preserved": true,
+      "body_before_matches_old_snapshot": true,
+      "source_of_new_body": "current reviewed source rendered by team_package.build_artifacts"
+    },
+    {
+      "path": "/Users/LXH/.zcode/agents/fused-mp-dev-backend.md",
+      "before_sha256": "3db323d1cf2e8b214bcc22407500d5f74c30dde4487117564c81bf6265899792",
+      "after_sha256": "dfbb738c7a4efa77cfd4069156bf1b4e16f9847ad0b00f7761d119e12dfdb2ff",
+      "live_metadata_preserved": true,
+      "body_before_matches_old_snapshot": true,
+      "source_of_new_body": "current reviewed source rendered by team_package.build_artifacts"
+    },
+    {
+      "path": "/Users/LXH/.zcode/agents/fused-mp-dev-qa.md",
+      "before_sha256": "9c685e6737c8dd48f2e494bc574fbcb9c6064249b64bbd80e8cf87a19a3e5633",
+      "after_sha256": "48ffb25e204a74cdd523f0eacda79318c9d42be686dcc43274a67ff93ab8682f",
+      "live_metadata_preserved": true,
+      "body_before_matches_old_snapshot": true,
+      "source_of_new_body": "current reviewed source rendered by team_package.build_artifacts"
+    },
+    {
+      "path": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-security.md",
+      "before_sha256": "5c35e550f3a6eae42d211525ba7b3f650a9bf47912dfa7ec830196d0019b4f43",
+      "after_sha256": "b72c84517bb171f7c6f1de3953f5db6472b336da32c44366ca18693a17dc3773",
+      "live_metadata_preserved": true,
+      "body_before_matches_old_snapshot": true,
+      "source_of_new_body": "current reviewed source rendered by team_package.build_artifacts"
+    },
+    {
+      "path": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-testing.md",
+      "before_sha256": "abcc12b9c6549c8197e4f3af04622e8b10dad2d92e8d72781831324f5c3f9761",
+      "after_sha256": "42aafee1c856ef43559c6f519a23540cf8bbf6794666f92711e045be08112cd6",
+      "live_metadata_preserved": true,
+      "body_before_matches_old_snapshot": true,
+      "source_of_new_body": "current reviewed source rendered by team_package.build_artifacts"
+    }
+  ]
+}

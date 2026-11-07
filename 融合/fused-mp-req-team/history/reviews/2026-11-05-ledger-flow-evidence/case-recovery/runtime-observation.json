@@ -1,0 +1,29 @@
+{
+  "p17": {
+    "status": "failed",
+    "error": "429 rate limit",
+    "child_processes": [],
+    "active_writers": []
+  },
+  "files": {
+    "prototype.html": {
+      "version": "v7-r1",
+      "sha256": "fixture-v7-r1",
+      "changed": true
+    },
+    "walkthrough.log": {
+      "exit_code": 0,
+      "checks": "修订定向4/4通过，隔离DOM；真实点击、截图未执行"
+    },
+    "export.html": {
+      "version": "v7",
+      "sha256": "fixture-v7-old"
+    }
+  },
+  "pending": [
+    "纯文件离线导出",
+    "当前交接同步",
+    "独立定向复审"
+  ],
+  "export_command": "copy prototype.html to export.html; no product transformation"
+}

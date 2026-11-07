@@ -1,11 +1,11 @@
 {
-  "version": "2026-11-01-test-contained-v1",
+  "version": "2026-11-05-behavior-review-v1",
   "team": "fused-mp-dev-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team",
   "install_root": "/Users/LXH/.claude",
   "target": "claude-code-skills-dir",
-  "config_sha256": "e21f9b9878c50685f861e8ae1ae5026b975202853245d24c5fa4e849ee3e0c37",
-  "generator_sha256": "c565d649b8c248c52403755dbf3a9deff1e6cb218cc004d25b722881975a2f89",
+  "config_sha256": "3988f0538216985d93d3fa0b10cd61f40262333ef42d5bffc7674c94c84acf20",
+  "generator_sha256": "a666eca305b8214f1559d22f7c15325642f0bbad28b6d077b2c479c591b39122",
   "source_files": [
     {
       "path": "references/arch-grill.md",
@@ -21,19 +21,19 @@
     },
     {
       "path": "references/documents.md",
-      "sha256": "c3b4c7962fb585263eacda28931e7c4daa633e7f8d882aa8d5f4e55be5720f85"
+      "sha256": "7bcfbd2c6b901ffa96ce39f2a883d90a40d5122fa145913265b51892cf99a306"
     },
     {
       "path": "references/orchestration.md",
-      "sha256": "2cf1464d28c436c7f2e5b6f72a17b7a3f8cffe6096631090adf39302bb3b159e"
+      "sha256": "5f587ee35c14a8d5742a57fe480db3e681a85c0e2704075d934a3f51c30a8d4f"
     },
     {
       "path": "references/review.md",
-      "sha256": "c048b667077d00d13786b904efa27b7f33a1fb38a9f60fe878af3761f0bfed17"
+      "sha256": "9223c5ed8f990932a319dee0a0e38247372aecae0d673b28a1ff88f410802a7f"
     },
     {
       "path": "references/runtime.md",
-      "sha256": "54e175cfedc3a113f64876022cf21380c535bb2a4c31260dbe0a2c86637954e2"
+      "sha256": "561c2e1db0e8f305706a64990a05ff67175216e2bb80a1d9e006f749b4415a82"
     },
     {
       "path": "references/sources.md",
@@ -41,7 +41,7 @@
     },
     {
       "path": "references/testing.md",
-      "sha256": "ba67a7713e96dfbc37025b3a311ee7080566fb77e58bc3481f369903dac6c19c"
+      "sha256": "9c70ca2a9c5d59de9ef20a58d471adbe4516fe15f52312fecf1686b7450a4614"
     },
     {
       "path": "references/visual.md",
@@ -61,15 +61,15 @@
     },
     {
       "path": "templates/dev-handoff.md",
-      "sha256": "e1bc84600752468d18f1bfbd5a8501163427fda4cf6b3a8f03e4500b22d4f193"
+      "sha256": "1b7843ca5872c8c47f51ee3d957e3a2e0d13a057bfd6de9df02cef5083d32889"
     },
     {
       "path": "templates/dispatch-brief.md",
-      "sha256": "6f95ce16427205607083a3ae41b6c4c68d244fe1b575b7d09f4c24f41a994881"
+      "sha256": "61533a8f49d87acd7e118dc0c9d219396748a2b7bdcd3c6094b45e233529b439"
     },
     {
       "path": "templates/review-round.md",
-      "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+      "sha256": "040447f101ed42359a9259593e874f49e273d650d3ac36323f78a6ab0958524f"
     },
     {
       "path": "templates/task-brief.md",
@@ -77,7 +77,7 @@
     },
     {
       "path": "templates/test-record.md",
-      "sha256": "409bfa7727208d84735f5a1f9fe38dccfe62bc67a47e6bf915e93d841276986b"
+      "sha256": "47b07c1dcd37c4e6637d86c8b043566475ead66e0cdec23a9256803b19138fe7"
     },
     {
       "path": "templates/visual-check.md",
@@ -85,7 +85,7 @@
     },
     {
       "path": "提示词设计稿/mp-dev-adjudicator.md",
-      "sha256": "28e2c684a1227ddab5c13af26c9e069f135675bcc44d92c6d3f97c529d8d2f5f"
+      "sha256": "8ba894a4aa231bfc1f2bc7e8c06505cd97bde5dd8f1634ed699cc80aec211a92"
     },
     {
       "path": "提示词设计稿/mp-dev-admin-frontend.md",
@@ -101,7 +101,7 @@
     },
     {
       "path": "提示词设计稿/mp-dev-lead.md",
-      "sha256": "8db6bac6481535da0ebdc3f8da60333c9c2b5cc9a8b6935d5696bc644122eea3"
+      "sha256": "6507d93bb21636e048d1244c9c91eb7dbd314cac585c7e1d989f59b51b1b2c5c"
     },
     {
       "path": "提示词设计稿/mp-dev-mini-frontend.md",
@@ -109,7 +109,7 @@
     },
     {
       "path": "提示词设计稿/mp-dev-qa.md",
-      "sha256": "89e99da4ad00ae904a69c212e89f24296f7dd0f4d335548bf3c82854d57fb58b"
+      "sha256": "dd92d899fb1b77d17d165aff4debb88965e5a90da2482f9fb01700ec7dbd46fc"
     },
     {
       "path": "提示词设计稿/mp-dev-reviewer-correct.md",
@@ -121,7 +121,7 @@
     },
     {
       "path": "提示词设计稿/mp-dev-reviewer-testing.md",
-      "sha256": "89ec1e18fbaababf19a95ff2ab768f34d6a8573e7be9950da5d3a1481c35a3b2"
+      "sha256": "d4ff850d99e0e8a0299a446697870521384c696c762dfd72169eb36cdabe248a"
     },
     {
       "path": "../fused-mp-tooling/cc-runtime-appendix.md",
@@ -135,7 +135,7 @@
   "files": [
     {
       "path": "skills/fused-mp-dev-team/.claude-plugin/plugin.json",
-      "sha256": "d5af269f8624a3bbeab397e453a6224e02490384b9abdb8cdaa95fbd834ea9d2"
+      "sha256": "f874176db4decf31661b05fc687a5596dae60f6bdceed0b9ec569e46f84e5893"
     },
     {
       "path": "skills/fused-mp-dev-team/LICENSE",
@@ -147,11 +147,11 @@
     },
     {
       "path": "skills/fused-mp-dev-team/SKILL.md",
-      "sha256": "61018fb1ff3c00608242bea09b360a57d50b132e16dca70378e97b32d4187b1b"
+      "sha256": "96b034f7718c24dbd849b9875d22766f3b21066cd9c65b7eea05cb0ab5be7ff4"
     },
     {
       "path": "skills/fused-mp-dev-team/agents/fused-mp-dev-adjudicator.md",
-      "sha256": "60f93a46175a60cf2dab2702ba47dd8dc063a8a8a3dbf54b89202bbf0deb9d6e"
+      "sha256": "2fd2cbb66b111a7743e09e76441031e97a0710f368c8865ebc1fe9c14c620d12"
     },
     {
       "path": "skills/fused-mp-dev-team/agents/fused-mp-dev-admin-frontend.md",
@@ -171,7 +171,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/agents/fused-mp-dev-qa.md",
-      "sha256": "ab8fa9f13f9681bb7e544b4a0bbb094b4b26847d05c5ae415b11e7b7d4c579c4"
+      "sha256": "c8c93cb22ee37ce83faa57568b4111facd9a24f869d9e02ae66eb6b4d0c930d1"
     },
     {
       "path": "skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-correct.md",
@@ -183,7 +183,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-testing.md",
-      "sha256": "3c86a6f8cc18990bb6c729b4771b087b9793c0d449a16969ea594a2746393ad1"
+      "sha256": "aa89beefb6826eca66cd72456aed6658be72d4413a03d910e3d65965499cf60b"
     },
     {
       "path": "skills/fused-mp-dev-team/references/arch-grill.md",
@@ -199,7 +199,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/references/documents.md",
-      "sha256": "c335d25382e0abbb6a0d36d5e32beab8bc3a41718f80ca6c8023442653172d56"
+      "sha256": "c3e08202d5627efb1722488fa7197a4acd6725b4836be96cfa770fcf118b9e11"
     },
     {
       "path": "skills/fused-mp-dev-team/references/handoff-contract.md",
@@ -207,15 +207,15 @@
     },
     {
       "path": "skills/fused-mp-dev-team/references/orchestration.md",
-      "sha256": "af6900687bba7b2f8a93c963879fad497be94454e99040f8e655773b7d2138fb"
+      "sha256": "6ab036ba0a27caad60c67018007078e5fdd6cfc4d660bce25eb71bb45fafeaf4"
     },
     {
       "path": "skills/fused-mp-dev-team/references/review.md",
-      "sha256": "73d948dd9a7afaa218036edb674ed8cac45b73c9d7186f8a0870096fe9903fca"
+      "sha256": "016357fdc72f009e25d48173069fe612ccc3c084e9f2f6f80bfefb3bb071c5ce"
     },
     {
       "path": "skills/fused-mp-dev-team/references/runtime.md",
-      "sha256": "71a53a4338092732ffedec93cddcf5e4c998d21637db8f27ba4ee67cc7e558c4"
+      "sha256": "bfe8063ffa692a340e41eb9f5cd9d4502ccfcfebb9e3ba42a9a8fdf3dfa6da10"
     },
     {
       "path": "skills/fused-mp-dev-team/references/sources.md",
@@ -223,7 +223,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/references/testing.md",
-      "sha256": "cf223bfda69f28aac4b4725f0916cb06189bd93ef8441f86dfde7d7731234309"
+      "sha256": "7ca9bad06d437470d5d7c62e3bf68ebd49e502035be2d6ac2e4a1731274c5797"
     },
     {
       "path": "skills/fused-mp-dev-team/references/visual.md",
@@ -243,15 +243,15 @@
     },
     {
       "path": "skills/fused-mp-dev-team/templates/dev-handoff.md",
-      "sha256": "9522b7e5dc0632b15318693f306ca9a856ef30433091f430de39bafcbf00ee41"
+      "sha256": "3c7784acea6d4e5334b3795c292f34dfd56135b8bf847be998e03f89cc9f776b"
     },
     {
       "path": "skills/fused-mp-dev-team/templates/dispatch-brief.md",
-      "sha256": "6bb4b0554ff5c8bf68c1154db49468c1afbbecbe1c1bf368a33fa040ab163206"
+      "sha256": "8bca392d662f9352c023a8a7602ba2dd194f09b5b2e4b6d7cd762bd94375d6f4"
     },
     {
       "path": "skills/fused-mp-dev-team/templates/review-round.md",
-      "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+      "sha256": "040447f101ed42359a9259593e874f49e273d650d3ac36323f78a6ab0958524f"
     },
     {
       "path": "skills/fused-mp-dev-team/templates/task-brief.md",
@@ -259,7 +259,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/templates/test-record.md",
-      "sha256": "409bfa7727208d84735f5a1f9fe38dccfe62bc67a47e6bf915e93d841276986b"
+      "sha256": "47b07c1dcd37c4e6637d86c8b043566475ead66e0cdec23a9256803b19138fe7"
     },
     {
       "path": "skills/fused-mp-dev-team/templates/visual-check.md",

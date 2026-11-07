@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "target": "all",
+  "team": "req",
+  "source_markdown": 29,
+  "source_local_links": 102,
+  "installed_local_links": 56,
+  "cc_installed_local_links": 56,
+  "codex_installed_local_links": 56,
+  "changed_files": [
+    "/Users/LXH/.zcode/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植zcode/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/.zcode/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植zcode/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/.zcode/skills/fused-mp-req-team/package-manifest.json",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植zcode/skills/fused-mp-req-team/package-manifest.json"
+  ],
+  "cc_changed_files": [
+    "/Users/LXH/.claude/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植claude/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/.claude/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植claude/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/.claude/skills/fused-mp-req-team/package-manifest.json",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植claude/skills/fused-mp-req-team/package-manifest.json"
+  ],
+  "codex_changed_files": [
+    "/Users/LXH/.codex/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植codex/skills/fused-mp-req-team/SKILL.md",
+    "/Users/LXH/.codex/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植codex/skills/fused-mp-req-team/references/review.md",
+    "/Users/LXH/.codex/skills/fused-mp-req-team/package-manifest.json",
+    "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/移植codex/skills/fused-mp-req-team/package-manifest.json"
+  ],
+  "errors": [],
+  "runtime_verified": false
+}

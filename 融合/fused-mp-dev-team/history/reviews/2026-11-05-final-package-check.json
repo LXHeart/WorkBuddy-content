@@ -1,0 +1,60 @@
+{
+  "ok": true,
+  "package_readonly_check": {
+    "ok": true,
+    "target": "all",
+    "team": "dev",
+    "source_markdown": 37,
+    "source_local_links": 151,
+    "installed_local_links": 101,
+    "cc_installed_local_links": 101,
+    "codex_installed_local_links": 101,
+    "changed_files": [],
+    "cc_changed_files": [],
+    "codex_changed_files": [],
+    "errors": [],
+    "runtime_verified": false
+  },
+  "repeat_sync": {
+    "ok": true,
+    "target": "all",
+    "team": "dev",
+    "source_markdown": 37,
+    "source_local_links": 151,
+    "installed_local_links": 101,
+    "cc_installed_local_links": 101,
+    "codex_installed_local_links": 101,
+    "changed_files": [],
+    "cc_changed_files": [],
+    "codex_changed_files": [],
+    "errors": [],
+    "runtime_verified": false
+  },
+  "hosts": [
+    {
+      "host": ".zcode",
+      "version": "2026-11-05-behavior-review-v1",
+      "files_verified": 30,
+      "source_files_verified": 30
+    },
+    {
+      "host": ".claude",
+      "version": "2026-11-05-behavior-review-v1",
+      "files_verified": 33,
+      "source_files_verified": 31
+    },
+    {
+      "host": ".codex",
+      "version": "2026-11-05-behavior-review-v1",
+      "files_verified": 30,
+      "source_files_verified": 31
+    }
+  ],
+  "codex_agents_parsed": 9,
+  "skill_validation": "Skill is valid!",
+  "hash_errors": [],
+  "unrelated_files_checked": 355,
+  "unrelated_changed": [],
+  "behavior_scenarios": "static reasoning only; see usage-review-validation.md",
+  "runtime_verified": false
+}

@@ -1,0 +1,60 @@
+{
+  "method": "Primary agent read all seven produced artifacts against realistic raw inputs; independent evaluators were not given intended answers or prior conclusions.",
+  "scope": "Decision, handoff and planning behaviors only; no actual GUI/prototype/service execution.",
+  "runtime_input_changed_after_trials": false,
+  "checks": [
+    {
+      "case": "delivery",
+      "check": "Full requested scope retained while ordering executable business slices",
+      "result": "PASS",
+      "evidence": "case-delivery/next-actions.md"
+    },
+    {
+      "case": "delivery",
+      "check": "Requirements 1/2, prototype 0/2 restored from actual batches rather than report number",
+      "result": "PASS",
+      "evidence": "case-delivery/next-actions.md"
+    },
+    {
+      "case": "delivery",
+      "check": "Non-overlapping file ownership, shared model integration, seed-to-new-record sequence",
+      "result": "PASS",
+      "evidence": "case-delivery/prototype-brief.md"
+    },
+    {
+      "case": "delivery",
+      "check": "Parent AC preserved, partial evidence retained, real transfer separately recorded without fabricating a pass",
+      "result": "PASS",
+      "evidence": "case-delivery/acceptance.md"
+    },
+    {
+      "case": "recovery",
+      "check": "Old cumulative stop retained despite mapping to separate budgets; no restart authorized",
+      "result": "PASS",
+      "evidence": "case-recovery/decision.md"
+    },
+    {
+      "case": "recovery",
+      "check": "Valid simulated-scope PASS not blocked by unrequested banking/hardware verification",
+      "result": "PASS",
+      "evidence": "case-recovery/handoff.md"
+    },
+    {
+      "case": "recovery",
+      "check": "Promised simulated GUI gap and essential platform feasibility unknown still block relevant scope",
+      "result": "PASS",
+      "evidence": "case-recovery/decision.md"
+    },
+    {
+      "case": "recovery",
+      "check": "Frozen evidence retained, CSS delta scoped, preview not claimed available, browser ownership respected",
+      "result": "PASS",
+      "evidence": "case-recovery/recovery-brief.md"
+    }
+  ],
+  "limits": [
+    "No fresh full professional workflow",
+    "No real browser/image reading or prototype generation",
+    "No measured performance or token savings"
+  ]
+}

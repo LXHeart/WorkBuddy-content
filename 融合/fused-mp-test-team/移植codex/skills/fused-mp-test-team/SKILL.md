@@ -34,7 +34,7 @@ description: "小程序测试专家团。用于②fused-mp-dev-team 交付后的
 
 ## Codex 适配与真实能力
 
-包根：`/Users/LXH/.codex/skills/fused-mp-test-team`。主会话即主理人，用真实 Agent 工具派发下表成员，`subagent_type` 取精确标识；不虚构 TeamCreate。视觉判定席为**本团 `fused-mp-test-visual-judge` agent「看得清」**（只读截图判定 pass/fail/inconclusive，每批≤8 张）；其读图通道、能力与 JSON 协议按 [运行规范](/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md) 现场核验，不凭档案快照宣称已生效。
+包根：`/Users/LXH/.codex/skills/fused-mp-test-team`。主会话即主理人，用真实 Agent 工具派发下表成员，`agent_type` 取精确标识；不虚构 TeamCreate。视觉判定席为**本团 `fused-mp-test-visual-judge` agent「看得清」**（只读截图判定 pass/fail/inconclusive，每批≤8 张）；其读图通道、能力与 JSON 协议按 [运行规范](/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md) 现场核验，不凭档案快照宣称已生效。
 
 | 席位 | Agent ID |
 |---|---|

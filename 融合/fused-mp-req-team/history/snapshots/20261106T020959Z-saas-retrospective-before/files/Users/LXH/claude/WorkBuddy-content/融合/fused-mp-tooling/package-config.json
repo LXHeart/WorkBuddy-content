@@ -1,0 +1,236 @@
+{
+  "version": "2026-11-01-test-contained-v1",
+  "teams": {
+    "req": {
+      "description": "小程序需求与原型专家团。用于团队模式的需求澄清、PRD、可走查原型和开发前评审；止于开发前。入口 /fused-mp-req-team。",
+      "agents": {
+        "mp-req-analyst": {
+          "description": "需求分析师「写明白」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Glob, Grep, WebSearch, WebFetch",
+          "label": "需求分析师 写明白",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "max",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-req-designer": {
+          "description": "视觉与交互设计专家「有格调」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "视觉与交互设计专家 有格调",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-req-platform": {
+          "description": "小程序平台把关「守得住」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, WebSearch, WebFetch",
+          "label": "小程序平台把关 守得住",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-req-prototyper": {
+          "description": "原型师「造得出」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "原型师 造得出",
+          "zcode_frontmatter": {
+            "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+            "thoughtLevel": "max",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-req-reviewer": {
+          "description": "评审官「挑得准」，仅由 fused-mp-req-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "评审官 挑得准",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        }
+      },
+      "cc_runtime_appendix": "cc-runtime-appendix.md",
+      "version": "2026-11-05-ledger-flow-v2"
+    },
+    "dev": {
+      "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
+      "version": "2026-11-05-behavior-review-v1",
+      "agents": {
+        "mp-dev-adjudicator": {
+          "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "评审官 裁得准",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "high"
+          }
+        },
+        "mp-dev-admin-frontend": {
+          "description": "后台前端工程师「摆得平」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "后台前端工程师 摆得平",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-architect": {
+          "description": "系统架构师「立得住」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, WebSearch, WebFetch",
+          "label": "系统架构师 立得住",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "xhigh"
+          }
+        },
+        "mp-dev-backend": {
+          "description": "后端工程师「撑得起」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "后端工程师 撑得起",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-mini-frontend": {
+          "description": "小程序前端工程师「跑得顺」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "小程序前端工程师 跑得顺",
+          "zcode_frontmatter": {
+            "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+            "thoughtLevel": "xhigh",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-qa": {
+          "description": "QA 工程师「测得全」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "QA 工程师 测得全",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-reviewer-correct": {
+          "description": "正确性审查员「挑得细」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "正确性审查员 挑得细",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-reviewer-security": {
+          "description": "安全合规审查员「守得牢」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, Bash",
+          "label": "安全合规审查员 守得牢",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-dev-reviewer-testing": {
+          "description": "测试有效性审查员「疑得深」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep, Bash",
+          "label": "测试有效性审查员 疑得深",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        }
+      },
+      "cc_runtime_appendix": "cc-runtime-appendix.md"
+    },
+    "test": {
+      "description": "小程序测试专家团。用于②fused-mp-dev-team 交付后的独立功能验收、限定范围回归与可续跑的证据式测试：理解需求→设计用例→双端执行（含②已验证据的有据采信）→缺陷由用户转交②修复后回归→独立三态验收门禁。不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。入口 /fused-mp-test-team。",
+      "lead_adapter": "test-zcode-adapter.md",
+      "agents": {
+        "mp-test-designer": {
+          "description": "测试设计师「虑得周」，仅由 fused-mp-test-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "测试设计师 虑得周",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "xhigh",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-test-executor-web": {
+          "description": "执行工程师「跑得遍」，仅由 fused-mp-test-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "执行工程师(Web·API) 跑得遍",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+            "thoughtLevel": "xhigh",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-test-executor-mini": {
+          "description": "执行工程师「摸得着」，仅由 fused-mp-test-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Edit, Bash, Glob, Grep",
+          "label": "执行工程师(小程序端) 摸得着",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+            "thoughtLevel": "xhigh",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-test-adjudicator": {
+          "description": "裁决官「判得明」，仅由 fused-mp-test-team 主理人派发，执行本席专业任务并回传证据。",
+          "tools": "Read, Write, Glob, Grep",
+          "label": "裁决官 判得明",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "thoughtLevel": "high",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        },
+        "mp-test-visual-judge": {
+          "description": "视觉判定员「看得清」，仅由 fused-mp-test-team 主理人派发，使用已核验原生图像输入按可见判据回传 JSON；只读，不做业务验收裁决。",
+          "tools": "Read, Bash",
+          "label": "视觉判定员 看得清",
+          "zcode_frontmatter": {
+            "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+            "thoughtLevel": "xhigh",
+            "color": "yellow",
+            "injectAgentsMd": true
+          }
+        }
+      },
+      "self_contained_runtime": true,
+      "cc_runtime_appendix": "cc-runtime-appendix.md"
+    }
+  },
+  "shared_references": [
+    "handoff-contract.md"
+  ],
+  "codex_runtime_appendix": "codex-runtime-appendix.md"
+}

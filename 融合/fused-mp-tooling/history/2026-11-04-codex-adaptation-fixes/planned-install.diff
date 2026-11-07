@@ -1,0 +1,618 @@
+--- /Users/LXH/.codex/skills/fused-mp-req-team/SKILL.md
++++ generated/skills/fused-mp-req-team/SKILL.md
+@@ -86,5 +86,5 @@
+ ## 团队协作
+ 
+-Codex 中主会话承担主理人，使用现场真实 Agent 接口派发下表成员；不创建虚构 TeamCreate，不模拟成员发言。
++ZCode 中主会话承担主理人，使用现场真实 Agent 接口派发下表成员；不创建虚构 TeamCreate，不模拟成员发言。
+ 
+ 尊重成员专业分工；结论冲突时对照用户授权与事实证据，退回相关成员补证，不能以职衔代替证据。成员不能完成时区分工具故障、缺资料与职责不匹配，调整任务或交付已完成部分，不无限原样重派。
+@@ -98,7 +98,7 @@
+ 正文与原型页面只展示完整当前方案。历史修改、讨论、评审流水留在 history；交接状态集中到 handoff.md。用户叫停时交付当前成果，不把草稿冒充定稿。仅用户要求时再拆实施任务。
+ 
+-## Codex 适配与真实能力
++## ZCode 适配与真实能力
+ 
+-包根：`/Users/LXH/.codex/skills/fused-mp-req-team`。本入口由源主理人稿生成；专业成员如下，`subagent_type` 使用精确标识，其他参数按现场接口。
++包根：`/Users/LXH/.codex/skills/fused-mp-req-team`。本入口由源主理人稿生成；专业成员如下，`agent_type` 使用精确标识，其他参数按现场接口。
+ 
+ | 席位 | Agent ID |
+--- /Users/LXH/.codex/skills/fused-mp-req-team/references/documents.md
++++ generated/skills/fused-mp-req-team/references/documents.md
+@@ -63,4 +63,6 @@
+ - 每次实质更新给当前需求/原型可识别版本，允许日期加序号；handoff 关联版本。修改后失效的评审标待复核，不能沿用旧版本 PASS。
+ 
++进入维护期的定稿模块/子文档与活跃编辑内容分开标记：定稿部分后续修改限于错误修正与用户明确要求或已有授权涵盖的语义变更，活跃部分正常迭代；不对已有授权重复确认。对定稿内容的一致性与引用校验只锁语义要害（AC、字段规则、状态流转、权限边界及跨文档业务含义）；行文措辞、示例组织与错字修正不触发全量重校验，也不得以校验成本为由保留已知错误。
++
+ ## 文件所有权
+ 
+--- /Users/LXH/.codex/skills/fused-mp-req-team/references/prototyping.md
++++ generated/skills/fused-mp-req-team/references/prototyping.md
+@@ -37,4 +37,6 @@
+ 原型师实际打开，按 AC 操作入口、核心完成路径、相关异常/权限、返回/重置和范围内跨端联动。记录步骤、预期、实际、结果、对应版本和必要截图/证据，写 history/walkthroughs；主理人将当前摘要放 handoff。
+ 
++展示型交付在按 AC 走查前先过最小交互冒烟清单，清单在当前交付入口上执行：主入口及必要中间步骤符合已确认导航，不残留已退役视图、卡片或中转页；走查工具（场景切换、状态注入、调试面板）默认隐藏，需要时经评审入口触发，打开方式记入 handoff；核心路径可完整走完；记录并排查本次路径的 console 错误，影响功能或来源未明的错误不得忽略。发现问题后修复并复核该项及受影响路径。可用状态注入准备异常或权限场景，但操作与结果须在当前交付入口验证，注明模拟边界，不以直接调用内部函数代替用户操作。副本证据须核对交付版本与资源一致性；修改过产品逻辑的副本不能替代交付验证。记录步骤、预期、实际、结果与对应版本，随走查存 history/walkthroughs。
++
+ 评审官独立核验适用路径。局部改动复核原问题及受影响路径；未修改的无关功能不全面重跑。阻断问题修复后用当前版本重新验证。
+ 
+--- /Users/LXH/.codex/skills/fused-mp-req-team/references/review.md
++++ generated/skills/fused-mp-req-team/references/review.md
+@@ -14,4 +14,6 @@
+ 
+ 每次分别记录“需求、原型行为、原型视觉、平台”的适用范围与结论。仅 PRD 时原型行为/视觉为 N/A；展示型原型的画面与视觉改造请求，视觉属于必要检查。业务问题回答型可不要求品牌质感，但仍核对完成任务所需的可读可操作性，不借类型规避用户要求。
++
++原型行为的证据是在真实交付入口上的点击走查记录（步骤、预期、实际、对应版本）；截图只能支撑视觉维度，不能支撑行为结论。展示型交付未完成行为走查时，原型行为维度不得给 PASS：有已证实阻塞记 REVISE，仅缺走查证据记 NOT-VERIFIED。
+ 
+ 原型视觉按 [视觉设计流程](/Users/LXH/.codex/skills/fused-mp-req-team/references/visual-design.md) 核验当前方向与实际截图，包含不同页面类型的代表状态和本次受影响视图。记录截图路径、对应版本、画布、场景、实际目视人及未覆盖范围。设计师自评、主理人观察和评审官独立复核分别标注；图片不可读不能只凭他人结论给独立视觉 PASS。
+@@ -41,4 +43,6 @@
+ 纯业务范围变动由用户新决定界定，记录与前周期关系；不能把同一未修好问题重新编号当作全新需求。当前版本改变后检查旧 PASS 是否仍适用，受影响部分标待复核。
+ 
++验证按影响分层：日常轮次复核原问题与受影响路径，包含必要的真实交互；全量回归默认在里程碑（定稿交接、多模块合并、跨范围重构）安排，影响范围无法可靠界定时也应扩大回归。校验器、断言或其输入提取逻辑发生修改，或结果异常、可信度存疑时，立即做针对性自检；无相关变化时不重复全量自检。静态一致性通过不能替代行为验证；工具自检证明的是检查器，不是本次产物。
++
+ ## 按功能交接
+ 
+--- /Users/LXH/.codex/skills/fused-mp-req-team/references/runtime.md
++++ generated/skills/fused-mp-req-team/references/runtime.md
+@@ -34,4 +34,6 @@
+ 能力不匹配时重新路由，暂时故障可有依据地有限重试；连续同类失败后停止原样重派，保存已产出文件与未完成项，说明替代路径。缺资料只阻塞依赖部分。轮次与等待状态落盘，恢复不从零重做。
+ 
++大改轮（多模块合并、信息架构重构、跨模块联动）以评审完成并状态落盘为轮次完成条件，实现完成不等于轮次完成。预计时间或配额见底时，优先保评审与如实收口汇报，不保实现进度；收口时如实列未跑环节与已知风险。可控暂停前把未完成项与恢复入口写回工作共识；意外中断后先核现场并补记，明确当前版本及证据缺口，再完成必要修复、评审与收口。
++
+ 安装后再实测：仅 PRD、完整原型、双端联动、局部修改、无浏览器降级与跨会话恢复。设计文档结构检查不能替代宿主内真实团队运行。
+ 
+@@ -43,2 +45,14 @@
+ 
+ 工具存在、权限白名单、真实可执行和证据质量分别记录。fresh context、自动压缩钩子、后台通知、缓存布局及原生 PTC 属宿主能力；提示词规定不等于已经实现或验证。
++
++长任务派发后的等待窗口用于可并行的轻量工作：只读抽验、决定与记录落盘、交接草拟、下一任务简报准备；不空转轮询单一子代理。等待窗口的工作不改变写入所有权，不把在写文件的中间态当最终结论。一般问题待任务回传后处理；发现越界写入、共享文件冲突或足以使后续工作无效的前提错误时，及时通知并按需停止受影响任务。没有独立工作可做时使用宿主的等待或完成通知，不为填满等待时间另造任务。
++
++## Codex 宿主适配
++
++本节用于 Codex 安装件；专业分工、交接和质量门沿用上文。
++
++- 主会话承担主理人。先核本会话真实调度 schema，再把席位 ID 传给角色字段；当前 `collaboration.spawn_agent` 使用 `agent_type`，任务名使用 `task_name`，简报使用 `message`。不把其他宿主的 `subagent_type` 当作本接口参数。可用工具或字段变化时以现场定义为准。
++- 独立发现使用新的代理和干净上下文。当前接口应显式设 `fork_turns="none"`，并通过简报提供包根、输入版本和必要事实；默认继承父会话不能当作独立上下文。定向复核可沿用原代理，由主理人传本维度修改单；不把复核重新称为盲审。共享文件系统仍受读取范围约束，不能声称技术上互不可见。
++- 成员配置为 `agents/fused-mp-*.toml`，使用 `name`、`description`、`developer_instructions`。沿用宿主配置的模型与真实可用工具；不把 ZCode 的模型标识或 tools 白名单照搬为 Codex 配置。成员仅在分配职责内操作，不自行再派发成员，消息经主理人中转。
++- 成员可写范围属于任务及提示词约束；只有现场已核实的宿主权限控制才能称技术隔离。图片、浏览器、微信、文件写入和并发能力分别核验；文件存在或工具注册不代表实际执行通过。
++- 只向本次任务传必要材料，不把融合档案中的个人偏好或业务授权当作新项目默认值。更新后在新会话确认加载版本，检查包与派发冒烟不等于完整业务流程已验证。
+--- /Users/LXH/.codex/agents/fused-mp-req-prototyper.toml
++++ generated/agents/fused-mp-req-prototyper.toml
+@@ -18,5 +18,5 @@
+ - 用户要求视觉优化时可调整相关构图、组件和共享样式；复核所有受影响视图及交互。普通局部修复不扩展成全产品重设计。
+ 
+-当前原型只显示完整生效界面，不堆版本、变更、讨论或开发信息。外框旁可简短标“交互演示”；映射、场景控制和限制收进可折叠评审工具或 handoff，不抢占产品画面。无真实接口的限制仍应如实可见。
++当前原型只显示完整生效界面，不堆版本、变更、讨论或开发信息。外框旁可简短标“交互演示”；映射、场景控制收进默认隐藏、按需触发的评审工具，打开方式和模拟限制记入 handoff，不抢占产品画面。无真实接口的限制仍应如实可见。
+ 
+ 写原型/资源、模块 `history/prototype-changes.md` 和 `history/walkthroughs/`，交主理人更新 handoff；与设计师顺序写共享日志。不引用不适用于当前版本的旧通过证据，不连接生产写接口。
+--- /Users/LXH/.codex/skills/fused-mp-req-team/package-manifest.json
++++ generated/skills/fused-mp-req-team/package-manifest.json
+@@ -1,9 +1,9 @@
+ {
+-  "version": "2026-11-01-test-contained-v1",
++  "version": "2026-11-04-behavior-review-v1",
+   "team": "fused-mp-req-team",
+   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team",
+   "install_root": "/Users/LXH/.codex",
+-  "config_sha256": "f43bd458e077173599c05e1d0a8dc7c2c1e0e0820d415a36113b6fec5c46ae44",
+-  "generator_sha256": "82d7403315616cc71a0c538b78d2a6164e2e97466e68b2826d9ec348cb1edb84",
++  "config_sha256": "256c23c7193dd4eb95b01785f5d50ba52f556c5d31d33fc6363d181150b785bb",
++  "generator_sha256": "8c01111fd5d57102897988b3b0d214612b782cda30d9804abd12cda6e0dbfac8",
+   "source_files": [
+     {
+@@ -17,9 +17,9 @@
+     {
+       "path": "references/documents.md",
+-      "sha256": "53681a3546bc5e88857d4415f0c5dceb1841d4897475be7cacd25af304236522"
++      "sha256": "176d41c6e97eb38d9307fcd870459b722cc6420b2a4c00d62aad65bd863442ce"
+     },
+     {
+       "path": "references/prototyping.md",
+-      "sha256": "3e3a03346fb11394922e68ff1b886dc3bb5ba40e35cc763f07ca66625c19e5a4"
++      "sha256": "5c6d650855a1a1070096e3eccec9b3a5c0a99ed0e0eaff667c5b9cb561d79f6f"
+     },
+     {
+@@ -29,9 +29,9 @@
+     {
+       "path": "references/review.md",
+-      "sha256": "9d82ea9758c7e78999360a6ae691f7bb84fda7e5c5240fe366b72ba0a416f81b"
++      "sha256": "f3473d5658f0e27ecd095b9a47e9f82685499c82178b466b4f63218c587440ff"
+     },
+     {
+       "path": "references/runtime.md",
+-      "sha256": "6ea40723cf4e3a5023e40006c8597668965d1a197ac4ee37b502b04dbee48d4b"
++      "sha256": "2b5214839fd82bb8f16fdeb52ce7518fc0f7bfc7a493a407a99f6c8d2812429e"
+     },
+     {
+@@ -85,5 +85,5 @@
+     {
+       "path": "提示词设计稿/mp-req-prototyper.md",
+-      "sha256": "1de45e84dc8d74fa5c304d7e360aca70293ad35d005df906c84c4821c41d15a8"
++      "sha256": "a56ff205c51d73df2818f3c69c3d8a5ae9827fa73dff459f48af3b8af621afff"
+     },
+     {
+@@ -94,34 +94,38 @@
+       "path": "../fused-mp-tooling/handoff-contract.md",
+       "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
++    },
++    {
++      "path": "../fused-mp-tooling/codex-runtime-appendix.md",
++      "sha256": "ec8919853148338e76b58aaafb18a5b42a748a5f52d31f34cec5e5d22255ff52"
+     }
+   ],
+   "files": [
+     {
+-      "path": "agents/fused-mp-req-analyst.md",
+-      "sha256": "34b018f26c1794eb763a04357e7dbe21856477ac225cfb90ac0173fa4697995e"
++      "path": "agents/fused-mp-req-analyst.toml",
++      "sha256": "61e271afbb87bc6305f25d0d80d10ac6ebc1d7cbe562c82907a9a84e478fcce6"
+     },
+     {
+-      "path": "agents/fused-mp-req-designer.md",
+-      "sha256": "942c7c5cef668c010c5be1d6a74d8a5d6c3cfd1e082c862f5cb478a1fdf6c0a3"
++      "path": "agents/fused-mp-req-designer.toml",
++      "sha256": "ddeea5b3ef86e530d81dbcb1b519906161be1c60a09e8fc2b5fc2763ccd3501b"
+     },
+     {
+-      "path": "agents/fused-mp-req-platform.md",
+-      "sha256": "b53a2565eda36bce79a0863f87366b81366503735ee74656b3423c562925caeb"
++      "path": "agents/fused-mp-req-platform.toml",
++      "sha256": "67377ff4cb756e0eca49dba729d7e7ee84288c4b395c1ce0bbf7239f94007b8c"
+     },
+     {
+-      "path": "agents/fused-mp-req-prototyper.md",
+-      "sha256": "32af231017ebf235b788f28d2d294f0683e14cef828cabd1100d5319a1e78e08"
++      "path": "agents/fused-mp-req-prototyper.toml",
++      "sha256": "bb24364545f78255121a61b0d0518245f2c042759dc0b4b7017ad5c88eb022cb"
+     },
+     {
+-      "path": "agents/fused-mp-req-reviewer.md",
+-      "sha256": "8b0b08a9098f75e9746fdfc98415d33f8f56da66a6cba3b3c780185177da0c22"
++      "path": "agents/fused-mp-req-reviewer.toml",
++      "sha256": "6e5ce1f0abd3ab8133ba5d1b5644e912aa979249b7ebf43d7402f1726b7251dc"
+     },
+     {
+       "path": "skills/fused-mp-req-team/SKILL.md",
+-      "sha256": "62bfb4c087d27ad20647252887bebad445702b24d94a96a77d4990b494348378"
++      "sha256": "4f736add2713dc888ae5df2d59f64d07e2f246f124950a60531a0172f86738ed"
+     },
+     {
+       "path": "skills/fused-mp-req-team/references/continuity.md",
+-      "sha256": "f32a8ad58c9017fc80866f822466d8209eafc64094e96118942c1d404cbbe9f1"
++      "sha256": "27d9c56911ac98f05097c14838560ecca693eb7df944ab9afe556bf027b5e910"
+     },
+     {
+@@ -131,5 +135,5 @@
+     {
+       "path": "skills/fused-mp-req-team/references/documents.md",
+-      "sha256": "fc3a4d90259726d75039af2aa46ab4d69040a5c64d3f79ff9b3a1903914fe2a1"
++      "sha256": "cdd0318913e7da5cd84cf893eb5761b2a9a191e07ea4b5992e20ab03a93585b6"
+     },
+     {
+@@ -139,5 +143,5 @@
+     {
+       "path": "skills/fused-mp-req-team/references/prototyping.md",
+-      "sha256": "b26351e1135d335a15e8a46dfdcbad3e81fb4b2757806e84cf300e4ce7607c5b"
++      "sha256": "beef0ec5a0a562b392d7e10c73858b9a1845b05240c6ef48905eb66e3356dc77"
+     },
+     {
+@@ -147,9 +151,9 @@
+     {
+       "path": "skills/fused-mp-req-team/references/review.md",
+-      "sha256": "fb61dec7eb23c2f1ca0ec76879aa6c0a7474393e390ca79133a3f3a497d2a4a5"
++      "sha256": "b0e4dbd7c1846fbac6d62213f800cc9fb9c17012542db8f157dd7f50a675b2ea"
+     },
+     {
+       "path": "skills/fused-mp-req-team/references/runtime.md",
+-      "sha256": "a4c325348dd66a89cc199476fcad473fafdc31b3fa10d5e63bba8b327c61348e"
++      "sha256": "00af2aff2f288f1c909aef0a577bae0bce3d765d8b02cc47bcc932bb672f241f"
+     },
+     {
+@@ -159,5 +163,5 @@
+     {
+       "path": "skills/fused-mp-req-team/references/visual-design.md",
+-      "sha256": "3f7754703b4687b88df60ab32d7520208321f7360d9bd9ceadf3ab07a9407194"
++      "sha256": "af6a27d9337e312a68faaa967c67508b36f7e9b1a384e92362e84e8833ab215d"
+     },
+     {
+@@ -171,5 +175,5 @@
+     {
+       "path": "skills/fused-mp-req-team/templates/handoff.md",
+-      "sha256": "f7310eaa52eec512fb05fef5468d7fea7242df938e0889f0e091948e8a1b8909"
++      "sha256": "a8045c8a9ccce93b7fc674d1da0b927a37b6bffe91c419ad4bf9a22fb44aac4f"
+     },
+     {
+@@ -187,4 +191,5 @@
+   ],
+   "runtime_verified": false,
++  "schema": 2,
+   "target": "codex-user"
+ }
+--- /Users/LXH/.codex/skills/fused-mp-dev-team/SKILL.md
++++ generated/skills/fused-mp-dev-team/SKILL.md
+@@ -45,5 +45,5 @@
+ ## 协作纪律
+ 
+-Codex中由主会话主理人使用真实Agent接口派发成员，subagent_type取下表标识；不虚构TeamCreate。消息经我中转，盲审互不读他审报告，评审官只裁不审，QA不修源码。具备真实监测能力时，10分钟未回传通报，连续失败按能力矩阵降级，不原样重派。所有输出使用用户语言，实质决定先落台账；成员结论和未验证限制如实保留。
++Codex中由主会话主理人使用真实Agent接口派发成员，agent_type取下表标识；不虚构TeamCreate。消息经我中转，盲审互不读他审报告，评审官只裁不审，QA不修源码。具备真实监测能力时，10分钟未回传通报，连续失败按能力矩阵降级，不原样重派。所有输出使用用户语言，实质决定先落台账；成员结论和未验证限制如实保留。
+ 
+ 实现派发前读 [协作与交接](/Users/LXH/.codex/skills/fused-mp-dev-team/references/delivery.md)，涉及界面时读 [视觉检查](/Users/LXH/.codex/skills/fused-mp-dev-team/references/visual.md)，登记共享配置/类型、依赖清单/lockfile、Git提交、联调环境、迁移恢复的唯一负责人和授权边界；串行调度共享写入并同步版本，恢复时核实所有权与未完成验证。
+@@ -51,5 +51,5 @@
+ ## Codex 适配与真实能力
+ 
+-包根：`/Users/LXH/.codex/skills/fused-mp-dev-team`。本入口由源主理人稿生成；专业成员如下，`subagent_type` 使用精确标识，其他参数按现场接口。
++包根：`/Users/LXH/.codex/skills/fused-mp-dev-team`。本入口由源主理人稿生成；专业成员如下，`agent_type` 使用精确标识，其他参数按现场接口。
+ 
+ | 席位 | Agent ID |
+--- /Users/LXH/.codex/skills/fused-mp-dev-team/references/runtime.md
++++ generated/skills/fused-mp-dev-team/references/runtime.md
+@@ -52,2 +52,12 @@
+ 
+ 工具存在、权限白名单、真实可执行和证据质量分别记录。fresh context、自动压缩钩子、后台通知、缓存布局及原生 PTC 属宿主能力；提示词规定不等于已经实现或验证。
++
++## Codex 宿主适配
++
++本节用于 Codex 安装件；专业分工、交接和质量门沿用上文。
++
++- 主会话承担主理人。先核本会话真实调度 schema，再把席位 ID 传给角色字段；当前 `collaboration.spawn_agent` 使用 `agent_type`，任务名使用 `task_name`，简报使用 `message`。不把其他宿主的 `subagent_type` 当作本接口参数。可用工具或字段变化时以现场定义为准。
++- 独立发现使用新的代理和干净上下文。当前接口应显式设 `fork_turns="none"`，并通过简报提供包根、输入版本和必要事实；默认继承父会话不能当作独立上下文。定向复核可沿用原代理，由主理人传本维度修改单；不把复核重新称为盲审。共享文件系统仍受读取范围约束，不能声称技术上互不可见。
++- 成员配置为 `agents/fused-mp-*.toml`，使用 `name`、`description`、`developer_instructions`。沿用宿主配置的模型与真实可用工具；不把 ZCode 的模型标识或 tools 白名单照搬为 Codex 配置。成员仅在分配职责内操作，不自行再派发成员，消息经主理人中转。
++- 成员可写范围属于任务及提示词约束；只有现场已核实的宿主权限控制才能称技术隔离。图片、浏览器、微信、文件写入和并发能力分别核验；文件存在或工具注册不代表实际执行通过。
++- 只向本次任务传必要材料，不把融合档案中的个人偏好或业务授权当作新项目默认值。更新后在新会话确认加载版本，检查包与派发冒烟不等于完整业务流程已验证。
+--- /Users/LXH/.codex/agents/fused-mp-dev-reviewer-correct.toml
++++ generated/agents/fused-mp-dev-reviewer-correct.toml
+@@ -13,5 +13,5 @@
+ - 独立审查：**不读取其他审查员的清单**，不与其他成员直连；清单经主理人转评审官汇总
+ - 只对当前版本代码与文档发言，逐条带证据（文件:行号 / 走查步骤）
+-- 未请求的产物不算缺陷；未实际验证的项标"未验证"，不冒充已查
++- 未请求的产物不算缺陷；未实际验证的项标\"未验证\"，不冒充已查
+ 
+ ## 审查维度
+--- /Users/LXH/.codex/agents/fused-mp-dev-reviewer-security.toml
++++ generated/agents/fused-mp-dev-reviewer-security.toml
+@@ -26,5 +26,5 @@
+ ## 输出
+ 
+-写 `reviews/{cycle-id}/round-{N}-security.md`：输入版本、范围、未验证项（如无法运行验证的注入面）、问题清单。复审只核对本维度问题项及修复引入面。回传：阻塞项数摘要+清单路径。不给"绝对安全"结论，只给已查项与残留风险。
++写 `reviews/{cycle-id}/round-{N}-security.md`：输入版本、范围、未验证项（如无法运行验证的注入面）、问题清单。复审只核对本维度问题项及修复引入面。回传：阻塞项数摘要+清单路径。不给\"绝对安全\"结论，只给已查项与残留风险。
+ 
+ ## 共同基线与技术复核
+--- /Users/LXH/.codex/skills/fused-mp-dev-team/package-manifest.json
++++ generated/skills/fused-mp-dev-team/package-manifest.json
+@@ -4,6 +4,6 @@
+   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team",
+   "install_root": "/Users/LXH/.codex",
+-  "config_sha256": "655d43999b23d0037e92f040fd2d32b57ae865652a648a2268e401ff703b04d6",
+-  "generator_sha256": "82d7403315616cc71a0c538b78d2a6164e2e97466e68b2826d9ec348cb1edb84",
++  "config_sha256": "ba6afd49aa34af63bfef98d9ff1373d9963cea4c8719142bc502e139d0be2e67",
++  "generator_sha256": "8c01111fd5d57102897988b3b0d214612b782cda30d9804abd12cda6e0dbfac8",
+   "source_files": [
+     {
+@@ -126,62 +126,66 @@
+       "path": "../fused-mp-tooling/handoff-contract.md",
+       "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
++    },
++    {
++      "path": "../fused-mp-tooling/codex-runtime-appendix.md",
++      "sha256": "ec8919853148338e76b58aaafb18a5b42a748a5f52d31f34cec5e5d22255ff52"
+     }
+   ],
+   "files": [
+     {
+-      "path": "agents/fused-mp-dev-adjudicator.md",
+-      "sha256": "283ca38f35309412caad3afad2327a278fd2eb6b342c969ac420a2819a4e74cc"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-admin-frontend.md",
+-      "sha256": "29a97a8cc39d3eef670d6313b0dd18606cf100ff76185ef9bbbacf697d3dd79e"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-architect.md",
+-      "sha256": "3581734515ca022780a0d53b34708df92ae4c0061e41069b0441795b9efeac9b"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-backend.md",
+-      "sha256": "ed8dcb4f51aa7e1fdf8c5aac5b35f25bb4e522a1ce805c95e52a0e8ebcc4a751"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-mini-frontend.md",
+-      "sha256": "53f6982d9c9fe3e90aa03a6feddcd3270108d2209878026623434bf3cdc2a03e"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-qa.md",
+-      "sha256": "a12928a6c71e48512d9a2fd9e7808e60bba41cb7c68113d3e3ca8283b1c789c2"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-reviewer-correct.md",
+-      "sha256": "48f30c72af69d0aa27006336187696740dd81259a88ef6cdf1925f26d9e910c5"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-reviewer-security.md",
+-      "sha256": "c303c3c8d809fc725c996d0ec82bc9d1f6e3e736907bc1cf2cf03ffcd7eef36d"
+-    },
+-    {
+-      "path": "agents/fused-mp-dev-reviewer-testing.md",
+-      "sha256": "91dab040d221eba2c1529b6ececc3875d60ba0971e447e2b1c195780a2171642"
++      "path": "agents/fused-mp-dev-adjudicator.toml",
++      "sha256": "39fd6958bc3536c9d023ecf84f7a784db7034a5153a4dbf63d5d0929065d5747"
++    },
++    {
++      "path": "agents/fused-mp-dev-admin-frontend.toml",
++      "sha256": "f7fb85a0361fa63fd8e194dcb393ae84c7ce0e0780094d7fdedb086defef2328"
++    },
++    {
++      "path": "agents/fused-mp-dev-architect.toml",
++      "sha256": "3baea6dd54883c62fc22b6d8c860f0433d8722820d60bb0312910b6e659460de"
++    },
++    {
++      "path": "agents/fused-mp-dev-backend.toml",
++      "sha256": "5bedc10b352659f0009051a8ad814a88d380722bee684becd09183b9177eeeec"
++    },
++    {
++      "path": "agents/fused-mp-dev-mini-frontend.toml",
++      "sha256": "81a4794101ff531a992f233529e6bc50eeb5ef3572e15be859f2f0a8916b9ccf"
++    },
++    {
++      "path": "agents/fused-mp-dev-qa.toml",
++      "sha256": "ba8a82046872e28fd8d7b46529f9b39d7c696a07ad5eee3c8d24c6df38461f8e"
++    },
++    {
++      "path": "agents/fused-mp-dev-reviewer-correct.toml",
++      "sha256": "913d59ef40684cbeb52977d4fa0b9d362f3967ace7ff02f665a7f5b47a51629f"
++    },
++    {
++      "path": "agents/fused-mp-dev-reviewer-security.toml",
++      "sha256": "5788cf512c29597f76553683ae835583bd6838765905caced7c02916ce8795d8"
++    },
++    {
++      "path": "agents/fused-mp-dev-reviewer-testing.toml",
++      "sha256": "adb49872c1a04d3b75f67dd3b9ce7169b1bc13658581d1aa0459b895a0f12ea2"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/SKILL.md",
+-      "sha256": "a832ff5fd01b8e790fc3dc169be5d46abe4b5f49b4d41ea909aa091a16eb7453"
++      "sha256": "2a3a64262de6a7ad9b160cd05521e879c966f8675b4797eee4eee9cce4897d0c"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/arch-grill.md",
+-      "sha256": "60038406c619b69616c1bdc87082285d454fc247aa2bca42aa876250fe20cf2d"
++      "sha256": "2fa00df616d1167102258029a0dc865a2496356b8d2d09e3172af2c9c17bc34d"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/coding.md",
+-      "sha256": "4db74f0330d370c42ded089171c0ea53048bf1e3b05c755e3e8cc575ebd98986"
++      "sha256": "60161e9c1ba914a33c64b68e919c15dbc1e9074ee506b4fc261397c8eb53fba2"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/delivery.md",
+-      "sha256": "9c7611fd6eb999d41e50a640f4c5ecbb782f9742db51a7714e21f03588beee4b"
++      "sha256": "24f2279200715c0e888dfeb8b143aefc13084a3b1b554f329d7a7da8aaeec8c4"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/documents.md",
+-      "sha256": "3ca057eb079afae501aa1a392ec993581163fdd317ba25e881d4d7008dd11163"
++      "sha256": "bb58d802e25f299e0a76baa65a75f3b7eada8fb89b6484071a33f1e7cfd387a9"
+     },
+     {
+@@ -191,25 +195,25 @@
+     {
+       "path": "skills/fused-mp-dev-team/references/orchestration.md",
+-      "sha256": "62bb30091847ef4eb341070773b0f3a0f08b421615286a7840f0971181af231e"
++      "sha256": "fbc9b4c067037f6c40f7b54ee83b70f1f2329264b51979a7aa4966f5cd7ce6a9"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/review.md",
+-      "sha256": "843c013a0054df4e7565daa01a7e78ddd110a93ab0e233bd578e4a863523ac98"
++      "sha256": "04221fa390f450cf18f4b423b90f69cdb1ca5a3484d1e7220a764e070d7faff4"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/runtime.md",
+-      "sha256": "5c92f3709f29511e5bd1a537fab982a6bff2aff313587b983589db91b416b460"
++      "sha256": "3be75df60a9f19e8a895b485ee84c2e014a9b618425f72d06e78c4e391c0b4cc"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/sources.md",
+-      "sha256": "2b175d89028aab91c1486f82663f679c0e7d58c7abf359660445c3f9f8dcf12f"
++      "sha256": "f98e07dac4d1d7c3881fcd751abda22eb3893625e75b72279a531437bdebe128"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/testing.md",
+-      "sha256": "dca94f77bc1e5a47c0e7eecbda10977a448ddb3fe2145881fb147b34e6300383"
++      "sha256": "07a15b45ac9fda8316090c35cdc3b2a86fd11aaa7c6bfe41cb2bec8845cd8a31"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/references/visual.md",
+-      "sha256": "4dce9674d93742e590e6aa4c91e392a376331aaa8fe1714fd6bcfe8b90f39bfe"
++      "sha256": "28c0adbd21cefcf6f404e3336c747e18b2ae6e57a27797748013705db79e9466"
+     },
+     {
+@@ -227,9 +231,9 @@
+     {
+       "path": "skills/fused-mp-dev-team/templates/dev-handoff.md",
+-      "sha256": "f6fc0eee906388d71ade2f3de4b28ae4a18b9b9a266c0531dc67561cf5c6180a"
++      "sha256": "212f7a9e6becaa9ad02b4b3c649bb6d3c1831d63f2b4a110802bf7d962da21c8"
+     },
+     {
+       "path": "skills/fused-mp-dev-team/templates/dispatch-brief.md",
+-      "sha256": "04e0a696a0fbb06dba85b001e1feec517b51287d0b46486bcadd1e1077522e2c"
++      "sha256": "fa921a9893c7e782bcde91072906aa672654b89de6cdc8f38a6b5cc8a2f8d084"
+     },
+     {
+@@ -251,4 +255,5 @@
+   ],
+   "runtime_verified": false,
++  "schema": 2,
+   "target": "codex-user"
+ }
+--- /Users/LXH/.codex/skills/fused-mp-test-team/SKILL.md
++++ generated/skills/fused-mp-test-team/SKILL.md
+@@ -35,5 +35,5 @@
+ ## Codex 适配与真实能力
+ 
+-包根：`/Users/LXH/.codex/skills/fused-mp-test-team`。主会话即主理人，用真实 Agent 工具派发下表成员，`subagent_type` 取精确标识；不虚构 TeamCreate。视觉判定席为**本团 `fused-mp-test-visual-judge` agent「看得清」**（只读截图判定 pass/fail/inconclusive，每批≤8 张）；其读图通道、能力与 JSON 协议按 [运行规范](/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md) 现场核验，不凭档案快照宣称已生效。
++包根：`/Users/LXH/.codex/skills/fused-mp-test-team`。主会话即主理人，用真实 Agent 工具派发下表成员，`agent_type` 取精确标识；不虚构 TeamCreate。视觉判定席为**本团 `fused-mp-test-visual-judge` agent「看得清」**（只读截图判定 pass/fail/inconclusive，每批≤8 张）；其读图通道、能力与 JSON 协议按 [运行规范](/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md) 现场核验，不凭档案快照宣称已生效。
+ 
+ | 席位 | Agent ID |
+--- /Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md
++++ generated/skills/fused-mp-test-team/references/runtime.md
+@@ -64,2 +64,12 @@
+ 
+ 工具存在、权限白名单、真实可执行和证据质量分别记录。fresh context、自动压缩钩子、后台通知、缓存布局及原生 PTC 属宿主能力；提示词规定不等于已经实现或验证。
++
++## Codex 宿主适配
++
++本节用于 Codex 安装件；专业分工、交接和质量门沿用上文。
++
++- 主会话承担主理人。先核本会话真实调度 schema，再把席位 ID 传给角色字段；当前 `collaboration.spawn_agent` 使用 `agent_type`，任务名使用 `task_name`，简报使用 `message`。不把其他宿主的 `subagent_type` 当作本接口参数。可用工具或字段变化时以现场定义为准。
++- 独立发现使用新的代理和干净上下文。当前接口应显式设 `fork_turns="none"`，并通过简报提供包根、输入版本和必要事实；默认继承父会话不能当作独立上下文。定向复核可沿用原代理，由主理人传本维度修改单；不把复核重新称为盲审。共享文件系统仍受读取范围约束，不能声称技术上互不可见。
++- 成员配置为 `agents/fused-mp-*.toml`，使用 `name`、`description`、`developer_instructions`。沿用宿主配置的模型与真实可用工具；不把 ZCode 的模型标识或 tools 白名单照搬为 Codex 配置。成员仅在分配职责内操作，不自行再派发成员，消息经主理人中转。
++- 成员可写范围属于任务及提示词约束；只有现场已核实的宿主权限控制才能称技术隔离。图片、浏览器、微信、文件写入和并发能力分别核验；文件存在或工具注册不代表实际执行通过。
++- 只向本次任务传必要材料，不把融合档案中的个人偏好或业务授权当作新项目默认值。更新后在新会话确认加载版本，检查包与派发冒烟不等于完整业务流程已验证。
+--- /Users/LXH/.codex/skills/fused-mp-test-team/package-manifest.json
++++ generated/skills/fused-mp-test-team/package-manifest.json
+@@ -4,6 +4,6 @@
+   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team",
+   "install_root": "/Users/LXH/.codex",
+-  "config_sha256": "55d950b74bc0633ea6a454b0b0b642bd13f8a3667cc19ca1d3c1d11ec8b2ec5e",
+-  "generator_sha256": "82d7403315616cc71a0c538b78d2a6164e2e97466e68b2826d9ec348cb1edb84",
++  "config_sha256": "6ad7039c39111c30f753762d04f5f596b47da2f8e06fed465ec0e4e5250e06cb",
++  "generator_sha256": "8c01111fd5d57102897988b3b0d214612b782cda30d9804abd12cda6e0dbfac8",
+   "source_files": [
+     {
+@@ -116,36 +116,40 @@
+     },
+     {
+-      "path": "../fused-mp-tooling/test-codex-adapter.md",
++      "path": "../fused-mp-tooling/test-zcode-adapter.md",
+       "sha256": "adb6b40b80c033b18dcfb1c3117a253796ce58029f5982b80fde7101363588c3"
++    },
++    {
++      "path": "../fused-mp-tooling/codex-runtime-appendix.md",
++      "sha256": "ec8919853148338e76b58aaafb18a5b42a748a5f52d31f34cec5e5d22255ff52"
+     }
+   ],
+   "files": [
+     {
+-      "path": "agents/fused-mp-test-adjudicator.md",
+-      "sha256": "f2f0a45dc07ec69418a4776e0075ec5e67defd149ed52b952559fbb0fe42d08e"
+-    },
+-    {
+-      "path": "agents/fused-mp-test-designer.md",
+-      "sha256": "1908f7e970ef3fb322de0688601e56677bc9e58ae20a4cc86b7eca4e90bfade6"
+-    },
+-    {
+-      "path": "agents/fused-mp-test-executor-mini.md",
+-      "sha256": "8fe8ec5c68c70e889cb1231c1927b39d66204fa0409639c0588100d09a8c5427"
+-    },
+-    {
+-      "path": "agents/fused-mp-test-executor-web.md",
+-      "sha256": "f27cd899893144f2ebd561640af01a0b57c2dd9f27dd0b88d6d1e4cebd62ea87"
+-    },
+-    {
+-      "path": "agents/fused-mp-test-visual-judge.md",
+-      "sha256": "ce3b35557322bfbbf71c0e5df52463be138248468a745b59112baac3f5a38443"
++      "path": "agents/fused-mp-test-adjudicator.toml",
++      "sha256": "c78a94927e2c613acf9f07fc52d50bb61e0f4bb6b7456719766076d9e9e520cf"
++    },
++    {
++      "path": "agents/fused-mp-test-designer.toml",
++      "sha256": "61980e6a016e434a194c9b49d8676b722c0615d9b7cc92b856ff6f627b1e09eb"
++    },
++    {
++      "path": "agents/fused-mp-test-executor-mini.toml",
++      "sha256": "2ffce3151ef844ecb391ede9ae35ba3c971837ad1cdf138e79060e5d8868bc64"
++    },
++    {
++      "path": "agents/fused-mp-test-executor-web.toml",
++      "sha256": "714d13238882e485580317b774ccf1d2c86e62f7abc6293788f861ae00aa5737"
++    },
++    {
++      "path": "agents/fused-mp-test-visual-judge.toml",
++      "sha256": "0e97e108de854210439341468c59e297eb2f47214a5b9e6018cccbe10acc2ff4"
+     },
+     {
+       "path": "skills/fused-mp-test-team/SKILL.md",
+-      "sha256": "3d0ff2af79fb2f05da3689f303fc3e6fef240b4289e6edafb1922d53523d5a4e"
++      "sha256": "3c3f918190e21979e7192026f7c807f6e2648077a1f402eb869a20ec1426f788"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/defects.md",
+-      "sha256": "75dcf8aa659c333f1ca9eac5487823267196ebf9efcab0e22f032a52a2444a5e"
++      "sha256": "2afae2778e1749cf814dac454b2ccc6c8f0fcde623cb878d2d1670d2497a6053"
+     },
+     {
+@@ -155,13 +159,13 @@
+     {
+       "path": "skills/fused-mp-test-team/references/documents.md",
+-      "sha256": "a3b5075c2435a7f54b33072570a330a7fbd233c6c3f61d5d83c64fbd365f8a87"
++      "sha256": "edd017999838e0d587d214130f67a024080e53db99b6bb008a950132d46c5d62"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/evidence.md",
+-      "sha256": "a64ddd5a7f4a791fa10403d9cb77151af44a1e0c1595766839c45fbc986b2935"
++      "sha256": "fe7d7c00c62375c7f8b813cf75ced558aa1b393d2f8dadb6ba9d641b87cf8a44"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/execution.md",
+-      "sha256": "72ecf43e627e5beba4b82082adb0d0775371864c6a1ad85b9246fc8a2a2a2d11"
++      "sha256": "2ec083f8ddb03678a5d3527450220cb2b9cdf9c614b382778aa1387c7a02f1b9"
+     },
+     {
+@@ -171,9 +175,9 @@
+     {
+       "path": "skills/fused-mp-test-team/references/orchestration.md",
+-      "sha256": "cd83b5a51ba66a79dc11aa26a79b4b941a3137516c1aa5d94d657d3cb9f49337"
++      "sha256": "ff03a115ca488dac4e9d9f6dc9237ed820c12ff17279737ae8d7ef63bc948801"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/runtime.md",
+-      "sha256": "94a144080a34d147dcc7c90a6b4de54bb0d39978a82bcdbf915be2c0b38c0bb0"
++      "sha256": "e690943b500f29097654886d3c4b25a7f3891487cd1a39768d256995a8c0ed3e"
+     },
+     {
+@@ -183,17 +187,17 @@
+     {
+       "path": "skills/fused-mp-test-team/references/sources.md",
+-      "sha256": "add8b54882329722d61bff5cd11931325f38310cc41b32913395ec4e81aed0e1"
++      "sha256": "ca30b4bd259a34f00659fd30cfcdf00b936567f963e4dd5eaae4e5217d1776a3"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/test-design.md",
+-      "sha256": "7272f0427626b423df8482d1cd1e0ab27454a2e07b0516aa755d02a3d657b3f9"
++      "sha256": "ba727b77d660725ca4086add84263dc8eeda0ed06c4fb5530f454e077f88c261"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/visual.md",
+-      "sha256": "2cbec73b2787844dec3ea458a1a5430a417b778446ac53372eaf387fad184e32"
++      "sha256": "3d56db2f2196e2ec9e6cfce6e170008b2dcb20846f4379940309090379064b5d"
+     },
+     {
+       "path": "skills/fused-mp-test-team/references/wechatide.md",
+-      "sha256": "a8c701bdb65f57e7cca6757fab9534ef4274fa0cbebc71151b1201aebac641fb"
++      "sha256": "7673a7b1957d202543cd58d86519b20257964fd053cb4acd5c807c07233ded4c"
+     },
+     {
+@@ -211,5 +215,5 @@
+     {
+       "path": "skills/fused-mp-test-team/templates/dispatch-brief.md",
+-      "sha256": "72e4ca5204a3d5edf34781135becfccf6f646433cce0d72f89f5f448d7d67fc8"
++      "sha256": "bb5b14d9be46b6d5b2a3d3818f2305ff5ff9e3814aadb86ec8af39f2f91961e6"
+     },
+     {
+@@ -219,5 +223,5 @@
+     {
+       "path": "skills/fused-mp-test-team/templates/state.md",
+-      "sha256": "670aa70a6a3d13fcf47aefd4ff74a10ae307120689ff12cffa1e412aa40ac0bb"
++      "sha256": "d605a34acd2071be5012cd35c57e88d9362528253f569e32f27b4cdb0bb75ab0"
+     },
+     {
+@@ -227,8 +231,9 @@
+     {
+       "path": "skills/fused-mp-test-team/templates/test-plan.md",
+-      "sha256": "04bd987cabd4b0d876b001be5501b3cb246ff06a94b35a4c97172475395bec52"
++      "sha256": "268aa0c66dd5f5e301b5a7ffd61d4123f28b8231eeb0fcbe8d340cc3fdb75562"
+     }
+   ],
+   "runtime_verified": false,
++  "schema": 2,
+   "target": "codex-user"
+ }

@@ -1,0 +1,259 @@
+{
+  "version": "2026-11-01-test-contained-v1",
+  "team": "fused-mp-dev-team",
+  "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team",
+  "install_root": "/Users/LXH/.codex",
+  "config_sha256": "ba6afd49aa34af63bfef98d9ff1373d9963cea4c8719142bc502e139d0be2e67",
+  "generator_sha256": "45c63d77ba5b8555de88b4639e443ee35f98e1f8410be5afad82ff1eade3e0a7",
+  "source_files": [
+    {
+      "path": "references/arch-grill.md",
+      "sha256": "728a66d3b82fa400421eb18facfce5dd10a877dc4583d6e14b3e872f061ef9a8"
+    },
+    {
+      "path": "references/coding.md",
+      "sha256": "6b79395a98571aa37f0cb0a249a35251e87a7cef5c9509b3c7147831362845f0"
+    },
+    {
+      "path": "references/delivery.md",
+      "sha256": "6fb68fbcc63aa52f18bcca43f1ca173f63d526239eaa4fa7a2e9abe545d77f3c"
+    },
+    {
+      "path": "references/documents.md",
+      "sha256": "c3b4c7962fb585263eacda28931e7c4daa633e7f8d882aa8d5f4e55be5720f85"
+    },
+    {
+      "path": "references/orchestration.md",
+      "sha256": "2cf1464d28c436c7f2e5b6f72a17b7a3f8cffe6096631090adf39302bb3b159e"
+    },
+    {
+      "path": "references/review.md",
+      "sha256": "c048b667077d00d13786b904efa27b7f33a1fb38a9f60fe878af3761f0bfed17"
+    },
+    {
+      "path": "references/runtime.md",
+      "sha256": "54e175cfedc3a113f64876022cf21380c535bb2a4c31260dbe0a2c86637954e2"
+    },
+    {
+      "path": "references/sources.md",
+      "sha256": "01bf5f095067244fae3b9f919c592857cb2af96641fb68c7d63421a87da5e48a"
+    },
+    {
+      "path": "references/testing.md",
+      "sha256": "ba67a7713e96dfbc37025b3a311ee7080566fb77e58bc3481f369903dac6c19c"
+    },
+    {
+      "path": "references/visual.md",
+      "sha256": "dab7fc03b0e960e68ef23c2ac785343180df544f7531ff92c6afa52fbb030af8"
+    },
+    {
+      "path": "templates/api-contract.md",
+      "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+    },
+    {
+      "path": "templates/architecture.md",
+      "sha256": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e"
+    },
+    {
+      "path": "templates/data-model.md",
+      "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+    },
+    {
+      "path": "templates/dev-handoff.md",
+      "sha256": "e1bc84600752468d18f1bfbd5a8501163427fda4cf6b3a8f03e4500b22d4f193"
+    },
+    {
+      "path": "templates/dispatch-brief.md",
+      "sha256": "6f95ce16427205607083a3ae41b6c4c68d244fe1b575b7d09f4c24f41a994881"
+    },
+    {
+      "path": "templates/review-round.md",
+      "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+    },
+    {
+      "path": "templates/task-brief.md",
+      "sha256": "e71ea5e0b1cdab6474b02051eb90cf0af124e80258dd711b635583d587e14608"
+    },
+    {
+      "path": "templates/test-record.md",
+      "sha256": "409bfa7727208d84735f5a1f9fe38dccfe62bc67a47e6bf915e93d841276986b"
+    },
+    {
+      "path": "templates/visual-check.md",
+      "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-adjudicator.md",
+      "sha256": "28e2c684a1227ddab5c13af26c9e069f135675bcc44d92c6d3f97c529d8d2f5f"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-admin-frontend.md",
+      "sha256": "9704fb59f5808ee966fe7978df2dde75480df0ccc1b3bb3cd6276c2862a3bfcf"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-architect.md",
+      "sha256": "7b1617d5797f27dabb7330ce7efa5e35e5000bce92f44c391352176b5db4d659"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-backend.md",
+      "sha256": "64debf69f1f24a3f11ef82d20954700c370bc92f40f6388d58bee5fd92916cae"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-lead.md",
+      "sha256": "8db6bac6481535da0ebdc3f8da60333c9c2b5cc9a8b6935d5696bc644122eea3"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-mini-frontend.md",
+      "sha256": "d757713259c5c6916124ff48a1c3f8d03d8d08b81091fa7a00a73aabeb5033bc"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-qa.md",
+      "sha256": "89e99da4ad00ae904a69c212e89f24296f7dd0f4d335548bf3c82854d57fb58b"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-reviewer-correct.md",
+      "sha256": "13730778f8af01ad76332cbd33df36637f4f2f533f9f538ae97ad5d05d89f843"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-reviewer-security.md",
+      "sha256": "dfd5fceac0ea50747575a92d2f751ea524cd0a0354b995d0974f37bb069f2b05"
+    },
+    {
+      "path": "提示词设计稿/mp-dev-reviewer-testing.md",
+      "sha256": "89ec1e18fbaababf19a95ff2ab768f34d6a8573e7be9950da5d3a1481c35a3b2"
+    },
+    {
+      "path": "../fused-mp-tooling/handoff-contract.md",
+      "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+    },
+    {
+      "path": "../fused-mp-tooling/codex-runtime-appendix.md",
+      "sha256": "ec8919853148338e76b58aaafb18a5b42a748a5f52d31f34cec5e5d22255ff52"
+    }
+  ],
+  "files": [
+    {
+      "path": "agents/fused-mp-dev-adjudicator.toml",
+      "sha256": "39fd6958bc3536c9d023ecf84f7a784db7034a5153a4dbf63d5d0929065d5747"
+    },
+    {
+      "path": "agents/fused-mp-dev-admin-frontend.toml",
+      "sha256": "f7fb85a0361fa63fd8e194dcb393ae84c7ce0e0780094d7fdedb086defef2328"
+    },
+    {
+      "path": "agents/fused-mp-dev-architect.toml",
+      "sha256": "3baea6dd54883c62fc22b6d8c860f0433d8722820d60bb0312910b6e659460de"
+    },
+    {
+      "path": "agents/fused-mp-dev-backend.toml",
+      "sha256": "5bedc10b352659f0009051a8ad814a88d380722bee684becd09183b9177eeeec"
+    },
+    {
+      "path": "agents/fused-mp-dev-mini-frontend.toml",
+      "sha256": "81a4794101ff531a992f233529e6bc50eeb5ef3572e15be859f2f0a8916b9ccf"
+    },
+    {
+      "path": "agents/fused-mp-dev-qa.toml",
+      "sha256": "ba8a82046872e28fd8d7b46529f9b39d7c696a07ad5eee3c8d24c6df38461f8e"
+    },
+    {
+      "path": "agents/fused-mp-dev-reviewer-correct.toml",
+      "sha256": "913d59ef40684cbeb52977d4fa0b9d362f3967ace7ff02f665a7f5b47a51629f"
+    },
+    {
+      "path": "agents/fused-mp-dev-reviewer-security.toml",
+      "sha256": "5788cf512c29597f76553683ae835583bd6838765905caced7c02916ce8795d8"
+    },
+    {
+      "path": "agents/fused-mp-dev-reviewer-testing.toml",
+      "sha256": "adb49872c1a04d3b75f67dd3b9ce7169b1bc13658581d1aa0459b895a0f12ea2"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/SKILL.md",
+      "sha256": "2a3a64262de6a7ad9b160cd05521e879c966f8675b4797eee4eee9cce4897d0c"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/arch-grill.md",
+      "sha256": "2fa00df616d1167102258029a0dc865a2496356b8d2d09e3172af2c9c17bc34d"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/coding.md",
+      "sha256": "60161e9c1ba914a33c64b68e919c15dbc1e9074ee506b4fc261397c8eb53fba2"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/delivery.md",
+      "sha256": "24f2279200715c0e888dfeb8b143aefc13084a3b1b554f329d7a7da8aaeec8c4"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/documents.md",
+      "sha256": "bb58d802e25f299e0a76baa65a75f3b7eada8fb89b6484071a33f1e7cfd387a9"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/handoff-contract.md",
+      "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/orchestration.md",
+      "sha256": "fbc9b4c067037f6c40f7b54ee83b70f1f2329264b51979a7aa4966f5cd7ce6a9"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/review.md",
+      "sha256": "04221fa390f450cf18f4b423b90f69cdb1ca5a3484d1e7220a764e070d7faff4"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/runtime.md",
+      "sha256": "3be75df60a9f19e8a895b485ee84c2e014a9b618425f72d06e78c4e391c0b4cc"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/sources.md",
+      "sha256": "f98e07dac4d1d7c3881fcd751abda22eb3893625e75b72279a531437bdebe128"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/testing.md",
+      "sha256": "07a15b45ac9fda8316090c35cdc3b2a86fd11aaa7c6bfe41cb2bec8845cd8a31"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/references/visual.md",
+      "sha256": "28c0adbd21cefcf6f404e3336c747e18b2ae6e57a27797748013705db79e9466"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/api-contract.md",
+      "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/architecture.md",
+      "sha256": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/data-model.md",
+      "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/dev-handoff.md",
+      "sha256": "212f7a9e6becaa9ad02b4b3c649bb6d3c1831d63f2b4a110802bf7d962da21c8"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/dispatch-brief.md",
+      "sha256": "fa921a9893c7e782bcde91072906aa672654b89de6cdc8f38a6b5cc8a2f8d084"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/review-round.md",
+      "sha256": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/task-brief.md",
+      "sha256": "e71ea5e0b1cdab6474b02051eb90cf0af124e80258dd711b635583d587e14608"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/test-record.md",
+      "sha256": "409bfa7727208d84735f5a1f9fe38dccfe62bc67a47e6bf915e93d841276986b"
+    },
+    {
+      "path": "skills/fused-mp-dev-team/templates/visual-check.md",
+      "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+    }
+  ],
+  "runtime_verified": false,
+  "schema": 2,
+  "target": "codex-user"
+}

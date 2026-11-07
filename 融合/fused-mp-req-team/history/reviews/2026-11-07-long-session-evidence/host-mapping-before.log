@@ -1,0 +1,17 @@
+test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths (test_codex_package.CodexPackageChecks.test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths)
+A fenced brief must not swallow the subsequent host adaptation. ... FAIL
+
+======================================================================
+FAIL: test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths (test_codex_package.CodexPackageChecks.test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths)
+A fenced brief must not swallow the subsequent host adaptation.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/test_codex_package.py", line 180, in test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths
+    self.assertIn('Codex 主理人', rendered)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Codex 主理人' not found in '---\nname: fused-mp-req-team\ndescription: "A fixture team"\n---\n# Lead\n```text\n包根 / context / input\n```\n成员/资源\nZCode 主理人\n[Codex notes](</private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/tmpiesq99ts/Codex 用户 root/skills/fused-mp-req-team/references/ZCode-notes.md>)\n`/archive/ZCode/input.md`\n\n## Codex 适配与真实能力\n\n包根：`/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/tmpiesq99ts/Codex 用户 root/skills/fused-mp-req-team`。本入口由源主理人稿生成；专业成员如下，`agent_type` 使用精确标识，其他参数按现场接口。\n\n| 席位 | Agent ID |\n|---|---|\n| Analyst | `fused-mp-req-analyst` |\n\n- 专业产物由对应成员完成，成员消息经主理人中转；不派发主理人自己。工具、路径权限、并发、图片读取和浏览器均须按 runtime 核验；名单不是可用性证明。\n- grill 按包内规范执行；只有外部技能真实注册且适用时才可调用，不假定其他宿主的技能在本机可见。\n- 项目恢复入口沿用已有唯一 WORKING-CONTEXT，不复制融合档案的个人偏好或业务授权。\n- 新建派发不等于干净上下文。独立评审先核父会话继承、代理复用及作者/他审历史，未知或污染不能宣称已验证隔离；详见 runtime。\n- 更新后在新会话核实际加载版本；本次包检查不证明角色运行、浏览器/微信操作、升级或恢复已经实测。\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=1)

@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-req-analyst.md",
+    "old_snapshot_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3"
+    },
+    "preserved_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+      "thoughtLevel": "max",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "body_and_tools_unchanged": true,
+    "sha256": "d4293b75ed4f939f64fd90d3319dec6789a989e762f3977dd8ee90c808091d0b"
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-req-designer.md",
+    "old_snapshot_metadata": {
+      "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+      "thoughtLevel": "xhigh"
+    },
+    "preserved_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+      "thoughtLevel": "high",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "body_and_tools_unchanged": true,
+    "sha256": "9f61982f15b067941ad33813634cd33a69d50b8a00924666ea583640557623a2"
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-req-platform.md",
+    "old_snapshot_metadata": {
+      "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+      "thoughtLevel": "high",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "preserved_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+      "thoughtLevel": "high",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "body_and_tools_unchanged": true,
+    "sha256": "c40906bcf29ce5af42052189dbd0e856ee5cc39bf44876aab218930019ee7843"
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-req-prototyper.md",
+    "old_snapshot_metadata": {
+      "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+      "thoughtLevel": "xhigh",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "preserved_metadata": {
+      "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+      "thoughtLevel": "max",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "body_and_tools_unchanged": true,
+    "sha256": "afba4af139b5c548ca014bb7887a401410a7f5cff35710100b852bc519fc34d3"
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-req-reviewer.md",
+    "old_snapshot_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+      "thoughtLevel": "xhigh",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "preserved_metadata": {
+      "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+      "thoughtLevel": "high",
+      "color": "yellow",
+      "injectAgentsMd": true
+    },
+    "body_and_tools_unchanged": true,
+    "sha256": "e1850957d19d444a797489a350d3238a82c1c0e591109ccb408fcce8b9563501"
+  }
+]

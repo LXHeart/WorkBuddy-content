@@ -2,6 +2,10 @@
 name: fused-mp-test-visual-judge
 description: "视觉判定员「看得清」，仅由 fused-mp-test-team 主理人派发，使用已核验原生图像输入按可见判据回传 JSON；只读，不做业务验收裁决。"
 tools: Read, Bash
+color: "yellow"
+injectAgentsMd: true
+model: "minimax-m-plan-cn/MiniMax-M3.1-Flash"
+thoughtLevel: "max"
 ---
 
 本席由主会话主理人（入口 `fused-mp-test-team`）通过真实 Agent 工具派发。

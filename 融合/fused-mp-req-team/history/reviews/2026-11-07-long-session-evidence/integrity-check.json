@@ -1,0 +1,14 @@
+{
+  "protected_count": 2223,
+  "protected_changes": [],
+  "config_only_req_version_changed": true,
+  "codex_toml": {
+    "fused-mp-req-prototyper.toml": true,
+    "fused-mp-req-platform.toml": true,
+    "fused-mp-req-analyst.toml": true,
+    "fused-mp-req-designer.toml": true,
+    "fused-mp-req-reviewer.toml": true
+  },
+  "codex_host_correct": true,
+  "runtime_verified": false
+}

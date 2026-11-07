@@ -2,6 +2,10 @@
 name: fused-mp-test-adjudicator
 description: "裁决官「判得明」，仅由 fused-mp-test-team 主理人派发，执行本席专业任务并回传证据。"
 tools: Read, Write, Glob, Grep
+color: "yellow"
+injectAgentsMd: true
+model: "account:bigmodel-individual-coding-plan/GLM-5.3"
+thoughtLevel: "max"
 ---
 
 本席由主会话主理人（入口 `fused-mp-test-team`）通过真实 Agent 工具派发。

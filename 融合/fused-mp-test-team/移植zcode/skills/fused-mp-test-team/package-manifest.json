@@ -3,8 +3,8 @@
   "team": "fused-mp-test-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team",
   "install_root": "/Users/LXH/.zcode",
-  "config_sha256": "55d950b74bc0633ea6a454b0b0b642bd13f8a3667cc19ca1d3c1d11ec8b2ec5e",
-  "generator_sha256": "82d7403315616cc71a0c538b78d2a6164e2e97466e68b2826d9ec348cb1edb84",
+  "config_sha256": "85a2caab3c60690656d62419ac64e2d22069f2e79c62614aafe4a4ca7f724a7c",
+  "generator_sha256": "a666eca305b8214f1559d22f7c15325642f0bbad28b6d077b2c479c591b39122",
   "source_files": [
     {
       "path": "references/defects.md",
@@ -122,23 +122,23 @@
   "files": [
     {
       "path": "agents/fused-mp-test-adjudicator.md",
-      "sha256": "f2f0a45dc07ec69418a4776e0075ec5e67defd149ed52b952559fbb0fe42d08e"
+      "sha256": "c35bf0e46831fe60e3eb2658b085142e9f12ff238fc5ac1d70c9db4cf2e42713"
     },
     {
       "path": "agents/fused-mp-test-designer.md",
-      "sha256": "1908f7e970ef3fb322de0688601e56677bc9e58ae20a4cc86b7eca4e90bfade6"
+      "sha256": "d0ab563b9c298f1a34becebc3828fb1ec1120338c1822099da28dc810526abce"
     },
     {
       "path": "agents/fused-mp-test-executor-mini.md",
-      "sha256": "8fe8ec5c68c70e889cb1231c1927b39d66204fa0409639c0588100d09a8c5427"
+      "sha256": "deeb5709ec72911d7acf906284f6f0d3f44f513401afdae605d0530404994bec"
     },
     {
       "path": "agents/fused-mp-test-executor-web.md",
-      "sha256": "f27cd899893144f2ebd561640af01a0b57c2dd9f27dd0b88d6d1e4cebd62ea87"
+      "sha256": "478c463ca9d346c08d500fd0a716f10b21cbf85302b15dc17a808557c0b3bc07"
     },
     {
       "path": "agents/fused-mp-test-visual-judge.md",
-      "sha256": "ce3b35557322bfbbf71c0e5df52463be138248468a745b59112baac3f5a38443"
+      "sha256": "133d735d868ca115d03aa7e9b06d726d8e2978fe84f9b5ff47aed4089d4f5d3b"
     },
     {
       "path": "skills/fused-mp-test-team/SKILL.md",

@@ -390,7 +390,7 @@ class ClaudeCodePackageChecks(unittest.TestCase):
         result = subprocess.run([
             sys.executable, '-B', str(Path(package.__file__).resolve()),
             '--repo', str(self.repo), '--zcode-root', str(self.root / 'zcode home'),
-            '--cc-root', str(self.cc), *args,
+            '--cc-root', str(self.cc), '--codex-root', str(self.root / 'codex home'), *args,
         ], capture_output=True, text=True)
         self.assertIn(result.returncode, (0, 1), result.stderr)
         report = json.loads(result.stdout)
@@ -413,8 +413,11 @@ class ClaudeCodePackageChecks(unittest.TestCase):
         self.assertEqual(report['target'], 'zcode')
         self.assertTrue(report['changed_files'])
         self.assertEqual(report['cc_changed_files'], [])
+        self.assertEqual(report['codex_changed_files'], [])
         self.assertFalse(self.cc.exists())
+        self.assertFalse((self.root / 'codex home').exists())
         self.assertFalse((self.team / '移植claude').exists())
+        self.assertFalse((self.team / '移植codex').exists())
         self.assertEqual((zcode / 'skills/fused-mp-req-team/templates/record.md').read_text(),
                          '# Updated template\n')
 

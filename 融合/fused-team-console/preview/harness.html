@@ -1,0 +1,2997 @@
+<!doctype html><html><head><meta charset="utf-8"><style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: var(--gen-ui-card, light-dark(#ffffff, #2b2b2b));
+  --card-border: var(--gen-ui-card-border, var(--border));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --gen-ui-primary, light-dark(#000000, #ffffff)
+  );
+  --content-accent: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --gen-ui-primary-foreground,
+    light-dark(rgb(255 255 255), rgb(0 0 0))
+  );
+  --secondary: var(
+    --gen-ui-secondary,
+    light-dark(rgb(230 230 230), rgb(54 54 54))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --gen-ui-input-border-focused,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 14px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--content-accent);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: var(--font-size-base);
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: var(--font-text-sm-size, calc(var(--font-size-base) - 2px));
+  --font-size-h1: var(--font-heading-md-size, calc(var(--font-size-base) + 4px));
+  --font-size-h2: var(--font-heading-sm-size, calc(var(--font-size-base) + 2px));
+  --font-size-h3: var(--font-heading-xs-size, var(--font-size-base));
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  /* 旧比例圆角会产生非标准档位；独立 token 与 App 层级保持一致。 */
+  --radius-sm: var(--border-radius-sm, 4px);
+  --radius-md: var(--border-radius-md, 6px);
+  --radius-lg: var(--border-radius-lg, 8px);
+  --radius-xl: var(--border-radius-xl, 12px);
+  --radius-2xl: var(--radius-xl);
+  --control-radius: var(--radius-lg);
+  --input-bg: var(--gen-ui-input, light-dark(#ffffff, #2b2b2b));
+  --input-bg-focused: var(--gen-ui-input-focused, var(--input-bg));
+  --input-border: var(--gen-ui-input-border, var(--input));
+  --input-border-hover: var(--gen-ui-input-border-hover, var(--border));
+  /* 独立导出没有宿主 focused token，仍需保留可辨认的键盘焦点。 */
+  --input-border-focused: var(--gen-ui-input-border-focused, var(--ring));
+  --placeholder: var(--gen-ui-foreground-subtlest, var(--muted-foreground));
+  --hover: var(--gen-ui-hover, var(--muted));
+  --selected: var(--gen-ui-selected, var(--muted));
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--content-accent);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  font-weight: var(--font-weight-medium, 500);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 16%, transparent);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 6px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xl);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* 只计算可见圆角容器，任意布局 wrapper 不增加层级。 */
+:is(.card, .widget) {
+  --control-radius: var(--radius-lg);
+}
+:is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-lg);
+  --control-radius: var(--radius-md);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-md);
+  --control-radius: var(--radius-sm);
+}
+:is(.card, .widget) :is(.card, .widget) :is(.card, .widget) :is(.card, .widget) {
+  border-radius: var(--radius-sm);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--gen-ui-border, var(--input));
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: transparent;
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  border-color: var(--gen-ui-border-hover, var(--border));
+  background: color-mix(in srgb, var(--input-bg) 50%, transparent);
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  background-clip: padding-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  border-color: transparent;
+  color: var(--foreground);
+  background: var(--hover);
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.btn-secondary {
+  border-color: transparent;
+  background: var(--secondary);
+}
+.btn-secondary:not(:disabled):hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--secondary) 80%, transparent);
+}
+/* 固定高度叠加正文行高会让放大字号溢出；变体仅约束最小高度，保留内容增长。 */
+.btn:is(.btn-xs, .btn-sm, .btn-lg) {
+  line-height: 1;
+  padding-block: 2px;
+}
+.btn-xs {
+  min-height: 20px;
+}
+.btn-sm {
+  min-height: 24px;
+}
+.btn-lg {
+  min-height: 32px;
+  padding-inline: 10px;
+}
+.btn svg.lucide {
+  --icon-size: 14px;
+}
+.btn-xs svg.lucide {
+  --icon-size: 10px;
+}
+.btn-sm svg.lucide {
+  --icon-size: 12px;
+}
+.btn-lg svg.lucide {
+  --icon-size: 16px;
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 6px;
+  -webkit-app-region: no-drag;
+  border: 0;
+  border-radius: 14px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px;
+  padding: 0;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  width: 100%;
+  min-height: 28px;
+  justify-content: flex-start;
+  padding: 4px 8px;
+  font-size: var(--font-size-small);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover);
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background: var(--input-bg);
+}
+
+.form-control::placeholder {
+  color: var(--placeholder);
+}
+
+.form-control[type="file"] {
+  padding: 0;
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control[type="file"]::file-selector-button {
+  min-height: 26px;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--input-bg);
+  cursor: inherit;
+  font: inherit;
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: 28px;
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 64px;
+  padding: 8px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input-border);
+  border-radius: var(--control-radius);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--input-bg);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+
+.form-select:focus-visible {
+  border-color: var(--input-border-focused);
+  background-color: var(--input-bg-focused);
+}
+
+.form-control:not(:disabled):not(:focus-visible):hover {
+  border-color: var(--input-border-hover);
+}
+.form-control.form-control-sm, .form-select.form-select-sm {
+  min-height: 28px;
+}
+.form-control.form-control-xs, .form-select.form-select-xs {
+  min-height: 24px;
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input-border);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  border-color: var(--input-border);
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background-color: var(--input-bg);
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):not(:indeterminate):hover {
+  /* 半选不是未选中；避免 hover 覆盖 primary 背景导致横线失去对比。 */
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--primary) 30%, transparent);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-foreground);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+  box-shadow: none;
+  content: "";
+  transform: translate(1px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(15px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:indeterminate {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:indeterminate::before {
+  display: block;
+  width: 8px;
+  height: 2px;
+  margin: 6px 3px;
+  background: var(--primary-foreground);
+  content: "";
+}
+.form-check-input:disabled {
+  opacity: 0.5;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--primary-foreground);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: var(--gen-ui-border, var(--border));
+  color: var(--foreground);
+  background: var(--selected);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible,
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select,
+  .form-control.form-control-sm,
+  .form-control.form-control-xs,
+  .form-select.form-select-sm,
+  .form-select.form-select-xs,
+  .btn.btn-xs,
+  .btn.btn-sm,
+  .btn.btn-lg {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, var(--font-size-normal));
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+
+  .form-range::-webkit-slider-runnable-track {
+    height: 44px;
+  }
+
+  .form-range::-moz-range-track {
+    height: 44px;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    margin-top: 12px;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+</style></head><body style="padding:16px"><script>window.__errs=[];window.onerror=function(m,s,l,c){window.__errs.push(String(m)+' @'+l+':'+c);return false};</script><div id="ftc-panel">
+<style>
+  #ftc-panel .ftc-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;border:1px solid var(--border,rgba(26,28,31,0.08));font-size:12px;background:var(--muted,rgba(26,28,31,0.10));color:var(--muted-foreground,rgba(26,28,31,0.494));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ftc-panel .ftc-chip model{font-weight:500;color:var(--card-foreground,rgb(26,28,31))}
+  #ftc-panel .ftc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+  #ftc-panel .ftc-team-1{background:var(--viz-series-1,rgb(51,156,255))}#ftc-panel .ftc-team-2{background:var(--viz-series-2,rgb(243,136,59))}#ftc-panel .ftc-team-3{background:var(--viz-series-3,rgb(93,201,119))}
+  #ftc-panel .ftc-drift{background:rgba(255,195,0,0.14);border:1px solid var(--yellow,rgb(255,195,0));color:var(--foreground,rgb(26,28,31))}
+  #ftc-panel .ftc-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--muted,rgba(26,28,31,0.10));min-width:120px}
+  #ftc-panel .ftc-bar i{display:block;height:100%}
+  #ftc-panel .ftc-err{color:var(--destructive,rgb(226,85,7))}
+  #ftc-panel .ftc-lane-label{font-size:12px;fill:var(--foreground,rgb(26,28,31))}
+  #ftc-panel .ftc-axis{font-size:11px;fill:var(--muted-foreground,rgba(26,28,31,0.494))}
+  #ftc-panel .ftc-mark{cursor:default}
+  #ftc-panel .ftc-dim{opacity:.55}
+  #ftc-panel select.ftc-seat-select{min-width:200px}
+  #ftc-panel .ftc-pending li{margin:2px 0}
+  #ftc-panel .ftc-note{font-size:12px;color:var(--muted-foreground,rgba(26,28,31,0.494))}
+  #ftc-panel .ftc-ho-chip{cursor:pointer;appearance:none;font-family:inherit;border:1px solid var(--border,rgba(26,28,31,0.08));max-width:300px;text-align:left}
+  #ftc-panel .ftc-ho-chip[aria-pressed="true"]{outline:2px solid var(--yellow,rgb(255,195,0));outline-offset:1px;color:var(--foreground,rgb(26,28,31))}
+  #ftc-panel .ftc-nowrap{white-space:nowrap}
+  #ftc-panel .ftc-ho-path{display:inline-block;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+  /* ② 团页签:复用宿主通用 tab 接线(visualize 运行时按 aria-controls 切 pane 的 hidden,DOM 常驻) */
+  #ftc-panel .ftc-team-tabs{margin:8px 0 6px}
+  /* ③ 逐席还原按钮:新思考档格内 select+按钮同行 */
+  #ftc-panel .ftc-thought-cell{display:flex;align-items:center;gap:6px}
+  #ftc-panel .ftc-thought-cell select.form-select{flex:1 1 auto;width:auto;min-width:120px}
+  #ftc-panel .ftc-revert{flex:none;padding:2px 8px;font-size:12px}
+  /* 宿主 .btn,.nav-link{display:inline-flex} 与本模板兜底层同款规则均压过 UA [hidden],
+     漂移请求钮/复制钮/还原钮 hidden=true 时在 iframe 与独立打开同样可见可点,!important 保证高于一切 display 声明 */
+  #ftc-panel [hidden]{display:none!important}
+  /* ===== 兜底+美化层(0.1.8):逐属性取 var(宿主令牌,浅色字面量);iframe 中令牌恒优先、
+     同值覆盖无观感变化;回退值=viz.css :root light-dark 第一值(本次亲读摘录) ===== */
+  /* 容器:独立打开=自持浅色卡片;iframe 被 viz.css:366-375 剥壳(含 max-width:none!important)全部剥除,两环境互不干扰 */
+  #ftc-panel{max-width:1200px;margin-inline:auto;padding:16px;background:var(--card,rgb(255,255,255));color:var(--foreground,rgb(26,28,31));border:1px solid var(--border,rgba(26,28,31,0.08));border-radius:var(--radius-xl,12px);font-family:var(--font-sans,-apple-system,system-ui,'Segoe UI',sans-serif);font-size:var(--font-size-normal,14px);line-height:1.5}
+  /* 字阶:值=viz.css h2/h3(216-231);fallback 用内部回退链值(h2=calc(14+2)=16px,非 18px) */
+  #ftc-panel h2{font-size:var(--font-size-h2,16px);font-weight:var(--font-weight-medium,500);line-height:1.25;margin:0 0 8px}
+  #ftc-panel h3{font-size:var(--font-size-h3,14px);font-weight:var(--font-weight-medium,500);line-height:1.3;margin:12px 0 6px}
+  /* 页签+按钮族:照抄 viz.css 440-445/536-663/851-855/1205-1210 声明,仅加回退 */
+  #ftc-panel .nav{display:flex;min-width:0;align-items:center;gap:4px}
+  #ftc-panel .btn,#ftc-panel .nav-link{appearance:button;display:inline-flex;inline-size:fit-content;max-inline-size:100%;min-height:28px;align-items:center;justify-content:center;gap:4px;margin:0;padding:0 8px;border:1px solid var(--gen-ui-border,var(--input,rgba(26,28,31,0.118)));border-radius:var(--control-radius,var(--radius-lg,8px));color:var(--foreground,rgb(26,28,31));background:transparent;cursor:var(--cursor-interaction,pointer);text-align:center;text-decoration:none;white-space:nowrap;user-select:none}
+  #ftc-panel .btn:not(:disabled):hover,#ftc-panel .nav-link:not(:disabled):not([aria-disabled='true']):hover{border-color:var(--gen-ui-border-hover,var(--border,rgba(26,28,31,0.08)));background:color-mix(in srgb,var(--input-bg,rgb(255,255,255)) 50%,transparent)}
+  #ftc-panel .btn-primary{border-color:transparent;color:var(--primary-foreground,rgb(255,255,255));background:var(--primary,rgb(0,0,0));background-clip:padding-box}
+  #ftc-panel .btn-primary:not(:disabled):hover{border-color:transparent;background:color-mix(in srgb,var(--primary,rgb(0,0,0)) 80%,transparent);background-clip:padding-box}
+  #ftc-panel .btn-secondary{border-color:transparent;background:var(--secondary,rgb(230,230,230))}
+  #ftc-panel .btn-secondary:not(:disabled):hover{border-color:transparent;background:color-mix(in srgb,var(--secondary,rgb(230,230,230)) 80%,transparent)}
+  #ftc-panel .btn-ghost{border-color:transparent;color:var(--foreground,rgb(26,28,31));background:transparent}
+  #ftc-panel .btn-ghost:not(:disabled):hover{border-color:transparent;color:var(--foreground,rgb(26,28,31));background:var(--hover,rgba(26,28,31,0.16))}
+  #ftc-panel .nav-pills .nav-link{min-width:0;border-color:transparent;color:var(--muted-foreground,rgba(26,28,31,0.494));background:transparent}
+  #ftc-panel .nav-pills .nav-link.active{color:var(--foreground,rgb(26,28,31));background:var(--muted,rgba(26,28,31,0.10))}
+  #ftc-panel .btn:disabled,#ftc-panel .nav-link:disabled,#ftc-panel .nav-link[aria-disabled='true']{cursor:not-allowed;opacity:0.5}
+  #ftc-panel .btn:focus-visible,#ftc-panel .nav-link:focus-visible{outline:2px solid var(--ring,rgb(51,156,255));outline-offset:2px}
+  /* 表单:照抄 viz.css 861-865/941-979;grid 版 .viz-controls>.form-label 同值补齐(单排覆写在块尾后置胜出) */
+  #ftc-panel .form-label{display:block;margin-bottom:6px;color:var(--foreground,rgb(26,28,31))}
+  #ftc-panel .viz-controls>.form-label{display:grid;min-width:min(100%,260px);flex:1 1 280px;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;margin-bottom:0}
+  #ftc-panel .viz-controls>.form-label>:is(.form-control,.form-range,.form-select){grid-column:1/-1}
+  #ftc-panel .form-select{appearance:none;display:block;width:100%;min-height:36px;margin:0;padding:0 32px 0 8px;outline:none;border:1px solid var(--input-border,var(--input,rgba(26,28,31,0.118)));border-radius:var(--control-radius,var(--radius-lg,8px));color:var(--foreground,rgb(26,28,31));background-color:var(--input-bg,rgb(255,255,255));background-image:linear-gradient(45deg,transparent 50%,var(--muted-foreground,rgba(26,28,31,0.494)) 50%),linear-gradient(135deg,var(--muted-foreground,rgba(26,28,31,0.494)) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 10px) 50%;background-repeat:no-repeat;background-size:4px 4px;cursor:default}
+  #ftc-panel .form-select.form-select-sm{min-height:28px}
+  #ftc-panel .form-select:not(:disabled):not(:focus-visible):hover{border-color:var(--input-border-hover,var(--border,rgba(26,28,31,0.08)))}
+  #ftc-panel .form-select:focus-visible{border-color:var(--input-border-focused,var(--ring,rgb(51,156,255)));background-color:var(--input-bg-focused,var(--input-bg,rgb(255,255,255)))}
+  /* 表格:照抄 viz.css 253-311 */
+  #ftc-panel .table-responsive{width:100%;overflow-x:auto;scrollbar-width:thin}
+  #ftc-panel .table{width:100%;border-collapse:collapse;color:var(--foreground,rgb(26,28,31));font:inherit;text-align:start}
+  #ftc-panel .table-responsive>.table :is(th,td){overflow-wrap:break-word}
+  #ftc-panel .table :is(th,td){padding-block:10px;padding-inline:0 24px;overflow-wrap:anywhere;border-bottom:1px solid var(--border,rgba(26,28,31,0.08));text-align:start;vertical-align:top}
+  #ftc-panel .table :is(th,td):last-child{padding-inline-end:0}
+  #ftc-panel .table :is(caption,thead th){font-weight:600}
+  #ftc-panel .table thead th{padding-block:8px;border-bottom-color:color-mix(in srgb,var(--foreground,rgb(26,28,31)) 16%,transparent)}
+  #ftc-panel .table tbody tr:last-child :is(th,td){border-bottom:0}
+  #ftc-panel .table.table-sm :is(th,td){padding-block:6px}
+  #ftc-panel .table.table-sm :is(th,td):not(:last-child){padding-inline-end:16px}
+  #ftc-panel .table :is(.text-end,[align='right']){text-align:end;font-variant-numeric:tabular-nums}
+  /* 卡片/统计:照抄 viz.css 327-337/407-423;模板 HTML 的 inline padding:12px 与同值不冲突 */
+  #ftc-panel .card{min-width:0;padding:12px;overflow:hidden;overflow-wrap:break-word;border:1px solid var(--card-border,var(--border,rgba(26,28,31,0.08)));border-radius:var(--radius-xl,12px);color:var(--card-foreground,rgb(26,28,31));background:var(--card,rgb(255,255,255))}
+  #ftc-panel .viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(180px,24%),1fr));gap:10px}
+  #ftc-panel .viz-stat{display:flex;flex-direction:column;gap:2px}
+  #ftc-panel .viz-stat-value{font-size:var(--font-size-h2,16px);font-weight:var(--font-weight-medium,500);line-height:1.25}
+  /* 布局件:照抄 viz.css 425-430/502-507/432-438/476-489 */
+  #ftc-panel .viz-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  #ftc-panel .viz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  #ftc-panel hr{width:100%;height:1px;margin-block:6px;border:0;background:var(--border,rgba(26,28,31,0.08))}
+  #ftc-panel small,#ftc-panel .text-small{font-size:var(--font-size-small,12px);line-height:calc(var(--font-size-small,12px) + 4px)}
+  #ftc-panel .text-muted{color:var(--muted-foreground,rgba(26,28,31,0.494))}
+  #ftc-panel .tabular-nums{font-variant-numeric:tabular-nums}
+  #ftc-panel svg{display:block;max-width:100%;height:auto}
+  /* 复制降级 pre:宿主无 pre 规则(仅 code:not(pre code)),两环境一致生效的纯新增 */
+  #ftc-panel pre{margin:8px 0 0;padding:8px;border-radius:var(--radius-md,6px);background:var(--muted,rgba(26,28,31,0.10));font-family:var(--font-mono,ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace);font-size:var(--font-size-small,12px);white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+  /* 交接 chip 交互:hover 提亮 + focus-visible 焦点环(--ring);按下态 outline 黄由 L19 特异性胜出 */
+  #ftc-panel .ftc-ho-chip:hover{background:var(--hover,rgba(26,28,31,0.16))}
+  #ftc-panel .ftc-ho-chip:focus-visible{outline:2px solid var(--ring,rgb(51,156,255));outline-offset:1px}
+  /* 分布条 hover 微提亮 */
+  #ftc-panel .ftc-bar:hover i{filter:brightness(1.08)}
+  /* ① 整团切换单行:覆盖宿主 .viz-controls>.form-label 的 flex:1 1 280px / min-width:min(100%,260px)
+     (visualize.css:509-522,三个 label+按钮在面板宽度内必换行的根因);caption 与 select 同排;
+     保持在兜底段之后:新增 .viz-controls>.form-label 规则与其同特异性,单排覆写必须后置胜出 */
+  #ftc-panel .ftc-batch-row > .form-label{display:flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0}
+  #ftc-panel .ftc-batch-row .form-select{width:auto;min-width:150px;max-width:190px}
+  #ftc-panel .ftc-batch-row > .ftc-note{flex:1 1 100%;min-width:0}
+</style>
+
+<script type="application/json" id="ftc-data">{"generated_at":"2026-11-05T20:40:41","paths":{"package_config":"fused-mp-tooling/package-config.json","agents_dir":"/Users/LXH/.zcode/agents","db":"/Users/LXH/.zcode/cli/db/db.sqlite"},"config":{"teams":[{"team":"req","team_label":"需求团","skill":"fused-mp-req-team","description":"小程序需求与原型专家团。用于团队模式的需求澄清、PRD、可走查原型和开发前评审；止于开发前。入口 /fused-mp-req-team。","seats":[{"key":"mp-req-analyst","agent":"fused-mp-req-analyst","short":"req-analyst","team":"req","label":"需求分析师 写明白","tools":"Read, Write, Edit, Glob, Grep, WebSearch, WebFetch","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"max","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":null,"color":null,"injectAgentsMd":null},"drift_fields":["thoughtLevel","color","injectAgentsMd"]},{"key":"mp-req-designer","agent":"fused-mp-req-designer","short":"req-designer","team":"req","label":"视觉与交互设计专家 有格调","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":null,"injectAgentsMd":null},"drift_fields":["model","thoughtLevel","color","injectAgentsMd"]},{"key":"mp-req-platform","agent":"fused-mp-req-platform","short":"req-platform","team":"req","label":"小程序平台把关 守得住","tools":"Read, Write, Edit, WebSearch, WebFetch","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":true},"drift_fields":["model"]},{"key":"mp-req-prototyper","agent":"fused-mp-req-prototyper","short":"req-prototyper","team":"req","label":"原型师 造得出","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"minimax-m-plan-cn/MiniMax-M3.1-Flash","thoughtLevel":"max","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"minimax-m-plan-cn/MiniMax-M3.1-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["thoughtLevel"]},{"key":"mp-req-reviewer","agent":"fused-mp-req-reviewer","short":"req-reviewer","team":"req","label":"评审官 挑得准","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["thoughtLevel"]}]},{"team":"dev","team_label":"开发团","skill":"fused-mp-dev-team","description":"小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。","seats":[{"key":"mp-dev-adjudicator","agent":"fused-mp-dev-adjudicator","short":"dev-adjudicator","team":"dev","label":"评审官 裁得准","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":null,"injectAgentsMd":null},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":null,"injectAgentsMd":null},"drift_fields":[]},{"key":"mp-dev-admin-frontend","agent":"fused-mp-dev-admin-frontend","short":"dev-admin-frontend","team":"dev","label":"后台前端工程师 摆得平","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-dev-architect","agent":"fused-mp-dev-architect","short":"dev-architect","team":"dev","label":"系统架构师 立得住","tools":"Read, Write, Glob, Grep, WebSearch, WebFetch","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"xhigh","color":null,"injectAgentsMd":null},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"xhigh","color":null,"injectAgentsMd":null},"drift_fields":[]},{"key":"mp-dev-backend","agent":"fused-mp-dev-backend","short":"dev-backend","team":"dev","label":"后端工程师 撑得起","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-dev-mini-frontend","agent":"fused-mp-dev-mini-frontend","short":"dev-mini-frontend","team":"dev","label":"小程序前端工程师 跑得顺","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"minimax-m-plan-cn/MiniMax-M3.1-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"minimax-m-plan-cn/MiniMax-M3.1-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":[]},{"key":"mp-dev-qa","agent":"fused-mp-dev-qa","short":"dev-qa","team":"dev","label":"QA 工程师 测得全","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-dev-reviewer-correct","agent":"fused-mp-dev-reviewer-correct","short":"dev-reviewer-correct","team":"dev","label":"正确性审查员 挑得细","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":"yellow","injectAgentsMd":true},"drift_fields":[]},{"key":"mp-dev-reviewer-security","agent":"fused-mp-dev-reviewer-security","short":"dev-reviewer-security","team":"dev","label":"安全合规审查员 守得牢","tools":"Read, Write, Glob, Grep, Bash","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-dev-reviewer-testing","agent":"fused-mp-dev-reviewer-testing","short":"dev-reviewer-testing","team":"dev","label":"测试有效性审查员 疑得深","tools":"Read, Write, Glob, Grep, Bash","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]}]},{"team":"test","team_label":"测试团","skill":"fused-mp-test-team","description":"小程序测试专家团。用于②fused-mp-dev-team 交付后的独立功能验收、限定范围回归与可续跑的证据式测试：理解需求→设计用例→双端执行（含②已验证据的有据采信）→缺陷由用户转交②修复后回归→独立三态验收门禁。不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。入口 /fused-mp-test-team。","seats":[{"key":"mp-test-designer","agent":"fused-mp-test-designer","short":"test-designer","team":"test","label":"测试设计师 虑得周","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":[]},{"key":"mp-test-executor-web","agent":"fused-mp-test-executor-web","short":"test-executor-web","team":"test","label":"执行工程师(Web·API) 跑得遍","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-test-executor-mini","agent":"fused-mp-test-executor-mini","short":"test-executor-mini","team":"test","label":"执行工程师(小程序端) 摸得着","tools":"Read, Write, Edit, Bash, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]},{"key":"mp-test-adjudicator","agent":"fused-mp-test-adjudicator","short":"test-adjudicator","team":"test","label":"裁决官 判得明","tools":"Read, Write, Glob, Grep","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-individual-coding-plan/GLM-5.3","thoughtLevel":"high","color":"yellow","injectAgentsMd":true},"drift_fields":[]},{"key":"mp-test-visual-judge","agent":"fused-mp-test-visual-judge","short":"test-visual-judge","team":"test","label":"视觉判定员 看得清","tools":"Read, Bash","installed":{"exists":true,"model":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","thoughtLevel":"high","color":"yellow","injectAgentsMd":"true"},"configured":{"model":"account:bigmodel-start-plan/GLM-5.3-Flash","thoughtLevel":"xhigh","color":"yellow","injectAgentsMd":true},"drift_fields":["model","thoughtLevel"]}]}],"drift_seats":13},"models":[{"value":"account:bigmodel-individual-coding-plan/GLM-5.3","provider":"account:bigmodel-individual-coding-plan","provider_name":"account:bigmodel-individual-coding-plan","model":"GLM-5.3","tag":"in-use","in_use_by":["dev-adjudicator","dev-architect","dev-reviewer-correct","req-analyst","req-reviewer","test-adjudicator","test-designer"],"reasoning_levels":["low","max","high"],"default_level":"max","reasoning_source":"catalog"},{"value":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","provider":"account:bigmodel-individual-coding-plan","provider_name":"account:bigmodel-individual-coding-plan","model":"GLM-5.3-Flash","tag":"in-use","in_use_by":["dev-admin-frontend","dev-backend","dev-qa","dev-reviewer-security","dev-reviewer-testing","req-designer","req-platform","test-executor-mini","test-executor-web","test-visual-judge"],"reasoning_levels":["low","max","high"],"default_level":"max","reasoning_source":"catalog"},{"value":"minimax-m-plan-cn/MiniMax-M3.1-Flash","provider":"minimax-m-plan-cn","provider_name":"MiniMax M Plan（中国）","model":"MiniMax-M3.1-Flash","tag":"in-use","in_use_by":["dev-mini-frontend","req-prototyper"],"reasoning_levels":["low","medium","high","xhigh","max"],"default_level":null,"reasoning_source":"fallback"},{"value":"261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5","provider":"261dbe84-54e4-4634-8f41-eaa41e695cd1","provider_name":"凡人","model":"claude-opus-5-5","tag":"used","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"account:bigmodel-start-plan/GLM-5.3-Flash","provider":"account:bigmodel-start-plan","provider_name":"account:bigmodel-start-plan","model":"GLM-5.3-Flash","tag":"used","in_use_by":[],"reasoning_levels":["low","max","high"],"default_level":"max","reasoning_source":"catalog"},{"value":"2627921b-c428-4b97-a3b4-c68a9aa3abbd/glm-5.3","provider":"2627921b-c428-4b97-a3b4-c68a9aa3abbd","provider_name":"agentrouter","model":"glm-5.3","tag":"available","in_use_by":[],"reasoning_levels":["low","high","max"],"default_level":"max","reasoning_source":"catalog"},{"value":"6c3c1650-fd9d-489d-9f40-204af19fae7f/glm-5.2","provider":"6c3c1650-fd9d-489d-9f40-204af19fae7f","provider_name":"linuxdo白嫖glm5.2","model":"glm-5.2","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"a20da907-2ec1-4ee5-bfa3-1f9cb03085b3/glm-5.3","provider":"a20da907-2ec1-4ee5-bfa3-1f9cb03085b3","provider_name":"凡人GPT","model":"glm-5.3","tag":"available","in_use_by":[],"reasoning_levels":["low","high","max"],"default_level":"max","reasoning_source":"catalog"},{"value":"a797e7f5-7b17-4c63-ae38-5fd1acb26317/qwen3.8-max","provider":"a797e7f5-7b17-4c63-ae38-5fd1acb26317","provider_name":"千问","model":"qwen3.8-max","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"new-provider-2/DeepSeek-V4.1-Flash-1017","provider":"new-provider-2","provider_name":"linuxdo-自部署-1103","model":"DeepSeek-V4.1-Flash-1017","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"new-provider-3/glm-5.3","provider":"new-provider-3","provider_name":"linuxdo-happy coding","model":"glm-5.3","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"new-provider-5/glm-5.3","provider":"new-provider-5","provider_name":"happycoding","model":"glm-5.3","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"new-provider-5/glm-5.3-flash","provider":"new-provider-5","provider_name":"happycoding","model":"glm-5.3-flash","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"},{"value":"new-provider/deepseek-v4.1-flash-1017","provider":"new-provider","provider_name":"虾佬-1103","model":"deepseek-v4.1-flash-1017","tag":"available","in_use_by":[],"reasoning_levels":["high","xhigh"],"default_level":null,"reasoning_source":"fallback"}],"usage":{"seats":{"fused-mp-req-analyst":{"calls":848,"in_tok":116676650,"out_tok":857099,"reason_tok":0,"total_tok":117533749,"avg_ms":17915,"max_ms":274070,"errors":5,"cancelled":0,"first":"2026-10-29T13:24:12","last":"2026-11-04T20:20:43","by_day":[{"d":"2026-10-29","c":45,"t":3652357,"e":0,"ms":1380344},{"d":"2026-10-31","c":28,"t":1515268,"e":0,"ms":484097},{"d":"2026-11-03","c":695,"t":102101608,"e":5,"ms":11399804},{"d":"2026-11-04","c":80,"t":10264516,"e":0,"ms":1927913}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":848,"t":117533749}],"by_project":[{"p":"/Users/LXH/claude/CC Helper","c":775,"t":112366124,"e":5,"ms":13327717},{"p":"/Users/LXH/claude/temp","c":73,"t":5167625,"e":0,"ms":1864441}],"recent_errors":[{"at":"2026-11-03T21:16:29","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-11-03 22:30:02 重置。][20261103211629f88febde59894c1c]"},{"at":"2026-11-03T07:16:36","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-11-03 07:20:56 重置。][20261103071636bb27bea79a0e4ae8]"},{"at":"2026-11-03T04:01:56","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：202611030401566da14fba0e82bd3f"},{"at":"2026-11-03T04:01:30","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：202611030401301b9a4c11f8214aee"},{"at":"2026-11-03T03:50:47","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：202611030350477eb5969c6c6423e9"}]},"fused-mp-req-designer":{"calls":312,"in_tok":38301474,"out_tok":1009598,"reason_tok":0,"total_tok":39311072,"avg_ms":42460,"max_ms":499906,"errors":1,"cancelled":0,"first":"2026-10-29T13:36:00","last":"2026-11-04T23:25:33","by_day":[{"d":"2026-10-29","c":56,"t":3545344,"e":0,"ms":2641465},{"d":"2026-10-30","c":83,"t":11847918,"e":0,"ms":3675611},{"d":"2026-10-31","c":2,"t":437256,"e":0,"ms":55401},{"d":"2026-11-03","c":170,"t":23471341,"e":1,"ms":6867654},{"d":"2026-11-04","c":1,"t":9213,"e":0,"ms":7503}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":312,"t":39311072}],"by_project":[{"p":"/Users/LXH/claude/CC Helper","c":171,"t":23480554,"e":1,"ms":6875157},{"p":"/Users/LXH/claude/temp","c":141,"t":15830518,"e":0,"ms":6372477}],"recent_errors":[{"at":"2026-11-03T07:16:37","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-11-03 07:20:56 重置。][20261103071637623837e562ec40d9]"}]},"fused-mp-req-platform":{"calls":52,"in_tok":2822340,"out_tok":95356,"reason_tok":0,"total_tok":2917696,"avg_ms":37017,"max_ms":129768,"errors":0,"cancelled":0,"first":"2026-10-29T13:24:12","last":"2026-11-03T06:59:53","by_day":[{"d":"2026-10-29","c":46,"t":2635214,"e":0,"ms":1678291},{"d":"2026-11-03","c":6,"t":282482,"e":0,"ms":246596}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":46,"t":2635214},{"m":"account:bigmodel-start-plan/GLM-5.3-Flash","c":6,"t":282482}],"by_project":[{"p":"/Users/LXH/claude/temp","c":46,"t":2635214,"e":0,"ms":1678291},{"p":"/Users/LXH/claude/CC Helper","c":6,"t":282482,"e":0,"ms":246596}],"recent_errors":[]},"fused-mp-req-prototyper":{"calls":1403,"in_tok":237864277,"out_tok":2276918,"reason_tok":0,"total_tok":240141195,"avg_ms":27372,"max_ms":1607157,"errors":5,"cancelled":3,"first":"2026-10-29T13:47:12","last":"2026-11-04T10:06:55","by_day":[{"d":"2026-10-29","c":224,"t":24837018,"e":2,"ms":6770808},{"d":"2026-10-30","c":76,"t":9728408,"e":0,"ms":3868534},{"d":"2026-11-03","c":790,"t":137403134,"e":3,"ms":13958567},{"d":"2026-11-04","c":313,"t":68172635,"e":0,"ms":13806032}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":300,"t":34565426},{"m":"account:bigmodel-start-plan/GLM-5.3-Flash","c":150,"t":20437341},{"m":"minimax-m-plan-cn/MiniMax-M3.1-Flash","c":953,"t":185138428}],"by_project":[{"p":"/Users/LXH/claude/CC Helper","c":1103,"t":205575769,"e":3,"ms":27764599},{"p":"/Users/LXH/claude/temp","c":300,"t":34565426,"e":2,"ms":10639342}],"recent_errors":[{"at":"2026-11-03T13:00:53","m":"minimax-m-plan-cn/MiniMax-M3.1-Flash","msg":"Internal server error. Please retry your request. (500)"},{"at":"2026-11-03T09:42:39","m":"account:bigmodel-start-plan/GLM-5.3-Flash","msg":"exceed quota limit"},{"at":"2026-11-03T09:40:45","m":"account:bigmodel-start-plan/GLM-5.3-Flash","msg":"exceed quota limit"},{"at":"2026-10-29T22:48:53","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"Model request timed out."},{"at":"2026-10-29T14:50:47","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-29 17:12:32 重置。][202610291450475a3392c957cb4def]"}]},"fused-mp-req-reviewer":{"calls":416,"in_tok":44154218,"out_tok":405178,"reason_tok":0,"total_tok":44559396,"avg_ms":21991,"max_ms":229235,"errors":0,"cancelled":0,"first":"2026-10-29T14:27:31","last":"2026-11-04T07:36:11","by_day":[{"d":"2026-10-29","c":52,"t":5183768,"e":0,"ms":1567146},{"d":"2026-10-31","c":30,"t":6955996,"e":0,"ms":1007822},{"d":"2026-11-03","c":254,"t":25403426,"e":0,"ms":5336263},{"d":"2026-11-04","c":80,"t":7016206,"e":0,"ms":1237124}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":82,"t":12139764},{"m":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","c":87,"t":6198379},{"m":"account:bigmodel-start-plan/GLM-5.3-Flash","c":247,"t":26221253}],"by_project":[{"p":"/Users/LXH/claude/CC Helper","c":334,"t":32419632,"e":0,"ms":6573387},{"p":"/Users/LXH/claude/temp","c":82,"t":12139764,"e":0,"ms":2574968}],"recent_errors":[]},"fused-mp-dev-adjudicator":{"calls":14,"in_tok":1086283,"out_tok":55294,"reason_tok":0,"total_tok":1141577,"avg_ms":49039,"max_ms":270513,"errors":0,"cancelled":0,"first":"2026-10-31T13:15:36","last":"2026-11-01T02:07:12","by_day":[{"d":"2026-10-31","c":4,"t":144179,"e":0,"ms":296586},{"d":"2026-11-01","c":10,"t":997398,"e":0,"ms":389967}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":14,"t":1141577}],"by_project":[{"p":"/Users/LXH/claude/temp","c":14,"t":1141577,"e":0,"ms":686553}],"recent_errors":[]},"fused-mp-dev-admin-frontend":{"calls":0,"in_tok":0,"out_tok":0,"reason_tok":0,"total_tok":0,"avg_ms":0,"max_ms":0,"errors":0,"cancelled":0,"first":null,"last":null,"by_day":[],"by_model":[],"by_project":[],"recent_errors":[]},"fused-mp-dev-architect":{"calls":45,"in_tok":4797723,"out_tok":106392,"reason_tok":0,"total_tok":4904115,"avg_ms":29127,"max_ms":164095,"errors":0,"cancelled":0,"first":"2026-10-31T02:41:04","last":"2026-10-31T13:24:13","by_day":[{"d":"2026-10-31","c":45,"t":4904115,"e":0,"ms":1310729}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":45,"t":4904115}],"by_project":[{"p":"/Users/LXH/claude/temp","c":45,"t":4904115,"e":0,"ms":1310729}],"recent_errors":[]},"fused-mp-dev-backend":{"calls":146,"in_tok":9578046,"out_tok":133375,"reason_tok":0,"total_tok":9711421,"avg_ms":13018,"max_ms":328609,"errors":1,"cancelled":0,"first":"2026-10-31T07:18:34","last":"2026-11-01T20:48:11","by_day":[{"d":"2026-10-31","c":119,"t":9075443,"e":1,"ms":1662270},{"d":"2026-11-01","c":27,"t":635978,"e":0,"ms":238433}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":146,"t":9711421}],"by_project":[{"p":"/Users/LXH/claude/temp","c":146,"t":9711421,"e":1,"ms":1900703}],"recent_errors":[{"at":"2026-10-31T13:27:38","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-31 17:10:01 重置。][20261031132738415d5f8ba14e4f01]"}]},"fused-mp-dev-mini-frontend":{"calls":847,"in_tok":133497330,"out_tok":459760,"reason_tok":0,"total_tok":133957090,"avg_ms":10690,"max_ms":166998,"errors":3,"cancelled":0,"first":"2026-10-31T07:39:45","last":"2026-11-01T20:47:24","by_day":[{"d":"2026-10-31","c":789,"t":131677060,"e":3,"ms":8240211},{"d":"2026-11-01","c":58,"t":2280030,"e":0,"ms":814388}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":847,"t":133957090}],"by_project":[{"p":"/Users/LXH/claude/temp","c":847,"t":133957090,"e":3,"ms":9054599}],"recent_errors":[{"at":"2026-10-31T13:27:35","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-31 17:10:01 重置。][20261031132735b53f2e939af04ed4]"},{"at":"2026-10-31T12:09:25","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-31 16:19:24 重置。][20261031120926a75a6c3e38b946b6]"},{"at":"2026-10-31T08:24:35","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-31 10:39:33 重置。][202610310824356fb576aa91c34cc0]"}]},"fused-mp-dev-qa":{"calls":319,"in_tok":41395737,"out_tok":267047,"reason_tok":0,"total_tok":41662784,"avg_ms":14819,"max_ms":142738,"errors":0,"cancelled":0,"first":"2026-10-31T12:25:52","last":"2026-11-01T21:16:53","by_day":[{"d":"2026-10-31","c":172,"t":26812379,"e":0,"ms":2484384},{"d":"2026-11-01","c":147,"t":14850405,"e":0,"ms":2243192}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":319,"t":41662784}],"by_project":[{"p":"/Users/LXH/claude/temp","c":319,"t":41662784,"e":0,"ms":4727576}],"recent_errors":[]},"fused-mp-dev-reviewer-correct":{"calls":80,"in_tok":7543023,"out_tok":82693,"reason_tok":0,"total_tok":7625716,"avg_ms":19914,"max_ms":97334,"errors":0,"cancelled":0,"first":"2026-10-31T13:03:00","last":"2026-11-01T20:43:46","by_day":[{"d":"2026-10-31","c":58,"t":5761572,"e":0,"ms":981561},{"d":"2026-11-01","c":22,"t":1864144,"e":0,"ms":611620}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":80,"t":7625716}],"by_project":[{"p":"/Users/LXH/claude/temp","c":80,"t":7625716,"e":0,"ms":1593181}],"recent_errors":[]},"fused-mp-dev-reviewer-security":{"calls":76,"in_tok":5192293,"out_tok":58313,"reason_tok":0,"total_tok":5250606,"avg_ms":18418,"max_ms":84421,"errors":3,"cancelled":0,"first":"2026-10-31T13:03:00","last":"2026-11-01T20:45:28","by_day":[{"d":"2026-10-31","c":55,"t":4704416,"e":0,"ms":814947},{"d":"2026-11-01","c":21,"t":546190,"e":3,"ms":584864}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":76,"t":5250606}],"by_project":[{"p":"/Users/LXH/claude/temp","c":76,"t":5250606,"e":3,"ms":1399811}],"recent_errors":[{"at":"2026-11-01T20:44:01","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：20261101204402dc8193b4d42a010f"},{"at":"2026-11-01T20:42:37","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：20261101204237cc9110b2e56f9d05"},{"at":"2026-11-01T20:37:16","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"ZCode 网络连接繁忙，请重试。错误 ID：202611012037167d9af3060f37a7a2"}]},"fused-mp-dev-reviewer-testing":{"calls":89,"in_tok":14407941,"out_tok":82856,"reason_tok":0,"total_tok":14490797,"avg_ms":15646,"max_ms":132424,"errors":1,"cancelled":0,"first":"2026-10-31T13:03:00","last":"2026-11-01T01:54:54","by_day":[{"d":"2026-10-31","c":80,"t":12800853,"e":1,"ms":1163998},{"d":"2026-11-01","c":9,"t":1689944,"e":0,"ms":228536}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":89,"t":14490797}],"by_project":[{"p":"/Users/LXH/claude/temp","c":89,"t":14490797,"e":1,"ms":1392534}],"recent_errors":[{"at":"2026-10-31T18:35:43","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-10-31 22:19:35 重置。][202610311835430859ea6c44744072]"}]},"fused-mp-test-designer":{"calls":15,"in_tok":1438265,"out_tok":58319,"reason_tok":0,"total_tok":1496584,"avg_ms":49984,"max_ms":332788,"errors":0,"cancelled":0,"first":"2026-11-01T02:52:33","last":"2026-11-01T03:04:36","by_day":[{"d":"2026-11-01","c":15,"t":1496584,"e":0,"ms":749773}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":15,"t":1496584}],"by_project":[{"p":"/Users/LXH/claude/temp","c":15,"t":1496584,"e":0,"ms":749773}],"recent_errors":[]},"fused-mp-test-executor-web":{"calls":196,"in_tok":9843794,"out_tok":166399,"reason_tok":0,"total_tok":10010193,"avg_ms":12944,"max_ms":142713,"errors":0,"cancelled":0,"first":"2026-11-01T03:09:36","last":"2026-11-02T22:58:08","by_day":[{"d":"2026-11-01","c":161,"t":7889763,"e":0,"ms":2080813},{"d":"2026-11-02","c":35,"t":2120430,"e":0,"ms":456258}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":161,"t":7889763},{"m":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","c":35,"t":2120430}],"by_project":[{"p":"/Users/LXH/claude/temp","c":196,"t":10010193,"e":0,"ms":2537071}],"recent_errors":[]},"fused-mp-test-executor-mini":{"calls":1045,"in_tok":132900792,"out_tok":587719,"reason_tok":0,"total_tok":133488511,"avg_ms":13392,"max_ms":356232,"errors":11,"cancelled":0,"first":"2026-11-01T03:15:05","last":"2026-11-02T23:29:20","by_day":[{"d":"2026-11-01","c":983,"t":128663276,"e":10,"ms":12028339},{"d":"2026-11-02","c":62,"t":4825235,"e":1,"ms":1967005}],"by_model":[{"m":"261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5","c":57,"t":1950887},{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":926,"t":126712389},{"m":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","c":62,"t":4825235}],"by_project":[{"p":"/Users/LXH/claude/temp","c":1045,"t":133488511,"e":11,"ms":13995344}],"recent_errors":[{"at":"2026-11-02T23:29:20","m":"account:bigmodel-individual-coding-plan/GLM-5.3-Flash","msg":"Provider returned a server error."},{"at":"2026-11-01T17:01:18","m":"account:bigmodel-individual-coding-plan/GLM-5.3","msg":"[1308][已达到 5 小时的使用上限。您的限额将在 2026-11-01 18:29:39 重置。][2026110117011836a5b6cd015b4133]"},{"at":"2026-11-01T12:21:44","m":"261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5","msg":"Provider rejected the model request."},{"at":"2026-11-01T12:21:32","m":"261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5","msg":"Provider rejected the model request."},{"at":"2026-11-01T12:17:49","m":"261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5","msg":"Provider rejected the model request."}]},"fused-mp-test-adjudicator":{"calls":29,"in_tok":3584430,"out_tok":35869,"reason_tok":0,"total_tok":3620299,"avg_ms":21474,"max_ms":236058,"errors":0,"cancelled":0,"first":"2026-11-01T19:28:13","last":"2026-11-01T19:38:19","by_day":[{"d":"2026-11-01","c":29,"t":3620299,"e":0,"ms":622770}],"by_model":[{"m":"account:bigmodel-individual-coding-plan/GLM-5.3","c":29,"t":3620299}],"by_project":[{"p":"/Users/LXH/claude/temp","c":29,"t":3620299,"e":0,"ms":622770}],"recent_errors":[]},"fused-mp-test-visual-judge":{"calls":0,"in_tok":0,"out_tok":0,"reason_tok":0,"total_tok":0,"avg_ms":0,"max_ms":0,"errors":0,"cancelled":0,"first":null,"last":null,"by_day":[],"by_model":[],"by_project":[],"recent_errors":[]}},"projects":[{"id":"/Users/LXH/claude/temp","dir":"/Users/LXH/claude/temp","calls":3543,"last":"2026-11-02T23:29:20"},{"id":"/Users/LXH/claude/CC Helper","dir":"/Users/LXH/claude/CC Helper","calls":2389,"last":"2026-11-04T23:25:33"}],"overall":{"calls":5932,"tokens":811822801,"first":"2026-10-29T13:24:12","last":"2026-11-04T23:25:33"}},"flow":{"sessions":[{"parent":"sess_871a1f82-f98e-4f4e-aecf-6da4a9174a9d","title":"Selection side chat","dir":"/Users/LXH/claude/CC Helper","project_id":"proj_users-lxh-claude-cc-helper","first":1793805933107,"last":1793805940610,"dispatches":[{"agent":"fused-mp-req-designer","short":"req-designer","title":"只回复 ok","start":1793805933107,"end":1793805940610,"calls":1,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]},{"parent":"sess_2852a167-904a-4db6-89fe-76b35ee822bb","title":"[$fused-mp-req-team](/Users/LXH/.zcode/skills/fused-mp-re...","dir":"/Users/LXH/claude/CC Helper","project_id":"proj_users-lxh-claude-cc-helper","first":1793793896237,"last":1793794863876,"dispatches":[{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，由主理人派发执行本轮任务。 ## 包根 / 项目 ...","start":1793793896237,"end":1793794863876,"calls":31,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]},{"parent":"sess_a7177bc0-cafc-4fdc-b532-fe2a143f18b6","title":"继续执行 Claude 会话任务","dir":"/Users/LXH/claude/CC Helper","project_id":"proj_users-lxh-claude-cc-helper","first":1793681804433,"last":1793758051471,"dispatches":[{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师，执行 cycle `2026-11-03-overall-rev...","start":1793681804433,"end":1793682057582,"calls":25,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":1},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师，执行 cycle `2026-11-03-overall-rev...","start":1793682152992,"end":1793683206259,"calls":111,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是 fused-mp-req-team 评审官「挑得准」，执行 cycle `2026-11-03-overal...","start":1793683335332,"end":1793683730937,"calls":14,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是 fused-mp-req-team 评审官「挑得准」，执行 cycle `2026-11-03-overal...","start":1793683335370,"end":1793683541376,"calls":9,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，执行用户 2026-11-03 三件拍板的 PRD...","start":1793701443193,"end":1793702272053,"calls":34,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师，执行 cycle `2026-11-03-overall-rev...","start":1793703386893,"end":1793707266672,"calls":163,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，执行 CONFIRM-01 后续三批确认清单的编制...","start":1793703386977,"end":1793704198219,"calls":26,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是 fused-mp-req-team 评审官「挑得准」，执行 cycle `2026-11-03-overal...","start":1793707366459,"end":1793707984112,"calls":22,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，主理人派发。项目根 `/Users/LXH/cla...","start":1793710413481,"end":1793711790260,"calls":75,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师「造得出」，主理人派发。项目根 `/Users/LXH/claud...","start":1793710413498,"end":1793714885669,"calls":50,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，主理人派发（全新代理接续）。项目根 `/Users...","start":1793716266736,"end":1793722155968,"calls":167,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师「造得出」，主理人派发（全新代理；前次派发因配额中断，**未写任何...","start":1793716266750,"end":1793721031325,"calls":291,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是 fused-mp-req-team 评审官「挑得准」，主理人派发（全新代理，只读复核）。项目根 `/User...","start":1793721190017,"end":1793722055858,"calls":42,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师「造得出」，主理人派发（全新代理，大型任务）。项目根 `/User...","start":1793724522727,"end":1793727123031,"calls":33,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师「造得出」，主理人派发（全新代理，大型任务；前次派发因主理人误判中...","start":1793727163037,"end":1793734945633,"calls":44,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是 fused-mp-req-team 原型师「造得出」，主理人第四次派发（**全新代理**）。前三任均死于同一...","start":1793735196550,"end":1793758051471,"calls":236,"models":["minimax-m-plan-cn/MiniMax-M3.1-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是 fused-mp-req-team 需求分析师「写明白」，主理人派发。项目根 `/Users/LXH/cla...","start":1793746764190,"end":1793747697247,"calls":38,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是 fused-mp-req-team 评审官「挑得准」，主理人派发 round-6（C-007 · D-188...","start":1793748143895,"end":1793748982303,"calls":67,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0}]},{"parent":"sess_d95258aa-cebe-44af-84b7-91c16053dcdc","title":"梳理优化现有需求与原型设计","dir":"/Users/LXH/claude/CC Helper","project_id":"proj_users-lxh-claude-cc-helper","first":1793646214131,"last":1793670159181,"dispatches":[{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是评审官「挑得准」，由 fused-mp-req-team 主理人派发。本次是对现有需求与原型的**整体梳理评审...","start":1793646214131,"end":1793646926110,"calls":41,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是评审官「挑得准」，由 fused-mp-req-team 主理人派发。本次是对现有需求与原型的**整体梳理评审...","start":1793646214147,"end":1793646689157,"calls":41,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是需求分析师「写明白」，由 fused-mp-req-team 主理人派发。本次任务：执行 2026-11-03...","start":1793647471912,"end":1793650165532,"calls":105,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":3},{"agent":"fused-mp-req-platform","short":"req-platform","title":"你是小程序平台把关「守得住」，由 fused-mp-req-team 主理人派发。小任务：用户已拍板 **D-17...","start":1793660177741,"end":1793660424563,"calls":6,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-designer","short":"req-designer","title":"你是视觉与交互设计专家「有格调」，由 fused-mp-req-team 主理人派发。用户已拍板 **D-176（...","start":1793660177752,"end":1793661398118,"calls":53,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是需求分析师「写明白」，由 fused-mp-req-team 主理人派发。用户已全量拍板，本次任务：把 **D...","start":1793660177768,"end":1793661397147,"calls":129,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是需求分析师「写明白」，由 fused-mp-req-team 主理人派发。用户已全量拍板，本次任务：把 **D...","start":1793661724812,"end":1793662186143,"calls":31,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-designer","short":"req-designer","title":"你是视觉与交互设计专家「有格调」，由 fused-mp-req-team 主理人派发。用户已拍板 **D-176（...","start":1793661724823,"end":1793669987616,"calls":117,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是原型师「造得出」，由 fused-mp-req-team 主理人派发。用户已拍板 **D-176（四模块原型并...","start":1793663492572,"end":1793670045867,"calls":149,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":1},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是需求分析师「写明白」，由 fused-mp-req-team 主理人派发。上一批（D-167~D-181 产品...","start":1793663828402,"end":1793665497948,"calls":93,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是评审官「挑得准」，由 fused-mp-req-team 主理人派发。cycle `2026-11-03-ov...","start":1793665734766,"end":1793667097430,"calls":67,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是评审官「挑得准」，由 fused-mp-req-team 主理人派发。cycle `2026-11-03-ov...","start":1793665734792,"end":1793666888266,"calls":31,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是需求分析师「写明白」，由 fused-mp-req-team 主理人派发。round-2 复审结论：全部决定落...","start":1793667390378,"end":1793668179420,"calls":46,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是原型师「造得出」，由 fused-mp-req-team 主理人派发。背景：四模块原型 + 主原型已于今日按 ...","start":1793670159078,"end":1793670159181,"calls":1,"models":["account:bigmodel-start-plan/GLM-5.3-Flash"],"errors":1}]},{"parent":"sess_dd6a85fb-92b5-420b-ba6d-3ce8d1151988","title":"修复 testing/bugs 测试问题","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793535778131,"last":1793633717116,"dispatches":[{"agent":"fused-mp-dev-backend","short":"dev-backend","title":"你是 fused-mp-dev-team 后端工程师「撑得起」，主理人派发缺陷修复批（轻量路径）中 E2E-BUG...","start":1793535778131,"end":1793537303442,"calls":27,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-mini-frontend","short":"dev-mini-frontend","title":"你是 fused-mp-dev-team 小程序前端工程师「跑得顺」，主理人派发缺陷修复批（轻量路径）。回传须为用...","start":1793535778141,"end":1793537251907,"calls":40,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-reviewer-security","short":"dev-reviewer-security","title":"你是 fused-mp-dev-team 安全合规审查员「守得牢」，主理人派发 DEV-todo-20261101...","start":1793536539565,"end":1793537139890,"calls":21,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":3},{"agent":"fused-mp-dev-reviewer-correct","short":"dev-reviewer-correct","title":"你是 fused-mp-dev-team 正确性审查员「挑得细」，主理人派发 DEV-todo-20261101-...","start":1793536539578,"end":1793537045361,"calls":17,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-qa","short":"dev-qa","title":"你是 fused-mp-dev-team QA 工程师「测得全」，主理人派发 DEV-todo-20261101-...","start":1793537367991,"end":1793539025196,"calls":102,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"你是 fused-mp-test-team 执行工程师(Web·API)「跑得遍」，主理人派发 TEST-todo...","start":1793631031612,"end":1793631501401,"calls":35,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是 fused-mp-test-team 执行工程师(小程序端)「摸得着」，主理人派发 TEST-todo-20...","start":1793631541015,"end":1793633717116,"calls":62,"models":["account:bigmodel-individual-coding-plan/GLM-5.3-Flash"],"errors":1}]},{"parent":"sess_9f7b65ab-e5ac-4336-876b-62651d091ee4","title":"fused-mp-test-team 全量测试","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793472753978,"last":1793533117162,"dispatches":[{"agent":"fused-mp-test-designer","short":"test-designer","title":"角色派发：测试设计师「虑得周」｜fused-mp-test-team ③｜主理人派发｜cycle=TEST-tod...","start":1793472753978,"end":1793473505139,"calls":15,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"角色派发：执行工程师(Web·API)「跑得遍」｜fused-mp-test-team ③｜主理人派发｜cycle...","start":1793473776153,"end":1793477004495,"calls":61,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"角色派发：执行工程师(小程序端)「摸得着」｜fused-mp-test-team ③｜主理人派发｜cycle=TE...","start":1793474105404,"end":1793505926897,"calls":560,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":2},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是 fused-mp-test-team 小程序执行席「摸得着」，主理人派发：TEST-todo-2026110...","start":1793506426542,"end":1793506445300,"calls":5,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"探活：请仅回复「ok」以及当前日期时间（运行 date）。","start":1793506451331,"end":1793506520112,"calls":11,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是小程序执行席。请先完整阅读派发卡 /Users/LXH/claude/temp/docs/testing/cy...","start":1793506550041,"end":1793506590697,"calls":8,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活，不执行任何测试：读取 /Users/LXH/claude/temp/docs/testing/cycle...","start":1793506611178,"end":1793506670307,"calls":3,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是小程序执行席。请先完整阅读派发卡 /Users/LXH/claude/temp/docs/testing/cy...","start":1793506627362,"end":1793506633364,"calls":2,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活，不执行测试、不写文件：用 Read 工具读取图片 /Users/LXH/claude/temp/docs...","start":1793506640776,"end":1793506648046,"calls":2,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活，不执行测试、不写文件：读取 /Users/LXH/claude/temp/docs/testing/cy...","start":1793506745095,"end":1793506753354,"calls":2,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活（只读，不写文件、不改端态）：运行 `node /tmp/e2e-r1b/recheck.mjs`，把输出...","start":1793506768822,"end":1793506785365,"calls":3,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是小程序执行席（r1-b attempt=2，第 1 片：恢复核查）。只做下面几件事，不读整份用例/计划文档： ...","start":1793506805401,"end":1793506893932,"calls":18,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活：在 /tmp/e2e-r1b/probe-write.txt 写入一行「probe ok」，然后回传「d...","start":1793506904784,"end":1793506905627,"calls":1,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"诊断探活：运行 date 并回传输出，然后结束。","start":1793506915461,"end":1793506920150,"calls":2,"models":["261dbe84-54e4-4634-8f41-eaa41e695cd1/claude-opus-5-5"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你担任 fused-mp-test-team 的小程序执行席「摸得着」（原席位载体此前因服务商拒绝请求不可用，现已...","start":1793515077306,"end":1793517833493,"calls":90,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"你是 fused-mp-test-team 的 Web·API 执行席「跑得遍」。主理人派发：TEST-todo-...","start":1793519383148,"end":1793519642418,"calls":28,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是 fused-mp-test-team 的小程序执行席「摸得着」。主理人派发：TEST-todo-202611...","start":1793519726247,"end":1793520393337,"calls":63,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"你是 fused-mp-test-team 的 Web·API 执行席「跑得遍」。主理人派发：TEST-todo-...","start":1793520412174,"end":1793520830998,"calls":28,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"你是 fused-mp-test-team 的 Web·API 执行席「跑得遍」。主理人派发：TEST-todo-...","start":1793520927382,"end":1793521180705,"calls":22,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你是 fused-mp-test-team 的小程序执行席「摸得着」。主理人派发：TEST-todo-202611...","start":1793521210986,"end":1793523679056,"calls":131,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-test-executor-mini","short":"test-executor-mini","title":"你担任 fused-mp-test-team 的小程序执行席「摸得着」（新实例，先读席位定义 /Users/LXH...","start":1793530474116,"end":1793532017755,"calls":82,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-executor-web","short":"test-executor-web","title":"你是 fused-mp-test-team 的 Web·API 执行席「跑得遍」。主理人派发：TEST-todo-...","start":1793532046317,"end":1793532304505,"calls":22,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-test-adjudicator","short":"test-adjudicator","title":"你是 fused-mp-test-team 的裁决官「判得明」。主理人派发：TEST-todo-20261101-...","start":1793532493302,"end":1793533117162,"calls":29,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]},{"parent":"sess_aeb3d148-d7aa-4d47-a28f-6bec1828fede","title":"16:21 自动恢复端轨 T-mini-10 开发","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793385664736,"last":1793470043774,"dispatches":[{"agent":"fused-mp-dev-architect","short":"dev-architect","title":"你是小程序开发专家团的架构师「立得住」，本次任务：为「待办清单」小程序项目产出技术选型提案（2-3 案，供主理人 ...","start":1793385664736,"end":1793424264444,"calls":45,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-backend","short":"dev-backend","title":"你是小程序开发专家团的后端工程师「撑得起」。本次任务：完成「待办清单」后端全轨开发 T-backend-01~05...","start":1793402314079,"end":1793403461582,"calls":61,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-mini-frontend","short":"dev-mini-frontend","title":"你是小程序开发专家团的小程序前端工程师「跑得顺」。本次任务：完成「待办清单」小程序端全轨开发 T-mini-01~...","start":1793403585582,"end":1793469087014,"calls":807,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":3},{"agent":"fused-mp-dev-qa","short":"dev-qa","title":"你是小程序开发专家团的 QA 工程师「测得全」。本次任务：周期 DEV-todo-20261031-01 的 QA...","start":1793420752807,"end":1793469857589,"calls":217,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-reviewer-correct","short":"dev-reviewer-correct","title":"你是小程序开发专家团的正确性审查员「挑得细」，三审盲审 A 轨（track=correct）。这是独立发现阶段：不...","start":1793422980852,"end":1793469268787,"calls":63,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-reviewer-security","short":"dev-reviewer-security","title":"你是小程序开发专家团的安全合规审查员「守得牢」，三审盲审 B 轨（track=security）。这是独立发现阶段...","start":1793422980863,"end":1793441191920,"calls":55,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-reviewer-testing","short":"dev-reviewer-testing","title":"你是小程序开发专家团的测试有效性审查员「疑得深」，三审盲审 C 轨（track=testing）。这是独立发现阶段...","start":1793422980881,"end":1793469302475,"calls":89,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-dev-adjudicator","short":"dev-adjudicator","title":"你是小程序开发专家团的评审官「裁得准」。任务：对周期 DEV-todo-20261031-01 round-1 三...","start":1793423736245,"end":1793470043774,"calls":14,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-dev-backend","short":"dev-backend","title":"你是小程序开发专家团的后端工程师「撑得起」。任务：周期 DEV-todo-20261031-01 round-1 ...","start":1793424069031,"end":1793439805889,"calls":58,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1}]},{"parent":"session_77f71330602c66ebd5bc6b3b438563cb","title":"重新设计待办模块所有页面","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793333985296,"last":1793377788492,"dispatches":[{"agent":"fused-mp-req-designer","short":"req-designer","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/（先读 referen...","start":1793333985296,"end":1793339713594,"calls":49,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/（先读 referen...","start":1793334707432,"end":1793335758996,"calls":17,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"任务：对「全部页面视觉重设计（D-013）」两候选探索稿做一轮轻修复。这是设计师 2026-10-30 目视复核后...","start":1793337183036,"end":1793338268458,"calls":26,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-designer","short":"req-designer","title":"你是小程序需求与原型专家团的设计师成员（fused-mp-req-team 工作流），项目：待办清单微信小程序（个...","start":1793372592998,"end":1793376216346,"calls":36,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"你是小程序需求与原型专家团的原型师成员（fused-mp-req-team 工作流），项目：待办清单微信小程序（个...","start":1793373547903,"end":1793375313726,"calls":33,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"你是小程序需求与原型专家团的需求分析师成员（fused-mp-req-team 工作流），项目：待办清单微信小程序...","start":1793376261943,"end":1793376746998,"calls":28,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"你是小程序需求与原型专家团的评审官成员（fused-mp-req-team 工作流），项目：待办清单微信小程序（个...","start":1793376779796,"end":1793377788492,"calls":30,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]},{"parent":"session_4f4065077e1d9faf533500f5b8099db0","title":"重新设计待办今日页","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793279955292,"last":1793288731559,"dispatches":[{"agent":"fused-mp-req-designer","short":"req-designer","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识：/Us...","start":1793279955292,"end":1793283132232,"calls":9,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识：/Us...","start":1793280491408,"end":1793282403740,"calls":54,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-platform","short":"req-platform","title":"任务简报（主理人「问到底」派发 · fused-mp-req-platform 平台把关「守得住」） 【背景】 待...","start":1793283156531,"end":1793284343682,"calls":24,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"任务简报（主理人「问到底」派发 · fused-mp-req-analyst 需求分析师「写明白」） 【背景】 今...","start":1793283279264,"end":1793283444529,"calls":9,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-designer","short":"req-designer","title":"任务简报（主理人「问到底」派发 · fused-mp-req-designer 视觉与交互设计） 【背景】 用户已...","start":1793284450663,"end":1793285064531,"calls":21,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"任务简报（主理人「问到底」派发 · fused-mp-req-prototyper 原型师「造得出」） 【背景】 ...","start":1793284450670,"end":1793286838829,"calls":78,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"任务简报（主理人「问到底」派发 · fused-mp-req-reviewer 评审官「挑得准」） 【范围】本轮=...","start":1793288041663,"end":1793288731559,"calls":18,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]},{"parent":"session_80acf4f1dc3e68bbf5c6c598576b4a1f","title":"[$fused-mp-req-team](/Users/LXH/.zcode/skills/fused-mp-re...","dir":"/Users/LXH/claude/temp","project_id":"proj_users-lxh-claude-temp","first":1793251452015,"last":1793275413021,"dispatches":[{"agent":"fused-mp-req-platform","short":"req-platform","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识路径：/...","start":1793251452015,"end":1793275180121,"calls":22,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-analyst","short":"req-analyst","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识路径：/...","start":1793251452025,"end":1793275413021,"calls":36,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-designer","short":"req-designer","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识路径：/...","start":1793252160174,"end":1793275044973,"calls":26,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0},{"agent":"fused-mp-req-prototyper","short":"req-prototyper","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/ 项目工作共识路径：/...","start":1793252832270,"end":1793274852104,"calls":92,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":1},{"agent":"fused-mp-req-reviewer","short":"req-reviewer","title":"包根：/Users/LXH/.zcode/skills/fused-mp-req-team/（先读 referen...","start":1793255251369,"end":1793275363002,"calls":34,"models":["account:bigmodel-individual-coding-plan/GLM-5.3"],"errors":0}]}]},"handoff":{"projects":[{"root":"/Users/LXH/claude/temp","name":"temp","usage_calls":3543,"last_use":"2026-11-02T23:29:20","stages":{"req":{"found":true,"status":"评审 PASS(更新:2026-10-31)","date":"2026-10-31","modules":["todo"]},"dev":{"found":true,"status":"COMPLETE","date":"2026-11-01","modules":["todo"]},"test":{"found":true,"status":"status=active;verdict=不通过","date":"2026-11-01","cycles":["TEST-todo-20261101-01"],"bugs":4}},"artifacts":[{"stage":"req","kind":"handoff","module":"todo","path":"docs/requirements/todo/handoff.md","status":"评审 PASS(更新:2026-10-31)","status_rule":"更新行+评审结论","date":"2026-10-31","mtime":"2026-10-31T00:39:47"},{"stage":"dev","kind":"handoff-dev","module":"todo","path":"docs/development/todo/handoff-dev.md","status":"COMPLETE","status_rule":"交付状态行","date":"2026-11-01","mtime":"2026-11-01T21:18:07"},{"stage":"test","kind":"state","module":"todo","path":"docs/testing/cycles/TEST-todo-20261101-01/state.md","status":"status=active;verdict=不通过","status_rule":"单行管道键值","date":"2026-11-01","mtime":"2026-11-01T19:39:38"}]},{"root":"/Users/LXH/claude/CC Helper","name":"CC Helper","usage_calls":2389,"last_use":"2026-11-04T23:25:33","stages":{"req":{"found":true,"status":"现状梳理 r24(未识别细态)","date":"2026-11-05","modules":["expiry","kit","ledger","project","todo","weight"]},"dev":{"found":false,"note":"扫描到 docs/development/,未发现 handoff-dev.md"},"test":{"found":true,"status":"status=done;verdict=pass(通过)","date":"2026-10-28","cycles":["2026-10-28-defect-fix-e2e"],"bugs":0}},"artifacts":[{"stage":"req","kind":"handoff","module":"expiry","path":"docs/requirements/expiry/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-05","mtime":"2026-11-05T03:03:58"},{"stage":"req","kind":"handoff","module":"kit","path":"docs/requirements/kit/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-05","mtime":"2026-11-05T03:03:30"},{"stage":"req","kind":"handoff","module":"project","path":"docs/requirements/project/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-05","mtime":"2026-11-05T20:21:03"},{"stage":"req","kind":"handoff","module":"todo","path":"docs/requirements/todo/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-05","mtime":"2026-11-05T07:52:38"},{"stage":"req","kind":"handoff","module":"ledger","path":"docs/requirements/ledger/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-04","mtime":"2026-11-04T23:56:49"},{"stage":"req","kind":"handoff","module":"weight","path":"docs/requirements/weight/handoff.md","status":"未识别(见原文)","status_rule":"-","date":"2026-11-04","mtime":"2026-11-04T23:56:49"},{"stage":"req","kind":"handoff","module":"","path":"docs/requirements/handoff.md","status":"现状梳理(未识别)","status_rule":"梳理时间 blockquote","date":"2026-10-22","mtime":"2026-11-05T20:17:02"},{"stage":"test","kind":"state","module":"","path":"docs/testing/cycles/2026-10-28-defect-fix-e2e/state.md","status":"status=done;verdict=pass(通过)","status_rule":"逐行键值","date":"2026-10-28","mtime":"2026-11-03T02:42:27"},{"stage":"test","kind":"report","module":"","path":"docs/testing/cycles/2026-10-28-defect-fix-e2e/report.md","status":"辅源(汇编件,不解析)","status_rule":"-","date":"2026-10-28","mtime":"2026-11-03T02:42:27"}]}],"scan":{"max_projects":8,"excluded":["history/snapshots/",".zcode/",".e2e/","node_modules",".git","venv","__pycache__"],"per_project_artifact_cap":60,"truncated":false}}}</script>
+
+<h2>融合团队控制台</h2>
+
+<div class="nav nav-pills" role="tablist" aria-label="控制台视图">
+  <button class="nav-link active" id="ftc-tab-seats" role="tab" aria-controls="ftc-pane-seats" aria-selected="true" type="button"><i data-lucide="users" aria-hidden="true"></i> 席位与模型</button>
+  <button class="nav-link" id="ftc-tab-usage" role="tab" aria-controls="ftc-pane-usage" aria-selected="false" type="button"><i data-lucide="activity" aria-hidden="true"></i> 使用情况</button>
+  <button class="nav-link" id="ftc-tab-flow" role="tab" aria-controls="ftc-pane-flow" aria-selected="false" type="button"><i data-lucide="workflow" aria-hidden="true"></i> 派发流转</button>
+  <button class="nav-link" id="ftc-tab-handoff" role="tab" aria-controls="ftc-pane-handoff" aria-selected="false" type="button"><i data-lucide="arrow-left-right" aria-hidden="true"></i> 跨团交接</button>
+</div>
+
+<div id="ftc-pane-seats" role="tabpanel" aria-labelledby="ftc-tab-seats">
+  <div class="viz-row" style="margin:10px 0 4px">
+    <span class="viz-chip ftc-chip" id="ftc-drift-chip"></span>
+    <span class="ftc-note">漂移=安装件与 package-config 不一致;应用变更时会先列清单合回</span>
+    <button type="button" class="btn btn-ghost" id="ftc-drift-request" hidden><i data-lucide="wrench" aria-hidden="true"></i> 生成漂移修复请求</button>
+    <span class="ftc-note" id="ftc-drift-note" role="alert"></span>
+  </div>
+  <div class="viz-controls ftc-batch-row" style="margin-bottom:10px">
+    <label class="form-label">整团切换
+      <select class="form-select form-select-sm" id="ftc-batch-team"></select>
+    </label>
+    <label class="form-label">目标模型
+      <select class="form-select form-select-sm" id="ftc-batch-model"></select>
+    </label>
+    <label class="form-label">思考档
+      <select class="form-select form-select-sm" id="ftc-batch-thought"></select>
+    </label>
+    <button type="button" class="btn btn-secondary" id="ftc-batch-apply"><i data-lucide="zap" aria-hidden="true"></i> 套用到整团</button>
+    <span class="ftc-note" id="ftc-batch-note" role="alert"></span>
+  </div>
+  <div class="nav nav-pills ftc-team-tabs" role="tablist" aria-label="融合团页签" id="ftc-team-tabs"></div>
+  <div id="ftc-seat-teams"></div>
+  <hr>
+  <div class="card" style="padding:12px">
+    <div class="viz-row" style="justify-content:space-between">
+      <strong>待应用变更</strong>
+      <span class="ftc-note">同 provider 换档位不解决额度耗尽</span>
+    </div>
+    <ul id="ftc-pending" class="ftc-pending" aria-live="polite" style="list-style:none;padding:0;margin:8px 0"></ul>
+    <div class="viz-row">
+      <button type="button" class="btn btn-primary" id="ftc-apply" disabled><i data-lucide="send" aria-hidden="true"></i> 应用变更</button>
+      <button type="button" class="btn" id="ftc-copy" hidden><i data-lucide="copy" aria-hidden="true"></i> 复制变更 JSON</button>
+      <button type="button" class="btn btn-ghost" id="ftc-clear">清除选择</button>
+      <span class="ftc-note" id="ftc-apply-note"></span>
+    </div>
+  </div>
+</div>
+
+<div id="ftc-pane-usage" role="tabpanel" aria-labelledby="ftc-tab-usage" hidden>
+  <div class="viz-controls" style="margin:10px 0">
+    <div class="nav nav-pills" role="group" aria-label="时间窗" id="ftc-time-pills">
+      <button type="button" class="nav-link active" data-days="" aria-pressed="true">全部</button>
+      <button type="button" class="nav-link" data-days="30" aria-pressed="false">近30天</button>
+      <button type="button" class="nav-link" data-days="7" aria-pressed="false">近7天</button>
+    </div>
+    <label class="form-label">项目
+      <select class="form-select form-select-sm" id="ftc-proj-filter"></select>
+    </label>
+    <span class="ftc-note" id="ftc-filter-note"></span>
+  </div>
+  <div class="viz-grid" id="ftc-usage-stats"></div>
+  <div class="table-responsive">
+    <table class="table table-sm" id="ftc-usage-table">
+      <thead><tr>
+        <th>席位</th><th class="text-end">调用</th><th class="text-end">总 token</th>
+        <th class="text-end">平均耗时</th><th class="text-end">最长</th>
+        <th class="text-end">失败</th><th>最近使用</th><th>模型分布</th>
+      </tr></thead>
+      <tbody id="ftc-usage-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="ftc-pane-flow" role="tabpanel" aria-labelledby="ftc-tab-flow" hidden>
+  <div class="viz-controls" style="margin:10px 0">
+    <label class="form-label">任务会话
+      <select class="form-select" id="ftc-flow-session"></select>
+    </label>
+  </div>
+  <div class="viz-row" id="ftc-flow-summary" style="margin-bottom:8px"></div>
+  <div id="ftc-flow-chart" aria-label="派发时间线" role="img"></div>
+</div>
+
+<div id="ftc-pane-handoff" role="tabpanel" aria-labelledby="ftc-tab-handoff" hidden>
+  <div id="ftc-handoff-emptybox" hidden></div>
+  <div id="ftc-handoff-main" hidden>
+    <div class="viz-controls" style="margin:10px 0">
+      <label class="form-label">项目
+        <select class="form-select form-select-sm" id="ftc-handoff-proj"></select>
+      </label>
+      <div class="nav nav-pills" role="group" aria-label="阶段筛选" id="ftc-stage-pills">
+        <button type="button" class="nav-link active" data-stage="" aria-pressed="true">全部</button>
+        <button type="button" class="nav-link" data-stage="req" aria-pressed="false">①需求</button>
+        <button type="button" class="nav-link" data-stage="dev" aria-pressed="false">②开发</button>
+        <button type="button" class="nav-link" data-stage="test" aria-pressed="false">③测试</button>
+      </div>
+      <span class="ftc-note" id="ftc-handoff-filter-note"></span>
+    </div>
+    <div class="viz-row" id="ftc-handoff-projline" style="margin-bottom:8px"></div>
+    <div class="viz-row" id="ftc-handoff-pipeline" style="margin-bottom:10px"></div>
+    <div id="ftc-handoff-projempty" hidden></div>
+    <div class="table-responsive" id="ftc-handoff-tablewrap">
+      <table class="table table-sm" id="ftc-handoff-table">
+        <thead><tr>
+          <th>阶段</th><th>工件</th><th>模块</th><th>状态</th><th>日期</th><th>相对路径</th>
+        </tr></thead>
+        <tbody id="ftc-handoff-body"></tbody>
+      </table>
+    </div>
+    <div id="ftc-handoff-note"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('ftc-panel');
+  if (!root || root.dataset.booted) return;
+  root.dataset.booted = '1';
+  var DATA = JSON.parse(document.getElementById('ftc-data').textContent);
+
+  // ---------- 工具 ----------
+  function $(id){ return root.querySelector('#'+id); }
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fmtTok(t){
+    if (t == null) return '—';
+    if (t >= 1e8) return (t/1e8).toFixed(2)+' 亿';
+    if (t >= 1e4) return (t/1e4).toFixed(t >= 1e6 ? 0 : 1)+' 万';
+    return String(t);
+  }
+  function fmtDur(ms){
+    if (ms == null) return '—';
+    if (ms >= 60000) return (ms/60000).toFixed(1)+' 分';
+    if (ms >= 1000) return (ms/1000).toFixed(1)+' 秒';
+    return ms+' 毫秒';
+  }
+  function fmtWhen(iso){
+    if (!iso) return '—';
+    var s = iso.replace('T',' ');
+    return s.length > 16 ? s.slice(5,16) : s;
+  }
+  function modelShort(m){ if(!m) return '默认'; var i = m.lastIndexOf('/'); return i>=0 ? m.slice(i+1) : m; }
+  function providerShort(m){ if(!m) return ''; var i = m.lastIndexOf('/'); return i>=0 ? m.slice(0,i) : ''; }
+  function providerAlias(p){ var i = p.lastIndexOf(':'); return i>=0 ? p.slice(i+1) : p; }
+  function qualified(m){ return m ? providerAlias(providerShort(m)) + '/' + modelShort(m) : '默认'; }
+  var TEAM_COLOR = {req:'ftc-team-1', dev:'ftc-team-2', test:'ftc-team-3'};
+  var TAG_TEXT = {'in-use':'在用', 'used':'历史用过', 'available':'未用过'};
+
+  var allSeats = [];
+  DATA.config.teams.forEach(function(t){
+    t.seats.forEach(function(s){ s.teamLabel = t.team_label; allSeats.push(s); });
+  });
+
+  // ---------- Tab 1: 席位与模型 ----------
+  var driftSeats = allSeats.filter(function(s){ return s.drift_fields.length > 0; });
+  $('ftc-drift-chip').textContent = driftSeats.length
+    ? '⚠ ' + driftSeats.length + ' 个席位存在漂移' : '无漂移,配置与安装件一致';
+  $('ftc-drift-chip').classList.toggle('ftc-drift', driftSeats.length > 0);
+  $('ftc-drift-request').hidden = driftSeats.length === 0;
+
+  var modelOptions = DATA.models || [];
+  function fillModelSelect(sel, withKeep){
+    sel.innerHTML = '';
+    if (withKeep){
+      var keep = document.createElement('option');
+      keep.value = ''; keep.textContent = '选择模型';
+      sel.appendChild(keep);
+    }
+    var byProvider = {};
+    modelOptions.forEach(function(m){
+      (byProvider[m.provider_name || m.provider] = byProvider[m.provider_name || m.provider] || []).push(m);
+    });
+    Object.keys(byProvider).sort().forEach(function(pn){
+      var og = document.createElement('optgroup');
+      og.label = pn;
+      byProvider[pn].forEach(function(m){
+        var o = document.createElement('option');
+        o.value = m.value;
+        o.textContent = modelShort(m.value) + '(' + TAG_TEXT[m.tag] + ')';
+        og.appendChild(o);
+      });
+      sel.appendChild(og);
+    });
+  }
+
+  // 思考档选项:优先目录 reasoning_levels(标注 default_level),无目录条目回退固定档位
+  // (MiniMax 家族五档回退);options=目录 variants 原样(展示侧等级排序),不注入在用值
+  var THOUGHT_FALLBACK = ['high', 'xhigh'];
+  function catalogOf(modelValue){
+    for (var i = 0; i < modelOptions.length; i++){
+      var m = modelOptions[i];
+      if (m.value === modelValue && m.reasoning_levels && m.reasoning_levels.length) return m;
+    }
+    return null;
+  }
+  // 档位中文标签(展示侧静态映射,对齐宿主 UI 文案;数据契约不变,写入与请求值仍用原始 id)
+  var THOUGHT_LABELS = {low: '低', medium: '中', high: '高', xhigh: '极高', max: '最高'};
+  var LEVEL_RANK = {low: 0, medium: 1, high: 2, xhigh: 3, max: 4};
+  function thoughtLabel(lv, levels){
+    if (lv == null || lv === '') return null;
+    if (levels && levels.indexOf(lv) < 0) return lv;  // 目录外值显示原始 id,不译不改、不进选项
+    return THOUGHT_LABELS[lv] || lv;  // 未知 id 原样显示(如 enabled/off/未来新词)
+  }
+  function levelsForModel(modelValue, seat){
+    var cat = catalogOf(modelValue || (seat && seat.installed.model));
+    return cat ? cat.reasoning_levels : null;
+  }
+  function fillThoughtSelect(sel, modelValue){
+    var prev = sel.value;
+    sel.innerHTML = '';
+    function opt(v, lbl){ var o = document.createElement('option'); o.value = v; o.textContent = lbl; sel.appendChild(o); }
+    var cat = catalogOf(modelValue);
+    var levels = (cat ? cat.reasoning_levels : THOUGHT_FALLBACK).slice();
+    // 展示侧等级排序(LEVEL_RANK 升序,未知 id 排后保持相对序),数据保持目录原样
+    levels.sort(function(a, b){
+      var ra = (a != null && LEVEL_RANK.hasOwnProperty(a)) ? LEVEL_RANK[a] : LEVEL_RANK.max + 1;
+      var rb = (b != null && LEVEL_RANK.hasOwnProperty(b)) ? LEVEL_RANK[b] : LEVEL_RANK.max + 1;
+      return ra - rb;
+    });
+    levels.forEach(function(lv){
+      if (lv === null || lv === undefined || lv === '') return; /* 空值跳过(null=协议清除语义,不在选项提供) */
+      var lbl = thoughtLabel(lv, levels);
+      if (cat && cat.default_level === lv) lbl += '(默认档)';
+      opt(lv, lbl);
+    });
+    // 默认档=已知 LEVEL_RANK 中 rank 最高者(未知 id 不作默认):GLM/MiniMax 目录含 max→最高,xhigh-only→极高,回退档→xhigh
+    var opts = Array.prototype.map.call(sel.options, function(o){ return o.value; });
+    var base = '', bestRank = -1;
+    opts.forEach(function(v){ if (LEVEL_RANK.hasOwnProperty(v) && LEVEL_RANK[v] > bestRank){ bestRank = LEVEL_RANK[v]; base = v; } });
+    // keep 仅认用户显式改选过的档位(dataset.userPicked 由逐席/批量的档位 change 监听打标):
+    // 自动落档不标,换模型恒取新默认最高档,不把上一模型的档位静默带入 pending;落回 base 时顺手清标
+    var keep = sel.dataset.userPicked === '1' && prev &&
+      Array.prototype.some.call(sel.options, function(o){ return o.value === prev; });
+    if (keep){ sel.value = prev; } else { delete sel.dataset.userPicked; sel.value = base; }
+  }
+
+  // 团批量
+  var batchTeam = $('ftc-batch-team'), batchModel = $('ftc-batch-model');
+  var batchThought = $('ftc-batch-thought');
+  // 批量思考档与逐席同语义:未选批量模型=禁用+空;选定后默认最高档,选批量模型=同时定模型与思考档(旧的空占位档已移除)
+  function fillBatchThought(){
+    if (!batchModel.value){ batchThought.innerHTML = ''; batchThought.disabled = true; return; }
+    batchThought.disabled = false;
+    // 直接在本 select 上填充:预清空交由 fillThoughtSelect 在捕获旧值 prev 之后进行,
+    // 用户改选标才得以在换批量模型时按同语义 keep;不可经临时 select 搬移 options 后再读
+    // tmp.value——选项搬空使 select.value 变 ''(真实 DOM 行为)
+    fillThoughtSelect(batchThought, batchModel.value);
+  }
+  DATA.config.teams.forEach(function(t){
+    var o = document.createElement('option');
+    o.value = t.team; o.textContent = t.team_label + '(' + t.seats.length + ' 席)';
+    batchTeam.appendChild(o);
+  });
+  fillModelSelect(batchModel, false);
+  batchModel.insertBefore((function(){
+    var o = document.createElement('option'); o.value=''; o.textContent='选择模型'; return o;
+  })(), batchModel.firstChild);
+  batchModel.value = '';
+  fillBatchThought();
+  batchTeam.addEventListener('change', function(){ $('ftc-batch-note').textContent=''; });
+  batchModel.addEventListener('change', function(){ fillBatchThought(); $('ftc-batch-note').textContent=''; });
+  batchThought.addEventListener('change', function(){ batchThought.dataset.userPicked = '1'; });
+  $('ftc-batch-apply').addEventListener('click', function(){
+    if (!batchModel.value){ $('ftc-batch-note').textContent = '先选目标模型'; return; }
+    var team = batchTeam.value;
+    var tv = batchThought.value;
+    allSeats.forEach(function(s){
+      if (s.team === team){
+        var sel = root.querySelector('select[data-seat-model="'+s.agent+'"]');
+        var selT = root.querySelector('select[data-seat-thought="'+s.agent+'"]');
+        if (sel) sel.value = batchModel.value;
+        if (sel && selT){
+          // 程序化赋值不触发 change,手动按新模型重建思考档选项(同逐席新模型 select 的 change 处理器)
+          selT.disabled = false; fillThoughtSelect(selT, sel.value);
+          selT.value = tv;
+        }
+      }
+    });
+    $('ftc-batch-note').textContent = '已把 ' + team + ' 团全部席位的新模型设为 ' + modelShort(batchModel.value) + '、思考档设为 ' + (THOUGHT_LABELS[tv] || tv) + ',可逐席微调';
+    refreshPending();
+  });
+
+  // 席位表:三团各占一个 tabpanel(hidden 切换,DOM 常驻——pending select、已填思考档 options、
+  // widgetState restore 均不受页签影响;querySelector 对 hidden 子树照常生效)
+  var teamsBox = $('ftc-seat-teams');
+  var teamTabs = $('ftc-team-tabs');
+  DATA.config.teams.forEach(function(t, ti){
+    var pane = el('div');
+    pane.id = 'ftc-team-pane-' + t.team;
+    pane.setAttribute('role', 'tabpanel');
+    if (ti) pane.hidden = true;
+    var tab = el('button', 'nav-link' + (ti ? '' : ' active'), t.team_label + '(' + t.seats.length + ' 席)');
+    tab.type = 'button';
+    tab.id = 'ftc-team-tab-' + t.team;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', pane.id);
+    tab.setAttribute('aria-selected', ti ? 'false' : 'true');
+    tab.dataset.team = t.team;
+    teamTabs.appendChild(tab);
+    teamsBox.appendChild(pane);
+    pane.appendChild(el('h3', null, t.team_label + ' · ' + t.skill));
+    var wrap = el('div', 'table-responsive');
+    var table = el('table', 'table table-sm');
+    table.innerHTML = '<thead><tr><th>席位</th><th>当前模型(安装件)</th><th>思考档</th><th>新模型</th><th>新思考档</th></tr></thead>';
+    var tb = el('tbody');
+    t.seats.forEach(function(s){
+      var tr = document.createElement('tr');
+      if (s.drift_fields.length) tr.title = '漂移字段: ' + s.drift_fields.join(', ');
+      var tdName = document.createElement('td');
+      var dot = el('span', 'ftc-dot ' + (TEAM_COLOR[s.team] || ''));
+      tdName.appendChild(dot);
+      tdName.appendChild(document.createTextNode(' ' + s.label));
+      var sub = el('div', 'ftc-note', s.short);
+      tdName.appendChild(sub);
+      tr.appendChild(tdName);
+
+      var tdCur = document.createElement('td');
+      tdCur.appendChild(el('span', 'ftc-chip', modelShort(s.installed.model)));
+      var pn = el('div', 'ftc-note', providerShort(s.installed.model) || '未配置');
+      tdCur.appendChild(pn);
+      tr.appendChild(tdCur);
+
+      var tdTh = document.createElement('td');
+      tdTh.appendChild(el('span', 'ftc-chip', thoughtLabel(s.installed.thoughtLevel, levelsForModel(null, s)) || '默认'));
+      tr.appendChild(tdTh);
+
+      var tdNewM = document.createElement('td');
+      var selM = document.createElement('select');
+      selM.className = 'form-select form-select-sm ftc-seat-select';
+      selM.dataset.seatModel = s.agent;
+      fillModelSelect(selM, true);
+      selM.value = '';
+      selM.addEventListener('change', function(){
+        if (selM.value){ selT.disabled = false; fillThoughtSelect(selT, selM.value); }
+        else { selT.innerHTML = ''; selT.disabled = true; }
+        refreshPending();
+      });
+      tdNewM.appendChild(selM);
+      tr.appendChild(tdNewM);
+
+      var tdNewT = document.createElement('td');
+      var tCell = el('div', 'ftc-thought-cell');
+      var selT = document.createElement('select');
+      selT.className = 'form-select form-select-sm';
+      selT.dataset.seatThought = s.agent;
+      selT.disabled = true;  // 未选模型=禁用+空;选模型后由新模型 select 的 change 处理器启用并填充
+      selT.addEventListener('change', function(){ selT.dataset.userPicked = '1'; refreshPending(); });
+      tCell.appendChild(selT);
+      var rv = el('button', 'btn btn-ghost ftc-revert', '还原');
+      rv.type = 'button';
+      rv.hidden = true;  // 可用条件:该席 pending 非空(refreshPending 按 collectChanges 结果开合)
+      rv.dataset.seatRevert = s.agent;
+      rv.title = '还原该席位的待应用选择(不影响其他席位)';
+      rv.addEventListener('click', function(){
+        resetSeatSelection(s.agent);
+        refreshPending();
+        $('ftc-apply-note').textContent = '已还原「' + s.label + '」的待应用选择';
+      });
+      tCell.appendChild(rv);
+      tdNewT.appendChild(tCell);
+      tr.appendChild(tdNewT);
+
+      if (s.drift_fields.length){
+        var tdBad = document.createElement('td');
+        tdBad.appendChild(el('span', 'ftc-chip ftc-drift', '漂移'));
+        tr.appendChild(tdBad);
+      }
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    pane.appendChild(wrap);
+  });
+  // 团页签→整团区联动:点页签把整团切换 select 同步为当前团(程序赋值不触发 change,note 不动;用户仍可改)
+  teamTabs.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-team]');
+    if (b) batchTeam.value = b.dataset.team;
+  });
+
+  // 待应用变更
+  function collectChanges(){
+    var changes = {};
+    allSeats.forEach(function(s){
+      var mv = root.querySelector('select[data-seat-model="'+s.agent+'"]').value;
+      if (!mv) return;
+      var selT = root.querySelector('select[data-seat-thought="'+s.agent+'"]');
+      var ch = { model: mv };
+      if (selT.value) ch.thoughtLevel = selT.value;
+      changes[s.agent] = ch;
+    });
+    return changes;
+  }
+  function refreshPending(){
+    var changes = collectChanges();
+    var ul = $('ftc-pending');
+    ul.innerHTML = '';
+    Object.keys(changes).forEach(function(agent){
+      var s = allSeats.filter(function(x){ return x.agent === agent; })[0];
+      var li = el('li');
+      li.appendChild(el('span', 'ftc-dot ' + (TEAM_COLOR[s.team] || ''), ''));
+      li.appendChild(document.createTextNode(' ' + s.label + ' (' + s.short + '): '));
+      if (changes[agent].model){
+        var sameName = modelShort(changes[agent].model) === modelShort(s.installed.model);
+        var from = sameName ? qualified(s.installed.model) : modelShort(s.installed.model);
+        var to = sameName ? qualified(changes[agent].model) : modelShort(changes[agent].model);
+        li.appendChild(document.createTextNode(from + ' → ' + to));
+        if (providerShort(changes[agent].model) === providerShort(s.installed.model) && changes[agent].model !== s.installed.model){
+          li.appendChild(el('span', 'ftc-note', '(同池,不解决额度)'));
+        }
+      }
+      if (changes[agent].thoughtLevel !== undefined){
+        var to = thoughtLabel(changes[agent].thoughtLevel, levelsForModel(changes[agent].model, s));
+        li.appendChild(document.createTextNode(li.textContent ? '; ' : ''));
+        li.appendChild(document.createTextNode('思考档 ' + (thoughtLabel(s.installed.thoughtLevel, levelsForModel(null, s)) || '默认') + ' → ' + to));
+      }
+      ul.appendChild(li);
+    });
+    $('ftc-apply').disabled = Object.keys(changes).length === 0;
+    root.querySelectorAll('button[data-seat-revert]').forEach(function(b){
+      b.hidden = !Object.prototype.hasOwnProperty.call(changes, b.dataset.seatRevert);
+    });
+    persist(changes);
+  }
+  function persist(changes){
+    try {
+      if (window.zcode && window.zcode.setWidgetState){
+        window.zcode.setWidgetState({
+          modelContent: {pending_changes: changes, generated_at: DATA.generated_at},
+          privateContent: null
+        }).catch(function(){});
+      }
+    } catch(e){}
+  }
+  function restore(){
+    try {
+      var st = window.zcode && window.zcode.widgetState;
+      var pend = st && st.modelContent && st.modelContent.pending_changes;
+      if (!pend) return;
+      Object.keys(pend).forEach(function(agent){
+        var selM = root.querySelector('select[data-seat-model="'+agent+'"]');
+        var selT = root.querySelector('select[data-seat-thought="'+agent+'"]');
+        var m = pend[agent].model;
+        if (!selT) return;
+        var seat = null;
+        for (var i = 0; i < allSeats.length; i++){
+          if (allSeats[i].agent === agent){ seat = allSeats[i]; break; }
+        }
+        // 模型赋值后校验 selM.value===m:目录变更后旧 pending 模型不在 options 时赋值静默失败,
+        // 此时不启用思考档,refreshPending 采集为无变更,persist 覆盖后旧 pending 静默丢弃
+        if (m && selM){
+          selM.value = m;
+          if (selM.value === m){
+            selT.disabled = false;
+            fillThoughtSelect(selT, m);
+            var want = pend[agent].thoughtLevel;
+            if (want){
+              var ok = Array.prototype.some.call(selT.options, function(o){ return o.value === want; });
+              if (ok){ selT.value = want; }
+              else {
+                $('ftc-apply-note').textContent = '席位 ' + agent + ' 已保存的思考档「' + (thoughtLabel(want, levelsForModel(m, seat)) || want) + '」不适用于当前模型,已重置为该模型最高档,请重新选择';
+              }
+            }
+          }
+        }
+      });
+    } catch(e){}
+  }
+  // 单席复位=ftc-clear 的逐席内核:模型回「选择模型」占位、思考档禁用+清空、清 userPicked 标
+  function resetSeatSelection(agent){
+    var selM = root.querySelector('select[data-seat-model="'+agent+'"]');
+    var selT = root.querySelector('select[data-seat-thought="'+agent+'"]');
+    if (!selM || !selT) return;
+    selM.value = '';
+    selT.innerHTML = '';
+    selT.disabled = true;
+    delete selT.dataset.userPicked;
+  }
+  $('ftc-clear').addEventListener('click', function(){
+    allSeats.forEach(function(s){ resetSeatSelection(s.agent); });  // 全清=逐席还原全体;批量区另清
+    batchModel.value = '';
+    fillBatchThought();
+    $('ftc-batch-note').textContent = '';
+    refreshPending();
+  });
+
+  var hasZcode = false;
+  try { hasZcode = !!(window.zcode && window.zcode.sendFollowUpMessage); } catch(e){}
+  var APPLY_PROMPT_HEADER = '【fused-team-console 变更请求 v1】';
+  function applyText(){
+    var changes = collectChanges();
+    return APPLY_PROMPT_HEADER + '\n变更: ' + JSON.stringify(changes) +
+      '\n请按 fused-team-console 应用协议执行:--drift 复核→漂移先合回(需我确认)→改 package-config→打包检查差异(需我确认)→--apply→生效验证与回报。';
+  }
+  if (hasZcode){
+    $('ftc-apply').addEventListener('click', function(){
+      window.zcode.sendFollowUpMessage({
+        prompt: applyText(),
+        title: '应用席位模型变更(' + Object.keys(collectChanges()).length + ' 个席位)'
+      }).catch(function(){ $('ftc-apply-note').textContent = '发送失败,请重试或复制 JSON'; });
+    });
+  } else {
+    $('ftc-apply').hidden = true;
+    $('ftc-copy').hidden = false;
+    $('ftc-apply-note').textContent = '独立导出模式:请复制变更 JSON 交回会话执行';
+  }
+  // 复制三段降级:clipboard API → execCommand(textarea) → 全选提示(先写文案再挂/复用 pre)
+  function copyWithFallback(text, noteEl, container){
+    function execCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      if (ok){ noteEl.textContent = '已复制,请粘贴到会话执行'; return; }
+      // 先写文案再挂 pre:drift 处 note===container,textContent 会抹子节点,顺序不能反
+      noteEl.textContent = '复制不可用,已全选,按 Cmd+C 复制';
+      var pre = container.querySelector('pre');
+      if (pre){ pre.textContent = text; }  // 复用已有 pre 只更新内容,连续点击不叠加
+      else { pre = el('pre', null, text); container.appendChild(pre); }
+      try {
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.selectAllChildren(pre);
+      } catch(e){}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        noteEl.textContent = '已复制,请粘贴到会话执行';
+      }).catch(function(){ execCopy(); });
+    } else {
+      execCopy();
+    }
+  }
+  $('ftc-copy').addEventListener('click', function(){
+    copyWithFallback(applyText(), $('ftc-apply-note'), $('ftc-pending'));
+  });
+
+  // 漂移修复请求:只生成文本与复制,不执行任何修复(修复走 SKILL 第三节协议)
+  var DRIFT_PROMPT_HEADER = '【fused-team-console 漂移修复请求 v1】';
+  function driftText(){
+    var names = [];
+    allSeats.forEach(function(s){ if (s.drift_fields.length) names.push(s.short); });
+    return DRIFT_PROMPT_HEADER + '\n漂移席位 ' + names.length + ' 个: ' + names.join(', ') +
+      '\n请按 fused-team-console 第三节「一次性漂移解锁」执行:unlock 预览→我确认→--apply→检查兜底→刷新 manifest;不夹带任何 model/thoughtLevel 变更。';
+  }
+  $('ftc-drift-request').addEventListener('click', function(){
+    copyWithFallback(driftText(), $('ftc-drift-note'), $('ftc-drift-note'));
+  });
+
+  restore();
+  refreshPending();
+
+  // ---------- Tab 4: 跨团交接(只读视图,无任何写操作) ----------
+  var STAGE_META = {
+    req:  {name: '①需求', cls: 'ftc-team-1', label: '需求团', skill: 'fused-mp-req-team'},
+    dev:  {name: '②开发', cls: 'ftc-team-2', label: '开发团', skill: 'fused-mp-dev-team'},
+    test: {name: '③测试', cls: 'ftc-team-3', label: '测试团', skill: 'fused-mp-test-team'}
+  };
+  var KIND_LABEL = {
+    'handoff': 'handoff(需求交接)',
+    'handoff-dev': 'handoff-dev(开发交接)',
+    'state': 'state(测试状态)',
+    'report': 'report(辅源)'
+  };
+  var STAGE_ORDER = ['req', 'dev', 'test'];
+  var HO_ROW_CAP = 60;  // 显示上限(数据键不删,防注入后体积失控)
+  var hoData = DATA.handoff || null;                      // --drift 运行时无此键 → 空态
+  var hoProjects = (hoData && hoData.projects) || [];
+  var hoScan = (hoData && hoData.scan) || {};
+  var hoState = {root: '', stage: ''};
+  var hoSel = $('ftc-handoff-proj'), hoPills = $('ftc-stage-pills');
+
+  function hoStatusClass(st){
+    // 着色次序:err 优先于黄标(「不通过」含「通过」,须先判负向)
+    if (st == null) return '';
+    var s = String(st);
+    if (/不通过|FAIL|BLOCKED/i.test(s)) return 'ftc-err';
+    if (/active|待|未识别/.test(s)) return 'ftc-drift';
+    return '';
+  }
+  function hoScanSummary(){
+    var out = [];
+    var ex = hoScan.excluded || [];
+    if (ex.length) out.push('扫描排除: ' + ex.slice(0, 8).join('、') + (ex.length > 8 ? ' 等 ' + ex.length + ' 项' : ''));
+    if (hoScan.max_projects != null) out.push('最多扫描 ' + hoScan.max_projects + ' 个项目');
+    if (hoScan.per_project_artifact_cap != null) out.push('每项目工件上限 ' + hoScan.per_project_artifact_cap);
+    return out;
+  }
+
+  function hoSetStage(stage){
+    hoState.stage = stage;
+    hoPills.querySelectorAll('button').forEach(function(b){
+      var on = b.dataset.stage === stage;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderHandoffProject();
+  }
+  hoPills.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-stage]');
+    if (b) hoSetStage(b.dataset.stage);
+  });
+  hoSel.addEventListener('change', function(){
+    hoState.root = hoSel.value;
+    hoSetStage('');  // 换项目重置阶段筛选并重绘
+  });
+
+  function renderHandoffTab(){
+    var emptyBox = $('ftc-handoff-emptybox'), main = $('ftc-handoff-main');
+    if (!hoProjects.length){
+      // 空态二:--drift 运行 / db 缺失 / 无融合团用量
+      main.hidden = true;
+      emptyBox.hidden = false;
+      emptyBox.innerHTML = '';
+      emptyBox.appendChild(el('p', 'ftc-note', '暂无跨团交接数据:需要完整采集(非 --drift)且存在融合团使用记录'));
+      return;
+    }
+    emptyBox.hidden = true;
+    main.hidden = false;
+    if (!hoSel.options.length){
+      hoProjects.forEach(function(p){
+        var o = document.createElement('option');
+        o.value = p.root || p.name || '';
+        o.textContent = (p.name || '(未命名项目)') + '(' + (p.usage_calls != null ? p.usage_calls : 0) + ')';
+        hoSel.appendChild(o);
+      });
+    }
+    var rootKnown = false;
+    for (var j = 0; j < hoSel.options.length; j++){
+      if (hoSel.options[j].value === hoState.root){ rootKnown = true; break; }
+    }
+    if (!rootKnown){
+      hoState.root = hoSel.options[0] ? hoSel.options[0].value : '';
+      hoSel.value = hoState.root;
+    }
+    renderHandoffProject();
+  }
+
+  function hoCurrentProject(){
+    for (var i = 0; i < hoProjects.length; i++){
+      if (hoProjects[i].root === hoState.root) return hoProjects[i];
+    }
+    return hoProjects[0];
+  }
+
+  function renderHandoffProject(){
+    var p = hoCurrentProject();
+    if (!p) return;
+    if (p.root !== hoState.root){ hoState.root = p.root; hoSel.value = p.root; }
+    // 项目信息行
+    var line = $('ftc-handoff-projline');
+    line.innerHTML = '';
+    if (p.root) line.appendChild(el('span', 'ftc-chip ftc-dim', p.root));
+    line.appendChild(el('span', 'ftc-chip', (p.usage_calls != null ? p.usage_calls : 0) + ' 次调用'));
+    if (p.last_use) line.appendChild(el('span', 'ftc-chip', '最近使用 ' + fmtWhen(p.last_use)));
+    renderPipeline(p);
+    renderHandoffTable(p);
+  }
+
+  function renderPipeline(p){
+    var box = $('ftc-handoff-pipeline');
+    box.innerHTML = '';
+    STAGE_ORDER.forEach(function(t, i){
+      if (i) box.appendChild(el('span', 'ftc-note', '→'));
+      var meta = STAGE_META[t];
+      var st = (p.stages && p.stages[t]) || {};
+      var chip = el('button', 'ftc-chip ftc-ho-chip' + (st.found ? '' : ' ftc-dim'));
+      chip.type = 'button';
+      chip.setAttribute('aria-pressed', hoState.stage === t ? 'true' : 'false');
+      chip.appendChild(el('span', 'ftc-dot ' + meta.cls));
+      chip.appendChild(document.createTextNode(st.found
+        ? ' ' + meta.name + ' ' + (st.status || '(无状态摘要)') + (st.date ? ' · ' + st.date : '')
+        : ' ' + meta.name + ' 未发现'));
+      var tip = meta.label + '(' + meta.skill + ')' + (st.found ? ' 已发现' : ' 未发现');
+      if (st.status) tip += '\n状态: ' + st.status;
+      if (st.date) tip += '\n日期: ' + st.date;
+      if (st.note) tip += '\n' + st.note;
+      if (st.modules && st.modules.length) tip += '\n模块(' + st.modules.length + '): ' + st.modules.join(', ');
+      if (st.cycles && st.cycles.length) tip += '\n周期: ' + st.cycles.join(', ');
+      if (st.bugs != null) tip += '\n缺陷: ' + st.bugs;
+      chip.title = tip;
+      chip.addEventListener('click', function(){ hoSetStage(hoState.stage === t ? '' : t); });
+      box.appendChild(chip);
+    });
+  }
+
+  function renderHandoffTable(p){
+    var tb = $('ftc-handoff-body');
+    var wrap = $('ftc-handoff-tablewrap'), projEmpty = $('ftc-handoff-projempty');
+    var noteBox = $('ftc-handoff-note'), filtNote = $('ftc-handoff-filter-note');
+    tb.innerHTML = ''; noteBox.innerHTML = ''; projEmpty.innerHTML = '';
+    var arts = p.artifacts || [];
+    var stages = p.stages || {};
+    var anyFound = STAGE_ORDER.some(function(t){ return stages[t] && stages[t].found; });
+    filtNote.textContent = hoState.stage
+      ? '已按' + ((STAGE_META[hoState.stage] || {}).name || hoState.stage) + '筛选,点击阶段 chip 可取消'
+      : '点击工件行展开状态原文';
+
+    if (!anyFound || !arts.length){
+      // 空态一:项目有用量记录但无约定工件
+      wrap.hidden = true;
+      projEmpty.hidden = false;
+      var card = el('div', 'card');
+      card.style.padding = '12px';
+      card.appendChild(el('p', null, '未发现交接工件:该项目 docs/ 下无三团约定路径的工件(会话可能未产出落盘交接)'));
+      hoScanSummary().forEach(function(s){ card.appendChild(el('p', 'ftc-note', s)); });
+      projEmpty.appendChild(card);
+      return;
+    }
+    projEmpty.hidden = true;
+    wrap.hidden = false;
+
+    var rows = arts.filter(function(a){ return !hoState.stage || a.stage === hoState.stage; });
+    if (!rows.length){
+      var trN = document.createElement('tr');
+      var tdN = el('td', 'ftc-note', '当前阶段筛选下无工件行');
+      tdN.colSpan = 6;
+      trN.appendChild(tdN);
+      tb.appendChild(trN);
+      return;
+    }
+    var shown = Math.min(rows.length, HO_ROW_CAP);
+    for (var i = 0; i < shown; i++){
+      var a = rows[i];
+      var meta = STAGE_META[a.stage] || null;
+      var tr = document.createElement('tr');
+      tr.style.cursor = 'pointer';
+      var tdStage = document.createElement('td');
+      tdStage.className = 'ftc-nowrap';
+      tdStage.appendChild(el('span', 'ftc-dot ' + (meta ? meta.cls : ''), ''));
+      tdStage.appendChild(document.createTextNode(' ' + (meta ? meta.name : (a.stage || '—'))));
+      tr.appendChild(tdStage);
+      tr.appendChild(el('td', 'ftc-nowrap', KIND_LABEL[a.kind] || a.kind || '—'));
+      tr.appendChild(el('td', null, a.module || '—'));
+      var tdSt = el('td', null, a.status != null ? String(a.status) : '—');
+      var sc = hoStatusClass(a.status);
+      if (sc) tdSt.classList.add(sc);
+      tr.appendChild(tdSt);
+      tr.appendChild(el('td', 'ftc-nowrap tabular-nums', a.date || '—'));
+      var tdPath = document.createElement('td');
+      var pathSpan = el('span', 'ftc-ho-path', a.path || '—');
+      tdPath.appendChild(pathSpan);
+      tr.appendChild(tdPath);
+      tr.title = '提取规则: ' + (a.status_rule && a.status_rule !== '-' ? a.status_rule : '未解析(辅源)') +
+        '\nmtime: ' + (a.mtime || '—') +
+        '\n完整路径: ' + (p.root ? p.root + '/' : '') + (a.path || '—');
+      // 详情行:点击切换,状态原文摘录≤200字
+      var trD = document.createElement('tr');
+      trD.hidden = true;
+      var tdD = document.createElement('td');
+      tdD.colSpan = 6;
+      var raw = a.status != null ? String(a.status) : '';
+      tdD.appendChild(el('div', 'ftc-note', '状态原文: ' + (raw ? raw.slice(0, 200) + (raw.length > 200 ? '…(截断)' : '') : '(无)')));
+      tdD.appendChild(el('div', 'ftc-note', '提取规则: ' + (a.status_rule || '-') + ' · mtime: ' + (a.mtime || '—')));
+      tdD.appendChild(el('div', 'ftc-note', '完整路径: ' + (p.root ? p.root + '/' : '') + (a.path || '—')));
+      trD.appendChild(tdD);
+      tr.addEventListener('click', function(){ this.nextSibling.hidden = !this.nextSibling.hidden; });
+      tb.appendChild(tr);
+      tb.appendChild(trD);
+    }
+    if (rows.length > HO_ROW_CAP){
+      noteBox.appendChild(el('p', 'ftc-note', '工件行过多,仅显示前 ' + HO_ROW_CAP + ' 行(数据未删,仅显示截断)'));
+    }
+    if (hoScan.truncated){
+      noteBox.appendChild(el('p', 'ftc-note', '工件过多已截断(每项目上限 ' + (hoScan.per_project_artifact_cap || 60) + ')'));
+    }
+  }
+
+  renderHandoffTab();
+
+  // ---------- Tab 2: 使用情况 ----------
+  var state = {days: '', project: ''};
+  var timePills = $('ftc-time-pills');
+  timePills.addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-days]');
+    if (!b) return;
+    timePills.querySelectorAll('button').forEach(function(x){
+      x.classList.remove('active'); x.setAttribute('aria-pressed','false');
+    });
+    b.classList.add('active'); b.setAttribute('aria-pressed','true');
+    state.days = b.dataset.days;
+    if (state.days && state.project){ state.project = ''; $('ftc-proj-filter').value = ''; }
+    syncFilterNote(); renderUsage();
+  });
+  var projSel = $('ftc-proj-filter');
+  projSel.appendChild((function(){
+    var o = document.createElement('option'); o.value=''; o.textContent='全部项目'; return o;
+  })());
+  ((DATA.usage && DATA.usage.projects) || []).forEach(function(p){
+    var o = document.createElement('option');
+    o.value = p.dir;
+    o.textContent = p.dir.split('/').pop() + '(' + p.calls + ')';
+    projSel.appendChild(o);
+  });
+  projSel.addEventListener('change', function(){
+    state.project = projSel.value;
+    if (state.project && state.days){
+      state.days = '';
+      timePills.querySelectorAll('button').forEach(function(x){
+        x.classList.toggle('active', !x.dataset.days);
+        x.setAttribute('aria-pressed', x.dataset.days ? 'false' : 'true');
+      });
+    }
+    syncFilterNote(); renderUsage();
+  });
+  function syncFilterNote(){
+    $('ftc-filter-note').textContent = (state.days || state.project)
+      ? '时间窗与项目筛选互斥,当前按' + (state.days ? '时间窗' : '项目') + '过滤' : '';
+  }
+
+  function seatMetrics(seat){
+    if (!state.days && !state.project) return seat;
+    var src = state.days ? seat.by_day : seat.by_project;
+    var keyD = state.days ? 'd' : 'p';
+    var agg = {calls:0, total_tok:0, errors:0, ms:0};
+    var cutoff = null;
+    if (state.days){
+      var t = new Date(DATA.generated_at || Date.now());
+      t.setDate(t.getDate() - parseInt(state.days, 10));
+      var pd = function(n){ return (n < 10 ? '0' : '') + n; };
+      cutoff = t.getFullYear() + '-' + pd(t.getMonth() + 1) + '-' + pd(t.getDate());
+    }
+    (src || []).forEach(function(r){
+      if (cutoff && r[keyD] < cutoff) return;
+      if (state.project && r[keyD] !== state.project) return;
+      agg.calls += r.c; agg.total_tok += r.t; agg.errors += r.e; agg.ms += r.ms;
+    });
+    agg.avg_ms = agg.calls ? Math.round(agg.ms / agg.calls) : 0;
+    return agg;
+  }
+
+  function renderUsage(){
+    if (!DATA.usage) return; /* --drift 运行时无此键 → 空 tab,不中断其余 tab */
+    var stats = {calls:0, tokens:0, errors:0, active:0};
+    var rows = [];
+    allSeats.forEach(function(s){
+      var u = DATA.usage.seats[s.agent];
+      if (!u) return;
+      var m = seatMetrics(u);
+      if (m.calls > 0) stats.active++;
+      stats.calls += m.calls; stats.tokens += m.total_tok; stats.errors += (m.errors || 0);
+      rows.push({seat: s, u: u, m: m});
+    });
+    rows.sort(function(a,b){ return b.m.calls - a.m.calls; });
+    var box = $('ftc-usage-stats');
+    box.innerHTML = '';
+    [['总调用', stats.calls], ['总 token', fmtTok(stats.tokens)], ['失败次数', stats.errors], ['活跃席位', stats.active + '/' + allSeats.length]].forEach(function(kv){
+      var card = el('div', 'card viz-stat', null);
+      card.appendChild(el('div', 'text-small', kv[0]));
+      card.appendChild(el('div', 'viz-stat-value tabular-nums', String(kv[1])));
+      box.appendChild(card);
+    });
+
+    var tb = $('ftc-usage-body');
+    tb.innerHTML = '';
+    rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.style.cursor = 'default';
+      var tdName = document.createElement('td');
+      tdName.appendChild(el('span', 'ftc-dot ' + (TEAM_COLOR[r.seat.team] || ''), ''));
+      tdName.appendChild(document.createTextNode(' ' + r.seat.label));
+      tr.appendChild(tdName);
+      function num(v, cls){ var td = document.createElement('td'); td.className = 'text-end tabular-nums ' + (cls||''); td.textContent = v; return td; }
+      tr.appendChild(num(r.m.calls));
+      tr.appendChild(num(fmtTok(r.m.total_tok)));
+      tr.appendChild(num(fmtDur(r.m.avg_ms)));
+      tr.appendChild(num(state.days || state.project ? '—' : fmtDur(r.u.max_ms)));
+      var errRate = r.m.calls ? (100 * (r.m.errors||0) / r.m.calls).toFixed(1) + '%' : '—';
+      tr.appendChild(num((r.m.errors||0) + '(' + errRate + ')', (r.m.errors||0) > 0 ? 'ftc-err' : ''));
+      tr.appendChild(num(fmtWhen(r.u.last)));
+      var tdBar = document.createElement('td');
+      var bar = el('div', 'ftc-bar');
+      var totalModel = 0;
+      (r.u.by_model || []).forEach(function(x){ totalModel += x.c; });
+      var palette = ['var(--viz-series-1, rgb(51,156,255))','var(--viz-series-2, rgb(243,136,59))','var(--viz-series-3, rgb(93,201,119))','var(--viz-series-4, rgb(235,119,177))','var(--viz-series-5, rgb(155,121,236))','var(--viz-series-6, rgb(58,185,177))'];
+      (r.u.by_model || []).slice(0, 6).forEach(function(x, i){
+        var seg = el('i');
+        seg.style.width = (100 * x.c / (totalModel||1)) + '%';
+        seg.style.background = palette[i];
+        seg.setAttribute('data-tooltip', modelShort(x.m) + ' · ' + x.c + ' 次 · ' + fmtTok(x.t));
+        bar.appendChild(seg);
+      });
+      if (totalModel === 0) bar.classList.add('ftc-dim');
+      tdBar.appendChild(bar);
+      tr.appendChild(tdBar);
+
+      if ((r.u.recent_errors || []).length){
+        var trErr = document.createElement('tr');
+        trErr.hidden = true;
+        var tdErr = document.createElement('td');
+        tdErr.colSpan = 8;
+        (r.u.recent_errors || []).forEach(function(e){
+          var line = el('div', 'ftc-note');
+          line.textContent = '⚠ ' + fmtWhen(e.at) + ' · ' + modelShort(e.m) + ' · ' + (e.msg || '(无错误信息)');
+          tdErr.appendChild(line);
+        });
+        trErr.appendChild(tdErr);
+        tr.addEventListener('click', function(){ trErr.hidden = !trErr.hidden; });
+        tb.appendChild(tr); tb.appendChild(trErr);
+      } else {
+        tb.appendChild(tr);
+      }
+    });
+  }
+  renderUsage();
+
+  // ---------- Tab 3: 派发流转 ----------
+  var flowSel = $('ftc-flow-session');
+  var sessions = (DATA.flow && DATA.flow.sessions) || [];
+  sessions.forEach(function(s, i){
+    var o = document.createElement('option');
+    o.value = String(i);
+    var d = s.first ? new Date(s.first) : null;
+    var day = d ? (d.getMonth()+1 + '/' + d.getDate()) : '';
+    o.textContent = '[' + day + '] ' + s.title.slice(0, 30) + ' · ' + (s.dir||'').split('/').pop();
+    flowSel.appendChild(o);
+  });
+
+  var chartBox = $('ftc-flow-chart');
+  var LANE_H = 26, AXIS_H = 22, LANE_W = 110, PAD_R = 14, TICK_N = 5;
+
+  function fmtClock(ms){
+    var d = new Date(ms);
+    return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+  function fmtSpan(ms){
+    if (ms == null) return '—';
+    if (ms >= 3600000) return (ms/3600000).toFixed(1) + ' 时';
+    if (ms >= 60000) return (ms/60000).toFixed(0) + ' 分';
+    return Math.round(ms/1000) + ' 秒';
+  }
+
+  function drawFlow(){
+    chartBox.innerHTML = '';
+    var s = sessions[parseInt(flowSel.value, 10)];
+    if (!s){
+      chartBox.appendChild(el('p', 'ftc-note', '没有可展示的派发记录'));
+      return;
+    }
+    var ds = s.dispatches || [];
+    var agents = [];
+    var seen = {};
+    ds.forEach(function(d){ if (!seen[d.agent]){ seen[d.agent] = 1; agents.push(d.agent); } });
+    var teamOf = {};
+    allSeats.forEach(function(x){ teamOf[x.agent] = x.team; });
+    agents.sort(function(a, b){
+      var ta = (teamOf[a]||''), tb = (teamOf[b]||'');
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return a < b ? -1 : 1;
+    });
+    var t0 = s.first, t1 = s.last || s.first;
+    var errs = 0;
+    ds.forEach(function(d){ if (d.errors) errs++; });
+    var sum = $('ftc-flow-summary');
+    sum.innerHTML = '';
+    sum.appendChild(el('span', 'ftc-chip', ds.length + ' 次派发'));
+    sum.appendChild(el('span', 'ftc-chip', agents.length + ' 个席位'));
+    sum.appendChild(el('span', 'ftc-chip', '跨度 ' + fmtSpan(t1 - t0)));
+    if (errs) sum.appendChild(el('span', 'ftc-chip ftc-drift', errs + ' 次派发含失败'));
+
+    var width = Math.max(chartBox.clientWidth || 0, 320);
+    var height = agents.length * LANE_H + AXIS_H;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('role', 'img');
+    var x0 = LANE_W, x1 = width - PAD_R;
+    function x(ms){ return t1 === t0 ? x0 : x0 + (x1 - x0) * (ms - t0) / (t1 - t0); }
+    for (var i = 0; i <= TICK_N; i++){
+      var ms = t0 + (t1 - t0) * i / TICK_N;
+      var tx = x(ms);
+      var tick = document.createElementNS(svgNS, 'text');
+      tick.setAttribute('class', 'ftc-axis');
+      tick.setAttribute('x', Math.min(Math.max(tx, x0 + 14), x1 - 26));
+      tick.setAttribute('y', height - 6);
+      tick.setAttribute('text-anchor', 'middle');
+      var d = new Date(ms);
+      tick.textContent = (d.getMonth()+1) + '/' + d.getDate() + ' ' + fmtClock(ms);
+      svg.appendChild(tick);
+      var ln = document.createElementNS(svgNS, 'line');
+      ln.setAttribute('x1', tx); ln.setAttribute('x2', tx);
+      ln.setAttribute('y1', 0); ln.setAttribute('y2', height - AXIS_H);
+      ln.setAttribute('stroke', 'var(--border, rgba(26,28,31,0.08))');
+      ln.setAttribute('stroke-width', '1');
+      svg.appendChild(ln);
+    }
+    agents.forEach(function(a, i){
+      var y = i * LANE_H;
+      var label = document.createElementNS(svgNS, 'text');
+      label.setAttribute('class', 'ftc-lane-label');
+      label.setAttribute('x', 0); label.setAttribute('y', y + 17);
+      var seat = allSeats.filter(function(x){ return x.agent === a; })[0];
+      label.textContent = seat ? seat.short : a;
+      svg.appendChild(label);
+      var base = document.createElementNS(svgNS, 'line');
+      base.setAttribute('x1', x0); base.setAttribute('x2', x1);
+      base.setAttribute('y1', y + LANE_H - 4); base.setAttribute('y2', y + LANE_H - 4);
+      base.setAttribute('stroke', 'var(--border, rgba(26,28,31,0.08))');
+      base.setAttribute('stroke-width', '1');
+      svg.appendChild(base);
+      ds.forEach(function(d){
+        if (d.agent !== a) return;
+        var rect = document.createElementNS(svgNS, 'rect');
+        var rx = x(d.start), rw = Math.max(x(d.end) - rx, 3);
+        rect.setAttribute('x', rx); rect.setAttribute('y', y + 4);
+        rect.setAttribute('width', rw); rect.setAttribute('height', LANE_H - 12);
+        rect.setAttribute('rx', 4);
+        rect.setAttribute('class', 'ftc-mark');
+        rect.setAttribute('fill', 'var(--viz-series-' + ({req:1, dev:2, test:3}[teamOf[a]] || 1) + ', ' + ({1:'rgb(51,156,255)',2:'rgb(243,136,59)',3:'rgb(93,201,119)'}[{req:1, dev:2, test:3}[teamOf[a]] || 1] || 'rgb(51,156,255)') + ')');
+        rect.setAttribute('fill-opacity', '0.85');
+        if (d.errors){
+          rect.setAttribute('stroke', 'var(--destructive, rgb(226,85,7))');
+          rect.setAttribute('stroke-width', '1.5');
+        }
+        rect.setAttribute('data-tooltip',
+          (seat ? seat.label : a) + ' · ' + fmtSpan(d.end - d.start) + ' · ' + d.calls + ' 次调用' +
+          (d.errors ? ' · ⚠失败' + d.errors : '') + ' · ' + (d.models || []).map(modelShort).join(',') +
+          (d.title ? ' · ' + d.title.slice(0, 40) : ''));
+        svg.appendChild(rect);
+      });
+    });
+    chartBox.appendChild(svg);
+    if (window.lucide) { try { lucide.createIcons({attrs:{width:16,height:16}}); } catch(e){} }
+  }
+  flowSel.addEventListener('change', drawFlow);
+  if (sessions.length){
+    flowSel.value = '0';
+    drawFlow();
+  } else {
+    chartBox.appendChild(el('p', 'ftc-note', '暂无派发记录'));
+  }
+  if (typeof ResizeObserver !== 'undefined'){
+    var ro = new ResizeObserver(function(){ drawFlow(); });
+    ro.observe(chartBox);
+  }
+
+})();
+</script>
+</div>
+<!--__INLINE_VISUALIZATION_FRAGMENT__-->
+<script src="https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js"></script>
+<script src="https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js"></script>
+<script>
+(() => {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set(["top", "right", "bottom", "left"]);
+  const tooltipId = `zcode-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) => {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest("[data-tooltip]");
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =>
+    target?.nodeType != null && trigger.contains(target);
+  const getContent = (trigger) =>
+    trigger.getAttribute("data-tooltip")?.trim() ?? "";
+  const getPlacement = (trigger) => {
+    const placement = trigger.getAttribute("data-tooltip-placement");
+    return tooltipPlacements.has(placement) ? placement : "top";
+  };
+  const getTooltip = () => {
+    if (tooltip == null) {
+      tooltip = document.createElement("div");
+      tooltip.id = tooltipId;
+      tooltip.className = "tooltip";
+      tooltip.setAttribute("role", "tooltip");
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) => {
+    const ids = new Set(
+      (trigger.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute("aria-describedby");
+    } else {
+      trigger.setAttribute("aria-describedby", [...ids].join(" "));
+    }
+  };
+  const clearOpenTimeout = () => {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) => {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) => {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              "--tooltip-available-width",
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              "--tooltip-available-height",
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: "fixed",
+    })
+      .then(({ x, y }) => {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = "visible";
+      })
+      .catch(() => {
+        if (activeTrigger === trigger && request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) => {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = "hidden";
+    floating.style.transform = "translate(0, 0)";
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () => {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) => {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() < skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() => {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) => {
+    lastPointerWasTouch =
+      event.type === "pointerdown" && event.pointerType === "touch";
+  };
+  const handleTouchClick = (event) => {
+    const isTouch = event.pointerType === "touch" || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch && activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() => {
+      if (activeTrigger === trigger && !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) => {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) => {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(":focus-visible")) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) => {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) => {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) => {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll("*")) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) => {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) => {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host && !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger && !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () => {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () => {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener("pagehide", destroy, { once: true });
+})();
+</script>
+<script id="zcode-visualization-tabs">
+(() => {
+  const selector = '.nav[role="tablist"] [role="tab"]';
+  const disabled = ':disabled,[aria-disabled="true"]';
+  const selectTab = (selected) => {
+    const panelId = selected.getAttribute("aria-controls");
+    for (const tab of selected.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+      const active = tab === selected;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+      const id = tab.getAttribute("aria-controls");
+      const panel = id && document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden && selected.id) {
+          panel.setAttribute("aria-labelledby", selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) => {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === "click") {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]'),
+    ).filter((candidate) => !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll('.nav[role="tablist"]')) {
+    const selected =
+      list.querySelector('[role="tab"][aria-selected="true"]') ??
+      list.querySelector('[role="tab"].active') ??
+      list.querySelector('[role="tab"]');
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener("click", interact);
+  document.addEventListener("keydown", interact);
+  window.addEventListener("pagehide", () => {
+    document.removeEventListener("click", interact);
+    document.removeEventListener("keydown", interact);
+  }, { once: true });
+})();
+</script>
+<script id="zcode-visualization-carousel">
+  (() => {
+    for (const root of document.querySelectorAll(".viz-carousel")) {
+      const panels = Array.from(
+        root.querySelectorAll(":scope > [data-variant]"),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute("role", "group");
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== 0;
+        panel.setAttribute("role", "group");
+        if (!panel.hasAttribute("aria-label")) {
+          panel.setAttribute("aria-label", panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement("div");
+      controls.className = "viz-carousel-controls";
+      // Portable copy of the settings dropdown's legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/zcode/zcode/blob/master/zcode/zcode-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      <button type="button" class="viz-carousel-previous cursor-interaction"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+      <details class="viz-carousel-picker">
+        <summary class="cursor-interaction">
+          <span class="viz-carousel-count tabular-nums"></span>
+          <span class="viz-carousel-name"></span>
+          <svg class="viz-carousel-caret" width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true" focusable="false">
+            <path d="M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z" fill="currentColor" stroke="currentColor" stroke-width="0.6" />
+          </svg>
+        </summary>
+        <div class="viz-carousel-options"></div>
+      </details>
+      <button type="button" class="viz-carousel-next cursor-interaction"><i data-lucide="chevron-right" aria-hidden="true"></i></button>`;
+      const previous = controls.querySelector(".viz-carousel-previous");
+      const next = controls.querySelector(".viz-carousel-next");
+      const picker = controls.querySelector(".viz-carousel-picker");
+      const summary = picker.querySelector("summary");
+      const count = controls.querySelector(".viz-carousel-count");
+      const name = controls.querySelector(".viz-carousel-name");
+      const options = controls.querySelector(".viz-carousel-options");
+      const status = document.createElement("span");
+      status.className = "sr-only";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.setAttribute("aria-atomic", "true");
+      previous.setAttribute(
+        "aria-label",
+        root.dataset.previousLabel ?? "Previous variant",
+      );
+      next.setAttribute("aria-label", root.dataset.nextLabel ?? "Next variant");
+
+      let active = 0;
+      const choices = panels.map((panel, index) => {
+        const choice = document.createElement("button");
+        choice.type = "button";
+        choice.className = "cursor-interaction";
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener("click", () => {
+          select(index);
+          summary.focus();
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) => {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) => {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            "aria-current",
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener("click", () =>
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener("click", () =>
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          summary.focus();
+        }
+      });
+      const dismiss = (event) => {
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const sizePicker = () => {
+        root.style.setProperty(
+          "--viz-carousel-picker-height",
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener("toggle", sizePicker);
+      window.addEventListener("resize", sizePicker);
+      document.addEventListener("pointerdown", dismiss);
+      window.addEventListener(
+        "pagehide",
+        () => {
+          document.removeEventListener("pointerdown", dismiss);
+          window.removeEventListener("resize", sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+</script>
+<script id="zcode-visualization-lucide" async src="https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js"></script>
+<script>
+(() => {
+  const initialize = () => {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById("zcode-visualization-lucide")
+    ?.addEventListener("load", initialize, { once: true });
+})();
+</script>
+</body></html>

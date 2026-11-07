@@ -1,0 +1,270 @@
+{
+  "checked_at": "2026-11-04T23:36:11.028224+08:00",
+  "scope": "Codex installed packages and snapshots; read-only checks",
+  "teams": {
+    "req": {
+      "manifest_version": "2026-11-01-test-contained-v1",
+      "snapshot_files": 23,
+      "snapshot_install_differences": [],
+      "checked_local_links": 49,
+      "broken_links": [],
+      "manifest_missing_files": [
+        "agents/fused-mp-req-analyst.md",
+        "agents/fused-mp-req-designer.md",
+        "agents/fused-mp-req-platform.md",
+        "agents/fused-mp-req-prototyper.md",
+        "agents/fused-mp-req-reviewer.md"
+      ],
+      "manifest_hash_mismatches": [
+        "skills/fused-mp-req-team/SKILL.md",
+        "skills/fused-mp-req-team/references/continuity.md",
+        "skills/fused-mp-req-team/references/documents.md",
+        "skills/fused-mp-req-team/references/prototyping.md",
+        "skills/fused-mp-req-team/references/review.md",
+        "skills/fused-mp-req-team/references/runtime.md",
+        "skills/fused-mp-req-team/references/visual-design.md",
+        "skills/fused-mp-req-team/templates/handoff.md"
+      ],
+      "missing_sources": [],
+      "changed_sources": [
+        "references/documents.md",
+        "references/prototyping.md",
+        "references/review.md",
+        "references/runtime.md",
+        "提示词设计稿/mp-req-prototyper.md"
+      ],
+      "unexpected_snapshot_source_files": 18,
+      "observed_hashes": {
+        "/Users/LXH/.codex/skills/fused-mp-req-team/SKILL.md": "866e163c54ddfdcd0e0951892bd24dd4be632a574ec68606cb6aaf799513bcb6",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/sources.md": "d6b14be36c13c679889f18c6d530d0ea6701daa34e7042e3b2f44632c2b1d406",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/handoff-contract.md": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/prototyping.md": "f82c52fcce301b9a2f1695afe4f31995ac441128472f72492692aff127a4497e",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/discussion.md": "b8867b89fec0342e8ee41e73b5c22b2a751a88e647c90e953267fbb37afccda9",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/continuity.md": "27d9c56911ac98f05097c14838560ecca693eb7df944ab9afe556bf027b5e910",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/visual-design.md": "af6a27d9337e312a68faaa967c67508b36f7e9b1a384e92362e84e8833ab215d",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/research.md": "d23d8b03d3730f037d66bc1296f1fd27d4ad9850c8aff365e467a5091150a62b",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/runtime.md": "2df6a6ad2be80bdf5a7b24b6ad136a98f90512884d69a589e647b79e7d3ef2be",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/review.md": "7d4f7ac5c2dda525c37746f16f9865e4e377e9a15d63f01a6cc0b0e2ff3d6c41",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/references/documents.md": "87a525e55a03513c911455d204525b31c2b6794f9c00e4b4467855d981aef544",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/prd.md": "786cd4f0f5ffcc491add16ea21d1f1ff28ec521f8a7edb4bf40c39b30635eb3e",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/working-context.md": "2ef42a44b2349cc694ecd7d2c55bf3f88d2a896c467c31254a47391d63724942",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/feature.md": "f9e477391a9e261ac935de74ca8303b71cd28cb874959372529ee5b2cf26bfb0",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/handoff.md": "a8045c8a9ccce93b7fc674d1da0b927a37b6bffe91c419ad4bf9a22fb44aac4f",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/design-direction.md": "1048ec0c4d920ccd48795d89e14299412de9ff50bfbe08c96863ea2a4d40458d",
+        "/Users/LXH/.codex/skills/fused-mp-req-team/templates/records.md": "d19ffaaafe1014ff678bb9f1be5699e9e1f3b864bb643810ba22465ae309316f",
+        "/Users/LXH/.codex/agents/fused-mp-req-prototyper.toml": "9e591d6e409f17fab0a01a8ee152b8f2a15389dcdb95484e02971669fa5fd4f8",
+        "/Users/LXH/.codex/agents/fused-mp-req-platform.toml": "67377ff4cb756e0eca49dba729d7e7ee84288c4b395c1ce0bbf7239f94007b8c",
+        "/Users/LXH/.codex/agents/fused-mp-req-analyst.toml": "61e271afbb87bc6305f25d0d80d10ac6ebc1d7cbe562c82907a9a84e478fcce6",
+        "/Users/LXH/.codex/agents/fused-mp-req-designer.toml": "ddeea5b3ef86e530d81dbcb1b519906161be1c60a09e8fc2b5fc2763ccd3501b",
+        "/Users/LXH/.codex/agents/fused-mp-req-reviewer.toml": "6e5ce1f0abd3ab8133ba5d1b5644e912aa979249b7ebf43d7402f1726b7251dc"
+      },
+      "roles": [
+        "fused-mp-req-prototyper",
+        "fused-mp-req-platform",
+        "fused-mp-req-analyst",
+        "fused-mp-req-designer",
+        "fused-mp-req-reviewer"
+      ]
+    },
+    "dev": {
+      "manifest_version": "2026-11-01-test-contained-v1",
+      "snapshot_files": 31,
+      "snapshot_install_differences": [],
+      "checked_local_links": 101,
+      "broken_links": [],
+      "manifest_missing_files": [
+        "agents/fused-mp-dev-adjudicator.md",
+        "agents/fused-mp-dev-admin-frontend.md",
+        "agents/fused-mp-dev-architect.md",
+        "agents/fused-mp-dev-backend.md",
+        "agents/fused-mp-dev-mini-frontend.md",
+        "agents/fused-mp-dev-qa.md",
+        "agents/fused-mp-dev-reviewer-correct.md",
+        "agents/fused-mp-dev-reviewer-security.md",
+        "agents/fused-mp-dev-reviewer-testing.md"
+      ],
+      "manifest_hash_mismatches": [
+        "skills/fused-mp-dev-team/SKILL.md",
+        "skills/fused-mp-dev-team/references/arch-grill.md",
+        "skills/fused-mp-dev-team/references/coding.md",
+        "skills/fused-mp-dev-team/references/delivery.md",
+        "skills/fused-mp-dev-team/references/documents.md",
+        "skills/fused-mp-dev-team/references/orchestration.md",
+        "skills/fused-mp-dev-team/references/review.md",
+        "skills/fused-mp-dev-team/references/runtime.md",
+        "skills/fused-mp-dev-team/references/sources.md",
+        "skills/fused-mp-dev-team/references/testing.md",
+        "skills/fused-mp-dev-team/references/visual.md",
+        "skills/fused-mp-dev-team/templates/dev-handoff.md",
+        "skills/fused-mp-dev-team/templates/dispatch-brief.md"
+      ],
+      "missing_sources": [],
+      "changed_sources": [],
+      "unexpected_snapshot_source_files": 22,
+      "observed_hashes": {
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/SKILL.md": "908e3a16c84e4f4f7b7f64bae0ad1350945b775f31814a263279a3603633d2a7",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/visual.md": "28c0adbd21cefcf6f404e3336c747e18b2ae6e57a27797748013705db79e9466",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/orchestration.md": "fbc9b4c067037f6c40f7b54ee83b70f1f2329264b51979a7aa4966f5cd7ce6a9",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/arch-grill.md": "2fa00df616d1167102258029a0dc865a2496356b8d2d09e3172af2c9c17bc34d",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/sources.md": "f98e07dac4d1d7c3881fcd751abda22eb3893625e75b72279a531437bdebe128",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/handoff-contract.md": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/testing.md": "07a15b45ac9fda8316090c35cdc3b2a86fd11aaa7c6bfe41cb2bec8845cd8a31",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/coding.md": "60161e9c1ba914a33c64b68e919c15dbc1e9074ee506b4fc261397c8eb53fba2",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/delivery.md": "24f2279200715c0e888dfeb8b143aefc13084a3b1b554f329d7a7da8aaeec8c4",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/runtime.md": "72a28b0b9adebdb44fb99e8e5bcd425d53a98892e4705180d72b0bf377ea4db1",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/review.md": "04221fa390f450cf18f4b423b90f69cdb1ca5a3484d1e7220a764e070d7faff4",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/references/documents.md": "bb58d802e25f299e0a76baa65a75f3b7eada8fb89b6484071a33f1e7cfd387a9",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/dispatch-brief.md": "fa921a9893c7e782bcde91072906aa672654b89de6cdc8f38a6b5cc8a2f8d084",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/architecture.md": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/visual-check.md": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/api-contract.md": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/task-brief.md": "e71ea5e0b1cdab6474b02051eb90cf0af124e80258dd711b635583d587e14608",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/data-model.md": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/review-round.md": "b52e09a533ee9b147ce3cb8ef7bdcacf82c6245d80b66d3bf91b993b2c9e6325",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/test-record.md": "409bfa7727208d84735f5a1f9fe38dccfe62bc67a47e6bf915e93d841276986b",
+        "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/dev-handoff.md": "212f7a9e6becaa9ad02b4b3c649bb6d3c1831d63f2b4a110802bf7d962da21c8",
+        "/Users/LXH/.codex/agents/fused-mp-dev-admin-frontend.toml": "f7fb85a0361fa63fd8e194dcb393ae84c7ce0e0780094d7fdedb086defef2328",
+        "/Users/LXH/.codex/agents/fused-mp-dev-mini-frontend.toml": "81a4794101ff531a992f233529e6bc50eeb5ef3572e15be859f2f0a8916b9ccf",
+        "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-correct.toml": "7bbf0699f1a370f3f7a08c1c75bfdcfe45fb01b6742f64075cde82fe6f7c5311",
+        "/Users/LXH/.codex/agents/fused-mp-dev-backend.toml": "5bedc10b352659f0009051a8ad814a88d380722bee684becd09183b9177eeeec",
+        "/Users/LXH/.codex/agents/fused-mp-dev-architect.toml": "3baea6dd54883c62fc22b6d8c860f0433d8722820d60bb0312910b6e659460de",
+        "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-testing.toml": "adb49872c1a04d3b75f67dd3b9ce7169b1bc13658581d1aa0459b895a0f12ea2",
+        "/Users/LXH/.codex/agents/fused-mp-dev-qa.toml": "ba8a82046872e28fd8d7b46529f9b39d7c696a07ad5eee3c8d24c6df38461f8e",
+        "/Users/LXH/.codex/agents/fused-mp-dev-adjudicator.toml": "39fd6958bc3536c9d023ecf84f7a784db7034a5153a4dbf63d5d0929065d5747",
+        "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-security.toml": "eb30ff0cd0d69ab1fd95b6b1b020dc98e0a686992c8ff50b269581b4feff912c"
+      },
+      "roles": [
+        "fused-mp-dev-admin-frontend",
+        "fused-mp-dev-mini-frontend",
+        "fused-mp-dev-reviewer-correct",
+        "fused-mp-dev-backend",
+        "fused-mp-dev-architect",
+        "fused-mp-dev-reviewer-testing",
+        "fused-mp-dev-qa",
+        "fused-mp-dev-adjudicator",
+        "fused-mp-dev-reviewer-security"
+      ]
+    },
+    "test": {
+      "manifest_version": "2026-11-01-test-contained-v1",
+      "snapshot_files": 28,
+      "snapshot_install_differences": [],
+      "checked_local_links": 104,
+      "broken_links": [],
+      "manifest_missing_files": [
+        "agents/fused-mp-test-adjudicator.md",
+        "agents/fused-mp-test-designer.md",
+        "agents/fused-mp-test-executor-mini.md",
+        "agents/fused-mp-test-executor-web.md",
+        "agents/fused-mp-test-visual-judge.md"
+      ],
+      "manifest_hash_mismatches": [
+        "skills/fused-mp-test-team/SKILL.md",
+        "skills/fused-mp-test-team/references/defects.md",
+        "skills/fused-mp-test-team/references/documents.md",
+        "skills/fused-mp-test-team/references/evidence.md",
+        "skills/fused-mp-test-team/references/execution.md",
+        "skills/fused-mp-test-team/references/orchestration.md",
+        "skills/fused-mp-test-team/references/runtime.md",
+        "skills/fused-mp-test-team/references/sources.md",
+        "skills/fused-mp-test-team/references/test-design.md",
+        "skills/fused-mp-test-team/references/visual.md",
+        "skills/fused-mp-test-team/references/wechatide.md",
+        "skills/fused-mp-test-team/templates/dispatch-brief.md",
+        "skills/fused-mp-test-team/templates/state.md",
+        "skills/fused-mp-test-team/templates/test-plan.md"
+      ],
+      "missing_sources": [
+        "../fused-mp-tooling/test-codex-adapter.md"
+      ],
+      "changed_sources": [],
+      "unexpected_snapshot_source_files": 23,
+      "observed_hashes": {
+        "/Users/LXH/.codex/skills/fused-mp-test-team/SKILL.md": "8c2e20f71a5a56ed5aa629797b047b8ff90a5d842646710c9e91634ecf26fea4",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/visual.md": "3d56db2f2196e2ec9e6cfce6e170008b2dcb20846f4379940309090379064b5d",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/orchestration.md": "ff03a115ca488dac4e9d9f6dc9237ed820c12ff17279737ae8d7ef63bc948801",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/sources.md": "ca30b4bd259a34f00659fd30cfcdf00b936567f963e4dd5eaae4e5217d1776a3",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/evidence.md": "fe7d7c00c62375c7f8b813cf75ced558aa1b393d2f8dadb6ba9d641b87cf8a44",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/self-check.md": "ff38d7f4ea25a64bf1936a4d7708ecd6dc3d13a47a8ec532512ac9fb978d82ab",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/handoff-contract.md": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/discussion.md": "7c753d52dd7d80437d3641ec78084e90660a2c3b5fee3bb621c70e07cf1ee965",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/test-design.md": "ba727b77d660725ca4086add84263dc8eeda0ed06c4fb5530f454e077f88c261",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/wechatide.md": "7673a7b1957d202543cd58d86519b20257964fd053cb4acd5c807c07233ded4c",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/execution.md": "2ec083f8ddb03678a5d3527450220cb2b9cdf9c614b382778aa1387c7a02f1b9",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md": "dcc99268d45e509e05aeaf0d0978f2af5fac268c53420559f88810175417baf9",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/defects.md": "2afae2778e1749cf814dac454b2ccc6c8f0fcde623cb878d2d1670d2497a6053",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/references/documents.md": "edd017999838e0d587d214130f67a024080e53db99b6bb008a950132d46c5d62",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/dispatch-brief.md": "bb5b14d9be46b6d5b2a3d3818f2305ff5ff9e3814aadb86ec8af39f2f91961e6",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/defect-report.md": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/state.md": "d605a34acd2071be5012cd35c57e88d9362528253f569e32f27b4cdb0bb75ab0",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/results.md": "d9e1dddb5776d838db02d6f4f553b8db94efcf4238e62faf255c7bece982eba1",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/coverage.md": "06beb56e826d67ea5444dafb64114bc1d88cb22af9d00d57d72954dc40a38343",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-cases.md": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/acceptance-report.md": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8",
+        "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-plan.md": "268aa0c66dd5f5e301b5a7ffd61d4123f28b8231eeb0fcbe8d340cc3fdb75562",
+        "/Users/LXH/.codex/agents/fused-mp-test-visual-judge.toml": "0e97e108de854210439341468c59e297eb2f47214a5b9e6018cccbe10acc2ff4",
+        "/Users/LXH/.codex/agents/fused-mp-test-executor-mini.toml": "2ffce3151ef844ecb391ede9ae35ba3c971837ad1cdf138e79060e5d8868bc64",
+        "/Users/LXH/.codex/agents/fused-mp-test-adjudicator.toml": "c78a94927e2c613acf9f07fc52d50bb61e0f4bb6b7456719766076d9e9e520cf",
+        "/Users/LXH/.codex/agents/fused-mp-test-executor-web.toml": "714d13238882e485580317b774ccf1d2c86e62f7abc6293788f861ae00aa5737",
+        "/Users/LXH/.codex/agents/fused-mp-test-designer.toml": "61980e6a016e434a194c9b49d8676b722c0615d9b7cc92b856ff6f627b1e09eb"
+      },
+      "roles": [
+        "fused-mp-test-visual-judge",
+        "fused-mp-test-executor-mini",
+        "fused-mp-test-adjudicator",
+        "fused-mp-test-executor-web",
+        "fused-mp-test-designer"
+      ]
+    }
+  },
+  "tooling_tests": {
+    "command": "python3 -m unittest discover -s fused-mp-tooling -p test_*.py -q",
+    "tests": 49,
+    "result": "PASS",
+    "codex_generation_coverage": false
+  },
+  "codex_target_probe": {
+    "argument": "--target codex",
+    "exit_code": 2,
+    "accepted_choices": [
+      "all",
+      "zcode",
+      "cc"
+    ]
+  },
+  "official_docs_access": "web search/open returned no usable content; curl official page failed exit 56; no official schema claims inferred",
+  "dispatch_smoke": {
+    "fork_turns": "none",
+    "completed_roles": [
+      "fused-mp-req-reviewer",
+      "fused-mp-dev-reviewer-correct",
+      "fused-mp-test-designer",
+      "fused-mp-test-visual-judge"
+    ],
+    "full_team_workflow_verified": false
+  },
+  "visual_smoke": {
+    "fixture": "fixture.png",
+    "fixture_sha256": "58969ae11b475efb459f39ff6ac6fb6b0bc5c82b112bbd70aafdb67adc52047f",
+    "results": "visual-results.jsonl",
+    "expected_verdicts": [
+      "pass",
+      "fail",
+      "inconclusive"
+    ],
+    "all_expected_branches_observed": true,
+    "real_product_visuals_verified": false
+  },
+  "review_changes": {
+    "directory": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/2026-11-04-codex-adaptation-review",
+    "installed_packages_modified": false,
+    "source_packages_modified": false,
+    "findings": [
+      "CX-01",
+      "CX-02",
+      "CX-03",
+      "CX-04",
+      "CX-05"
+    ]
+  }
+}

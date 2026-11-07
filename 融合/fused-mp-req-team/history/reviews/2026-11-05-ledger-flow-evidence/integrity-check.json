@@ -1,0 +1,12 @@
+{
+  "non_target_checked": 431,
+  "drift": [],
+  "config_only_req_version": true,
+  "parsed_codex_roles": [
+    "fused-mp-req-analyst.toml",
+    "fused-mp-req-designer.toml",
+    "fused-mp-req-platform.toml",
+    "fused-mp-req-prototyper.toml",
+    "fused-mp-req-reviewer.toml"
+  ]
+}

@@ -17,3 +17,5 @@
 | [fused-mp-req-team](./fused-mp-req-team/) 小程序需求与原型专家团 | 需求调研与深度沟通 + 主子需求文档 + 可走查原型;5 位成员加主理人,含工作共识与独立历史记录 | 2026-10-29 设计优化完成并安装到 ZCode 用户级(fused-mp-req-team 技能 + 5 agents,运行实测待新会话试跑) |
 | [fused-mp-dev-team](./fused-mp-dev-team/) 小程序开发专家团 | 需求/原型就绪后的开发团:架构师 grill 选型 → 契约先行三轨并行(小程序/管理端/后端 Java/Node) → 三审盲审+评审官裁定 → ≤2 轮升级梯子;10 席,AC 回链+可部署交付 | 2026-10-31 经六项规则修正+四项优化(F01~F10)后评审通过并安装到 ZCode 用户级(fused-mp-dev-team 技能 + 9 agents,运行实测待新会话;上游衔接 fused-mp-req-team) |
 | [fused-mp-test-team](./fused-mp-test-team/) 小程序测试专家团 | ②交付后的独立功能验收团：三档重验、③实测与②采信分列、方法/环境/断言三维证据、双端GUI串行、缺陷由用户转交②、独立门禁；6席，视觉为本团看得清；设计/微信指南内置 | 2026-10-31整体审查+工作流优化后评审通过并安装到 ZCode 用户级(fused-mp-test-team 技能 + 5个本团agents（2026-11-01完成包内整合）,2026-11-01已纳入共享工具同步;运行实测待新会话;上游衔接 fused-mp-dev-team) |
+
+Codex 适配：三个团队已完成安装及持续同步修复，入口为同名技能，成员为 Codex TOML 角色；2026-11-05 完成核验，详见 [修复与验证记录](fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/report.md)。完整业务流程仍待新会话按项目实测。

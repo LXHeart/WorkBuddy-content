@@ -10,3 +10,9 @@ __pycache__/
 
 # 本地工具缓存
 .ace-tool/
+
+# fused-team-console 会话临时产物(漂移扫描/数据/修复迭代草稿)
+.ftc-tmp/
+.ftc-*-tmp/
+.ftc-drift-scan.json
+.ftc-data.json

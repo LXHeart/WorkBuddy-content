@@ -1,6 +1,6 @@
 # 三团维护工具
 
-包内容版本：2026-11-01-test-contained-v1；维护脚本修订：2026-11-04（宿主同步隔离与源校验保护）。这里是三个融合团共用的维护工具，不是第四个专家团，不参与业务状态写入。Python 3.10+，仅标准库；不安装依赖、不启动服务、不访问网络。按实际工具路径运行；源码在仓库内按相对路径定位，安装根可显式指定。
+包内容版本：2026-11-01-test-contained-v1（单团可覆盖）；维护脚本修订：2026-11-04（含 Codex 生成、旧包接管与三宿主同步隔离）。这里是三个融合团共用的维护工具，不是第四个专家团，不参与业务状态写入。ZCode/Claude Code 使用 Python 3.10+，Codex 使用 Python 3.11+（标准库 tomllib）；不安装依赖、不启动服务、不访问网络。按实际工具路径运行；源码在仓库内按相对路径定位，安装根可显式指定。
 
 ## 检查包与同步既有安装
 
@@ -9,23 +9,27 @@ python3 融合/fused-mp-tooling/team_package.py
 python3 融合/fused-mp-tooling/team_package.py --apply
 python3 融合/fused-mp-tooling/team_package.py --target cc
 python3 融合/fused-mp-tooling/team_package.py --target cc --apply
+python3 融合/fused-mp-tooling/team_package.py --target codex
+python3 融合/fused-mp-tooling/team_package.py --target codex --apply
 python3 融合/fused-mp-tooling/team_package.py --target all
 python3 融合/fused-mp-tooling/team_package.py --team req
 python3 融合/fused-mp-tooling/team_package.py --team req --apply
 python3 -m unittest discover -s 融合/fused-mp-tooling -p 'test_*.py' -v
 ```
 
-默认只读且只检查 ZCode（等同 `--target zcode`）：检查三团当前 Markdown 的内联本地链接及角色 name，派生需求/开发/测试团安装产物，比较实际安装和快照。Claude Code 使用 `--target cc`；双端检查或同步必须显式使用 `--target all`（同步再加 `--apply`）。非零退出表示缺失、不一致或执行错误；不扫描历史快照及移植快照的旧链接，不检查远程 URL/页内锚点或 Markdown 代码示例语义。
+默认只读且只检查 ZCode（等同 `--target zcode`）：检查三团当前 Markdown 的内联本地链接及角色 name，派生需求/开发/测试团安装产物，比较实际安装和快照。Claude Code 使用 `--target cc`，Codex 使用 `--target codex`；`--target all` 现在明确覆盖全部三个宿主（同步再加 `--apply`）。非零退出表示缺失、不一致或执行错误；源扫描排除 history、移植zcode、移植claude、移植codex，安装及快照仅在所选目标中检查。Codex 成员先解析 TOML 中的正文再检查链接。不检查远程 URL/页内锚点或 Markdown 代码示例语义。
 
 `--team req|dev|test` 限定本次源校验、生成与同步的团队；默认 `all` 保持三团行为。共享维护文档仍检查，未选团队的安装与快照不写入。单团可配置 `version`，未配置时沿用包版本。
 
 ZCode 成员的既有 `model`、`thoughtLevel`、`color`、`injectAgentsMd` 可经审阅后录入该成员的 `zcode_frontmatter`，由生成器保留；不改名或覆盖工具白名单，也不输出到 Claude Code。它记录本机既有选择，不证明模型在宿主可用。同步仍拒绝未合回的本地改动，不自动接受安装漂移。源规范保持相对链接，安装件与快照相互一致即可，不将安装路径反向覆盖源码。
 
-公共源文件校验失败时，所有选中目标都停止生成与写入。公共校验通过后，各宿主分别构建、检查和同步：一端本地修改、缺失安装或构建失败不会跳过另一端；最后汇总错误，任一端失败仍返回非零。`changed_files` / `cc_changed_files` 只列出已完成同步的改动，因漂移保护拒绝写入的计划差异不算已修改。中途 I/O 失败可能部分写入，须按报错检查备份并重跑，不以空列表推断未写入。
+公共源文件校验失败时，所有选中目标都停止生成与写入。公共校验通过后，各宿主分别构建、检查和同步：一端本地修改、缺失安装或构建失败不会跳过其他目标；最后汇总错误，任一端失败仍返回非零。`changed_files` / `cc_changed_files` / `codex_changed_files` 只列出已完成同步的改动，因漂移保护拒绝写入的计划差异不算已修改。中途 I/O 失败可能部分写入，须按报错检查备份并重跑，不以空列表推断未写入。
 
 ZCode 的 `--apply` 仅更新已存在的需求/开发/测试团安装；先备份将覆盖的文件到各团 history/snapshots，再写生效文件及完整快照。读取既有 manifest 后发现安装文件被单独修改会拒绝覆盖，先人工比较并把需要保留的变化合回可维护的配置。测试团首次纳管无 manifest 时，先逐文件核生效件与已有快照一致，差异未合回前拒绝覆盖；新机器缺少任一配置中的 ZCode 安装时，ZCode 目标整体拒绝写入。Claude Code 的 `--target cc --apply` 允许首次创建安装，已有 manifest 时沿用漂移保护；快照写入各团 `移植claude/`。两端均不删除额外文件、不改全局 AGENTS 或其他技能，本团新增 fused-mp-test-visual-judge 纳入生成；外部 e2e-visual-judge 不纳入写入集合。中途失败时备份仍保留，可排除故障后重跑检查；不宣称跨目录原子事务。
 
-配置见 [package-config.json](package-config.json)：保留原工具白名单，精简发现描述。主理人正文来自源稿并做对应宿主的调度映射，成员正文来自源稿；包内链接映射到安装根，外部出处指向实际源路径。安装包与快照的 package-manifest.json 保存版本、生成器/配置/源文件/产物哈希。任何当前规范改动后先检查差异再同步，不手改生成文件。可用 `--repo`、`--zcode-root`、`--cc-root` 指定真实根；不把本机路径当跨机器协议。
+Codex 的 `--target codex --apply` 允许首次创建安装，技能写入 `<codex-root>/skills/<team>/`，成员写入 `<codex-root>/agents/*.toml`，快照写入各团 `移植codex/`。首次接管旧转换包（清单无 schema 或 schema=1）时，旧清单的 `.md` 成员路径映射到实际 `.toml`，安装、快照及旧清单必须逐文件一致；旧清单登记的文件即使两侧都缺失也拒绝写入；安装根已有本团文件但安装清单缺失也拒绝写入。安装根完全没有本团文件时允许首次安装，仓库已有的异机快照会先备份再更新。不采用旧清单中已经失真的哈希，不静默覆盖安装漂移。接管后使用 schema=2 清单保护实际 TOML 和技能文件：本地修改、已登记文件缺失、将覆盖的新路径存在不同内容时拒绝同步。将覆盖的旧文件先备份到各团 history/snapshots。仅缺少全新的产物时正常新增；不删除额外文件，不改 Codex 全局配置或模型。
+
+配置见 [package-config.json](package-config.json)：ZCode/Claude Code 保留原工具白名单，Codex 使用已验证的 name/description/developer_instructions TOML 字段，不复制 ZCode 专用模型或权限字段。主理人正文来自源稿并做对应宿主的调度映射，成员正文来自源稿；包内链接映射到安装根，外部出处指向实际源路径。[Codex 运行附录](codex-runtime-appendix.md) 只附加到 Codex runtime。安装包与快照的 package-manifest.json 保存版本、生成器/配置/真实源文件/最终产物哈希；不对清单路径做宿主字符串替换。Codex 的 config_sha256 覆盖该团配置及 shared_references/codex_runtime_appendix，源业务版本和清单 schema 分开。任何当前规范改动后先检查差异再同步，不手改生成文件。可用 `--repo`、`--zcode-root`、`--cc-root`、`--codex-root` 指定真实根；不把本机路径当跨机器协议。
 
 [三团交接约定](handoff-contract.md) 是路径字段与修复回流的唯一维护源，生成到各技能 references/handoff-contract.md，普通任务仅跨团接入时读取；不是新的 JSON 状态库，也不由 check_handoff.py 自动验证字段映射。测试团宿主适配保存在 [适配源](test-zcode-adapter.md)，只供生成器维护。
 

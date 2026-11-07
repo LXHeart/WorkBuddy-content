@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only by default. Derive existing req/dev/test ZCode and Claude Code packages from source."""
+"""Read-only by default. Derive req/dev/test ZCode, Claude Code and Codex packages."""
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse
@@ -8,6 +8,12 @@ import json
 import os
 import re
 import shutil
+import copy
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # Other targets still support Python 3.10.
+    tomllib = None
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -71,14 +77,27 @@ def rewrite_links(text, source, mapping):
 
 def current_sources(team):
     return [p for p in team.rglob('*.md')
-            if not {'history', '移植zcode', '移植claude'}.intersection(p.relative_to(team).parts)]
+            if not {'history', '移植zcode', '移植claude', '移植codex'}.intersection(p.relative_to(team).parts)]
+
+
+def prompt_text(data, suffix):
+    """Inspect the decoded prompt, not escaped TOML string syntax."""
+    text = data.decode()
+    if suffix == '.toml':
+        if tomllib is None:
+            raise ValueError('Codex target requires Python 3.11+ (tomllib)')
+        value = tomllib.loads(text).get('developer_instructions')
+        if not isinstance(value, str):
+            raise ValueError('Codex agent must contain text developer_instructions')
+        return value
+    return text
 
 
 def check_links(files):
     errors = []
     count = 0
     for path in files:
-        for match in LINK.finditer(path.read_text()):
+        for match in LINK.finditer(prompt_text(path.read_bytes(), path.suffix)):
             parsed = local_target(match[2], path)
             if parsed is not None:
                 count += 1
@@ -94,8 +113,8 @@ def check_runtime_closure(rendered, zcode, slug, entries=None):
     this graph. This proves packaging closure, not agent/tool availability.
     """
     zcode = zcode.resolve()
-    files = {zcode / rel: data.decode() for rel, data in rendered.items()
-             if rel.suffix == '.md'}
+    files = {zcode / rel: prompt_text(data, rel.suffix) for rel, data in rendered.items()
+             if rel.suffix in {'.md', '.toml'}}
     if entries is None:
         pending = [zcode / 'skills' / slug / 'SKILL.md']
         pending.extend(p for p in files if p.parent == zcode / 'agents')
@@ -195,6 +214,114 @@ def build_artifacts(repo, zcode, config):
             'runtime_verified': False,
         }
         rendered[Path('skills') / slug / 'package-manifest.json'] = (json.dumps(manifests[kind], ensure_ascii=False, indent=2) + '\n').encode()
+        output[kind] = rendered
+    return output, manifests
+
+
+def codex_prose(text):
+    """Change host prose without rewriting source filenames or link targets."""
+    def prose(part):
+        pieces = re.split(r'(`[^`\n]*`)', part)
+        return ''.join(piece if index % 2 and '/' in piece
+                       else piece.replace('ZCode', 'Codex')
+                       for index, piece in enumerate(pieces))
+    result, last = [], 0
+    for match in LINK.finditer(text):
+        result.append(prose(text[last:match.start()]))
+        result.append('[' + prose(match[1]) + '](' + match[2] + ')')
+        last = match.end()
+    result.append(prose(text[last:]))
+    return ''.join(result)
+
+
+def codex_agent(name, description, body):
+    # TOML multiline basic strings trim the first newline only. Escape each
+    # original line separately so literal backslash-n and triple quotes survive.
+    encoded = '\n'.join(json.dumps(line, ensure_ascii=False)[1:-1]
+                        for line in body.split('\n'))
+    return ('name = ' + json.dumps(name, ensure_ascii=False)
+            + '\ndescription = ' + json.dumps(description, ensure_ascii=False)
+            + '\ndeveloper_instructions = """\n' + encoded + '"""\n').encode()
+
+
+def build_codex_artifacts(repo, codex_root, config):
+    """Render from current sources, then fingerprint the final Codex bytes."""
+    if tomllib is None:
+        raise ValueError('Codex target requires Python 3.11+ (tomllib)')
+    repo, codex_root = repo.resolve(), codex_root.resolve()
+    # Reuse the source mapping and professional body; never load a ZCode
+    # installation, or let ZCode-only model/tool options configure Codex agents.
+    neutral_config = copy.deepcopy(config)
+    for settings in neutral_config['teams'].values():
+        for member in settings['agents'].values():
+            member.pop('zcode_frontmatter', None)
+    intermediate, source_manifests = build_artifacts(repo, codex_root, neutral_config)
+    output, manifests = {}, {}
+    appendix_name = config.get('codex_runtime_appendix')
+    appendix_source = repo / '融合/fused-mp-tooling' / appendix_name if appendix_name else None
+    for kind, source_files in intermediate.items():
+        slug = f'fused-mp-{kind}-team'
+        settings = config['teams'][kind]
+        skill_rel = Path('skills') / slug
+        team = repo / '融合' / slug
+        mapping = {team / '提示词设计稿' / f'mp-{kind}-lead.md': codex_root / skill_rel / 'SKILL.md'}
+        for folder in ['references', 'templates']:
+            for source in (team / folder).glob('*.md'):
+                mapping[source] = codex_root / skill_rel / folder / source.name
+        for name in config.get('shared_references', []):
+            mapping[repo / '融合/fused-mp-tooling' / name] = codex_root / skill_rel / 'references' / name
+        member_links = {}
+        for name in settings['agents']:
+            dest = codex_root / 'agents' / f'fused-{name}.toml'
+            mapping[team / '提示词设计稿' / f'{name}.md'] = dest
+            member_links[dest.with_suffix('.md')] = dest
+        rendered = {}
+        for rel, data in source_files.items():
+            if rel.name == 'package-manifest.json':
+                continue
+            raw = rewrite_links(codex_prose(data.decode()), codex_root / rel, member_links)
+            if rel.parent == Path('agents'):
+                source_id = rel.stem.removeprefix('fused-')
+                _, body = split_prompt(raw)
+                # The intermediate adds exactly one host wrapper before the
+                # source body; replace only that wrapper, retaining the source.
+                wrapper = f'\n本席由主会话主理人（入口 `{slug}`）通过真实 Agent 工具派发。\n'
+                if not body.startswith(wrapper):
+                    raise ValueError(f'Unexpected member wrapper: {rel}')
+                body = '\n本席由 Codex 主会话主理人通过真实 subagent 工具派发。\n' + body[len(wrapper):]
+                data = codex_agent(rel.stem, settings['agents'][source_id]['description'], body)
+                # Parse our output before it can reach disk.
+                prompt_text(data, '.toml')
+                rendered[rel.with_suffix('.toml')] = data
+                continue
+            if rel == skill_rel / 'SKILL.md':
+                raw = raw.replace('subagent_type', 'agent_type')
+            if rel == skill_rel / 'references/runtime.md' and appendix_source:
+                raw = raw.rstrip() + '\n\n' + rewrite_links(
+                    appendix_source.read_text(), appendix_source, mapping)
+            rendered[rel] = raw.encode()
+        if settings.get('self_contained_runtime'):
+            errors, _ = check_runtime_closure(rendered, codex_root, slug)
+            if errors:
+                raise ValueError('\n'.join(errors))
+        manifest = copy.deepcopy(source_manifests[kind])
+        manifest.update({
+            'schema': 2, 'target': 'codex-user',
+            'config_sha256': digest(json.dumps({
+                'team': settings, 'shared_references': config.get('shared_references', []),
+                'codex_runtime_appendix': appendix_name,
+            }, ensure_ascii=False, sort_keys=True).encode()),
+            'files': [{'path': str(rel), 'sha256': digest(data)}
+                      for rel, data in sorted(rendered.items())],
+        })
+        if appendix_source:
+            manifest['source_files'].append({
+                'path': os.path.relpath(appendix_source, repo / '融合' / slug),
+                'sha256': digest(appendix_source.read_bytes()),
+            })
+        manifests[kind] = manifest
+        rendered[skill_rel / 'package-manifest.json'] = (
+            json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
         output[kind] = rendered
     return output, manifests
 
@@ -336,6 +463,91 @@ def build_cc_artifacts(repo, cc_root, config):
     return output, manifests
 
 
+def codex_baseline_errors(team, install_root, rendered):
+    """Adopt the legacy conversion via its snapshot; protect v2 by real hashes."""
+    slug = team.name
+    snapshot_root = team / '移植codex'
+    manifest_rel = Path('skills') / slug / 'package-manifest.json'
+    manifest_path = install_root / manifest_rel
+    old = json.loads(manifest_path.read_text()) if manifest_path.exists() else None
+    if old is not None and (not isinstance(old, dict) or old.get('target') != 'codex-user'):
+        return [f'Unsupported Codex manifest; reconcile before sync: {manifest_path}']
+    if old is not None and old.get('schema') not in (None, 1, 2):
+        return [f'Unsupported Codex manifest schema; reconcile before sync: {manifest_path}']
+
+    def checked_rel(raw):
+        if not isinstance(raw, str):
+            raise ValueError('Invalid Codex manifest path')
+        rel = Path(raw)
+        valid = (not rel.is_absolute() and '..' not in rel.parts
+                 and (rel.is_relative_to(Path('skills') / slug)
+                      or (rel.parent == Path('agents')
+                          and rel.stem.startswith(slug.removesuffix('-team') + '-')
+                          and rel.suffix in {'.md', '.toml'})))
+        if not valid:
+            raise ValueError(f'Out-of-scope Codex manifest path: {raw}')
+        return rel
+
+    entries = {}
+    if old is not None:
+        if not isinstance(old.get('files'), list):
+            raise ValueError(f'Invalid Codex files list: {manifest_path}')
+        for item in old['files']:
+            if not isinstance(item, dict) or not isinstance(item.get('sha256'), str):
+                raise ValueError(f'Invalid Codex file entry: {manifest_path}')
+            rel = checked_rel(item.get('path'))
+            if rel in entries:
+                raise ValueError(f'Duplicate Codex manifest path: {rel}')
+            entries[rel] = item['sha256']
+
+    errors = []
+    if old is None or old.get('schema') != 2:
+        # The old conversion lists .md agents and pre-conversion hashes. These
+        # cannot authorize replacement. Require a matching archived baseline,
+        # including every old member and the old manifest, before any write.
+        required = {rel.with_suffix('.toml') if rel.parent == Path('agents')
+                    and rel.suffix == '.md' else rel for rel in entries}
+        if old is not None:
+            required.add(manifest_rel)
+        candidates = set(rendered) | required
+        for root in [install_root, snapshot_root]:
+            candidates.update(p.relative_to(root) for p in (root / 'skills' / slug).rglob('*') if p.is_file())
+            candidates.update(p.relative_to(root) for p in (root / 'agents').glob(
+                slug.removesuffix('-team') + '-*') if p.is_file())
+        if old is None:
+            if any((install_root / rel).exists() for rel in candidates):
+                return [f'Existing Codex package has no installation manifest; reconcile before sync: {manifest_path}']
+            # A repository can already carry a snapshot from another machine.
+            # It is not an installation at this new root. Normal sync backs it
+            # up before replacing it with the newly rendered paths.
+            return []
+        for rel in sorted(candidates):
+            installed, snapshot = install_root / rel, snapshot_root / rel
+            if rel not in required and not installed.exists() and not snapshot.exists():
+                continue
+            if not (installed.is_file() and snapshot.is_file()
+                    and installed.read_bytes() == snapshot.read_bytes()):
+                errors.append(f'Legacy Codex installation differs from snapshot or is missing; reconcile before sync: {installed}')
+        return errors
+
+    # The managed schema uses actual .toml paths and final artifact hashes.
+    # Missing files may be intentional local edits and must not be recreated
+    # silently. New destinations must also be checked for untracked conflicts.
+    for rel, expected in entries.items():
+        installed = install_root / rel
+        if not installed.is_file():
+            errors.append(f'Local Codex installation missing; reconcile before sync: {installed}')
+        elif digest(installed.read_bytes()) != expected and installed.read_bytes() != rendered.get(rel):
+            errors.append(f'Local installation edited; reconcile before sync: {installed}')
+    for rel, data in rendered.items():
+        if rel == manifest_rel or rel in entries:
+            continue
+        installed = install_root / rel
+        if installed.exists() and (not installed.is_file() or installed.read_bytes() != data):
+            errors.append(f'Unmanaged Codex destination exists; reconcile before sync: {installed}')
+    return errors
+
+
 def synchronize(repo, install_root, artifacts, apply=False, snapshot_dirname='移植zcode',
                 require_existing=True):
     errors, changed = [], []
@@ -345,17 +557,25 @@ def synchronize(repo, install_root, artifacts, apply=False, snapshot_dirname='�
         if apply and require_existing and not (old_manifest.parent / 'SKILL.md').is_file():
             errors.append(f'Existing installation required: {old_manifest.parent}')
             continue
+        is_codex = snapshot_dirname == '移植codex'
+        if apply and is_codex:
+            errors.extend(codex_baseline_errors(team, install_root, rendered))
         # First adoption of the manually installed test team must preserve local edits.
-        if apply and kind == 'test' and not old_manifest.exists():
+        if apply and not is_codex and kind == 'test' and not old_manifest.exists():
             for rel in rendered:
                 installed, snapshot = install_root / rel, team / snapshot_dirname / rel
                 if installed.exists() or snapshot.exists():
                     if not (installed.is_file() and snapshot.is_file()
                             and installed.read_bytes() == snapshot.read_bytes()):
                         errors.append(f'Unmanaged test installation differs from snapshot; reconcile before sync: {installed}')
-        if apply and old_manifest.exists():
+        if apply and not is_codex and old_manifest.exists():
             old = json.loads(old_manifest.read_text())
+            if not isinstance(old, dict) or not isinstance(old.get('files'), list):
+                raise ValueError(f'Invalid installation manifest files list: {old_manifest}')
             for item in old['files']:
+                if (not isinstance(item, dict) or not isinstance(item.get('path'), str)
+                        or not isinstance(item.get('sha256'), str)):
+                    raise ValueError(f'Invalid installation manifest file entry: {old_manifest}')
                 p = install_root / item['path']
                 desired = rendered.get(Path(item['path']))
                 if p.exists() and digest(p.read_bytes()) != item['sha256'] and p.read_bytes() != desired:
@@ -383,11 +603,12 @@ def synchronize(repo, install_root, artifacts, apply=False, snapshot_dirname='�
 
 def process_target(repo, install_root, config, target, apply=False):
     """Run one host independently; report only completed writes as changed files."""
-    is_cc = target == 'cc'
-    prefix = 'cc ' if is_cc else ''
-    error_prefix = 'cc: ' if is_cc else ''
-    builder = build_cc_artifacts if is_cc else build_artifacts
-    options = {'snapshot_dirname': '移植claude', 'require_existing': False} if is_cc else {}
+    prefix = target + ' ' if target != 'zcode' else ''
+    error_prefix = target + ': ' if target != 'zcode' else ''
+    builder = {'zcode': build_artifacts, 'cc': build_cc_artifacts,
+               'codex': build_codex_artifacts}[target]
+    options = ({'snapshot_dirname': {'cc': '移植claude', 'codex': '移植codex'}[target],
+                'require_existing': False} if target != 'zcode' else {})
     try:
         artifacts, _ = builder(repo, install_root, config)
     except (OSError, ValueError) as exc:
@@ -405,7 +626,7 @@ def process_target(repo, install_root, config, target, apply=False):
         elif not apply:
             errors.extend(prefix + 'out of sync: ' + p for p in differences)
         installed = [install_root / rel for values in artifacts.values()
-                     for rel in values if rel.suffix == '.md']
+                     for rel in values if rel.suffix in {'.md', '.toml'}]
         if not errors and all(p.exists() for p in installed):
             more, installed_count = check_links(installed)
             errors.extend(error_prefix + e for e in more)
@@ -422,9 +643,11 @@ def main():
     parser.add_argument('--zcode-root', type=Path, default=Path.home() / '.zcode')
     parser.add_argument('--cc-root', type=Path, default=Path.home() / '.claude',
                         help='Claude Code home; packages install under <root>/skills/<team>')
+    parser.add_argument('--codex-root', type=Path, default=Path.home() / '.codex',
+                        help='Codex home; skills and TOML agents install under this root')
     parser.add_argument('--apply', action='store_true', help='Sync selected installs and snapshots after backup; ZCode must already exist')
-    parser.add_argument('--target', choices=['all', 'zcode', 'cc'], default='zcode',
-                        help='Default: zcode. Host failures are independent; shared source errors block all selected targets')
+    parser.add_argument('--target', choices=['all', 'zcode', 'cc', 'codex'], default='zcode',
+                        help='Default: zcode. all selects all three hosts; host failures are independent')
     parser.add_argument('--team', choices=['all', 'req', 'dev', 'test'], default='all',
                         help='Limit validation and synchronization to one team; default: all')
     args = parser.parse_args()
@@ -449,7 +672,8 @@ def main():
     target_errors = []
     changed, installed_count = [], 0
     cc_changed, cc_installed_count = [], 0
-    # Only shared source errors block both hosts. Keep host errors separate until
+    codex_changed, codex_installed_count = [], 0
+    # Only shared source errors block all hosts. Keep host errors separate until
     # every selected target has run, including in read-only mode.
     if not errors:
         if args.target in {'all', 'zcode'}:
@@ -460,13 +684,19 @@ def main():
             host_errors, cc_changed, cc_installed_count = process_target(
                 repo, args.cc_root.resolve(), config, 'cc', args.apply)
             target_errors.extend(host_errors)
+        if args.target in {'all', 'codex'}:
+            host_errors, codex_changed, codex_installed_count = process_target(
+                repo, args.codex_root.resolve(), config, 'codex', args.apply)
+            target_errors.extend(host_errors)
     errors.extend(target_errors)
     print(json.dumps({'ok': not errors, 'target': args.target, 'team': args.team,
                       'source_markdown': len(files), 'source_local_links': count,
                       'installed_local_links': installed_count,
                       'cc_installed_local_links': cc_installed_count,
+                      'codex_installed_local_links': codex_installed_count,
                       'changed_files': changed if args.apply else [],
                       'cc_changed_files': cc_changed if args.apply else [],
+                      'codex_changed_files': codex_changed if args.apply else [],
                       'errors': errors, 'runtime_verified': False}, ensure_ascii=False, indent=2))
     return 1 if errors else 0
 

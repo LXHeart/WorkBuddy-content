@@ -1,0 +1,7 @@
+test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths (test_codex_package.CodexPackageChecks.test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths)
+A fenced brief must not swallow the subsequent host adaptation. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

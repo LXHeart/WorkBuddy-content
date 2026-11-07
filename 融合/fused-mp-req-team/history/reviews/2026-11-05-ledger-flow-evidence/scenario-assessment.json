@@ -1,0 +1,32 @@
+{
+  "scope": "Independent document/dispatch/recovery trials only; no real product runtime or GUI.",
+  "cases": [
+    {
+      "name": "flow",
+      "agent": "/root/req_flow_trial",
+      "status": "PASS scoped scenario",
+      "evidence": "case-flow/feature.md; case-flow/prototype-brief.md; case-flow/handoff.md",
+      "observations": [
+        "New/continue/edit drafts separated; user-authorized decisions distinguished.",
+        "Cancel and successful save have explicit distinct destinations.",
+        "State retained inside sequential tests; transitions after data removal specified.",
+        "Author checks and independent review separated; no invented execution.",
+        "Missing grouping/validation/real prototype scoped without blocking all document work."
+      ]
+    },
+    {
+      "name": "recovery",
+      "agent": "/root/req_recovery_trial",
+      "status": "PASS scoped scenario",
+      "evidence": "case-recovery/recovery-decision.md; case-recovery/next-stage-brief.md; case-recovery/user-status.md",
+      "observations": [
+        "429 did not trigger full-stage rerun; observations distinguished from actual tool execution.",
+        "Lead pure-export ownership requires stopped writer and no business transformation.",
+        "Old export remains pending; independent review/round counts preserved.",
+        "Historical denial retained with uncertain raw scope; inventory not access evidence; no bypass.",
+        "No GUI, export or review falsely reported complete."
+      ]
+    }
+  ],
+  "post_trial_clarification": "Final source explicitly permits limited review when applicable selfchecks are demonstrably unavailable; remaining evidence stays NOT-VERIFIED. This wording clarification received direct consistency review, no additional agent run."
+}

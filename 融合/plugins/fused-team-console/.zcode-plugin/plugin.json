@@ -1,0 +1,7 @@
+{
+  "name": "fused-team-console",
+  "version": "0.1.10",
+  "description": "融合团队控制台:查看与调整三个融合团(fused-mp-req/dev/test-team)各席位子agent的模型与思考档,查看席位使用量(token/调用/耗时/错误)与派发流转时间线,并按合规管线应用变更(漂移合回→package-config→team_package --apply)。",
+  "author": { "name": "WorkBuddy-content" },
+  "skills": "./skills"
+}

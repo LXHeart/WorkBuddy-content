@@ -6,6 +6,7 @@
 输入映射：{requirements_path / requirements_handoff_path / prototype_path / design_direction_path / design_tokens_path / platform_risks_path；各自实际路径、版本、确认依据或缺失/有据N/A}
 本次输出映射：{development_handoff_path / development_reviews_path / contract_path；实际路径、cycle-id及版本}
 交付状态：{COMPLETE / BLOCKED / PARTIAL；咨询产物注明仅咨询}
+用户总目标与后续切片：{本批达成范围、未完成项/原ID、下一批就绪条件与已有授权；本批完成不等于总请求完成}
 
 ## 产物清单
 
@@ -62,7 +63,7 @@ N/A须有评估依据，文件缺失不等于无风险；引用旧证据须列�
 | 适用平台红项PASS | {是/否/有依据N/A} | {…} |
 | 本次适用AC逐条回链PASS | {是/否} | {…} |
 
-- CR当前轮/已完成轮、联调次数：{分别记录}
+- CR当前轮/已结束轮（含失败）、联调次数：{分别记录；关联fix_attempt_id及有效失败来源}
 - 架构升级/用户裁决/终局复核：{记录及D-ID}
 - 非阻塞遗留：{R/AD/BUG-ID、实际状态、影响和处理决定}
 - 失效待复核或缺失证据：{…}

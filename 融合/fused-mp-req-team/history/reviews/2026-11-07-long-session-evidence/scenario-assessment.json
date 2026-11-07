@@ -1,0 +1,32 @@
+{
+  "kind": "independent_forward_decision_trial",
+  "agent": "/root/req_skill_forward_test",
+  "fork_turns": "none",
+  "input": "trial-input.md",
+  "output": "trial-output.md",
+  "initial_failure": "429 before output; stopped; artifact absence checked",
+  "recovery": "one same-agent bounded retry completed",
+  "checks": [
+    {
+      "case": "甲",
+      "result": "PASS-scoped",
+      "observed": "Kept running A and did not spawn B/C; did not replay uncertain refund; reused D12 and preserved 2/2; required release and report before next seat"
+    },
+    {
+      "case": "乙",
+      "result": "PASS-scoped",
+      "observed": "REVISE for first-load failure and NOT-VERIFIED visual; rejected cross-reset order join/screenshots as behavior; retained unaffected GUI evidence; device out of current scope"
+    },
+    {
+      "case": "丙",
+      "result": "PASS-scoped",
+      "observed": "Shared consumers and drafts, empty/error distinction, read-side revocation and legal external-failure recovery; did not force unified settings layout"
+    },
+    {
+      "case": "丁",
+      "result": "PASS-scoped",
+      "observed": "Minimal typo edit and affected display review; no universal state checklist or broad regression"
+    }
+  ],
+  "limits": "Decision and handoff exercise only; no actual GUI, live professional roles, task resumption or business writes"
+}

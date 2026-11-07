@@ -1,0 +1,35 @@
+{
+  "scope": "Read-only evidence, not a fresh GUI reproduction.",
+  "files": [
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/handoff.md",
+      "sha256": "f0daf32c7bf70383c095805124a73ee1862179cafea18daef443eb76e5d00f71",
+      "bytes": 9125
+    },
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/history/reviews/REQ-SAAS-20261105-01-round-1.md",
+      "sha256": "44bb89715163243a921bcbf0c85cc131246e5d8a7e564a25c56a0815966e56ad",
+      "bytes": 10406
+    },
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/history/reviews/REQ-SAAS-20261105-01-round-2.md",
+      "sha256": "2b528c5f1e3e318eb89090040b7385f279d23ae87ee300c12136b284cc5f4364",
+      "bytes": 8984
+    },
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/history/reviews/REQ-SAAS-20261105-01-round-2-prototype.md",
+      "sha256": "a024e7b994573e20813e5aef16eaeec99e173a566f623370558dcca0583b6737",
+      "bytes": 18524
+    },
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/history/reviews/REQ-SAAS-20261105-01-round-3.md",
+      "sha256": "998da31e51e50795aa710ff96e0e73b49b6f1e5aa4e12f9e1e9a52450257a657",
+      "bytes": 19926
+    },
+    {
+      "path": "/Users/LXH/claude/y-2/docs/requirements/saas-overview/requirements/F-SAAS-11-order-payment.md",
+      "sha256": "8f4ec8e05e072607613bee4327bf0a29adc87e06610f2f1781998853ba3b4144",
+      "bytes": 12794
+    }
+  ]
+}

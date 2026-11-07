@@ -1,0 +1,223 @@
+ M README.md
+ M fused-mp-dev-team/README.md
+ M fused-mp-dev-team/WORKING-CONTEXT.md
+ M fused-mp-dev-team/history/decisions.md
+ M fused-mp-dev-team/references/documents.md
+ M fused-mp-dev-team/references/orchestration.md
+ M fused-mp-dev-team/references/review.md
+ M fused-mp-dev-team/references/runtime.md
+ M fused-mp-dev-team/references/testing.md
+ M fused-mp-dev-team/templates/dev-handoff.md
+ M fused-mp-dev-team/templates/dispatch-brief.md
+ M fused-mp-dev-team/templates/review-round.md
+ M fused-mp-dev-team/templates/test-record.md
+ M "fused-mp-dev-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-dev-adjudicator.md"
+ M "fused-mp-dev-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-dev-lead.md"
+ M "fused-mp-dev-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-dev-qa.md"
+ M "fused-mp-dev-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-dev-reviewer-testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/.claude-plugin/plugin.json"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/SKILL.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/agents/fused-mp-dev-adjudicator.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/agents/fused-mp-dev-qa.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/package-manifest.json"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/references/documents.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/references/orchestration.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/references/review.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/references/runtime.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/references/testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/templates/dev-handoff.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/templates/dispatch-brief.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/templates/review-round.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/skills/fused-mp-dev-team/templates/test-record.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215claude/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/agents/fused-mp-dev-adjudicator.toml"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/agents/fused-mp-dev-qa.toml"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/agents/fused-mp-dev-reviewer-correct.toml"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/agents/fused-mp-dev-reviewer-security.toml"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/agents/fused-mp-dev-reviewer-testing.toml"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/SKILL.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/package-manifest.json"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/references/documents.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/references/orchestration.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/references/review.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/references/runtime.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/references/testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/templates/dev-handoff.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/templates/dispatch-brief.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/templates/review-round.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/skills/fused-mp-dev-team/templates/test-record.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215codex/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-adjudicator.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-admin-frontend.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-architect.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-backend.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-mini-frontend.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-qa.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-reviewer-correct.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-reviewer-security.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/agents/fused-mp-dev-reviewer-testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/SKILL.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/package-manifest.json"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/references/documents.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/references/orchestration.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/references/review.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/references/runtime.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/references/testing.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/templates/dev-handoff.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/templates/dispatch-brief.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/templates/review-round.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/skills/fused-mp-dev-team/templates/test-record.md"
+ M "fused-mp-dev-team/\347\247\273\346\244\215zcode/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M fused-mp-req-team/README.md
+ M fused-mp-req-team/WORKING-CONTEXT.md
+ M fused-mp-req-team/history/decisions.md
+ M fused-mp-req-team/history/design-changes.md
+ M fused-mp-req-team/references/continuity.md
+ M fused-mp-req-team/references/documents.md
+ M fused-mp-req-team/references/prototyping.md
+ M fused-mp-req-team/references/review.md
+ M fused-mp-req-team/references/runtime.md
+ M fused-mp-req-team/references/visual-design.md
+ M fused-mp-req-team/templates/feature.md
+ M fused-mp-req-team/templates/handoff.md
+ M fused-mp-req-team/templates/working-context.md
+ M "fused-mp-req-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-req-analyst.md"
+ M "fused-mp-req-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-req-designer.md"
+ M "fused-mp-req-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-req-lead.md"
+ M "fused-mp-req-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-req-prototyper.md"
+ M "fused-mp-req-team/\346\217\220\347\244\272\350\257\215\350\256\276\350\256\241\347\250\277/mp-req-reviewer.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/.claude-plugin/plugin.json"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/SKILL.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/agents/fused-mp-req-analyst.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/agents/fused-mp-req-designer.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/agents/fused-mp-req-prototyper.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/agents/fused-mp-req-reviewer.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/package-manifest.json"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/continuity.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/documents.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/prototyping.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/review.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/runtime.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/references/visual-design.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/templates/feature.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/templates/handoff.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/skills/fused-mp-req-team/templates/working-context.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215claude/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/agents/fused-mp-req-analyst.toml"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/agents/fused-mp-req-designer.toml"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/agents/fused-mp-req-prototyper.toml"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/agents/fused-mp-req-reviewer.toml"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/SKILL.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/package-manifest.json"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/continuity.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/documents.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/prototyping.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/review.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/runtime.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/references/visual-design.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/templates/feature.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/templates/handoff.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/skills/fused-mp-req-team/templates/working-context.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215codex/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/agents/fused-mp-req-analyst.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/agents/fused-mp-req-designer.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/agents/fused-mp-req-platform.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/agents/fused-mp-req-prototyper.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/agents/fused-mp-req-reviewer.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/SKILL.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/package-manifest.json"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/continuity.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/documents.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/prototyping.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/review.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/runtime.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/references/visual-design.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/templates/feature.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/templates/handoff.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/skills/fused-mp-req-team/templates/working-context.md"
+ M "fused-mp-req-team/\347\247\273\346\244\215zcode/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M fused-mp-test-team/WORKING-CONTEXT.md
+ M "fused-mp-test-team/\347\247\273\346\244\215codex/skills/fused-mp-test-team/SKILL.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215codex/skills/fused-mp-test-team/package-manifest.json"
+ M "fused-mp-test-team/\347\247\273\346\244\215codex/skills/fused-mp-test-team/references/runtime.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215codex/\345\256\211\350\243\205\350\257\264\346\230\216.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/agents/fused-mp-test-adjudicator.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/agents/fused-mp-test-designer.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/agents/fused-mp-test-executor-mini.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/agents/fused-mp-test-executor-web.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/agents/fused-mp-test-visual-judge.md"
+ M "fused-mp-test-team/\347\247\273\346\244\215zcode/skills/fused-mp-test-team/package-manifest.json"
+ M fused-mp-tooling/README.md
+ M fused-mp-tooling/package-config.json
+ M fused-mp-tooling/team_package.py
+ M fused-mp-tooling/test_tools.py
+?? .ftc-drift-scan.json
+?? .ftc-feat-tmp/
+?? .ftc-fix2-tmp/
+?? .ftc-fix3-tmp/
+?? .ftc-fix4-tmp/
+?? .ftc-fix5-tmp/
+?? .ftc-fix6-tmp/
+?? .ftc-fix7-tmp/
+?? .ftc-review-tmp/
+?? .ftc-tmp/
+?? fused-mp-dev-team/history/2026-11-05-usage-review.md
+?? fused-mp-dev-team/history/reviews/
+?? fused-mp-dev-team/history/snapshots/20261104T152500290078Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261104T152512519319Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261104T155644772491Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261104T155954128888Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T135445Z-usage-review-before/
+?? fused-mp-dev-team/history/snapshots/20261105T140917803568Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T141325833533Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T141638035206Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T142110239630Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T142110277237Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261105T142110318726Z-package-sync/
+?? fused-mp-dev-team/history/snapshots/20261106T051232076948Z-package-sync/
+?? fused-mp-req-team/history/conversations/2026-11-05-ledger-flow-optimization.md
+?? fused-mp-req-team/history/conversations/2026-11-05-usage-optimization.md
+?? fused-mp-req-team/history/conversations/2026-11-06-saas-delivery-optimization.md
+?? fused-mp-req-team/history/reviews/2026-11-05-cc-helper-usage-review.md
+?? fused-mp-req-team/history/reviews/2026-11-05-ledger-flow-evidence/
+?? fused-mp-req-team/history/reviews/2026-11-05-ledger-flow-optimization.md
+?? fused-mp-req-team/history/reviews/2026-11-05-usage-optimization-evidence/
+?? fused-mp-req-team/history/reviews/2026-11-05-usage-optimization-validation.md
+?? fused-mp-req-team/history/reviews/2026-11-06-saas-delivery-evidence/
+?? fused-mp-req-team/history/reviews/2026-11-06-saas-delivery-optimization.md
+?? fused-mp-req-team/history/snapshots/20261104T152512519319Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261104T155644772491Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261104T155954128888Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T130645Z-usage-optimization-before/
+?? fused-mp-req-team/history/snapshots/20261105T131652656136Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T131652694675Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T131652741949Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T154626Z-ledger-flow-before/
+?? fused-mp-req-team/history/snapshots/20261105T155846055533Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T155846090137Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T155846130379Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T160842995445Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T160843018602Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261105T160843044606Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261106T020959Z-saas-retrospective-before/
+?? fused-mp-req-team/history/snapshots/20261106T023227375829Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261106T023227424169Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261106T023227474884Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261106T051232076948Z-package-sync/
+?? fused-mp-req-team/history/snapshots/20261107T074934+0800-long-session-before/
+?? fused-mp-test-team/history/snapshots/20261104T152500290078Z-package-sync/
+?? fused-mp-test-team/history/snapshots/20261104T152512519319Z-package-sync/
+?? fused-mp-test-team/history/snapshots/20261104T155644772491Z-package-sync/
+?? fused-mp-test-team/history/snapshots/20261104T155954128888Z-package-sync/
+?? fused-mp-test-team/history/snapshots/20261105T165524982763Z-package-sync/
+?? fused-mp-test-team/history/snapshots/20261106T051232076948Z-package-sync/
+?? fused-mp-tooling/codex-runtime-appendix.md
+?? fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/
+?? fused-mp-tooling/history/2026-11-04-codex-adaptation-review/
+?? fused-mp-tooling/history/20261104T152045Z-before-drift-unlock/
+?? fused-mp-tooling/history/20261106-direct-install-before-channel-switch.tar.gz
+?? fused-mp-tooling/history/20261106T165448Z-before-config-wins-restore/
+?? fused-mp-tooling/test_codex_package.py
+?? fused-team-console/
+?? plugins/

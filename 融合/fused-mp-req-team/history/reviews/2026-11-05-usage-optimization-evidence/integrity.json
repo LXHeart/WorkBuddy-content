@@ -1,0 +1,20 @@
+{
+  "zcode": {
+    "files_and_snapshot": 22,
+    "source_hashes": 22,
+    "version": "2026-11-05-usage-optimization-v1"
+  },
+  "claude": {
+    "files_and_snapshot": 25,
+    "source_hashes": 23,
+    "version": "2026-11-05-usage-optimization-v1"
+  },
+  "codex": {
+    "files_and_snapshot": 22,
+    "source_hashes": 23,
+    "version": "2026-11-05-usage-optimization-v1"
+  },
+  "other_team_files_unchanged": 183,
+  "backup_hashes_valid": 173,
+  "codex_toml_count": 5
+}

@@ -2,6 +2,10 @@
 name: fused-mp-dev-reviewer-correct
 description: "正确性审查员「挑得细」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。"
 tools: Read, Write, Glob, Grep
+color: "yellow"
+injectAgentsMd: true
+model: "account:bigmodel-individual-coding-plan/GLM-5.3"
+thoughtLevel: "max"
 ---
 
 本席由主会话主理人（入口 `fused-mp-dev-team`）通过真实 Agent 工具派发。

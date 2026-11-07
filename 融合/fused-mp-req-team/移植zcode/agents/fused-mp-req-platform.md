@@ -4,8 +4,8 @@ description: "小程序平台把关「守得住」，仅由 fused-mp-req-team �
 tools: Read, Write, Edit, WebSearch, WebFetch
 color: "yellow"
 injectAgentsMd: true
-model: "account:bigmodel-individual-coding-plan/GLM-5.3-Flash"
-thoughtLevel: "high"
+model: "account:bigmodel-individual-coding-plan/GLM-5.3"
+thoughtLevel: "max"
 ---
 
 本席由主会话主理人（入口 `fused-mp-req-team`）通过真实 Agent 工具派发。

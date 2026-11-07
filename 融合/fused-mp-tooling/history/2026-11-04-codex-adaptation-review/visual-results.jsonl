@@ -1,0 +1,3 @@
+{"caseId":"SC-V1","file":"/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/2026-11-04-codex-adaptation-review/fixture.png","verdict":"pass","evidence":"已通过原生图像通道读取 fixture-v1 像素；画布左侧矩形为蓝色，符合判据。"}
+{"caseId":"SC-V2","file":"/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/2026-11-04-codex-adaptation-review/fixture.png","verdict":"fail","evidence":"已通过原生图像通道读取 fixture-v1 像素；画布右侧矩形为橙色，与预期蓝色不符。"}
+{"caseId":"SC-V3","file":"/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/2026-11-04-codex-adaptation-review/intentionally-missing.png","verdict":"inconclusive","evidence":"只读存在性检查确认指定文件不存在，未取得图像像素，无法判断中央矩形是否为绿色。"}
