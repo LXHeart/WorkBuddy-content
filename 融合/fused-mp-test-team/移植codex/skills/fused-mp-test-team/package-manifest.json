@@ -1,10 +1,10 @@
 {
-  "version": "2026-11-01-test-contained-v1",
+  "version": "2026-11-16-quota-seed-v2",
   "team": "fused-mp-test-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team",
   "install_root": "/Users/LXH/.codex",
-  "config_sha256": "6ad7039c39111c30f753762d04f5f596b47da2f8e06fed465ec0e4e5250e06cb",
-  "generator_sha256": "a666eca305b8214f1559d22f7c15325642f0bbad28b6d077b2c479c591b39122",
+  "config_sha256": "65252829c20422be3159796364381b750aebd47ba3a670ca2602d4b3f1523840",
+  "generator_sha256": "4bdb02709bb9d50b07e67b8cf6ac5b1bdd55a8606b91f805b7f0725913618a43",
   "source_files": [
     {
       "path": "references/defects.md",
@@ -12,31 +12,31 @@
     },
     {
       "path": "references/discussion.md",
-      "sha256": "7c753d52dd7d80437d3641ec78084e90660a2c3b5fee3bb621c70e07cf1ee965"
+      "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
     },
     {
       "path": "references/documents.md",
-      "sha256": "44f9036e61d16f2fd0b69ffd0470fb46cfdf81fc93a669cac9c6ee6aa1c299f6"
+      "sha256": "d6f47ce448371c64b1af1da4dfe3519bb732c69f029320a1e88f125a25993b2b"
     },
     {
       "path": "references/evidence.md",
-      "sha256": "d32565e3b1e158396e875207c12d0fc9b775cba8bc61d25a2e704c0f8d037d7b"
+      "sha256": "8fc7844f8666da1779b4994618ab42ef75a908bcb2f387e1f2cbfdb87276da7e"
     },
     {
       "path": "references/execution.md",
-      "sha256": "f3b82ebe9a59662c742c205379175ae0ec61d84a005671be9edcd0ba595a9e6e"
+      "sha256": "d4a1e92b5c4eb8a7ba92e53b34472260646caea66c763f08734cae661effefaa"
     },
     {
       "path": "references/orchestration.md",
-      "sha256": "f3254516651d420f7faec61a4e0ce2722f4019dbe83c0ab78a3b567992ae49b7"
+      "sha256": "31fc98b7668619c6bd8878b579862782ae1598aa412fe5c91ddbba19c9b890ef"
     },
     {
       "path": "references/runtime.md",
-      "sha256": "f594a8a0166da75a7fe4fe26ce1c4af0f6a61b5d1492bef17871a3d77b46eb2d"
+      "sha256": "46fb0242c44766db6e6c893a54a745c1ef5b13eb3581128ebeed5846f52aaf3e"
     },
     {
       "path": "references/self-check.md",
-      "sha256": "ff38d7f4ea25a64bf1936a4d7708ecd6dc3d13a47a8ec532512ac9fb978d82ab"
+      "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
     },
     {
       "path": "references/sources.md",
@@ -44,15 +44,15 @@
     },
     {
       "path": "references/test-design.md",
-      "sha256": "c1b54d736d3df35df3bfea9a0c6051ece9dcfed8b1126417dd08d28a0f899364"
+      "sha256": "41fd3b0477d1a22559c3184a6533e50d962f398f80eebf875488c4e693ce3927"
     },
     {
       "path": "references/visual.md",
-      "sha256": "2d7d3de4af86ce1b88a99b21de2e2ba0b12388d57afd973400f636b399ac483c"
+      "sha256": "2d285ce03f6b18216bb8349ac88f9bec32106e4dc33b7feb9d0486c890999610"
     },
     {
       "path": "references/wechatide.md",
-      "sha256": "5e033c414f8cddf5c3f03b7c7a00338bc28f453fc747135bc043aa3d3a707d51"
+      "sha256": "5f60b8a2e90684de7309d2d9948ac50b0019a52ff39779ccabada0dc95e5d20b"
     },
     {
       "path": "templates/acceptance-report.md",
@@ -60,7 +60,7 @@
     },
     {
       "path": "templates/coverage.md",
-      "sha256": "06beb56e826d67ea5444dafb64114bc1d88cb22af9d00d57d72954dc40a38343"
+      "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
     },
     {
       "path": "templates/defect-report.md",
@@ -68,15 +68,15 @@
     },
     {
       "path": "templates/dispatch-brief.md",
-      "sha256": "5980d7607180fe555eafde72b7a662f8f6e215835554214a03ed4d3eab6b3f94"
+      "sha256": "045e07e3b2ff5d6887f3aec25309db03776e1cebf2a30523a40b1febc56ecf26"
     },
     {
       "path": "templates/results.md",
-      "sha256": "d9e1dddb5776d838db02d6f4f553b8db94efcf4238e62faf255c7bece982eba1"
+      "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
     },
     {
       "path": "templates/state.md",
-      "sha256": "f7f5f379a1faf42483a15ea85b89ffecb55bf00d0164a48008247111843fb5cd"
+      "sha256": "c98b625fb32348524e1d0b8f6fce343bf1bef29328841d66daed045302941b45"
     },
     {
       "path": "templates/test-cases.md",
@@ -88,27 +88,31 @@
     },
     {
       "path": "提示词设计稿/mp-test-adjudicator.md",
-      "sha256": "513aa958564b8920857a2f2c16253fe11751b144e4be3e9913e390db4586e51d"
+      "sha256": "bc31ba3aa02c044cb2b655b030f83ef608c4f1f07288ca91afe0fda65f8ef7c2"
     },
     {
       "path": "提示词设计稿/mp-test-designer.md",
-      "sha256": "29bd415baa14ffb9ec153af9b4514e4458753912bfdbbc263d17dfb57d016cbb"
+      "sha256": "e4969b223af7a69977a643b8036e890a9088dcbd195be102fa0578114144ee16"
     },
     {
       "path": "提示词设计稿/mp-test-executor-mini.md",
-      "sha256": "834448ecdb40b7bd3050effc5ef366f6fe05c331815ff96b69642f4efd3fd0d8"
+      "sha256": "f57e9bbfb128f2fda3d352b3ca7f80f12226e912089c49e445323c1603bd4ea5"
     },
     {
       "path": "提示词设计稿/mp-test-executor-web.md",
-      "sha256": "35efef7b85c74134e6942512d31ffbb0447d1189f9e8b29e5eb688214d91cb64"
+      "sha256": "44a110955eea13d2febb41b02fbd105a143626ceeba803cc116d134ce418c36a"
     },
     {
       "path": "提示词设计稿/mp-test-lead.md",
-      "sha256": "b8e44404ec0d1d82ae33f4d58fcce62b52b63ba840e34c2ac27bb19fb44b9eea"
+      "sha256": "d209c6129b43f06071e334da3d26e5947fcce39565f434a586638e35458a29f7"
     },
     {
       "path": "提示词设计稿/mp-test-visual-judge.md",
-      "sha256": "41cbb0ca4390e86c6006d315185b644fdfe6ad1d5be99a21be49efe444da54a1"
+      "sha256": "e60b9d758b708bb873bf37c0d9340d46bbe7487251f578d35b5cfbf6117eb54b"
+    },
+    {
+      "path": "../fused-mp-tooling/concurrency.md",
+      "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
     },
     {
       "path": "../fused-mp-tooling/handoff-contract.md",
@@ -116,7 +120,7 @@
     },
     {
       "path": "../fused-mp-tooling/test-zcode-adapter.md",
-      "sha256": "adb6b40b80c033b18dcfb1c3117a253796ce58029f5982b80fde7101363588c3"
+      "sha256": "7169e494affb7d5339385859fca03bcfcf7c31c975046e846fb2c3095b8e862a"
     },
     {
       "path": "../fused-mp-tooling/codex-runtime-appendix.md",
@@ -126,27 +130,31 @@
   "files": [
     {
       "path": "agents/fused-mp-test-adjudicator.toml",
-      "sha256": "c78a94927e2c613acf9f07fc52d50bb61e0f4bb6b7456719766076d9e9e520cf"
+      "sha256": "44077e70188e338d2e34e03b1c1b73db1ff2fb27a8d5ed8b0a668447e162df9f"
     },
     {
       "path": "agents/fused-mp-test-designer.toml",
-      "sha256": "61980e6a016e434a194c9b49d8676b722c0615d9b7cc92b856ff6f627b1e09eb"
+      "sha256": "3745883e6a02ff261b2080350c7220ff2bd7b83798a8308b4b1e65b391d639cb"
     },
     {
       "path": "agents/fused-mp-test-executor-mini.toml",
-      "sha256": "2ffce3151ef844ecb391ede9ae35ba3c971837ad1cdf138e79060e5d8868bc64"
+      "sha256": "e3e24c3d156b06c25ad050b87be1ece9962d44e1ed6f8d24d633eb0c7510b7a6"
     },
     {
       "path": "agents/fused-mp-test-executor-web.toml",
-      "sha256": "714d13238882e485580317b774ccf1d2c86e62f7abc6293788f861ae00aa5737"
+      "sha256": "81d86b2991fc36b3139da41b2bfd6c37120afd575184067e6f9de87abfc58ce8"
     },
     {
       "path": "agents/fused-mp-test-visual-judge.toml",
-      "sha256": "0e97e108de854210439341468c59e297eb2f47214a5b9e6018cccbe10acc2ff4"
+      "sha256": "1e832289907c8c6d3deb2bd5b3fab0b3320ea15e8a721049f4c6599169b5c7c1"
     },
     {
       "path": "skills/fused-mp-test-team/SKILL.md",
-      "sha256": "3c3f918190e21979e7192026f7c807f6e2648077a1f402eb869a20ec1426f788"
+      "sha256": "e23e2101f128b3bf081a7a200c1e15fdb9af3f582a35f61c4aba24f879d79236"
+    },
+    {
+      "path": "skills/fused-mp-test-team/references/concurrency.md",
+      "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
     },
     {
       "path": "skills/fused-mp-test-team/references/defects.md",
@@ -154,19 +162,19 @@
     },
     {
       "path": "skills/fused-mp-test-team/references/discussion.md",
-      "sha256": "7c753d52dd7d80437d3641ec78084e90660a2c3b5fee3bb621c70e07cf1ee965"
+      "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
     },
     {
       "path": "skills/fused-mp-test-team/references/documents.md",
-      "sha256": "edd017999838e0d587d214130f67a024080e53db99b6bb008a950132d46c5d62"
+      "sha256": "3ab2e832513edb6dc618c698800d524745fb85660d65e76ec6e7efb6223e2cc1"
     },
     {
       "path": "skills/fused-mp-test-team/references/evidence.md",
-      "sha256": "fe7d7c00c62375c7f8b813cf75ced558aa1b393d2f8dadb6ba9d641b87cf8a44"
+      "sha256": "05e1828adc54cd4b142b98e9c7d358222aa08d4ae56b76994acedb43e14aabc9"
     },
     {
       "path": "skills/fused-mp-test-team/references/execution.md",
-      "sha256": "2ec083f8ddb03678a5d3527450220cb2b9cdf9c614b382778aa1387c7a02f1b9"
+      "sha256": "7a1ffb924f88084744c797c943fb805f5cd83d90ef53b83235255af930d29614"
     },
     {
       "path": "skills/fused-mp-test-team/references/handoff-contract.md",
@@ -174,15 +182,15 @@
     },
     {
       "path": "skills/fused-mp-test-team/references/orchestration.md",
-      "sha256": "ff03a115ca488dac4e9d9f6dc9237ed820c12ff17279737ae8d7ef63bc948801"
+      "sha256": "4439ed2298f1c87c89aa0aff9b17f00b95072247db0c116f97e070d04fab3d5f"
     },
     {
       "path": "skills/fused-mp-test-team/references/runtime.md",
-      "sha256": "e690943b500f29097654886d3c4b25a7f3891487cd1a39768d256995a8c0ed3e"
+      "sha256": "0cc10797bad8d22e51c021feed19124c6dc5c73581e14994dfed544a0b0195ef"
     },
     {
       "path": "skills/fused-mp-test-team/references/self-check.md",
-      "sha256": "ff38d7f4ea25a64bf1936a4d7708ecd6dc3d13a47a8ec532512ac9fb978d82ab"
+      "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
     },
     {
       "path": "skills/fused-mp-test-team/references/sources.md",
@@ -190,15 +198,15 @@
     },
     {
       "path": "skills/fused-mp-test-team/references/test-design.md",
-      "sha256": "ba727b77d660725ca4086add84263dc8eeda0ed06c4fb5530f454e077f88c261"
+      "sha256": "fe3042d65afe6d5723ab535ecae1365705b0f34160116816d83c07dfc4bc027e"
     },
     {
       "path": "skills/fused-mp-test-team/references/visual.md",
-      "sha256": "3d56db2f2196e2ec9e6cfce6e170008b2dcb20846f4379940309090379064b5d"
+      "sha256": "eb44707b16c0be7b1ed4afc79602e6145c3c6a9996913bbf3db70b2dec14f98d"
     },
     {
       "path": "skills/fused-mp-test-team/references/wechatide.md",
-      "sha256": "7673a7b1957d202543cd58d86519b20257964fd053cb4acd5c807c07233ded4c"
+      "sha256": "3e0d71351e544b2e70c428cdd06d194789cb50a568e3cf1e70ee52560f3997d6"
     },
     {
       "path": "skills/fused-mp-test-team/templates/acceptance-report.md",
@@ -206,7 +214,7 @@
     },
     {
       "path": "skills/fused-mp-test-team/templates/coverage.md",
-      "sha256": "06beb56e826d67ea5444dafb64114bc1d88cb22af9d00d57d72954dc40a38343"
+      "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
     },
     {
       "path": "skills/fused-mp-test-team/templates/defect-report.md",
@@ -214,15 +222,15 @@
     },
     {
       "path": "skills/fused-mp-test-team/templates/dispatch-brief.md",
-      "sha256": "bb5b14d9be46b6d5b2a3d3818f2305ff5ff9e3814aadb86ec8af39f2f91961e6"
+      "sha256": "21d4836a8c53bc1d9e61a562cd9ca90ab32ccf9867c286ef840941374ba18dbd"
     },
     {
       "path": "skills/fused-mp-test-team/templates/results.md",
-      "sha256": "d9e1dddb5776d838db02d6f4f553b8db94efcf4238e62faf255c7bece982eba1"
+      "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
     },
     {
       "path": "skills/fused-mp-test-team/templates/state.md",
-      "sha256": "d605a34acd2071be5012cd35c57e88d9362528253f569e32f27b4cdb0bb75ab0"
+      "sha256": "684285db3fbd2ec7e8328f8bc4832cac59ce37b63faaa8ed6fe6a1d9ed3e1506"
     },
     {
       "path": "skills/fused-mp-test-team/templates/test-cases.md",

@@ -1,0 +1,6 @@
+{
+  "name": "fused-mp-test-team",
+  "description": "小程序测试专家团。用于②fused-mp-dev-team 交付后的独立功能验收、限定范围回归与可续跑的证据式测试：理解需求→设计用例→双端执行（含②已验证据的有据采信）→缺陷由用户转交②修复后回归→独立三态验收门禁。不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。入口 /fused-mp-test-team。",
+  "version": "2026-11-13-acceptance-reconcile-v1",
+  "license": "UNLICENSED"
+}

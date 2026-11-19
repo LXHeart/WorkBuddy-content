@@ -1,0 +1,22 @@
+{
+  "hosts": {
+    ".zcode": {
+      "files": 28,
+      "source_files": 29,
+      "version": "2026-11-13-acceptance-reconcile-v1"
+    },
+    ".claude": {
+      "files": 31,
+      "source_files": 29,
+      "version": "2026-11-13-acceptance-reconcile-v1"
+    },
+    ".codex": {
+      "files": 28,
+      "source_files": 30,
+      "version": "2026-11-13-acceptance-reconcile-v1"
+    }
+  },
+  "protected_files_unchanged": 452,
+  "problems": [],
+  "runtime_verified": false
+}

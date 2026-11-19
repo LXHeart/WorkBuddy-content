@@ -1,0 +1,48 @@
+{
+  "unittest": {
+    "command": "python3 -m unittest discover -s fused-mp-tooling -p 'test_*.py' -q",
+    "exit_code": 0,
+    "tests": 80,
+    "seconds": 8.15,
+    "source": "observed tool output"
+  },
+  "skill_quick_validate": {
+    "zcode": "valid",
+    "cc": "valid",
+    "codex": "valid"
+  },
+  "console_check_sync": {
+    "exit_code": 0,
+    "scope": "console distribution only"
+  },
+  "package_check": {
+    "exit_code": 0,
+    "ok": true,
+    "errors": []
+  },
+  "non_target_changes": [],
+  "source_and_guide_changes": [
+    "fused-mp-test-team/OPTIMIZATION-20261113.md",
+    "fused-mp-test-team/README.md",
+    "fused-mp-test-team/references/documents.md",
+    "fused-mp-test-team/references/evidence.md",
+    "fused-mp-test-team/references/execution.md",
+    "fused-mp-test-team/references/orchestration.md",
+    "fused-mp-test-team/references/runtime.md",
+    "fused-mp-test-team/references/self-check.md",
+    "fused-mp-test-team/templates/coverage.md",
+    "fused-mp-test-team/templates/dispatch-brief.md",
+    "fused-mp-test-team/templates/results.md",
+    "fused-mp-test-team/templates/state.md",
+    "fused-mp-test-team/提示词设计稿/mp-test-adjudicator.md",
+    "fused-mp-test-team/提示词设计稿/mp-test-designer.md",
+    "fused-mp-test-team/提示词设计稿/mp-test-executor-mini.md",
+    "fused-mp-test-team/提示词设计稿/mp-test-executor-web.md",
+    "fused-mp-test-team/提示词设计稿/mp-test-lead.md",
+    "fused-mp-test-team/移植claude/安装说明.md",
+    "fused-mp-test-team/移植codex/安装说明.md",
+    "fused-mp-test-team/移植zcode/安装说明.md",
+    "fused-mp-tooling/package-config.json"
+  ],
+  "runtime_verified": false
+}
