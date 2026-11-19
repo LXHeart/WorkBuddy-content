@@ -1,0 +1,35 @@
+[
+  {
+    "team": "req",
+    "command": [
+      "python3",
+      "/Users/LXH/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+      "/Users/LXH/.zcode/skills/fused-mp-req-team"
+    ],
+    "exit_code": 0,
+    "stdout": "Skill is valid!\n",
+    "stderr": ""
+  },
+  {
+    "team": "dev",
+    "command": [
+      "python3",
+      "/Users/LXH/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+      "/Users/LXH/.zcode/skills/fused-mp-dev-team"
+    ],
+    "exit_code": 0,
+    "stdout": "Skill is valid!\n",
+    "stderr": ""
+  },
+  {
+    "team": "test",
+    "command": [
+      "python3",
+      "/Users/LXH/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+      "/Users/LXH/.zcode/skills/fused-mp-test-team"
+    ],
+    "exit_code": 0,
+    "stdout": "Skill is valid!\n",
+    "stderr": ""
+  }
+]

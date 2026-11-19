@@ -1,0 +1,64 @@
+{
+  "kind": "isolated_document_forward_test",
+  "agent": "/root/forward_validation",
+  "host": "Codex subagent; not ZCode team runtime",
+  "recorded_at": "2026-11-17T04:57:54.298182+08:00",
+  "package_version": "2026-11-17-audit-v1",
+  "source_read_basis": "Evaluator listed these 12 source files; hashes below captured after evaluation, not tool-level loaded-byte proof",
+  "session_id": "not available in collaboration result",
+  "part_id": "not available in collaboration result",
+  "input": "input.md",
+  "output": "output.md",
+  "sources_at_review": [
+    {
+      "path": "fused-mp-tooling/handoff-contract.md",
+      "sha256": "8642a16efb6a3fa9fb276f7aead2214ba40a9e0949ca9e9afdd56992e4e9e50f"
+    },
+    {
+      "path": "fused-mp-req-team/templates/feature.md",
+      "sha256": "e634d09816a1365530f29493eb454d722914d282424ad0f0e2d67ca187f9c194"
+    },
+    {
+      "path": "fused-mp-req-team/references/prototyping.md",
+      "sha256": "c01c4a28338053584568cc4a2034580e84b0cc508762a063be8adfd36997e482"
+    },
+    {
+      "path": "fused-mp-dev-team/references/testing.md",
+      "sha256": "8b9b8a121b366b11731f376b6a4edad77b0d562b3968d30091ce3c33f0c45c0b"
+    },
+    {
+      "path": "fused-mp-dev-team/references/coding.md",
+      "sha256": "38395156827fec3116b0a8b0581d01a3544efee21051c50f8cd920d5eed2a305"
+    },
+    {
+      "path": "fused-mp-dev-team/templates/dev-handoff.md",
+      "sha256": "160577e8d2ca707812b432531397cb6d7d45101fc955d64c1d2f1b6b4ddbe150"
+    },
+    {
+      "path": "fused-mp-test-team/references/test-design.md",
+      "sha256": "17d15c45f6cfdeb8fb45d77a7bb915567f0805bbb785c0033786244bd2f68efa"
+    },
+    {
+      "path": "fused-mp-test-team/references/orchestration.md",
+      "sha256": "f3e4d0bf7bb00941174189649ea8469017f435d4a687f19dbcab6fb9ae238dd8"
+    },
+    {
+      "path": "fused-mp-test-team/templates/test-plan.md",
+      "sha256": "cbf3ea02c24eea198d823adb0306773b5fcffe2da2943f2a875378ba91dd0687"
+    },
+    {
+      "path": "fused-mp-test-team/templates/state.md",
+      "sha256": "1e867c09d4bf9e52d818d00142565adb9186a83afe604e4441487b22bb29872c"
+    },
+    {
+      "path": "fused-mp-test-team/templates/coverage.md",
+      "sha256": "99dac6b4e5b8a9fb62020bb773e60b4d2e9390a1f3ed250f8052047690c39ad7"
+    },
+    {
+      "path": "fused-mp-test-team/templates/test-cases.md",
+      "sha256": "9a311e9fdced30febf070bc340ac8dc20d96a463318d0487126ed4d67ac15a3c"
+    }
+  ],
+  "runtime_verified": false,
+  "review_result": "4 document scenarios meet scoped review criteria; no business execution or ZCode dispatch"
+}

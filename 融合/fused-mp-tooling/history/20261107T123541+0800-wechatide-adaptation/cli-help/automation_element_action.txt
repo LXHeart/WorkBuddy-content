@@ -1,0 +1,25 @@
+Tool: automation_element_action (元素级操作)
+Summary: 读取或操作 selector 命中的元素；交互 action 会真实触发点击、输入、滚动或触摸事件，支持操作前等待。
+
+Options:
+  --project <string> (required)
+  --action <string> (required) [tap|longpress|trigger|input|size|offset|text|attribute|value|property|wxml|outerWxml|style|scrollWidth|scrollHeight|scrollTo|touchstart|touchmove|touchend]
+  --selector <string> (required)
+  --type <string>
+  --detail <json>
+  --detail-file <path> (optional)
+  --value <string>
+  --name <string>
+  --x <number>
+  --y <number>
+  --touches <json>
+  --touches-file <path> (optional)
+  --changed-touches <json>
+  --changed-touches-file <path> (optional)
+  --wait <number>
+      执行前固定等待秒数（可选；和 waitForSelector 可同时传；范围 0-10）
+  --wait-for-selector <string>
+      执行前等待出现的选择器（可选；推荐优先使用）
+
+Usage:
+  wechatide -c <clientName> automation_element_action [options]

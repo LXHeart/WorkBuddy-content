@@ -1,0 +1,9 @@
+Tool: automation_runtime_info (运行时信息)
+Summary: 读取当前小程序运行时信息。
+
+Options:
+  --project <string> (required)
+  --action <string> (required) [pageStack|currentPage|systemInfo]
+
+Usage:
+  wechatide -c <clientName> automation_runtime_info [options]

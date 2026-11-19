@@ -1,0 +1,26 @@
+Tool: automation_page_action (页面级操作)
+Summary: 针对当前页面实例执行页面级读写。可选 waitForSelector/wait 在操作前等待
+
+Options:
+  --project <string> (required)
+      项目绝对路径
+  --action <string> (required) [getData|setData|querySelector|querySelectorAll|size|callMethod|scrollTop]
+      操作类型
+  --data-path <string>
+      页面 data 字段路径（getData 可选；如 list、userInfo.nickName，不是页面路由）
+  --patch <string>
+      data json 字符串 更改（setData 需要）
+  --selector <string>
+      选择器字符串（querySelector/querySelectorAll 需要）
+  --method <string>
+      页面方法名（callMethod 需要）
+  --args <json>
+  --args-file <path> (optional)
+      方法参数（callMethod 需要）
+  --wait <number>
+      执行前固定等待秒数（可选；和 waitForSelector 可同时传；范围 0-10）
+  --wait-for-selector <string>
+      执行前等待出现的选择器（可选；推荐优先使用）
+
+Usage:
+  wechatide -c <clientName> automation_page_action [options]

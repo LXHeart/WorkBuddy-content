@@ -1,0 +1,9 @@
+Tool: polling_task_result (查询异步任务结果)
+Summary: 通用异步结果查询：任何需要用户授权、扫码或操作确认的 toolCall 都会返回 taskId。
+
+Options:
+  --task-id <string> (required)
+      异步工具返回的 taskId
+
+Usage:
+  wechatide -c <clientName> polling_task_result [options]

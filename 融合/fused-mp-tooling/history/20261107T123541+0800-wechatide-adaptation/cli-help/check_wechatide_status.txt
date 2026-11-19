@@ -1,0 +1,9 @@
+Tool: check_wechatide_status (读取微信开发者工具状态)
+Summary: 只读获取登录态（loginExpired）、当前用户（loginUser）、skill 版本关系（versionRelation）、CLI 可选令牌（cliTokenRequired / 兼容字段 tokenRequired）以及 MCP 是否需要独立 Token（mcpTokenRequired，始终为 true）；不触发登录。wechatide -c / skill-call 走可选 CLI 令牌（未配置则不验，本工具还可跳过 CLI 令牌）；wechatide mcp / Inspector 等 MCP 入口始终需要独立 MCP Token。MCP 缺 Token 时应提示用户重新复制 MCP 配置；仅当 cliTokenRequired 为 true 时后续 CLI / skill-call 命令须带 CLI 令牌。
+
+Options:
+  --skill-version <string>
+      调用侧加载的 wechatide-skill 版本；会话首次必须传，不传时 versionRelation 为 skip_check
+
+Usage:
+  wechatide -c <clientName> check_wechatide_status [options]

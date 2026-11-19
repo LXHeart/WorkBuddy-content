@@ -73,6 +73,27 @@ class CodexPackageChecks(unittest.TestCase):
         path.write_text(f'---\nname: {name}\ndescription: fixture\n---\n' + body,
                         encoding='utf-8')
 
+    def test_scripts_are_byte_exact_closed_and_fingerprinted_on_all_hosts(self):
+        scripts = self.team / 'scripts'; scripts.mkdir()
+        source = scripts / 'helper.py'
+        content = b'# ZCode [literal](../not-a-reference)\r\nprint("ZCode")\r\n'
+        source.write_bytes(content)
+        (self.team / 'references/runtime.md').write_text('[Helper](../scripts/helper.py)\n')
+        self.config['teams']['req']['self_contained_runtime'] = True
+        for builder, root in [(package.build_artifacts, self.zcode),
+                              (package.build_codex_artifacts, self.codex),
+                              (package.build_cc_artifacts, self.cc)]:
+            with self.subTest(builder=builder.__name__):
+                artifacts, manifests = builder(self.repo, root, self.config)
+                rel = self.skill / 'scripts/helper.py'
+                self.assertEqual(artifacts['req'][rel], content)
+                self.assertIn({'path': str(rel), 'sha256': sha256(content)}, manifests['req']['files'])
+                self.assertIn({'path': 'scripts/helper.py', 'sha256': sha256(content)}, manifests['req']['source_files'])
+                source.write_bytes(content + b'# changed\n')
+                changed, _ = builder(self.repo, root, self.config)
+                self.assertNotEqual(artifacts['req'][rel], changed['req'][rel])
+                source.write_bytes(content)
+
     def render(self):
         return package.build_codex_artifacts(self.repo, self.codex, self.config)
 
@@ -214,6 +235,28 @@ class CodexPackageChecks(unittest.TestCase):
         self.assertIn('# Host addition', runtime)
         self.assertIn(str(self.codex / self.skill / 'templates/record.md'), runtime)
         self.assertIn(str(self.codex / self.member), runtime)
+
+    def test_team_codex_appendix_overrides_shared_without_changing_other_team(self):
+        (self.tooling / 'shared-appendix.md').write_text('# Shared host rules\n')
+        (self.tooling / 'team-appendix.md').write_text('# Team host rules\n')
+        self.config['codex_runtime_appendix'] = 'shared-appendix.md'
+        self.config['teams']['req']['codex_runtime_appendix'] = 'team-appendix.md'
+        other = self.repo / '融合/fused-mp-dev-team'
+        shutil.copytree(self.team, other)
+        lead = other / '提示词设计稿/mp-req-lead.md'
+        lead.rename(other / '提示词设计稿/mp-dev-lead.md')
+        self.config['teams']['dev'] = copy.deepcopy(self.config['teams']['req'])
+        del self.config['teams']['dev']['codex_runtime_appendix']
+        output, manifests = self.render()
+        req_runtime = output['req'][self.skill / 'references/runtime.md'].decode()
+        dev_runtime = output['dev'][Path('skills/fused-mp-dev-team/references/runtime.md')].decode()
+        self.assertIn('# Team host rules', req_runtime)
+        self.assertNotIn('# Shared host rules', req_runtime)
+        self.assertIn('# Shared host rules', dev_runtime)
+        self.assertNotIn('# Team host rules', dev_runtime)
+        req_sources = {Path(x['path']).name for x in manifests['req']['source_files']}
+        self.assertIn('team-appendix.md', req_sources)
+        self.assertNotIn('shared-appendix.md', req_sources)
 
     def test_tc_codex_004_matching_legacy_install_adopts_and_backs_up(self):
         """TC-CODEX-004: absent schema and schema 1 are adoptable if identical."""

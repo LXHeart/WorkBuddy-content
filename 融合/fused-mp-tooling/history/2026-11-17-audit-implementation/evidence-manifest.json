@@ -1,0 +1,82 @@
+[
+  {
+    "path": "after-source-manifest.json",
+    "sha256": "8b2732758cc10e706f3608b331f8e8d204d16df47d57954e889b791bf0ec8262"
+  },
+  {
+    "path": "baseline-package-check.json",
+    "sha256": "da25821f903c600964d13d12e5c9eb411680ad1fd78c82847d823845e1b8ee65"
+  },
+  {
+    "path": "before-manifest.json",
+    "sha256": "537e6cb0a055f3caf0b99a9a3dfbc6bc0dba5f02979abdb9c0a9a25568e9d0ea"
+  },
+  {
+    "path": "forward-test-location.txt",
+    "sha256": "d491a538be0eb82a2f0182b7bac7b61cd464188dd9ef89854c9d9dac79ca39cc"
+  },
+  {
+    "path": "forward-validation/input.md",
+    "sha256": "38254e6266b402f227f812deafaf2edfbd053e0c6703af116c618fb28ae7c6bb"
+  },
+  {
+    "path": "forward-validation/output.md",
+    "sha256": "cff1da810bc50123f7f81d27e4510798f47a97bd707828fd23f1a0684e4252af"
+  },
+  {
+    "path": "forward-validation/record.json",
+    "sha256": "ca66dab11339c92db1f2d015c1bf7c1dc6dfacecce6a293ae10590fe5f0bb61e"
+  },
+  {
+    "path": "forward-validation/核读记录.md",
+    "sha256": "0ef137f6a64e6cdcb5f3c7ec774fe5cb0facaeb42b83c1ca20956823b02ceeb5"
+  },
+  {
+    "path": "git-status-before.txt",
+    "sha256": "79f02c9daeee7691ec84586ff2bd90e475a265a19e6d1c1e398282e0ae806b6c"
+  },
+  {
+    "path": "installation-verification.json",
+    "sha256": "63fdfdf85a8ce54fb9aa1d829364b16c79487c437c8510ac44f8d6ecdc21184a"
+  },
+  {
+    "path": "other-hosts-before.json",
+    "sha256": "b97702e405c37c4362951098de972b68d2d47c617714cbde858eac816d255181"
+  },
+  {
+    "path": "package-apply.json",
+    "sha256": "290ad860ef1241f3be941d62b1cf32b79a82b5577b98c614d168ae47a112305f"
+  },
+  {
+    "path": "package-final-check.json",
+    "sha256": "ab1e1144809c3b1820782f9f59a139c8d2dd1866d0c753394cc0b4f365427a5e"
+  },
+  {
+    "path": "proposed-package-check.json",
+    "sha256": "ed1beee253451abce2fadbb540d64c3b347f270d63773fcd5bcf9d478dcc1372"
+  },
+  {
+    "path": "quick-validate.json",
+    "sha256": "24aa98c4bd9ad97771e46fcb4ae275ce2b8fd5a5ef511fdd2117e5d7828c7658"
+  },
+  {
+    "path": "report-check.json",
+    "sha256": "52f81fe77fd129c6e4042d5c051b35ea5151bad67e96e9b10f7e93984cfd20be"
+  },
+  {
+    "path": "source-changes.diff",
+    "sha256": "69280f4a27d2ae20d6f6454da82ea4aae3b93cda423eb9ee1ab17cc8ae03ed55"
+  },
+  {
+    "path": "source-changes.json",
+    "sha256": "157fbc84eac82a8a8c7391974a9ce265fe7e034dd29793f489ee4e49d21b152f"
+  },
+  {
+    "path": "tool-tests.log",
+    "sha256": "8752bf53979be86aa698385aa03a315554095828bf700c95ba9d26d45793a629"
+  },
+  {
+    "path": "实施与验证.md",
+    "sha256": "6700e43115d5b9824e41314c4c566e67a90ef97f6e3301bee572e63f236668f1"
+  }
+]

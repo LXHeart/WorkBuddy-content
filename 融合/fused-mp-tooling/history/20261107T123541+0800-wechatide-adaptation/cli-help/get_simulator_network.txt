@@ -1,0 +1,11 @@
+Tool: get_simulator_network (读取 network)
+Summary: 对小程序 network 缓冲区执行 grep 过滤并返回命中行。command 是 grep 命令字符串（不含文件名）。要获取全部请求记录请用 'grep -n .'。
+
+Options:
+  --project <string> (required)
+      项目绝对路径
+  --command <string> (required)
+      grep 命令字符串（不含文件名），例如: 'grep -n .'（全部）、'grep -i fail'（过滤失败请求）。
+
+Usage:
+  wechatide -c <clientName> get_simulator_network [options]

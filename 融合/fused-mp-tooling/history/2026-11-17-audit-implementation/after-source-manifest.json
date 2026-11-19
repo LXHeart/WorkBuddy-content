@@ -1,0 +1,202 @@
+[
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/README.md",
+    "snapshot": "after/fused-mp-req-team/README.md",
+    "sha256": "4d141cd2486ffea6f851a6f105ffd779f460e975f4f12a528dc25ce9049e4568"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/WORKING-CONTEXT.md",
+    "snapshot": "after/fused-mp-req-team/WORKING-CONTEXT.md",
+    "sha256": "4cd6618394d4cf595678dc0033e2e0fb012333f5b7d510b71d4cc90b592600ac"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/references/documents.md",
+    "snapshot": "after/fused-mp-req-team/references/documents.md",
+    "sha256": "e18fc5e4107657e9615127adeda7028e9e8d356c599979d5f8bdab3e21880de6"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/references/prototyping.md",
+    "snapshot": "after/fused-mp-req-team/references/prototyping.md",
+    "sha256": "c01c4a28338053584568cc4a2034580e84b0cc508762a063be8adfd36997e482"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/references/runtime.md",
+    "snapshot": "after/fused-mp-req-team/references/runtime.md",
+    "sha256": "c86b06f7016974fb0e2096de1f5693516227187369f41b82ce9963a8c849c015"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/templates/feature.md",
+    "snapshot": "after/fused-mp-req-team/templates/feature.md",
+    "sha256": "e634d09816a1365530f29493eb454d722914d282424ad0f0e2d67ca187f9c194"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/templates/handoff.md",
+    "snapshot": "after/fused-mp-req-team/templates/handoff.md",
+    "sha256": "ae825753b2ab9f9040470dd153d89fccc6cff4a2cd51122a3612e061650f5982"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/templates/working-context.md",
+    "snapshot": "after/fused-mp-req-team/templates/working-context.md",
+    "sha256": "d4a179aa6f107344ef7d542b96638dda8d3f4b2ceba9e53d50bce51fdce4d4d5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/README.md",
+    "snapshot": "after/fused-mp-dev-team/README.md",
+    "sha256": "a6a635c2eaa3fe4ce85d61097f17fc727e7c7d30073d68de6cde7a00a08a5a28"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/WORKING-CONTEXT.md",
+    "snapshot": "after/fused-mp-dev-team/WORKING-CONTEXT.md",
+    "sha256": "be4333a0cb3bd98563b4429fac84cd7218a3a955efd1639cc869390fb4516034"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/coding.md",
+    "snapshot": "after/fused-mp-dev-team/references/coding.md",
+    "sha256": "38395156827fec3116b0a8b0581d01a3544efee21051c50f8cd920d5eed2a305"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/delivery.md",
+    "snapshot": "after/fused-mp-dev-team/references/delivery.md",
+    "sha256": "b33ed789f271c270c9457c141b65a6f7753edf48cf9e73ac90717f0dbdd98e0e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/documents.md",
+    "snapshot": "after/fused-mp-dev-team/references/documents.md",
+    "sha256": "64833d0a5e7fd55fe9dfa5412cba92ae6f8972a3fc9ca5b37cefacc2b9b1c101"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/runtime.md",
+    "snapshot": "after/fused-mp-dev-team/references/runtime.md",
+    "sha256": "bd6ffe181ade1b77b0de551dd2a04beb15b4ec88920eac5c361a1af02ed53d7e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/references/testing.md",
+    "snapshot": "after/fused-mp-dev-team/references/testing.md",
+    "sha256": "8b9b8a121b366b11731f376b6a4edad77b0d562b3968d30091ce3c33f0c45c0b"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/current-checkpoint.md",
+    "snapshot": "after/fused-mp-dev-team/templates/current-checkpoint.md",
+    "sha256": "0e8659a63aa1fa9125fa8eb31e03ba15e91efd2db61c46ce7092f8d09575a4e6"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/templates/dev-handoff.md",
+    "snapshot": "after/fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "160577e8d2ca707812b432531397cb6d7d45101fc955d64c1d2f1b6b4ddbe150"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-correct.md",
+    "snapshot": "after/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-correct.md",
+    "sha256": "15a64b53927084690e223fe820c4e90c649ed5d0c175f47181c5ee02b5c95d89"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+    "snapshot": "after/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+    "sha256": "05b6cdb80c1e6997b4ae0b5abe80205e14b9c3f96d8ab699a832e0bb99cdddd5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/README.md",
+    "snapshot": "after/fused-mp-test-team/README.md",
+    "sha256": "68e6f591e3a648ec28def99353dd4c3acda8e029ac9166fea60a4a47d4753457"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/WORKING-CONTEXT.md",
+    "snapshot": "after/fused-mp-test-team/WORKING-CONTEXT.md",
+    "sha256": "ce4c22633117bf4c550038123019e194fe41cf201ea6df8a9409eab60d86d91f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/documents.md",
+    "snapshot": "after/fused-mp-test-team/references/documents.md",
+    "sha256": "16738146aab1c9bf8dc55b013933f5fdb34556b3d502f1b5acf79df0d5b2f412"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/orchestration.md",
+    "snapshot": "after/fused-mp-test-team/references/orchestration.md",
+    "sha256": "f3e4d0bf7bb00941174189649ea8469017f435d4a687f19dbcab6fb9ae238dd8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/runtime.md",
+    "snapshot": "after/fused-mp-test-team/references/runtime.md",
+    "sha256": "9a3b18991b9d29195287001cc3a30c23dfd977d46d20c27af515d2be7cfdcaaa"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/self-check.md",
+    "snapshot": "after/fused-mp-test-team/references/self-check.md",
+    "sha256": "65ed45744257fd339fa05a86562762ba25fc80d310527a7ec587d71905344f4f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/test-design.md",
+    "snapshot": "after/fused-mp-test-team/references/test-design.md",
+    "sha256": "17d15c45f6cfdeb8fb45d77a7bb915567f0805bbb785c0033786244bd2f68efa"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/acceptance-report.md",
+    "snapshot": "after/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "98148b5b48c9f3b0933aa7e7110468a9611bd7a4d6b77dfc0f24925982e59b58"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/coverage.md",
+    "snapshot": "after/fused-mp-test-team/templates/coverage.md",
+    "sha256": "99dac6b4e5b8a9fb62020bb773e60b4d2e9390a1f3ed250f8052047690c39ad7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/state.md",
+    "snapshot": "after/fused-mp-test-team/templates/state.md",
+    "sha256": "1e867c09d4bf9e52d818d00142565adb9186a83afe604e4441487b22bb29872c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-cases.md",
+    "snapshot": "after/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a311e9fdced30febf070bc340ac8dc20d96a463318d0487126ed4d67ac15a3c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-plan.md",
+    "snapshot": "after/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "cbf3ea02c24eea198d823adb0306773b5fcffe2da2943f2a875378ba91dd0687"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-designer.md",
+    "snapshot": "after/fused-mp-test-team/提示词设计稿/mp-test-designer.md",
+    "sha256": "33ce348c7250ab5ecf88d81d215018fd229363c79ee99cd0e9dc0975078da7d4"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-lead.md",
+    "snapshot": "after/fused-mp-test-team/提示词设计稿/mp-test-lead.md",
+    "sha256": "29be9019e624381bd32ecbc030389d33e827f4fcc23babdf8603a05dacd68ba2"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/README.md",
+    "snapshot": "after/fused-mp-tooling/README.md",
+    "sha256": "c064bb823f71e9cf4d664df588437428f636cc11ad57f514ba8ac6b99625d02a"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/handoff-contract.md",
+    "snapshot": "after/fused-mp-tooling/handoff-contract.md",
+    "sha256": "8642a16efb6a3fa9fb276f7aead2214ba40a9e0949ca9e9afdd56992e4e9e50f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/package-config.json",
+    "snapshot": "after/fused-mp-tooling/package-config.json",
+    "sha256": "72b6e849691747fab33444446a225aaf50eaf4cf2cd336ff111eaa91c19dad9a"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/runtime-evidence.md",
+    "snapshot": "after/fused-mp-tooling/runtime-evidence.md",
+    "sha256": "be34e60c42453b527b2b644bbf34e7c4a974b96c1a67408418a613c798887081"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team/history/decisions.md",
+    "snapshot": "after/fused-mp-req-team/history/decisions.md",
+    "sha256": "7a725b767b6018a4abbb00c1fb6437838f078d25cbb5f2bf2246e335df4bbedb"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/history/decisions.md",
+    "snapshot": "after/fused-mp-dev-team/history/decisions.md",
+    "sha256": "349072e19cb070bf62f477a976cf6b4d6c9afc26cedc6c39e65a9a2dbab70393"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/history/decisions.md",
+    "snapshot": "after/fused-mp-test-team/history/decisions.md",
+    "sha256": "3b9a2f7f2ba60e9db33cb7df5192951d2d1d23a5ec4b2e6bcb936b51f4969fb1"
+  }
+]

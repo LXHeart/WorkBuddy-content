@@ -18,6 +18,7 @@ except ModuleNotFoundError:  # Other targets still support Python 3.10.
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 LINK = re.compile(r'(?<!!)\[([^\]\n]*)\]\((<[^>]+>|[^)\n]+)\)')
+SNAPSHOT_STAMP = re.compile(r'^\d{8}T\d{12}Z-package-sync$')
 
 
 def digest(data):
@@ -113,8 +114,9 @@ def check_runtime_closure(rendered, zcode, slug, entries=None):
     this graph. This proves packaging closure, not agent/tool availability.
     """
     zcode = zcode.resolve()
-    files = {zcode / rel: prompt_text(data, rel.suffix) for rel, data in rendered.items()
-             if rel.suffix in {'.md', '.toml'}}
+    files = {zcode / rel: prompt_text(data, rel.suffix)
+             if rel.suffix in {'.md', '.toml'} else ''
+             for rel, data in rendered.items()}
     if entries is None:
         pending = [zcode / 'skills' / slug / 'SKILL.md']
         pending.extend(p for p in files if p.parent == zcode / 'agents')
@@ -156,13 +158,16 @@ def build_artifacts(repo, zcode, config):
             extra_sources.append(adapter_source)
         for filename in config.get('shared_references', []):
             mapping[repo / '融合/fused-mp-tooling' / filename] = skill / 'references' / filename
-        for folder in ['references', 'templates']:
-            for p in sorted((team / folder).glob('*.md')):
+        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
+            for p in sorted((team / folder).glob(pattern)):
                 mapping[p] = skill / folder / p.name
         for agent in settings['agents']:
             mapping[team / '提示词设计稿' / f'{agent}.md'] = zcode / 'agents' / f'fused-{agent}.md'
         rendered = {}
         for source, dest in mapping.items():
+            if source.parent.name == 'scripts':
+                rendered[dest.relative_to(zcode)] = source.read_bytes()
+                continue
             raw = source.read_text()
             if source == lead:
                 _, body = split_prompt(raw)
@@ -257,16 +262,16 @@ def build_codex_artifacts(repo, codex_root, config):
             member.pop('zcode_frontmatter', None)
     intermediate, source_manifests = build_artifacts(repo, codex_root, neutral_config)
     output, manifests = {}, {}
-    appendix_name = config.get('codex_runtime_appendix')
-    appendix_source = repo / '融合/fused-mp-tooling' / appendix_name if appendix_name else None
     for kind, source_files in intermediate.items():
         slug = f'fused-mp-{kind}-team'
         settings = config['teams'][kind]
+        appendix_name = settings.get('codex_runtime_appendix', config.get('codex_runtime_appendix'))
+        appendix_source = repo / '融合/fused-mp-tooling' / appendix_name if appendix_name else None
         skill_rel = Path('skills') / slug
         team = repo / '融合' / slug
         mapping = {team / '提示词设计稿' / f'mp-{kind}-lead.md': codex_root / skill_rel / 'SKILL.md'}
-        for folder in ['references', 'templates']:
-            for source in (team / folder).glob('*.md'):
+        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
+            for source in (team / folder).glob(pattern):
                 mapping[source] = codex_root / skill_rel / folder / source.name
         for name in config.get('shared_references', []):
             mapping[repo / '融合/fused-mp-tooling' / name] = codex_root / skill_rel / 'references' / name
@@ -278,6 +283,9 @@ def build_codex_artifacts(repo, codex_root, config):
         rendered = {}
         for rel, data in source_files.items():
             if rel.name == 'package-manifest.json':
+                continue
+            if rel.parent == skill_rel / 'scripts':
+                rendered[rel] = data
                 continue
             raw = rewrite_links(codex_prose(data.decode()), codex_root / rel, member_links)
             if rel.parent == Path('agents'):
@@ -379,8 +387,8 @@ def build_cc_artifacts(repo, cc_root, config):
             extra_sources.append(adapter_source)
         for filename in config.get('shared_references', []):
             mapping[repo / '融合/fused-mp-tooling' / filename] = skill / 'references' / filename
-        for folder in ['references', 'templates']:
-            for p in sorted((team / folder).glob('*.md')):
+        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
+            for p in sorted((team / folder).glob(pattern)):
                 mapping[p] = skill / folder / p.name
         for agent in settings['agents']:
             mapping[team / '提示词设计稿' / f'{agent}.md'] = skill / 'agents' / f'fused-{agent}.md'
@@ -391,6 +399,9 @@ def build_cc_artifacts(repo, cc_root, config):
             extra_sources.append(appendix_source)
         rendered = {}
         for source, dest in mapping.items():
+            if source.parent.name == 'scripts':
+                rendered[dest.relative_to(cc_root)] = source.read_bytes()
+                continue
             raw = source.read_text()
             if appendix_source and source.name == 'runtime.md' and source.parent.name == 'references':
                 raw = raw.rstrip() + '\n\n' + rewrite_links(
@@ -548,8 +559,23 @@ def codex_baseline_errors(team, install_root, rendered):
     return errors
 
 
+def prune_snapshots(team, keep=3):
+    """Roll generator-stamped package-sync backups, keeping the newest `keep`;
+    manual history/snapshots entries with other names are never touched."""
+    if not keep or keep < 1:
+        return []
+    root = team / 'history/snapshots'
+    if not root.is_dir():
+        return []
+    stamps = sorted(p for p in root.iterdir() if p.is_dir() and SNAPSHOT_STAMP.match(p.name))
+    removed = stamps[:-keep] if len(stamps) > keep else []
+    for p in removed:
+        shutil.rmtree(p)
+    return [p.name for p in removed]
+
+
 def synchronize(repo, install_root, artifacts, apply=False, snapshot_dirname='移植zcode',
-                require_existing=True):
+                require_existing=True, keep_snapshots=3, pruned_sink=None):
     errors, changed = [], []
     for kind, rendered in artifacts.items():
         team = repo / '融合' / f'fused-mp-{kind}-team'
@@ -598,10 +624,18 @@ def synchronize(repo, install_root, artifacts, apply=False, snapshot_dirname='�
         temp = target.with_name(target.name + '.team-sync-tmp')
         temp.write_bytes(data)
         temp.replace(target)
+    # Roll backups only after the write loop completed; an interrupted apply
+    # keeps every backup it already took.
+    if keep_snapshots and changed:
+        for team_root in sorted({t for _, _, t in changed}):
+            for name in prune_snapshots(team_root, keep_snapshots):
+                if pruned_sink is not None:
+                    pruned_sink.append(f'{team_root.name}/{name}')
     return [], [str(p) for p, _, _ in changed]
 
 
-def process_target(repo, install_root, config, target, apply=False):
+def process_target(repo, install_root, config, target, apply=False, keep_snapshots=3,
+                   pruned_sink=None):
     """Run one host independently; report only completed writes as changed files."""
     prefix = target + ' ' if target != 'zcode' else ''
     error_prefix = target + ': ' if target != 'zcode' else ''
@@ -616,7 +650,9 @@ def process_target(repo, install_root, config, target, apply=False):
 
     errors, changed, installed_count = [], [], 0
     try:
-        sync_errors, differences = synchronize(repo, install_root, artifacts, apply, **options)
+        sync_errors, differences = synchronize(repo, install_root, artifacts, apply,
+                                               keep_snapshots=keep_snapshots,
+                                               pruned_sink=pruned_sink, **options)
         errors.extend(error_prefix + e for e in sync_errors)
         if apply and not sync_errors:
             changed = differences
@@ -650,11 +686,24 @@ def main():
                         help='Default: zcode. all selects all three hosts; host failures are independent')
     parser.add_argument('--team', choices=['all', 'req', 'dev', 'test'], default='all',
                         help='Limit validation and synchronization to one team; default: all')
+    parser.add_argument('--keep-snapshots', type=int, default=3, metavar='N',
+                        help='Roll history/snapshots package-sync backups to the newest N per team after apply (default: 3); values < 1 disable rolling')
+    parser.add_argument('--prune-snapshots', action='store_true',
+                        help='Only roll history/snapshots package-sync backups to the newest N per team; no validation, no sync, no install writes')
     args = parser.parse_args()
     repo, zcode = args.repo.resolve(), args.zcode_root.resolve()
     config = json.loads((repo / '融合/fused-mp-tooling/package-config.json').read_text())
     if args.team != 'all':
         config['teams'] = {args.team: config['teams'][args.team]}
+    if args.prune_snapshots:
+        pruned = []
+        for kind in config['teams']:
+            team = repo / '融合' / f'fused-mp-{kind}-team'
+            pruned.extend(f'{team.name}/{name}' for name in prune_snapshots(team, args.keep_snapshots))
+        print(json.dumps({'ok': True, 'target': 'prune-snapshots', 'team': args.team,
+                          'keep_snapshots': args.keep_snapshots, 'pruned_snapshots': pruned,
+                          'errors': [], 'runtime_verified': False}, ensure_ascii=False, indent=2))
+        return 0
     files = []
     for kind in config['teams']:
         team = repo / '融合' / f'fused-mp-{kind}-team'
@@ -673,20 +722,24 @@ def main():
     changed, installed_count = [], 0
     cc_changed, cc_installed_count = [], 0
     codex_changed, codex_installed_count = [], 0
+    pruned = []
     # Only shared source errors block all hosts. Keep host errors separate until
     # every selected target has run, including in read-only mode.
     if not errors:
         if args.target in {'all', 'zcode'}:
             host_errors, changed, installed_count = process_target(
-                repo, zcode, config, 'zcode', args.apply)
+                repo, zcode, config, 'zcode', args.apply,
+                keep_snapshots=args.keep_snapshots, pruned_sink=pruned)
             target_errors.extend(host_errors)
         if args.target in {'all', 'cc'}:
             host_errors, cc_changed, cc_installed_count = process_target(
-                repo, args.cc_root.resolve(), config, 'cc', args.apply)
+                repo, args.cc_root.resolve(), config, 'cc', args.apply,
+                keep_snapshots=args.keep_snapshots, pruned_sink=pruned)
             target_errors.extend(host_errors)
         if args.target in {'all', 'codex'}:
             host_errors, codex_changed, codex_installed_count = process_target(
-                repo, args.codex_root.resolve(), config, 'codex', args.apply)
+                repo, args.codex_root.resolve(), config, 'codex', args.apply,
+                keep_snapshots=args.keep_snapshots, pruned_sink=pruned)
             target_errors.extend(host_errors)
     errors.extend(target_errors)
     print(json.dumps({'ok': not errors, 'target': args.target, 'team': args.team,
@@ -697,6 +750,7 @@ def main():
                       'changed_files': changed if args.apply else [],
                       'cc_changed_files': cc_changed if args.apply else [],
                       'codex_changed_files': codex_changed if args.apply else [],
+                      'pruned_snapshots': pruned if args.apply else [],
                       'errors': errors, 'runtime_verified': False}, ensure_ascii=False, indent=2))
     return 1 if errors else 0
 

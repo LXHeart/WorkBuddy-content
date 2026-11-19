@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "target": "zcode",
+  "team": "all",
+  "source_markdown": 101,
+  "source_local_links": 455,
+  "installed_local_links": 318,
+  "cc_installed_local_links": 0,
+  "codex_installed_local_links": 0,
+  "changed_files": [],
+  "cc_changed_files": [],
+  "codex_changed_files": [],
+  "pruned_snapshots": [],
+  "errors": [],
+  "runtime_verified": false
+}

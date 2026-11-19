@@ -1,0 +1,19 @@
+Tool: simulator_screenshot (截取模拟器画面)
+Summary: 截图；返回 path + imageWidth/imageHeight；默认优化尺寸（长边 1280 JPEG）
+
+Options:
+  --project <string> (required)
+      项目绝对路径
+  --path <string>
+      可选，截图本地输出路径；不传则写入系统临时目录并返回该路径
+  --wait <number>
+      截图前固定等待秒数（可选；和 waitForSelector 可同时传；范围 0-10）
+  --wait-for-selector <string>
+      截图前等待出现的选择器（可选；推荐优先使用）
+  --optimize
+      是否优化截图尺寸和分辨率（默认 true，写 JPEG）；false 时写原始 PNG
+  --quality <number>
+      JPEG 质量（默认 80，范围 1-100）；仅 optimize=true 时生效
+
+Usage:
+  wechatide -c <clientName> simulator_screenshot [options]

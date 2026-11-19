@@ -1,0 +1,8 @@
+Tool: simulator_refresh (刷新模拟器)
+Summary: 触发项目窗口模拟器重新编译/刷新当前页面；不返回编译结果
+
+Options:
+  --project <string> (required)
+
+Usage:
+  wechatide -c <clientName> simulator_refresh [options]

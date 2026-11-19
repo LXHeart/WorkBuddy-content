@@ -1,0 +1,1 @@
+{"case":"cold-start-read-errors-trigger-empty-autosave","fault":"both main and preferences reads fail; subsequent writes succeed","mainKey":"shelf-life-manager-v1","mainWritten":true,"remainingItems":0,"remainingWeights":0,"remainingLedgerEntries":0,"loadError":false,"corrupted":false,"boundary":"actual App and storage modules; in-memory wx only; no live storage touched"}

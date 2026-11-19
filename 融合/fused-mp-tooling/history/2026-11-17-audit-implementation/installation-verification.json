@@ -1,0 +1,32 @@
+{
+  "teams": [
+    {
+      "team": "req",
+      "version": "2026-11-17-audit-v1",
+      "runtime_verified": false,
+      "installed_files": 24,
+      "source_files": 24,
+      "errors": []
+    },
+    {
+      "team": "dev",
+      "version": "2026-11-17-audit-v1",
+      "runtime_verified": false,
+      "installed_files": 36,
+      "source_files": 36,
+      "errors": []
+    },
+    {
+      "team": "test",
+      "version": "2026-11-17-audit-v1",
+      "runtime_verified": false,
+      "installed_files": 29,
+      "source_files": 30,
+      "errors": []
+    }
+  ],
+  "other_host_files_checked": 187,
+  "other_host_drift": [],
+  "agent_models_tools_and_roster_unchanged": true,
+  "tooling_python_unchanged": true
+}

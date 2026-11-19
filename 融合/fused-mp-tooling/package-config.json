@@ -20,7 +20,7 @@
           "tools": "Read, Write, Glob, Grep",
           "label": "视觉与交互设计专家 有格调",
           "zcode_frontmatter": {
-            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
             "thoughtLevel": "max",
             "color": "yellow",
             "injectAgentsMd": true
@@ -31,7 +31,7 @@
           "tools": "Read, Write, Edit, WebSearch, WebFetch",
           "label": "小程序平台把关 守得住",
           "zcode_frontmatter": {
-            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
             "thoughtLevel": "max",
             "color": "yellow",
             "injectAgentsMd": true
@@ -53,7 +53,7 @@
           "tools": "Read, Write, Glob, Grep",
           "label": "评审官 挑得准",
           "zcode_frontmatter": {
-            "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+            "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
             "thoughtLevel": "max",
             "color": "yellow",
             "injectAgentsMd": true
@@ -61,11 +61,11 @@
         }
       },
       "cc_runtime_appendix": "cc-runtime-appendix.md",
-      "version": "2026-11-07-long-session-v1"
+      "version": "2026-11-17-audit-v1"
     },
     "dev": {
       "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
-      "version": "2026-11-05-behavior-review-v1",
+      "version": "2026-11-19-evidence-closure-v1",
       "agents": {
         "mp-dev-adjudicator": {
           "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
@@ -135,7 +135,7 @@
           "label": "正确性审查员 挑得细",
           "zcode_frontmatter": {
             "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
-            "thoughtLevel": "max",
+            "thoughtLevel": "high",
             "color": "yellow",
             "injectAgentsMd": true
           }
@@ -157,13 +157,14 @@
           "label": "测试有效性审查员 疑得深",
           "zcode_frontmatter": {
             "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
-            "thoughtLevel": "max",
+            "thoughtLevel": "high",
             "color": "yellow",
             "injectAgentsMd": true
           }
         }
       },
-      "cc_runtime_appendix": "cc-runtime-appendix.md"
+      "cc_runtime_appendix": "dev-cc-runtime-appendix.md",
+      "codex_runtime_appendix": "dev-codex-runtime-appendix.md"
     },
     "test": {
       "description": "小程序测试专家团。用于②fused-mp-dev-team 交付后的独立功能验收、限定范围回归与可续跑的证据式测试：理解需求→设计用例→双端执行（含②已验证据的有据采信）→缺陷由用户转交②修复后回归→独立三态验收门禁。不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。入口 /fused-mp-test-team。",
@@ -226,11 +227,14 @@
         }
       },
       "self_contained_runtime": true,
-      "cc_runtime_appendix": "cc-runtime-appendix.md"
+      "cc_runtime_appendix": "cc-runtime-appendix.md",
+      "version": "2026-11-17-audit-v1"
     }
   },
   "shared_references": [
-    "handoff-contract.md"
+    "handoff-contract.md",
+    "concurrency.md",
+    "runtime-evidence.md"
   ],
   "codex_runtime_appendix": "codex-runtime-appendix.md"
 }

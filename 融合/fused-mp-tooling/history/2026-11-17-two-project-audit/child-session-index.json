@@ -1,0 +1,101 @@
+[
+  {
+    "id": "sess_subagent_agent_057264b2-d65c-45ec-b0a5-f27d705ffb3b",
+    "parent_id": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "你是「疑得深」，fused-mp-dev-team 测试有效性审查员，主理人派发（全新席位·WF3 三审之一，与另...",
+    "time_created": 1794678377361,
+    "text_parts": 5,
+    "tools": {
+      "Bash": 44,
+      "Read": 24,
+      "Write": 1
+    }
+  },
+  {
+    "id": "sess_subagent_agent_a03328e7-647a-470d-a139-f797fc6d2f5d",
+    "parent_id": "sess_80f6bc92-2e39-47f3-8268-975d7c52bd03",
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "你是③测试团设计师「虑得周」，主理人「验得真」派发 TEST-project-20261115-01 周期的设计任...",
+    "time_created": 1794688794763,
+    "text_parts": 22,
+    "tools": {
+      "Read": 27,
+      "Glob": 4,
+      "Grep": 9,
+      "Write": 4,
+      "RespondToCoordinator": 1
+    }
+  },
+  {
+    "id": "sess_subagent_agent_f13c6d00-f816-4c80-be31-bd347158a0c4",
+    "parent_id": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "你是③测试团 Web·API 执行席，主理人派发任务 T3-api（cycle TEST-FULL-2026111...",
+    "time_created": 1794528170846,
+    "text_parts": 130,
+    "tools": {
+      "Read": 40,
+      "Bash": 377,
+      "Write": 17,
+      "Edit": 9,
+      "RespondToCoordinator": 2
+    }
+  },
+  {
+    "id": "sess_subagent_agent_5a08b69d-b5ae-42a9-8f58-5081a20aa804",
+    "parent_id": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "你是③测试团设计师，主理人派发任务 T1-plan（cycle TEST-FULL-20261113-01）。 #...",
+    "time_created": 1794527644616,
+    "text_parts": 3,
+    "tools": {
+      "Read": 13,
+      "Glob": 3,
+      "Grep": 2,
+      "Write": 4
+    }
+  },
+  {
+    "id": "sess_subagent_agent_015c8e65-6bb9-4344-b33d-7d19c83d90c0",
+    "parent_id": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "你是③测试团裁决官，主理人派发任务 T8-verdict（cycle TEST-FULL-20261113-01）...",
+    "time_created": 1794546626215,
+    "text_parts": 17,
+    "tools": {
+      "Read": 27,
+      "Glob": 7,
+      "Grep": 3,
+      "Write": 13
+    }
+  },
+  {
+    "id": "sess_subagent_agent_0ac93b54-0d98-43c8-8d88-46df110079bb",
+    "parent_id": "sess_e9f05755-fec2-4893-aab4-e947100d2466",
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "你是系统架构师「立得住」（fused-mp-dev-team 主理人派发，fresh 席）。出任务书 T-CLOS...",
+    "time_created": 1794502196914,
+    "text_parts": 4,
+    "tools": {
+      "Read": 5,
+      "Grep": 7,
+      "Write": 1,
+      "RespondToCoordinator": 1
+    }
+  },
+  {
+    "id": "sess_subagent_agent_1d99571c-9d6b-4cdd-b790-30219b7e477f",
+    "parent_id": "sess_e9f05755-fec2-4893-aab4-e947100d2466",
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "你是评审官「裁得准」（fused-mp-dev-team 主理人派发，fresh 席）。对 T-QA-CLOSIN...",
+    "time_created": 1794507232064,
+    "text_parts": 3,
+    "tools": {
+      "Read": 9,
+      "Glob": 4,
+      "Grep": 1,
+      "Write": 1
+    }
+  }
+]

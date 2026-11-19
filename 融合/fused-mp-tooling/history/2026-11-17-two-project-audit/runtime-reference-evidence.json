@@ -1,0 +1,612 @@
+[
+  {
+    "root": "sess_d95258aa-cebe-44af-84b7-91c16053dcdc",
+    "part_id": "part_mvzmfzi7_eafa1f84-bfc8-43dc-b764-6e50a75ef1f7",
+    "time_ms": 1793645876095,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-req-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-req-team/references/documents.md"
+    },
+    "output_sha256": "d55fbac040df91262c242f29196cea9146b6a1fabe7d5b0e62780b4d678fce62",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_d95258aa-cebe-44af-84b7-91c16053dcdc",
+    "part_id": "part_mvzmfznl_494cb67a-5959-4b11-90c2-04b3065bcef0",
+    "time_ms": 1793645876289,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-req-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-req-team/references/runtime.md"
+    },
+    "output_sha256": "cc6d5ab39e6aafb9a5418171523f5d42a2846461a79acd502803393c24645e7c",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_e9f05755-fec2-4893-aab4-e947100d2466",
+    "part_id": "part_mwbgm6d9_8a731a54-431f-4f3c-9d34-67f712dd52a7",
+    "time_ms": 1794361681341,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "18c82e727021246d0b33b4ef46ff2f37e04f628c47a57ebbc64260ad002194ee",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "part_id": "part_mwe7d66i_c4642d95-83f8-4e4f-89c4-0cac9135ecf6",
+    "time_ms": 1794527543178,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "a8076da32e17dc2674011bde2ad6e8cd114f77fc7c3516b84c2de79632a57999",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "part_id": "part_mwe7d9uv_22708947-d885-47bb-b303-443ee54b0a8f",
+    "time_ms": 1794527547944,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "abdfa64933980f5f622adf9c262557945c630e5d96c1b98dd3b29d71a0aa7296",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "part_id": "part_mwe7da1u_cf33f8c2-53c0-40ba-be98-798e211a0a16",
+    "time_ms": 1794527548194,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "a763ec334f933498103009d535d530d011eb107c3ee72680d6bcddaae8d0081f",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "part_id": "part_mwf58vz8_75443aec-872e-42a2-be26-4fcccebd5eed",
+    "time_ms": 1794584450276,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "2d7d506da6adb6ab09ebd046f563d74f04bae3971c2b27be4584c46a009ac43a",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "part_id": "part_mwf59iw6_d7467114-ea5f-4d5a-8600-1b806b5f54ef",
+    "time_ms": 1794584479974,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md"
+    },
+    "output_sha256": "58f53a7386f2a6bbea13e992eccafa5a1295e07bc7287f53a7cbd5c564ac3657",
+    "matched_lines": [
+      "91\t恢复入口顶部按 [当前检查点模板](/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/current-checkpoint.md) 原位更新同一开发区块；已有字段直接复用，不复制一套状态。过程放 history 或链接原证据。刷新或恢复时核三件事：当前批次是否已关闭（已关闭则指向下一任务或具体阻塞）；活动席位是否已结束（结束结果转未消费或已消费）；下一步必需指针是否存在且版本吻合。再核服务/GUI 所有权，移走过期状态。顶端与历史或实物冲突先核原证据、修正当前摘要，不按最后一段猜版本。长度以无需重读长历史即可续跑为准，原始步骤不塞回检查点。",
+      "93\t当前检查点同时保留本批业务结果/剩余 AC、退出条件、已知缺陷的 development/integration/CR 实际计数、下一专业席位、已读规范包版本及本阶段引用。长总目标用任务索引承接，原始步骤只存证据文件；不把每次红绿测试和消息全文追加进恢复入口。旧用户答复仅保留其仍适用的授权/前提状态和来源，不当新输入重复回复。"
+    ]
+  },
+  {
+    "root": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "part_id": "part_mwf59j1c_f4ad1a2a-2120-4b35-9467-c8705328d22e",
+    "time_ms": 1794584480160,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "db3ca14b9daaab7bfb805f3ef6ac699a09280eae5199f930e15c8c68b0428887",
+    "matched_lines": [
+      "87\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "part_id": "part_mwfbdfl2_c937504a-7d3d-414c-8ddc-d284ed2debcd",
+    "time_ms": 1794594740006,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "886c167f8664dd49a349718a94c9b2f25f17178129c3307b9b84a6c44956bce7",
+    "matched_lines": [
+      "53\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_64e744fd-45d2-4476-b849-3dc5bee34d1e",
+    "part_id": "part_mwf5itq9_b7a0fa82-02d6-4d8b-b835-d57dfb9eb2ab",
+    "time_ms": 1794584913921,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "2d7d506da6adb6ab09ebd046f563d74f04bae3971c2b27be4584c46a009ac43a",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_64e744fd-45d2-4476-b849-3dc5bee34d1e",
+    "part_id": "part_mwf5ivxh_4f65adcc-1323-4e73-a264-06f45248936f",
+    "time_ms": 1794584916773,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "db3ca14b9daaab7bfb805f3ef6ac699a09280eae5199f930e15c8c68b0428887",
+    "matched_lines": [
+      "87\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_64e744fd-45d2-4476-b849-3dc5bee34d1e",
+    "part_id": "part_mwf5jmpf_14f40f65-2ca0-4b9e-88e3-0dd8097964d7",
+    "time_ms": 1794584951476,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md"
+    },
+    "output_sha256": "58f53a7386f2a6bbea13e992eccafa5a1295e07bc7287f53a7cbd5c564ac3657",
+    "matched_lines": [
+      "91\t恢复入口顶部按 [当前检查点模板](/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/current-checkpoint.md) 原位更新同一开发区块；已有字段直接复用，不复制一套状态。过程放 history 或链接原证据。刷新或恢复时核三件事：当前批次是否已关闭（已关闭则指向下一任务或具体阻塞）；活动席位是否已结束（结束结果转未消费或已消费）；下一步必需指针是否存在且版本吻合。再核服务/GUI 所有权，移走过期状态。顶端与历史或实物冲突先核原证据、修正当前摘要，不按最后一段猜版本。长度以无需重读长历史即可续跑为准，原始步骤不塞回检查点。",
+      "93\t当前检查点同时保留本批业务结果/剩余 AC、退出条件、已知缺陷的 development/integration/CR 实际计数、下一专业席位、已读规范包版本及本阶段引用。长总目标用任务索引承接，原始步骤只存证据文件；不把每次红绿测试和消息全文追加进恢复入口。旧用户答复仅保留其仍适用的授权/前提状态和来源，不当新输入重复回复。"
+    ]
+  },
+  {
+    "root": "sess_ddcca2e2-d889-4ed6-8565-a4958d9ee9c8",
+    "part_id": "part_mwg66i7h_68367ec7-7752-4abc-842c-7da8551e5c85",
+    "time_ms": 1794646484909,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_ddcca2e2-d889-4ed6-8565-a4958d9ee9c8",
+    "part_id": "part_mwg66iaj_8cbb46b1-aea1-4b9a-a082-cd0f20be5858",
+    "time_ms": 1794646485019,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_ddcca2e2-d889-4ed6-8565-a4958d9ee9c8",
+    "part_id": "part_mwg679hv_34b08dea-e674-4841-8a31-87a9554c62e2",
+    "time_ms": 1794646520275,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "b51f2844abdb7a2c60bdbdf6c1f6af145e87c038e1c31f6215b203c0e4773ca0",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_1052c67a-64be-4534-9efd-86f84ac7181c",
+    "part_id": "part_mwghvfuj_4b8d51f6-0aff-43bd-9e72-8171b3266d40",
+    "time_ms": 1794666124027,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "2d7d506da6adb6ab09ebd046f563d74f04bae3971c2b27be4584c46a009ac43a",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_1052c67a-64be-4534-9efd-86f84ac7181c",
+    "part_id": "part_mwgi33b8_a407c1ea-0b33-425b-80c7-33283df2efe0",
+    "time_ms": 1794666481028,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md"
+    },
+    "output_sha256": "58f53a7386f2a6bbea13e992eccafa5a1295e07bc7287f53a7cbd5c564ac3657",
+    "matched_lines": [
+      "91\t恢复入口顶部按 [当前检查点模板](/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/current-checkpoint.md) 原位更新同一开发区块；已有字段直接复用，不复制一套状态。过程放 history 或链接原证据。刷新或恢复时核三件事：当前批次是否已关闭（已关闭则指向下一任务或具体阻塞）；活动席位是否已结束（结束结果转未消费或已消费）；下一步必需指针是否存在且版本吻合。再核服务/GUI 所有权，移走过期状态。顶端与历史或实物冲突先核原证据、修正当前摘要，不按最后一段猜版本。长度以无需重读长历史即可续跑为准，原始步骤不塞回检查点。",
+      "93\t当前检查点同时保留本批业务结果/剩余 AC、退出条件、已知缺陷的 development/integration/CR 实际计数、下一专业席位、已读规范包版本及本阶段引用。长总目标用任务索引承接，原始步骤只存证据文件；不把每次红绿测试和消息全文追加进恢复入口。旧用户答复仅保留其仍适用的授权/前提状态和来源，不当新输入重复回复。"
+    ]
+  },
+  {
+    "root": "sess_1052c67a-64be-4534-9efd-86f84ac7181c",
+    "part_id": "part_mwgi33g0_1022dfa1-4d98-4238-a401-a77a7541f58e",
+    "time_ms": 1794666481200,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "db3ca14b9daaab7bfb805f3ef6ac699a09280eae5199f930e15c8c68b0428887",
+    "matched_lines": [
+      "87\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_1052c67a-64be-4534-9efd-86f84ac7181c",
+    "part_id": "part_mwgj2lzb_e82b1e6a-0c03-4272-a1eb-86f4992f4c1d",
+    "time_ms": 1794668138183,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "886c167f8664dd49a349718a94c9b2f25f17178129c3307b9b84a6c44956bce7",
+    "matched_lines": [
+      "53\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_80f6bc92-2e39-47f3-8268-975d7c52bd03",
+    "part_id": "part_mwgv3ey3_8aa1f219-8739-403d-a739-869927bff659",
+    "time_ms": 1794688331115,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_80f6bc92-2e39-47f3-8268-975d7c52bd03",
+    "part_id": "part_mwgv3f3n_2f882cab-40a8-47fc-8d87-a96f87c0c17c",
+    "time_ms": 1794688331315,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_80f6bc92-2e39-47f3-8268-975d7c52bd03",
+    "part_id": "part_mwgv967i_538527d4-b9d1-46ec-873c-12fae39b1e4d",
+    "time_ms": 1794688599726,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "b51f2844abdb7a2c60bdbdf6c1f6af145e87c038e1c31f6215b203c0e4773ca0",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_53d890ce-8e35-4b16-b916-9544cfe994e9",
+    "part_id": "part_mwgv4lea_f50a3f40-b1be-4e3d-b974-d19577e13a73",
+    "time_ms": 1794688386130,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_53d890ce-8e35-4b16-b916-9544cfe994e9",
+    "part_id": "part_mwgv6h62_fbd0b065-80e0-4d2a-a2ee-64fff50ab6f5",
+    "time_ms": 1794688473962,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_53d890ce-8e35-4b16-b916-9544cfe994e9",
+    "part_id": "part_mwgv6wal_c83e442f-f89e-4620-ba9c-2578187740f0",
+    "time_ms": 1794688493565,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "b51f2844abdb7a2c60bdbdf6c1f6af145e87c038e1c31f6215b203c0e4773ca0",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_0adc7518-ef5b-41a4-a018-67f07540b488",
+    "part_id": "part_mwh7e7wu_736d21bf-ca34-418d-a643-ca819fbf0028",
+    "time_ms": 1794708990606,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_0adc7518-ef5b-41a4-a018-67f07540b488",
+    "part_id": "part_mwh7h2zq_86146141-e4ed-462e-8c5d-d0b436e380ad",
+    "time_ms": 1794709124198,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "b51f2844abdb7a2c60bdbdf6c1f6af145e87c038e1c31f6215b203c0e4773ca0",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_0adc7518-ef5b-41a4-a018-67f07540b488",
+    "part_id": "part_mwh7h3gx_db1fedd1-0ed8-482d-804d-2977f0a28d93",
+    "time_ms": 1794709124817,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_12b8b690-2d67-4b45-965f-e0ea1912a0b6",
+    "part_id": "part_mwhy10fd_6efe5e0a-4db6-4214-b130-86d66cb9d947",
+    "time_ms": 1794753724009,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "3976329844e550ecf82a09dbee04ee6ba666c103936ed915c314379f35f37750",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_12b8b690-2d67-4b45-965f-e0ea1912a0b6",
+    "part_id": "part_mwhy10j4_ea8fb926-cf3a-4b50-a046-6e602c8c2f87",
+    "time_ms": 1794753724144,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "1d0b19732fcdc8bdc7b1998b1b296dd3666079da1a13823f78ac7e9521df698e",
+    "matched_lines": [
+      "63\t### 配额错误分流与恢复",
+      "76\t不派“只回一句正常”的空载探测，不用通道连通证明真实任务容量；恢复条件成立后以计划内最小真实执行段验证。业务派发仍限本团已配置九个专业席的宿主映射，不借 general-purpose 等角色绕配额/容量/职责限制，不为重置累计用量换新席。",
+      "80\t先核原任务是否停止、写入权及子进程，再检查已落盘核心产物、基线与未完成项。仅缺既定命令收尾、原结果归档或回执索引时，主理人可在授权内机械补齐并署名“主理人收尾”；保留原席未回传事实，不代签 IS_PASS、QA/原维度专业结论。涉及实现、断言设计、技术判断或未知副作用时交原职责续接；中途半成品不算交付末端。配额仍受阻时不以收尾为名重新派席。",
+      "114\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_12b8b690-2d67-4b45-965f-e0ea1912a0b6",
+    "part_id": "part_mwhy1u7x_2bb11682-e429-48ab-b8f5-d799451516d0",
+    "time_ms": 1794753762621,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/documents.md"
+    },
+    "output_sha256": "677033840a1806b9035dbcbd763ec4133903698224f843b84317c3a001ecdabc",
+    "matched_lines": [
+      "92\t恢复入口顶部按 [当前检查点模板](/Users/LXH/.zcode/skills/fused-mp-dev-team/templates/current-checkpoint.md) 原位更新同一开发区块；已有字段直接复用，不复制一套状态。过程放 history 或链接原证据。刷新或恢复时核三件事：当前批次是否已关闭（已关闭则指向下一任务或具体阻塞）；活动席位是否已结束（结束结果转未消费或已消费）；下一步必需指针是否存在且版本吻合。再核服务/GUI 所有权，移走过期状态。顶端与历史或实物冲突先核原证据、修正当前摘要，不按最后一段猜版本。长度以无需重读长历史即可续跑为准，原始步骤不塞回检查点。",
+      "94\t当前检查点同时保留本批业务结果/剩余 AC、退出条件、已知缺陷的 development/integration/CR 实际计数、下一专业席位、已读规范包版本及本阶段引用。长总目标用任务索引承接，原始步骤只存证据文件；不把每次红绿测试和消息全文追加进恢复入口。旧用户答复仅保留其仍适用的授权/前提状态和来源，不当新输入重复回复。"
+    ]
+  },
+  {
+    "root": "sess_12b8b690-2d67-4b45-965f-e0ea1912a0b6",
+    "part_id": "part_mwi23qzt_0a43155d-31ee-477d-ac91-29de8c4bf3bb",
+    "time_ms": 1794760570217,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "74d342ffea814064a2c6d896a6ab8ed290b37127e7a6943b57ee435a69449928",
+    "matched_lines": [
+      "55\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_01178381-dd43-466d-bda9-6d0d33c64cfd",
+    "part_id": "part_mwi0c54l_ca0e245e-bd3c-47bc-8b91-ddb1bd5783ce",
+    "time_ms": 1794757602549,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "3976329844e550ecf82a09dbee04ee6ba666c103936ed915c314379f35f37750",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_01178381-dd43-466d-bda9-6d0d33c64cfd",
+    "part_id": "part_mwi0c7mb_ef8ffef6-5196-4dc0-b5f6-c011f3cef9c2",
+    "time_ms": 1794757605779,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "1d0b19732fcdc8bdc7b1998b1b296dd3666079da1a13823f78ac7e9521df698e",
+    "matched_lines": [
+      "63\t### 配额错误分流与恢复",
+      "76\t不派“只回一句正常”的空载探测，不用通道连通证明真实任务容量；恢复条件成立后以计划内最小真实执行段验证。业务派发仍限本团已配置九个专业席的宿主映射，不借 general-purpose 等角色绕配额/容量/职责限制，不为重置累计用量换新席。",
+      "80\t先核原任务是否停止、写入权及子进程，再检查已落盘核心产物、基线与未完成项。仅缺既定命令收尾、原结果归档或回执索引时，主理人可在授权内机械补齐并署名“主理人收尾”；保留原席未回传事实，不代签 IS_PASS、QA/原维度专业结论。涉及实现、断言设计、技术判断或未知副作用时交原职责续接；中途半成品不算交付末端。配额仍受阻时不以收尾为名重新派席。",
+      "114\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_01178381-dd43-466d-bda9-6d0d33c64cfd",
+    "part_id": "part_mwi0ca1a_f2c80c7c-c336-4a03-9a43-3caeab7f52a8",
+    "time_ms": 1794757608910,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "74d342ffea814064a2c6d896a6ab8ed290b37127e7a6943b57ee435a69449928",
+    "matched_lines": [
+      "55\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_41163338-a15f-455d-9f6b-d6652578f22c",
+    "part_id": "part_mwiljgma_0c400563-8d23-4eba-be8f-75fea12b2ec3",
+    "time_ms": 1794793215970,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "1d0b19732fcdc8bdc7b1998b1b296dd3666079da1a13823f78ac7e9521df698e",
+    "matched_lines": [
+      "63\t### 配额错误分流与恢复",
+      "76\t不派“只回一句正常”的空载探测，不用通道连通证明真实任务容量；恢复条件成立后以计划内最小真实执行段验证。业务派发仍限本团已配置九个专业席的宿主映射，不借 general-purpose 等角色绕配额/容量/职责限制，不为重置累计用量换新席。",
+      "80\t先核原任务是否停止、写入权及子进程，再检查已落盘核心产物、基线与未完成项。仅缺既定命令收尾、原结果归档或回执索引时，主理人可在授权内机械补齐并署名“主理人收尾”；保留原席未回传事实，不代签 IS_PASS、QA/原维度专业结论。涉及实现、断言设计、技术判断或未知副作用时交原职责续接；中途半成品不算交付末端。配额仍受阻时不以收尾为名重新派席。",
+      "114\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_41163338-a15f-455d-9f6b-d6652578f22c",
+    "part_id": "part_mwit1yk1_5d030e25-1e27-407b-bd21-da6d602af450",
+    "time_ms": 1794805836337,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "74d342ffea814064a2c6d896a6ab8ed290b37127e7a6943b57ee435a69449928",
+    "matched_lines": [
+      "55\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_cafedfa8-96b7-47bc-a08c-5d332713e5eb",
+    "part_id": "part_mwimjjys_08fc9f6d-ea4e-4121-b78a-c60088b729e6",
+    "time_ms": 1794794899924,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_cafedfa8-96b7-47bc-a08c-5d332713e5eb",
+    "part_id": "part_mwimjoy6_308c66ab-5882-4193-a38c-a74ef271977a",
+    "time_ms": 1794794906383,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_cafedfa8-96b7-47bc-a08c-5d332713e5eb",
+    "part_id": "part_mwiml7zb_8dc83316-eb62-4914-9cad-5605a5ba883a",
+    "time_ms": 1794794977703,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/runtime.md"
+    },
+    "output_sha256": "b51f2844abdb7a2c60bdbdf6c1f6af145e87c038e1c31f6215b203c0e4773ca0",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_2b57bb33-7ef5-46a0-8695-1a5a3594f275",
+    "part_id": "part_mwixm1cg_6eb44936-49f4-4242-85ed-a25e36b522e5",
+    "time_ms": 1794813491536,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_d64be334-3291-404c-94c6-ea7faa8efb07",
+    "part_id": "part_mwixyswl_bc17f58b-80a7-4d33-bbad-0ff5b0aee73f",
+    "time_ms": 1794814087125,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "3976329844e550ecf82a09dbee04ee6ba666c103936ed915c314379f35f37750",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_d64be334-3291-404c-94c6-ea7faa8efb07",
+    "part_id": "part_mwixz20g_c5caa307-8c98-49a7-bc1b-be7dffe5a2d0",
+    "time_ms": 1794814098928,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "1d0b19732fcdc8bdc7b1998b1b296dd3666079da1a13823f78ac7e9521df698e",
+    "matched_lines": [
+      "63\t### 配额错误分流与恢复",
+      "76\t不派“只回一句正常”的空载探测，不用通道连通证明真实任务容量；恢复条件成立后以计划内最小真实执行段验证。业务派发仍限本团已配置九个专业席的宿主映射，不借 general-purpose 等角色绕配额/容量/职责限制，不为重置累计用量换新席。",
+      "80\t先核原任务是否停止、写入权及子进程，再检查已落盘核心产物、基线与未完成项。仅缺既定命令收尾、原结果归档或回执索引时，主理人可在授权内机械补齐并署名“主理人收尾”；保留原席未回传事实，不代签 IS_PASS、QA/原维度专业结论。涉及实现、断言设计、技术判断或未知副作用时交原职责续接；中途半成品不算交付末端。配额仍受阻时不以收尾为名重新派席。",
+      "114\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  },
+  {
+    "root": "sess_d64be334-3291-404c-94c6-ea7faa8efb07",
+    "part_id": "part_mwizfhoe_0d328f4a-ca63-49b6-9b10-dd319ff03087",
+    "time_ms": 1794816545342,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/testing.md"
+    },
+    "output_sha256": "74d342ffea814064a2c6d896a6ab8ed290b37127e7a6943b57ee435a69449928",
+    "matched_lines": [
+      "55\t优先复用项目已有测试运行器、临时库/事务回滚和构建记录。仅当具体 AC 或环境要求证明普通记录不足时，才增加签发/启动许可、外部保管目录、心跳守护、多份保留库等设施，并由架构说明必要性和结束条件；这些不是技能要求的默认门槛。既有项目已经依赖它们时先评估影响，不能为了提速直接删除安全约束或旧证据。"
+    ]
+  },
+  {
+    "root": "sess_6c38bf9e-d439-4c1f-83a3-69273474e02f",
+    "part_id": "part_mwj1z900_10a46165-459b-44f0-a76e-5d0e172be014",
+    "time_ms": 1794820826448,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/orchestration.md"
+    },
+    "output_sha256": "1c5e7b6d0a9d26a5dfad985ba206fc4d86f93732c9c3808b9d82ad7e8b35fa3a",
+    "matched_lines": [
+      "5\t③为②交付后的独立功能验收层：输入①需求/原型交接与②开发交接，验证小程序及配套管理端的业务闭环。不收编②QA，不做白盒、单测、构建门禁，不修业务代码，不执行发布提审。API 是闭环验证环节，契约符合性与业务 AC 分开判断。实际路径按 [文档规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md) 映射。"
+    ]
+  },
+  {
+    "root": "sess_6c38bf9e-d439-4c1f-83a3-69273474e02f",
+    "part_id": "part_mwj1zdby_72e97329-f33b-4f6b-9804-fe8a62728ec2",
+    "time_ms": 1794820832062,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-test-team/references/documents.md"
+    },
+    "output_sha256": "b1ac403a9e9107f03c9ad5299a9347883032cc50b9f47cf7e66c3a6f49194cc6",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_9d192624-cdbb-45a2-8c1b-ff9a89485a3c",
+    "part_id": "part_mwjbwm6u_2cb1fbc2-0e0b-447c-88f2-335859031526",
+    "time_ms": 1794837499734,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md"
+    },
+    "output_sha256": "3976329844e550ecf82a09dbee04ee6ba666c103936ed915c314379f35f37750",
+    "matched_lines": []
+  },
+  {
+    "root": "sess_9d192624-cdbb-45a2-8c1b-ff9a89485a3c",
+    "part_id": "part_mwjbwmmd_bf6f6c5b-39f8-4b4e-8ba8-7837e9b1d6b8",
+    "time_ms": 1794837500293,
+    "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md",
+    "read_input": {
+      "file_path": "/Users/LXH/.zcode/skills/fused-mp-dev-team/references/runtime.md"
+    },
+    "output_sha256": "1d0b19732fcdc8bdc7b1998b1b296dd3666079da1a13823f78ac7e9521df698e",
+    "matched_lines": [
+      "63\t### 配额错误分流与恢复",
+      "76\t不派“只回一句正常”的空载探测，不用通道连通证明真实任务容量；恢复条件成立后以计划内最小真实执行段验证。业务派发仍限本团已配置九个专业席的宿主映射，不借 general-purpose 等角色绕配额/容量/职责限制，不为重置累计用量换新席。",
+      "80\t先核原任务是否停止、写入权及子进程，再检查已落盘核心产物、基线与未完成项。仅缺既定命令收尾、原结果归档或回执索引时，主理人可在授权内机械补齐并署名“主理人收尾”；保留原席未回传事实，不代签 IS_PASS、QA/原维度专业结论。涉及实现、断言设计、技术判断或未知副作用时交原职责续接；中途半成品不算交付末端。配额仍受阻时不以收尾为名重新派席。",
+      "114\t压缩恢复先读项目当前检查点、活动任务及所需差异；检查点保留已读规范包版本和本阶段引用。版本、阶段和相关约束未变且摘要保留充分时复用已读规则，不每次重读整套入口/参考；缺失或有冲突再定点补读。不能把旧摘要中的一次用户答复反复当作新消息，也不据此重开已完成任务。"
+    ]
+  }
+]

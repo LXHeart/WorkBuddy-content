@@ -1,0 +1,90 @@
+{
+  "package_checks": [
+    {
+      "ok": true,
+      "target": "all",
+      "team": "dev",
+      "source_markdown": 38,
+      "source_local_links": 162,
+      "installed_local_links": 110,
+      "cc_installed_local_links": 110,
+      "codex_installed_local_links": 110,
+      "changed_files": [],
+      "cc_changed_files": [],
+      "codex_changed_files": [],
+      "errors": [],
+      "runtime_verified": false
+    },
+    {
+      "ok": true,
+      "target": "all",
+      "team": "test",
+      "source_markdown": 34,
+      "source_local_links": 150,
+      "installed_local_links": 106,
+      "cc_installed_local_links": 100,
+      "codex_installed_local_links": 106,
+      "changed_files": [],
+      "cc_changed_files": [],
+      "codex_changed_files": [],
+      "errors": [],
+      "runtime_verified": false
+    }
+  ],
+  "manifest_checks": [
+    {
+      "team": "dev",
+      "host": "codex",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 31,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "team": "dev",
+      "host": "zcode",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 31,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "team": "dev",
+      "host": "cc",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 34,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "team": "test",
+      "host": "codex",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 27,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "team": "test",
+      "host": "zcode",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 27,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "team": "test",
+      "host": "cc",
+      "version": "2026-11-07-wechatide-v1",
+      "files": 30,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    }
+  ],
+  "codex_toml_count": 14,
+  "requirement_team_protected_files": 147,
+  "requirement_team_drift": [],
+  "maintenance_tests_passed": 71,
+  "independent_scenarios": 8,
+  "runtime_verified_in_this_maintenance": false
+}

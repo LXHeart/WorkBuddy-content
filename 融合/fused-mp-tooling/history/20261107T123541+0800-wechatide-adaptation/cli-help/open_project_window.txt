@@ -1,0 +1,11 @@
+Tool: open_project_window (打开项目窗口)
+Summary: 打开包含模拟器的项目窗口。如果之前窗口已存在，则不打开新窗口，直接返回已打开的窗口 ID
+
+Options:
+  --project <string> (required)
+      项目本地绝对路径；根目录必须包含 project.config.json
+  --window-mode <string> [liteMode|fullMode]
+      窗口模式：默认 liteMode（仅模拟器）；fullMode 包含编辑器、模拟器和调试器
+
+Usage:
+  wechatide -c <clientName> open_project_window [options]

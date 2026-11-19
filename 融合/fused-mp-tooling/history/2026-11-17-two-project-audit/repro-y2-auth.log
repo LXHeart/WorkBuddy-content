@@ -1,0 +1,2 @@
+{"case":"two-expired-requests","loginCalls":1,"results":[{"ok":true,"value":"replayed-success"},{"ok":false,"code":4090}],"secondRequestReplayed":false,"transport":"in-memory uni stub; production HTTP module unchanged"}
+{"case":"control-real-identity-switch-blocks-stale-response","result":{"ok":false,"code":4090},"warning":"retain this protection when fixing same-principal renewal"}

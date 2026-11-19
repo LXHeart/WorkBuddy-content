@@ -1,0 +1,30 @@
+{
+  "reports": [
+    {
+      "file": "审计报告.md",
+      "lines": 154,
+      "bytes": 17992
+    },
+    {
+      "file": "代码发现与复现.md",
+      "lines": 144,
+      "bytes": 11708
+    },
+    {
+      "file": "建议修改清单.md",
+      "lines": 128,
+      "bytes": 12014
+    },
+    {
+      "file": "ZCode过程与覆盖边界.md",
+      "lines": 120,
+      "bytes": 14651
+    }
+  ],
+  "absolute_links_checked": 104,
+  "errors": [],
+  "source_files_changed_since_inventory": [],
+  "cc_head": "9000bd6402f5e5ab037e79ccf58f4644b5e257bd",
+  "cc_status_entries": 30,
+  "verification_note": "No business source changes made; isolated reproductions confirm defects rather than product PASS."
+}

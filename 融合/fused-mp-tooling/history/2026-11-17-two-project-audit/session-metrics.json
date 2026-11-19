@@ -1,0 +1,978 @@
+[
+  {
+    "id": "sess_f68559be-71ff-4309-b0fc-c614a4c706c5",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "梳理fused-mp三个技能团队文档",
+    "time_created": 1793540212804,
+    "time_updated": 1793645004719,
+    "created": "2026-11-01T21:36:52+08:00",
+    "updated": "2026-11-03T02:43:24+08:00",
+    "direct_children": 40,
+    "user_text_parts": 11,
+    "tools": {
+      "Skill": 1,
+      "Read": 6,
+      "Bash": 95,
+      "AskUserQuestion": 2,
+      "TaskStop": 1,
+      "CreateWorkflow": 1,
+      "TodoWrite": 9,
+      "Write": 2,
+      "Edit": 9,
+      "EvalWorkflowSnippet": 2,
+      "FillWorkflowHole": 1,
+      "AmendWorkflow": 1,
+      "GetWorkflowRun": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "dynamic-workflows",
+        "part_id": "part_mvxvkn3w_4ae5fed3-a7ff-45ea-b40e-db331f57ced0",
+        "time": "2026-11-01T21:37:57+08:00",
+        "output_sha256": "9636f916899c2460dca24270115c5368f0a3afac2cc04d3bc7d348e422ef640b"
+      }
+    ]
+  },
+  {
+    "id": "sess_d95258aa-cebe-44af-84b7-91c16053dcdc",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "梳理优化现有需求与原型设计",
+    "time_created": 1793645812044,
+    "time_updated": 1793670790625,
+    "created": "2026-11-03T02:56:52+08:00",
+    "updated": "2026-11-03T09:53:10+08:00",
+    "direct_children": 14,
+    "user_text_parts": 5,
+    "tools": {
+      "Skill": 1,
+      "Read": 13,
+      "Bash": 43,
+      "TodoWrite": 8,
+      "Agent": 14,
+      "Edit": 32,
+      "Write": 4,
+      "SendMessage": 3,
+      "TaskOutput": 4
+    },
+    "tool_error_statuses": {
+      "Agent": 3
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mvzmeuj1_a0b5be9b-166d-4261-a5e8-031954155482",
+        "time": "2026-11-03T02:57:02+08:00",
+        "output_sha256": "09643262a38e4288a1cf48456e0456b7e901679ac072c5db61ad67f40b42a0df"
+      }
+    ]
+  },
+  {
+    "id": "sess_a7177bc0-cafc-4fdc-b532-fe2a143f18b6",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "继续执行 Claude 会话任务",
+    "time_created": 1793681164955,
+    "time_updated": 1793758868587,
+    "created": "2026-11-03T12:46:04+08:00",
+    "updated": "2026-11-04T10:21:08+08:00",
+    "direct_children": 23,
+    "user_text_parts": 18,
+    "tools": {
+      "ReadSessionContext": 1,
+      "Bash": 240,
+      "Read": 58,
+      "TodoWrite": 26,
+      "Agent": 19,
+      "Write": 8,
+      "Edit": 115,
+      "Skill": 4,
+      "AskUserQuestion": 1,
+      "TaskOutput": 32,
+      "TaskStop": 4,
+      "SendMessage": 13
+    },
+    "tool_error_statuses": {
+      "Edit": 12,
+      "Write": 1
+    },
+    "skills": [
+      {
+        "skill": "github:commit",
+        "part_id": "part_mw0hi3z3_71e8d7d1-c560-494f-9da0-80bc8b7ea73e",
+        "time": "2026-11-03T17:27:23+08:00",
+        "output_sha256": "df43e966706d6e13983e3fb7334356870b38d8352492a07480e2df3a69f0304b"
+      },
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mw0j4b4x_fae6c535-6599-4741-8b30-488cb1ee551c",
+        "time": "2026-11-03T18:12:38+08:00",
+        "output_sha256": "09643262a38e4288a1cf48456e0456b7e901679ac072c5db61ad67f40b42a0df"
+      },
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mw0oh6p8_cac83093-4ca1-400e-9b7c-47bd70e25da9",
+        "time": "2026-11-03T20:42:37+08:00",
+        "output_sha256": "09643262a38e4288a1cf48456e0456b7e901679ac072c5db61ad67f40b42a0df"
+      },
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mw0x7fiv_c0ec4acc-50d9-4d24-884f-613bee0f5440",
+        "time": "2026-11-04T00:46:58+08:00",
+        "output_sha256": "09643262a38e4288a1cf48456e0456b7e901679ac072c5db61ad67f40b42a0df"
+      }
+    ]
+  },
+  {
+    "id": "sess_d6f07f6b-2577-48de-b8a4-ce1b71bddbca",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "Fused Team Console Skill",
+    "time_created": 1793765897238,
+    "time_updated": 1793767503290,
+    "created": "2026-11-04T12:18:17+08:00",
+    "updated": "2026-11-04T12:45:03+08:00",
+    "direct_children": 1,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 3
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "fused-team-console",
+        "part_id": "part_mw1lwi1z_efa35702-e3d9-45a6-9995-df7be3d97423",
+        "time": "2026-11-04T12:18:19+08:00",
+        "output_sha256": "c9e98af3043e4289b86161cb15b6e2960080246dd79023710aa1e3d0c25b6270"
+      }
+    ]
+  },
+  {
+    "id": "sess_2852a167-904a-4db6-89fe-76b35ee822bb",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "[$fused-mp-req-team](/Users/LXH/.zcode/skills/fused-mp-re...",
+    "time_created": 1793793555841,
+    "time_updated": 1793815267159,
+    "created": "2026-11-04T19:59:15+08:00",
+    "updated": "2026-11-05T02:01:07+08:00",
+    "direct_children": 8,
+    "user_text_parts": 4,
+    "tools": {
+      "Skill": 3,
+      "Bash": 68,
+      "Read": 12,
+      "Agent": 1,
+      "mcp__node_repl__js": 103,
+      "TodoWrite": 8,
+      "Write": 1,
+      "CreateWorkflow": 2,
+      "Edit": 21,
+      "GetWorkflowRun": 4,
+      "ResumeWorkflowRun": 1,
+      "ListWorkflowRuns": 1
+    },
+    "tool_error_statuses": {
+      "ResumeWorkflowRun": 1,
+      "GetWorkflowRun": 1,
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mw22dfss_5d0dab31-ee9b-49e7-ae62-48873f76b59c",
+        "time": "2026-11-04T19:59:23+08:00",
+        "output_sha256": "09643262a38e4288a1cf48456e0456b7e901679ac072c5db61ad67f40b42a0df"
+      },
+      {
+        "skill": "browser-use:control-browser",
+        "part_id": "part_mw22illt_9bb5000b-505a-402f-85d8-b54b2563c60b",
+        "time": "2026-11-04T20:03:24+08:00",
+        "output_sha256": "80ec1eef4e9fecfb91cd158460a45646d3cf24827296325cab1399dd73c68e88"
+      },
+      {
+        "skill": "dynamic-workflows",
+        "part_id": "part_mw29ygql_b014c7fa-8260-4e05-8c1f-957df1fed716",
+        "time": "2026-11-04T23:31:41+08:00",
+        "output_sha256": "9636f916899c2460dca24270115c5368f0a3afac2cc04d3bc7d348e422ef640b"
+      }
+    ]
+  },
+  {
+    "id": "sess_d443c3e0-be61-4693-8d71-af6a1598b797",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "核对需求文档与原型并优化调整",
+    "time_created": 1793815394909,
+    "time_updated": 1793836932689,
+    "created": "2026-11-05T02:03:14+08:00",
+    "updated": "2026-11-05T08:02:12+08:00",
+    "direct_children": 25,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 13,
+      "EvalWorkflowSnippet": 1,
+      "CreateWorkflow": 2,
+      "Read": 1,
+      "Edit": 2
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "dynamic-workflows",
+        "part_id": "part_mw2fdfh7_6834b8c2-4f03-444b-8ed6-786ff674a951",
+        "time": "2026-11-05T02:03:18+08:00",
+        "output_sha256": "9636f916899c2460dca24270115c5368f0a3afac2cc04d3bc7d348e422ef640b"
+      }
+    ]
+  },
+  {
+    "id": "sess_c67b6dfb-e1a8-4459-b1a7-939f8f0b6ecc",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "融合团队控制台插件使用",
+    "time_created": 1794359802974,
+    "time_updated": 1794361163150,
+    "created": "2026-11-11T09:16:42+08:00",
+    "updated": "2026-11-11T09:39:23+08:00",
+    "direct_children": 5,
+    "user_text_parts": 2,
+    "tools": {
+      "Skill": 1,
+      "Bash": 18,
+      "AskUserQuestion": 1,
+      "Agent": 5,
+      "SendMessage": 1
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "fused-team-console:fused-team-console",
+        "part_id": "part_mwbfi368_d4459f2b-f2df-4057-9a43-979f8a57d965",
+        "time": "2026-11-11T09:16:50+08:00",
+        "output_sha256": "f355a1ed2f35c53e5178723908ac85f625c488c44fb77a2be67879cd1dd9c03c"
+      }
+    ]
+  },
+  {
+    "id": "sess_e9f05755-fec2-4893-aab4-e947100d2466",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "[$fused-mp-dev-team](/Users/LXH/.zcode/skills/fused-mp-de...",
+    "time_created": 1794361608819,
+    "time_updated": 1794526478691,
+    "created": "2026-11-11T09:46:48+08:00",
+    "updated": "2026-11-13T07:34:38+08:00",
+    "direct_children": 109,
+    "user_text_parts": 16,
+    "tools": {
+      "Skill": 1,
+      "Bash": 265,
+      "Read": 14,
+      "TodoWrite": 37,
+      "Edit": 13,
+      "Agent": 108,
+      "SendMessage": 19,
+      "TaskOutput": 12,
+      "Write": 5
+    },
+    "tool_error_statuses": {
+      "Edit": 2,
+      "Agent": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwbgko78_ed193eb9-617e-4490-ae9a-59a507c8102e",
+        "time": "2026-11-11T09:46:51+08:00",
+        "output_sha256": "a5bada0c62d0720ebf2d9f3ed6e3693793537526ac9ce94f9f6ef0f68326b4b0"
+      }
+    ]
+  },
+  {
+    "id": "sess_87bb477c-d75e-4636-8445-02259d67fe20",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "fused-mp-test-team 整体项目测试",
+    "time_created": 1794527521248,
+    "time_updated": 1794547682568,
+    "created": "2026-11-13T07:52:01+08:00",
+    "updated": "2026-11-13T13:28:02+08:00",
+    "direct_children": 5,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 90,
+      "AskUserQuestion": 5,
+      "Read": 8,
+      "TodoWrite": 10,
+      "Write": 2,
+      "Agent": 5,
+      "Edit": 16,
+      "TaskOutput": 3,
+      "SendMessage": 4
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwe7cqiv_45401d40-3338-46a8-a15e-dccabc224bb1",
+        "time": "2026-11-13T07:52:02+08:00",
+        "output_sha256": "100faeafb109de013eca4a20d6cc9b7cf42ee4805a9c8953e314228c721b3501"
+      }
+    ]
+  },
+  {
+    "id": "sess_49d6a418-51fe-4679-a425-dc2671529e26",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "Invoking fused-team-console Skill",
+    "time_created": 1794582733108,
+    "time_updated": 1794582822619,
+    "created": "2026-11-13T23:12:13+08:00",
+    "updated": "2026-11-13T23:13:42+08:00",
+    "direct_children": 0,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 2
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "fused-team-console",
+        "part_id": "part_mwf48czk_5e0aeb10-073b-446b-aa38-7494a32efb9d",
+        "time": "2026-11-13T23:12:26+08:00",
+        "output_sha256": "f355a1ed2f35c53e5178723908ac85f625c488c44fb77a2be67879cd1dd9c03c"
+      }
+    ]
+  },
+  {
+    "id": "sess_1e9dd9fa-318c-40dc-9fa4-9a6bb92917e3",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "Fused Team Console Plugin Skill",
+    "time_created": 1794583006078,
+    "time_updated": 1794583070940,
+    "created": "2026-11-13T23:16:46+08:00",
+    "updated": "2026-11-13T23:17:50+08:00",
+    "direct_children": 0,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 2
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "fused-team-console:fused-team-console",
+        "part_id": "part_mwf4e8os_4a609d79-ee3a-4c87-9bf3-4dea73cdf74e",
+        "time": "2026-11-13T23:17:00+08:00",
+        "output_sha256": "f355a1ed2f35c53e5178723908ac85f625c488c44fb77a2be67879cd1dd9c03c"
+      }
+    ]
+  },
+  {
+    "id": "sess_2c91294e-0860-4f58-a96a-3c63ee8c6c34",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "[$fused-mp-dev-team](/Users/LXH/.zcode/skills/fused-mp-de...",
+    "time_created": 1794584426235,
+    "time_updated": 1794686787758,
+    "created": "2026-11-13T23:40:26+08:00",
+    "updated": "2026-11-15T04:06:27+08:00",
+    "direct_children": 25,
+    "user_text_parts": 6,
+    "tools": {
+      "Skill": 1,
+      "Read": 36,
+      "Bash": 164,
+      "AskUserQuestion": 2,
+      "TodoWrite": 15,
+      "Write": 8,
+      "Edit": 46,
+      "Agent": 24,
+      "SendMessage": 2,
+      "TaskOutput": 6,
+      "TaskStop": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 3,
+      "Agent": 5
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwf58fjj_192b901e-68fc-4de0-ac6d-1d081cf7921f",
+        "time": "2026-11-13T23:40:28+08:00",
+        "output_sha256": "758c5ea7abfd9f629af7e0fb201922499a8525a9d2f4f9e236ae8b4be6c005e0"
+      }
+    ]
+  },
+  {
+    "id": "sess_64e744fd-45d2-4476-b849-3dc5bee34d1e",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "开始修复测试缺陷单13张",
+    "time_created": 1794584689385,
+    "time_updated": 1794640189378,
+    "created": "2026-11-13T23:44:49+08:00",
+    "updated": "2026-11-14T15:09:49+08:00",
+    "direct_children": 20,
+    "user_text_parts": 6,
+    "tools": {
+      "Skill": 1,
+      "Bash": 75,
+      "Read": 17,
+      "AskUserQuestion": 2,
+      "Write": 3,
+      "Agent": 20,
+      "TodoWrite": 9,
+      "Edit": 33,
+      "SendMessage": 22,
+      "TaskOutput": 22,
+      "TaskStop": 1
+    },
+    "tool_error_statuses": {
+      "Read": 2,
+      "Edit": 3,
+      "Agent": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwf5e56y_143813e5-ac7f-47f0-a3e3-f371afa5a518",
+        "time": "2026-11-13T23:44:55+08:00",
+        "output_sha256": "758c5ea7abfd9f629af7e0fb201922499a8525a9d2f4f9e236ae8b4be6c005e0"
+      }
+    ]
+  },
+  {
+    "id": "sess_ddcca2e2-d889-4ed6-8565-a4958d9ee9c8",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "启动 fused-mp-test-team 回归测试",
+    "time_created": 1794646462300,
+    "time_updated": 1794665797801,
+    "created": "2026-11-14T16:54:22+08:00",
+    "updated": "2026-11-14T22:16:37+08:00",
+    "direct_children": 6,
+    "user_text_parts": 2,
+    "tools": {
+      "Skill": 1,
+      "Read": 27,
+      "Bash": 134,
+      "TodoWrite": 5,
+      "Edit": 17,
+      "Agent": 6,
+      "AskUserQuestion": 1,
+      "analyze_image": 8,
+      "Write": 2
+    },
+    "tool_error_statuses": {
+      "Agent": 1,
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwg665dl_218569fd-33b3-42ae-8547-487e901f7265",
+        "time": "2026-11-14T16:54:28+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_1052c67a-64be-4534-9efd-86f84ac7181c",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "修复 fused-mp-dev-team 发现的问题",
+    "time_created": 1794666091793,
+    "time_updated": 1794670886598,
+    "created": "2026-11-14T22:21:31+08:00",
+    "updated": "2026-11-14T23:41:26+08:00",
+    "direct_children": 4,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 17,
+      "Bash": 24,
+      "AskUserQuestion": 2,
+      "Write": 4,
+      "Edit": 10,
+      "Agent": 4
+    },
+    "tool_error_statuses": {
+      "Edit": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwghusra_8a445bb9-f3d4-4ba6-bc9a-26ef6aced768",
+        "time": "2026-11-14T22:21:34+08:00",
+        "output_sha256": "758c5ea7abfd9f629af7e0fb201922499a8525a9d2f4f9e236ae8b4be6c005e0"
+      }
+    ]
+  },
+  {
+    "id": "sess_80f6bc92-2e39-47f3-8268-975d7c52bd03",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "启动 fused-mp-test-team 验证",
+    "time_created": 1794688318116,
+    "time_updated": 1794755971071,
+    "created": "2026-11-15T04:31:58+08:00",
+    "updated": "2026-11-15T23:19:31+08:00",
+    "direct_children": 15,
+    "user_text_parts": 4,
+    "tools": {
+      "Skill": 1,
+      "Read": 18,
+      "Bash": 81,
+      "AskUserQuestion": 2,
+      "Write": 13,
+      "Edit": 61,
+      "Agent": 15,
+      "SendMessage": 1,
+      "TaskOutput": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 1,
+      "Agent": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwgv36q8_5c5f252b-7364-491b-aa78-ceea7eed6bba",
+        "time": "2026-11-15T04:32:00+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_53d890ce-8e35-4b16-b916-9544cfe994e9",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "REGRESS-2 小回归测试：M-110/M-111/M-101-103",
+    "time_created": 1794688369194,
+    "time_updated": 1794693292453,
+    "created": "2026-11-15T04:32:49+08:00",
+    "updated": "2026-11-15T05:54:52+08:00",
+    "direct_children": 4,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 24,
+      "Bash": 14,
+      "TodoWrite": 4,
+      "Agent": 4,
+      "SendMessage": 4,
+      "Edit": 10,
+      "TaskOutput": 5,
+      "Write": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwgv4bi3_d6a2e3f4-dbb7-4bc0-95f7-d4bf789778b1",
+        "time": "2026-11-15T04:32:53+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_0adc7518-ef5b-41a4-a018-67f07540b488",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "fused-mp-test-team OPEN-01 qrcode 补测裁定",
+    "time_created": 1794708846497,
+    "time_updated": 1794750075664,
+    "created": "2026-11-15T10:14:06+08:00",
+    "updated": "2026-11-15T21:41:15+08:00",
+    "direct_children": 9,
+    "user_text_parts": 2,
+    "tools": {
+      "Skill": 1,
+      "Read": 33,
+      "Bash": 202,
+      "AskUserQuestion": 2,
+      "TodoWrite": 10,
+      "Edit": 25,
+      "Write": 7,
+      "Agent": 9,
+      "SendMessage": 2
+    },
+    "tool_error_statuses": {
+      "Agent": 1,
+      "Edit": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwh7b6xw_a1af89c0-a58c-4693-9293-7ebeeb3e422d",
+        "time": "2026-11-15T10:14:09+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_12b8b690-2d67-4b45-965f-e0ea1912a0b6",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "修复 fused-mp-dev-team 测试bug",
+    "time_created": 1794753646560,
+    "time_updated": 1794767491342,
+    "created": "2026-11-15T22:40:46+08:00",
+    "updated": "2026-11-16T02:31:31+08:00",
+    "direct_children": 19,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Bash": 17,
+      "Read": 15,
+      "AskUserQuestion": 1,
+      "TodoWrite": 6,
+      "Edit": 27,
+      "Agent": 19,
+      "SendMessage": 3,
+      "Write": 2
+    },
+    "tool_error_statuses": {
+      "Edit": 3
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwhxze9o_7f31f835-23d4-4fbb-b707-1d0d2716483a",
+        "time": "2026-11-15T22:40:48+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_01178381-dd43-466d-bda9-6d0d33c64cfd",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "修复测试发现的问题",
+    "time_created": 1794757542660,
+    "time_updated": 1794791875919,
+    "created": "2026-11-15T23:45:42+08:00",
+    "updated": "2026-11-16T09:17:55+08:00",
+    "direct_children": 1,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 13,
+      "Bash": 16,
+      "AskUserQuestion": 1,
+      "Write": 1,
+      "Edit": 5,
+      "TodoWrite": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwi0axq5_40b2fa43-4a1d-4b72-8932-d163eadd3d11",
+        "time": "2026-11-15T23:45:46+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_41163338-a15f-455d-9f6b-d6652578f22c",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "按会话ID继续并将并发设置为6",
+    "time_created": 1794793144429,
+    "time_updated": 1794807815658,
+    "created": "2026-11-16T09:39:04+08:00",
+    "updated": "2026-11-16T13:43:35+08:00",
+    "direct_children": 4,
+    "user_text_parts": 1,
+    "tools": {
+      "ReadSession": 3,
+      "Read": 12,
+      "Bash": 17,
+      "Skill": 1,
+      "TodoWrite": 4,
+      "Edit": 9,
+      "Agent": 4,
+      "TaskOutput": 3,
+      "Write": 1
+    },
+    "tool_error_statuses": {
+      "ReadSession": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwilj4mr_ea509fc7-182a-4ee5-bd7f-5e07da543ffd",
+        "time": "2026-11-16T09:40:00+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_940a2840-0c1c-478d-ac27-1b4ad3e2ccd2",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "延续会话：店员桌码物料与PRD问题",
+    "time_created": 1794794436576,
+    "time_updated": 1794794923113,
+    "created": "2026-11-16T10:00:36+08:00",
+    "updated": "2026-11-16T10:08:43+08:00",
+    "direct_children": 0,
+    "user_text_parts": 1,
+    "tools": {
+      "Bash": 21,
+      "ListSessions": 2,
+      "ReadSession": 3,
+      "Read": 3,
+      "Edit": 7,
+      "AskUserQuestion": 1,
+      "CreateSession": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 2
+    },
+    "skills": []
+  },
+  {
+    "id": "sess_cafedfa8-96b7-47bc-a08c-5d332713e5eb",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "复测确认批 DEV-FIX-20261115-01 两单闭环验证",
+    "time_created": 1794794855888,
+    "time_updated": 1794809010260,
+    "created": "2026-11-16T10:07:35+08:00",
+    "updated": "2026-11-16T14:03:30+08:00",
+    "direct_children": 9,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 19,
+      "Bash": 18,
+      "TodoWrite": 5,
+      "Edit": 21,
+      "Agent": 9,
+      "Write": 2
+    },
+    "tool_error_statuses": {
+      "Edit": 4
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwimj4v7_b1905e72-d3b4-4876-9a34-4baa56d3ce43",
+        "time": "2026-11-16T10:08:00+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_2b57bb33-7ef5-46a0-8695-1a5a3594f275",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "启动 fused-mp-test-team 回归测试",
+    "time_created": 1794813471521,
+    "time_updated": 1794837566611,
+    "created": "2026-11-16T15:17:51+08:00",
+    "updated": "2026-11-16T21:59:26+08:00",
+    "direct_children": 4,
+    "user_text_parts": 3,
+    "tools": {
+      "Skill": 1,
+      "Read": 14,
+      "Bash": 19,
+      "Edit": 25,
+      "TodoWrite": 4,
+      "Agent": 4,
+      "Write": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwixlonx_bf083b8d-8fbb-4f03-8f99-96c3c797e0ec",
+        "time": "2026-11-16T15:17:55+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_d64be334-3291-404c-94c6-ea7faa8efb07",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "调用fused-mp-dev团队技能开始修复",
+    "time_created": 1794813538576,
+    "time_updated": 1794817866594,
+    "created": "2026-11-16T15:18:58+08:00",
+    "updated": "2026-11-16T16:31:06+08:00",
+    "direct_children": 3,
+    "user_text_parts": 2,
+    "tools": {
+      "Skill": 1,
+      "Bash": 22,
+      "Read": 12,
+      "AskUserQuestion": 1,
+      "Edit": 11,
+      "TodoWrite": 3,
+      "Agent": 3,
+      "Write": 2
+    },
+    "tool_error_statuses": {},
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwixn4c6_a2d3bd42-3598-4f4f-8a2d-8c2002c29697",
+        "time": "2026-11-16T15:19:02+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_6c38bf9e-d439-4c1f-83a3-69273474e02f",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "[$fused-mp-test-team](/Users/LXH/.zcode/skills/fused-mp-t...",
+    "time_created": 1794820812352,
+    "time_updated": 1794836610531,
+    "created": "2026-11-16T17:20:12+08:00",
+    "updated": "2026-11-16T21:43:30+08:00",
+    "direct_children": 4,
+    "user_text_parts": 4,
+    "tools": {
+      "Skill": 1,
+      "Read": 12,
+      "Bash": 25,
+      "TodoWrite": 4,
+      "Edit": 13,
+      "Agent": 3,
+      "Write": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 2
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-test-team",
+        "part_id": "part_mwj1z2at_cdfa4d51-f055-4b1f-a265-090b416a6353",
+        "time": "2026-11-16T17:20:17+08:00",
+        "output_sha256": "6ef46c7ea78dc58a6e051bbe6785529733c966b6d4d393fac32237ce53150e1c"
+      }
+    ]
+  },
+  {
+    "id": "sess_9d192624-cdbb-45a2-8c1b-ff9a89485a3c",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/y-2",
+    "title": "Fused-mp-dev-team handoff testing docs",
+    "time_created": 1794837310026,
+    "time_updated": 1794844200169,
+    "created": "2026-11-16T21:55:10+08:00",
+    "updated": "2026-11-16T23:50:00+08:00",
+    "direct_children": 10,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 11,
+      "Bash": 7,
+      "Edit": 11,
+      "Agent": 10,
+      "TodoWrite": 3,
+      "SendMessage": 5,
+      "TaskOutput": 3,
+      "Write": 2
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwjbslzf_8a4ca56e-3595-4679-8338-2673e6f2d7b4",
+        "time": "2026-11-16T21:55:12+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_44b224b8-4e0b-4f6d-974f-ff1e7dd618ba",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "E2E-BUG-weight-001 行政关单与收口反馈转交",
+    "time_created": 1794837661333,
+    "time_updated": 1794838364023,
+    "created": "2026-11-16T22:01:01+08:00",
+    "updated": "2026-11-16T22:12:44+08:00",
+    "direct_children": 0,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 10,
+      "Bash": 13,
+      "Edit": 13,
+      "TodoWrite": 3,
+      "Write": 1
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-dev-team",
+        "part_id": "part_mwjc09gc_c13c1255-0073-4052-b4fc-06f43fe8b7b4",
+        "time": "2026-11-16T22:01:09+08:00",
+        "output_sha256": "3bb215430407c3966f620e723f675118dc48481c166daa4f75a85c1dc3e1a7fd"
+      }
+    ]
+  },
+  {
+    "id": "sess_424dfd44-964e-4fc1-b474-a34aa36b0922",
+    "parent_id": null,
+    "directory": "/Users/LXH/claude/CC Helper",
+    "title": "③→①验收转交：AC微调与观察项口径裁定",
+    "time_created": 1794839315663,
+    "time_updated": 1794841761642,
+    "created": "2026-11-16T22:28:35+08:00",
+    "updated": "2026-11-16T23:09:21+08:00",
+    "direct_children": 2,
+    "user_text_parts": 1,
+    "tools": {
+      "Skill": 1,
+      "Read": 5,
+      "Bash": 18,
+      "AskUserQuestion": 2,
+      "Write": 1,
+      "Edit": 8,
+      "Agent": 2
+    },
+    "tool_error_statuses": {
+      "Edit": 1
+    },
+    "skills": [
+      {
+        "skill": "fused-mp-req-team",
+        "part_id": "part_mwjczr82_066735a1-432c-4dbf-a1b5-dc68cdbfa4bb",
+        "time": "2026-11-16T22:28:45+08:00",
+        "output_sha256": "c1bc6e2bd99c0f6e2f2b30a9bf1a9948627b978f2760b5d0aca05b097b8620e0"
+      }
+    ]
+  }
+]

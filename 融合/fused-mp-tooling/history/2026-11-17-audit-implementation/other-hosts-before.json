@@ -1,0 +1,750 @@
+[
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/SKILL.md",
+    "sha256": "6bf607dca2a61efb42c3d1396de7acce690fb8acfd3ca625ec06b10be0d4c212"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/package-manifest.json",
+    "sha256": "90274818d3a267f8c36bb3da550f6d8709afea28d243675734eb26b9a0a22a11"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/arch-grill.md",
+    "sha256": "c064cb26803bbc18789815ab0241e3f4d1cfded83350fd257568809e44740514"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/baseline.md",
+    "sha256": "3dad7e3853a83c604f707cc08c3b2a52cd2ca80d1947a187dbe2edad34d9a306"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/coding.md",
+    "sha256": "b47a141f0f6837ae6d6367bde9f96eaed994d1a056da5b0c79ec170cdafb86e3"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/delivery.md",
+    "sha256": "081c42acdd29103bcfce97f9b05c809e0207e625820736b8d15b4db47e23fe19"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/documents.md",
+    "sha256": "6824fe5f3f06013b844ca5ad5566629a67a7009c5cf112de2a29574e28010edd"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/orchestration.md",
+    "sha256": "d0b55e16b5bd7f2d1f568d7a8e54655318e3c6d80e72828e9928a1112992c542"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/review.md",
+    "sha256": "72d785a646f91c6c86c3510350b889522373db4facc336c058a33f367984a4d6"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/runtime.md",
+    "sha256": "aff9e83bd80bbcc7108ba76129d80cc1e160d289d5a402f4909ab0f2a2f72dee"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/sources.md",
+    "sha256": "f98e07dac4d1d7c3881fcd751abda22eb3893625e75b72279a531437bdebe128"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/testing.md",
+    "sha256": "860be83447da3fe44d01a7e344990719680748c00657f459b7f8bfe922ae4cb7"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/visual.md",
+    "sha256": "28c0adbd21cefcf6f404e3336c747e18b2ae6e57a27797748013705db79e9466"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/references/wechatide.md",
+    "sha256": "c3463bf567f0f315bbe91402e63e10a699ca03d0d80e5be33d08ecf70d7ec924"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/scripts/baseline_manifest.py",
+    "sha256": "4339aee87ff1382482f5616bea1ad42d2466bb61d77d9fdb4ad3ee75b082c78d"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/architecture.md",
+    "sha256": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/current-checkpoint.md",
+    "sha256": "9c519c612b8ed68d9c0f34f2ceb281dd14fdc6f82abbb25e4663f850245fff01"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "c7a48562fa01fdb1729eef9df51c8300a4be23177fd59d6f249ebc74c70ed578"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "sha256": "3bd5d245f178dd96bfb17cd8e030ccc4007b8f38cb9d949f98cbd488d7f527e5"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/review-round.md",
+    "sha256": "577694a122edb92398cf7f93e6d2b3cc47fc8f213f7d8ebb508d93cf7758ff37"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/task-brief.md",
+    "sha256": "21e5cf20c32c654d9ce481c41900261bc004098b93fb14aac1bc9c854ac336ba"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/test-record.md",
+    "sha256": "22f4a792299f7376c93a8272b5c3123ee0d2097aeb2ee9e8d6a07e1e39b654ec"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-dev-team/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "e23e2101f128b3bf081a7a200c1e15fdb9af3f582a35f61c4aba24f879d79236"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "7d9895803e2523545199bdb762d59162556270429f82cf9e05c71226165334a5"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "2afae2778e1749cf814dac454b2ccc6c8f0fcde623cb878d2d1670d2497a6053"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "3ab2e832513edb6dc618c698800d524745fb85660d65e76ec6e7efb6223e2cc1"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "05e1828adc54cd4b142b98e9c7d358222aa08d4ae56b76994acedb43e14aabc9"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "7a1ffb924f88084744c797c943fb805f5cd83d90ef53b83235255af930d29614"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "4439ed2298f1c87c89aa0aff9b17f00b95072247db0c116f97e070d04fab3d5f"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "0cc10797bad8d22e51c021feed19124c6dc5c73581e14994dfed544a0b0195ef"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "ca30b4bd259a34f00659fd30cfcdf00b936567f963e4dd5eaae4e5217d1776a3"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "fe3042d65afe6d5723ab535ecae1365705b0f34160116816d83c07dfc4bc027e"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "eb44707b16c0be7b1ed4afc79602e6145c3c6a9996913bbf3db70b2dec14f98d"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "3e0d71351e544b2e70c428cdd06d194789cb50a568e3cf1e70ee52560f3997d6"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "21d4836a8c53bc1d9e61a562cd9ca90ab32ccf9867c286ef840941374ba18dbd"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "684285db3fbd2ec7e8328f8bc4832cac59ce37b63faaa8ed6fe6a1d9ed3e1506"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "268aa0c66dd5f5e301b5a7ffd61d4123f28b8231eeb0fcbe8d340cc3fdb75562"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/SKILL.md",
+    "sha256": "13157e66af3552cc8ac3be8f0cf6484c4fd2d58c8632a9adc555993153a19665"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/package-manifest.json",
+    "sha256": "0b03f9dbe691228e726df6716271a971338ffe4667a8ebd69af28aafaf5f6900"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/continuity.md",
+    "sha256": "7afccb72345e9c3c6a3b64132313bd27551abc28a5a89e1f3c717763ae8073e7"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/discussion.md",
+    "sha256": "b8867b89fec0342e8ee41e73b5c22b2a751a88e647c90e953267fbb37afccda9"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/documents.md",
+    "sha256": "a19ea741b4564d7f12937acb88ea40344fa6b34250af390eac2179877e283459"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/prototyping.md",
+    "sha256": "579d5a56eb8aa725d558f8274eb929cf6eea44924a29da9babcad6abdd01e07e"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/research.md",
+    "sha256": "d23d8b03d3730f037d66bc1296f1fd27d4ad9850c8aff365e467a5091150a62b"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/review.md",
+    "sha256": "225ffb512d758ac6eda2e3aa5c7a3f24684ab755bf916c962d689992decbe5a4"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/runtime.md",
+    "sha256": "c051e08de57dcee043edf897d593367e59b880750f7dc796411469a41221c497"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/sources.md",
+    "sha256": "d6b14be36c13c679889f18c6d530d0ea6701daa34e7042e3b2f44632c2b1d406"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/references/visual-design.md",
+    "sha256": "b92716d1893ff7299a348320e9e5cfa6edbba7a8430e9828695d44e20ab1cab2"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/design-direction.md",
+    "sha256": "1048ec0c4d920ccd48795d89e14299412de9ff50bfbe08c96863ea2a4d40458d"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/feature.md",
+    "sha256": "7a34bb9ab673ac01addf3e360577c15b694ed568ace6e8fd6da336280033cf95"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/handoff.md",
+    "sha256": "6b4444b265ca571cb1fc7256e28ebac22fc8ccc1b5d640bd7828dcfaef85d68c"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/prd.md",
+    "sha256": "786cd4f0f5ffcc491add16ea21d1f1ff28ec521f8a7edb4bf40c39b30635eb3e"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/records.md",
+    "sha256": "d19ffaaafe1014ff678bb9f1be5699e9e1f3b864bb643810ba22465ae309316f"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-req-team/templates/working-context.md",
+    "sha256": "2b9ef2b32cadfd8789b2a0ef6c2b8b54c987e304dac30171511fb15b226b1286"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-req-prototyper.toml",
+    "sha256": "b148be8c3909da0e0a8aae710f05b4e875850b3d586d90fb4365d8dca00b4a24"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-admin-frontend.toml",
+    "sha256": "890c08290400e18ccff6e1f934e3e318b02197ab55d5dc873e58ea9c1cd78085"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-mini-frontend.toml",
+    "sha256": "28954d7f1f56e88a69c809b3fd060e69fde03c00ce6e12555b878bd01aa31ace"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-correct.toml",
+    "sha256": "636e6b84df94623d0cd5d7a00b43b8b56df5b1db7a30ad4cbc5a3dff707793ba"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-visual-judge.toml",
+    "sha256": "1e832289907c8c6d3deb2bd5b3fab0b3320ea15e8a721049f4c6599169b5c7c1"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-executor-mini.toml",
+    "sha256": "e3e24c3d156b06c25ad050b87be1ece9962d44e1ed6f8d24d633eb0c7510b7a6"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-adjudicator.toml",
+    "sha256": "44077e70188e338d2e34e03b1c1b73db1ff2fb27a8d5ed8b0a668447e162df9f"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-req-platform.toml",
+    "sha256": "b626e007b10b7da1e4582def74a7bf208756754df13f018b8972e2c16c92cfb8"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-executor-web.toml",
+    "sha256": "81d86b2991fc36b3139da41b2bfd6c37120afd575184067e6f9de87abfc58ce8"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-backend.toml",
+    "sha256": "6b134f02f987781742b22f7953bebeda1d750f1fc34dd09c7823d32ddea6c18e"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-designer.toml",
+    "sha256": "3745883e6a02ff261b2080350c7220ff2bd7b83798a8308b4b1e65b391d639cb"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-architect.toml",
+    "sha256": "66bbed6c1dfa6856c7441725f49f4a8ab0e8a6af5c293073c0382f8230609397"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-testing.toml",
+    "sha256": "ba50423d3c07cb54df94ba23c628a125985373359443618d828dd748cadadbba"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-req-analyst.toml",
+    "sha256": "f714cb1f28f9b82898ee1fef8f50dd46123acf88bd529cc34576b52d64a7d95f"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-qa.toml",
+    "sha256": "8190bf753e8f07a473c70d74c729e0924f77d20b47a9de14413b2d08e2fd1534"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-req-designer.toml",
+    "sha256": "c42347e5f68d138dad41dae6c37cddfe5c9c7d96fb292b84a1f008427c829fbc"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-adjudicator.toml",
+    "sha256": "76fdc5e68f79d0c22df66d0c407507c88e209a2d152eef909fc6ed590b4838bd"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-req-reviewer.toml",
+    "sha256": "b43d954751baaaf659a167d5042f52beac7a8bdfd7c724fe2bb8ae7e9906b502"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-dev-reviewer-security.toml",
+    "sha256": "1b7ba79cb63d84d0b839bb150fa3861c4778b6220bb30236ab2b7b004d6d0f5f"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/.claude-plugin/plugin.json",
+    "sha256": "0649e2d3ea7ab68024d9b2aa376edf997e9a61b22ebd3739334447c44a4975b2"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/LICENSE",
+    "sha256": "303d4ed32df4ca2ae80b058c273c5e483d5c9c884b9f06ae0158db398ca87665"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/README.md",
+    "sha256": "06ea413bde4b8ee61abd2ad9f4fc1a85a366e37935a3486afc5ef456ef1bc27a"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/SKILL.md",
+    "sha256": "fff15540af41fac7ba11a325ecf1f55a0a2e8eae1c2ac811e5da7c8f0ec4c108"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-adjudicator.md",
+    "sha256": "4b3f40c89111454629293032665d55488f39d0fa1e82449a5f136ad3b2ef5052"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-admin-frontend.md",
+    "sha256": "ea14adc82bbfd27c257a9adfdab6296694c1b4f992d9202a4adcd6ee0d704899"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-architect.md",
+    "sha256": "095fb34f5cc508dc7b0f3b748c7724e018765bc0367470817077dc1373749921"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-backend.md",
+    "sha256": "60b9558a1218c7a71b2e3876c865e78577ffe2f9c431cdcc061757563162a15d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-mini-frontend.md",
+    "sha256": "209c99d6fdfcff53cc5cd182667ad9dfdd8dda7b8bcf4bb454ce2e974289aecd"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-qa.md",
+    "sha256": "b212c916cbfcc2ad7f7468f9f5988bba16480044b57aff082339633f0ddda13f"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-correct.md",
+    "sha256": "cc351a19a279f9bd97af6ac747a24575d04b92967ec1ea56da77bc72b2ce6fcd"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-security.md",
+    "sha256": "d24e3083a452a128b894de43a347e4c2c316a8b925ec7ad738ef3bc135a5edbf"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/agents/fused-mp-dev-reviewer-testing.md",
+    "sha256": "a45281f6fabec62e73ddcf0c9785c8ed34a5ce85028034bec786fe2825df72ae"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/package-manifest.json",
+    "sha256": "3851bcaa0d0945caa03810bb498f4f49c829046d1917017e5a90bf2a9a2185a9"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/arch-grill.md",
+    "sha256": "cebfcf255977e54d22758d7afa0cd196c5400f6b7d8379ae1f522f9b2c96585f"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/baseline.md",
+    "sha256": "d930ab11debdc79fd26d3c4f36619c17cd2e677e752fab4cd9d9e8483f6eb047"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/coding.md",
+    "sha256": "8ce2dceda1d9698449c661b7288a7d748924dbeff0c46d58dc978834f1b6ca01"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/delivery.md",
+    "sha256": "c9cdf53b3302175d7e5b7ad980413e23c8454ed7c130e417a9fc03233aed93fb"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/documents.md",
+    "sha256": "0c19064e833ed90ebb7c9722a736d91e4f93458028453536e104391c4042dbda"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/orchestration.md",
+    "sha256": "2f062ab6d5703d364484335fea069b68313cb3aeb7cd8ff37df76803a45cf907"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/review.md",
+    "sha256": "3b5f9b541e0c84f81f5904e2c7b7c397f830a288adc317898ef08915bc2a4908"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/runtime.md",
+    "sha256": "5047a7b0269ddfffc2ac421c9d284ad37eda3bb8b3dd1bf599df9c6fb5037a9d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/sources.md",
+    "sha256": "2b175d89028aab91c1486f82663f679c0e7d58c7abf359660445c3f9f8dcf12f"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/testing.md",
+    "sha256": "e2a6b1cd7da8bc4915090c67453f8dbcda33e89266ef6e358ecd3c624b1d8788"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/visual.md",
+    "sha256": "12d48f893a0948cc138f20adde55eb9caf226e82e40508da5745ba56060eacbd"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/references/wechatide.md",
+    "sha256": "571a45bd0f6a8e056e846cbfeb8ca7c842f39375dc5f453e69d6a3e736ce66e0"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/scripts/baseline_manifest.py",
+    "sha256": "4339aee87ff1382482f5616bea1ad42d2466bb61d77d9fdb4ad3ee75b082c78d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/architecture.md",
+    "sha256": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/current-checkpoint.md",
+    "sha256": "9c519c612b8ed68d9c0f34f2ceb281dd14fdc6f82abbb25e4663f850245fff01"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "ac4e960381f1f011da442bfc31948e87a951718c006f327158ed729f80620a60"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/dispatch-brief.md",
+    "sha256": "3ef88861a85327b83d6f723039f75eef3f79d5e29911e5cbeac8c1257141c93e"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/review-round.md",
+    "sha256": "577694a122edb92398cf7f93e6d2b3cc47fc8f213f7d8ebb508d93cf7758ff37"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/task-brief.md",
+    "sha256": "21e5cf20c32c654d9ce481c41900261bc004098b93fb14aac1bc9c854ac336ba"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/test-record.md",
+    "sha256": "22f4a792299f7376c93a8272b5c3123ee0d2097aeb2ee9e8d6a07e1e39b654ec"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-dev-team/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/.claude-plugin/plugin.json",
+    "sha256": "3eec2018d2391dc92e60b4f997b4ab14b39e74b553dee7a48d026f9949edd0b8"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/LICENSE",
+    "sha256": "303d4ed32df4ca2ae80b058c273c5e483d5c9c884b9f06ae0158db398ca87665"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/README.md",
+    "sha256": "e53ae7de7dd46c1d292331d5f46c46687a9c71073e458d1a984e8f45f79af790"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "d646c9959705495e82ddfd385bb6e9919a5950336e5edb35189662e6c90a7708"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/agents/fused-mp-test-adjudicator.md",
+    "sha256": "6e8ae537dab71b0c138f4c2c17415bb84178c08e0cba4fb8c292cc9519958728"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/agents/fused-mp-test-designer.md",
+    "sha256": "c2b849369303bd68e021cf99327bc3a82e084a237d5b21b0f52bdfd599402797"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/agents/fused-mp-test-executor-mini.md",
+    "sha256": "61bb2bf31c78b6c5ff7a2ec641aacaf6cea4958963e2cc5aabacebd6daa1ca4b"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/agents/fused-mp-test-executor-web.md",
+    "sha256": "3a8be28957f19d3cb72ee315f0d0b0d47b365777f692ddbcedf34fc57b1874fc"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/agents/fused-mp-test-visual-judge.md",
+    "sha256": "23984f9daa8423745e68dbb18b36efbc9e4471da830f3a9607a22d6b82f23e0e"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "68703305aad568cf49b423182d3e706684c14f65fb94a36c5d7a0ab61f2de5c7"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "ce3833ac196f8422da027543079c28d64b1739ecd5be5a17b9de7888b14e6d14"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "5ccc092f33249b58e93e58a4cb6bb2062ed1dd19f959e924174e646180acab8d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "fc134415c9a86d9d10aca80a650dfab61e3c59c5d85cb9341e87c1fa9d8f4764"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "18cc5735811ae23f380f27024d14daac2165fff8aff188b8f72327b9bf1242cf"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "803314e8db9ab483bb8f1ccd2a1a8be1a3264a5b471b7c66937d9b973bde3c66"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "4d833e60709d1f2ddbfbf82d609c3fd5a05d0c55c27bb6288d5a93d9bc6088db"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "ffa897ddbf654a85150ed194e128265e7ac3cb34b5c3a1aba718f0fbc8992648"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "a1b761db6bf90c1ea54cc24284360ee90368d63e3533aa22b2b3708fe15b161a"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "72718b3e66702c8c86225cd8fc14b21281ac8cd194fe4e1567affebd99c0aee9"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "76947f2a9cf7e872ec595d568011aac1bae4e61e23a810d91b25523df34ec00d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "d14bc5ca29b24466e7553a431486fa5f3d28bd66f5205eca43e6feb100a6dbbc"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "b4f622a682ac020c4841da76834e7986bc62903ffdeaebc019e6e15a4d94a1e1"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "2be25bbf50efe30a2b5fa8fca59efc68578b4661d0bcefd05954a7825fa4a6d5"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/.claude-plugin/plugin.json",
+    "sha256": "6ac8bc62a06c79af56316ccda2e1680bd49b4df1b7b9a69f4efce043555f2e30"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/LICENSE",
+    "sha256": "303d4ed32df4ca2ae80b058c273c5e483d5c9c884b9f06ae0158db398ca87665"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/README.md",
+    "sha256": "8b1a4a70b45fefb64b86f8dc407524d0b6a11f40288a5a50f0520d4b0bd340af"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/SKILL.md",
+    "sha256": "0d8a89f0a94c5c99a0a72fdaf9fc20fd8c660a1b935f090ea888205589be2afd"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/agents/fused-mp-req-analyst.md",
+    "sha256": "76f4247ca3d39b4eb36bb65a4ccb2fa4397d58d6eb5db8c745603a7946067f25"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/agents/fused-mp-req-designer.md",
+    "sha256": "75d8f20c44201e5b098a8e0d66eedebaaabcb213aebce6470db47f843c842ec6"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/agents/fused-mp-req-platform.md",
+    "sha256": "fda51e5e0d92ad2e080d02888671d061b1556020e6dfdf6872bd6385061b6725"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/agents/fused-mp-req-prototyper.md",
+    "sha256": "6ef4ed5fa5ff98b572962e6c5250458ccb8e70cc4e28a8fd34532c7ff69c8d4b"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/agents/fused-mp-req-reviewer.md",
+    "sha256": "b02de77477ada6a10c4bce168fa94656f30a112224481d0ca64671874ef2d1c0"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/package-manifest.json",
+    "sha256": "7206689947fe4e8cf58cd4e59d499554cd50f4a60e9020cd25e2e20b8b4c09d7"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/continuity.md",
+    "sha256": "75765fd7f589fff4be43df7362caaf31db10d838b8a5368a27620f417b741c38"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/discussion.md",
+    "sha256": "b8867b89fec0342e8ee41e73b5c22b2a751a88e647c90e953267fbb37afccda9"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/documents.md",
+    "sha256": "0a12349a525951650402eb83bd018dd8781d1205db9c1311587808a3ce52bcf8"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/prototyping.md",
+    "sha256": "5691172b12e285ef15df2d5844e77d1ae1fbaa03dde655853f618408a6455bf7"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/research.md",
+    "sha256": "d23d8b03d3730f037d66bc1296f1fd27d4ad9850c8aff365e467a5091150a62b"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/review.md",
+    "sha256": "fac0b2d7688ae037cd81cb794f83a2666030a89168255c62ac8e744e07eefd67"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/runtime.md",
+    "sha256": "8a985082c7197037d99057ad0540022721c911eba5e89e1ccd63a98bdab2e031"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/sources.md",
+    "sha256": "d6b14be36c13c679889f18c6d530d0ea6701daa34e7042e3b2f44632c2b1d406"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/references/visual-design.md",
+    "sha256": "c02fbf6e955890c093560b093c26fb98178a4ab18fd614ab3af67d20944a6ab2"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/design-direction.md",
+    "sha256": "1048ec0c4d920ccd48795d89e14299412de9ff50bfbe08c96863ea2a4d40458d"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/feature.md",
+    "sha256": "6aa6b803b787db0c90197afbd8a92b09f0a2fee6a99e05706c1db7e0bfc93c85"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/handoff.md",
+    "sha256": "512caf16a734bfc250f9ce87dad4a36a894af9aa03052d0c3b643fcb9bf26b03"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/prd.md",
+    "sha256": "786cd4f0f5ffcc491add16ea21d1f1ff28ec521f8a7edb4bf40c39b30635eb3e"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/records.md",
+    "sha256": "d19ffaaafe1014ff678bb9f1be5699e9e1f3b864bb643810ba22465ae309316f"
+  },
+  {
+    "path": "/Users/LXH/.claude/skills/fused-mp-req-team/templates/working-context.md",
+    "sha256": "2b9ef2b32cadfd8789b2a0ef6c2b8b54c987e304dac30171511fb15b226b1286"
+  }
+]

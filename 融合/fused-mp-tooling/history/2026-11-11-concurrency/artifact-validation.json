@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "counts": {
+    "installed_skills": 9,
+    "codex_tomls": 19,
+    "snapshot_files": 229
+  },
+  "role_model_tool_settings_unchanged": true,
+  "skill_validation": [
+    {
+      "path": "/Users/LXH/.codex/skills/fused-mp-req-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.zcode/skills/fused-mp-req-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.claude/skills/fused-mp-req-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.codex/skills/fused-mp-dev-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.zcode/skills/fused-mp-dev-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.claude/skills/fused-mp-dev-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.codex/skills/fused-mp-test-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.zcode/skills/fused-mp-test-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "path": "/Users/LXH/.claude/skills/fused-mp-test-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    }
+  ],
+  "runtime_verified": false
+}

@@ -1,0 +1,30 @@
+{
+  "source": "/Users/LXH/claude/y-3/docs/development/tandian/tests/DEV-tandian-20261106-01/ui-run-08-wechatide/entry.json",
+  "sha256": "70bc78907ff4e25ba9fc1af4ade59c5a46dacb2fd168d4e76608897c01df6b2a",
+  "recorded_probe": {
+    "at": "2026-11-07T12:23:50.558960+08:00",
+    "method": "Official installed wechatide CLI skill-call with user authorization; no CUA capture",
+    "authorization": "User requested direct WeChat MCP; user accepted Codex client auth",
+    "version": "IDE2.02.2609250 skill0.3.11",
+    "clientName": "Codex",
+    "auth": "success; loginExpired false; versionRelation equal; cliTokenRequired false",
+    "initial_page": {
+      "pageId": 8,
+      "path": "pages/index/index",
+      "title": "活动报名"
+    },
+    "initial_selector_counts": {
+      "button": 2,
+      "input": 1
+    },
+    "drift": {
+      "files": [],
+      "backend_dist": []
+    },
+    "notes": [
+      "This is root capability probe; QA conclusions pending",
+      "01-login-page.png first saved inadvertently under UI07 then moved here; no existing evidence overwritten"
+    ]
+  },
+  "limitation": "Historical source-thread probe; no live operation by this maintenance task"
+}

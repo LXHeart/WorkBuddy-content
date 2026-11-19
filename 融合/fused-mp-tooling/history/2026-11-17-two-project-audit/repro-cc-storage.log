@@ -1,0 +1,5 @@
+{"case":"read-error-overwrites-existing-data","injected":"existing key; getStorage fails for I/O rather than not-found","state":"empty","reportedOk":true,"writes":1,"remainingIds":["new"]}
+{"case":"read-modify-write-lost-update","reportedOk":[true,true],"writes":2,"completedIds":["b"],"expectedCompletedIds":["a","b"]}
+{"case":"clear-false-success-on-read-error","reportedOk":true,"removed":false}
+{"case":"control-healthy-read-preserves-existing","remainingIds":["original","new"]}
+{"case":"control-real-not-found-allows-first-write","remainingIds":["first"]}

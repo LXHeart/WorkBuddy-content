@@ -1,0 +1,98 @@
+{
+  "at": "2026-11-07T12:41:52.020825+08:00",
+  "verified_source_version": "0.3.11",
+  "source_files": [
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/SKILL.md",
+      "sha256": "ca52735c502cee495380eae4ba2679931320d5c326c077c1b11fa90930578805"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/references/environment-readiness.md",
+      "sha256": "18e4205b2e37b0b2c319310002ef407ad3c7726e15ee8ed0047d40e7de036a78"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/references/async-task-polling.md",
+      "sha256": "5d41b98adfa7c966a58ab23d6895e770f2eda6d8dc730cc5c54b73d51dd9b615"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/skills/initializer/SKILL.md",
+      "sha256": "3532cebc9bdefc081f9eab98c9413e31c630225dae1cd3ecf0cfdf814c6a2f5c"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/skills/automator/SKILL.md",
+      "sha256": "7e5b7958140efd047fd656201ba48c0a7eecf17c1f913561dc82eacdc0da44c7"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/skills/compiler/SKILL.md",
+      "sha256": "41b5fd425e0a9ac20103aae64c5d4a3498f7c7d137d17e5935a27c5eb893bf7e"
+    },
+    {
+      "path": "/Applications/wechatwebdevtools.app/Contents/Resources/app.asar.unpacked/wechatide-skill/skills/debugger/SKILL.md",
+      "sha256": "54e71c6d8a6181c6028b079a68d53de9cc48a4a9c030e07e267efca8127e6c4b"
+    }
+  ],
+  "offline_help": [
+    {
+      "tool": "check_wechatide_status",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/check_wechatide_status.txt",
+      "sha256": "2a9c2837231de5ada58c6a1ad23614190a9b5c9395eac8ca8244ccaf81c1f9f2"
+    },
+    {
+      "tool": "automation_runtime_info",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/automation_runtime_info.txt",
+      "sha256": "03795044e4f63677b58e78e29cfc5b1a1fe5e9cbdb612446cc17c6e98a5190d8"
+    },
+    {
+      "tool": "automation_page_action",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/automation_page_action.txt",
+      "sha256": "f173ccc8e1f4f8330d651dfa896b326c17483a0b4a3ec8e1a94f79ef1ea247f6"
+    },
+    {
+      "tool": "automation_element_action",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/automation_element_action.txt",
+      "sha256": "6dff8a67eb24202a4a94633c106afe95fe8b99a16eba82297850a2f8a9dae6a2"
+    },
+    {
+      "tool": "simulator_screenshot",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/simulator_screenshot.txt",
+      "sha256": "6cc4a0dacdfcecf3a2b2bec485aedf3738edf60ca1f86678058c23697b59aac0"
+    },
+    {
+      "tool": "get_simulator_console",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/get_simulator_console.txt",
+      "sha256": "6890c6a3047e896c7970ad4b2ccc2ffb5ae2999a22b263c25bd80522509a412d"
+    },
+    {
+      "tool": "get_simulator_network",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/get_simulator_network.txt",
+      "sha256": "fa3e9d84a1d3c1f25ef75c386f60f735de3867ede71fe7ac791740ea83d19537"
+    },
+    {
+      "tool": "open_project_window",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/open_project_window.txt",
+      "sha256": "f9971e610d6713615938c1a7cfca745e2166ac9a1a5ba4247b935f54f17c38e8"
+    },
+    {
+      "tool": "simulator_refresh",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/simulator_refresh.txt",
+      "sha256": "17c03770a6599c6d5ba9fc7109af9e48d9c4018bf482c6b5bb887ec9f0159f57"
+    },
+    {
+      "tool": "polling_task_result",
+      "exit": 0,
+      "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/history/20261107T123541+0800-wechatide-adaptation/cli-help/polling_task_result.txt",
+      "sha256": "f65072be5e26b42f03e87977dee8bcf18e7f6cb9bcf71d7437a9e8943c8f683d"
+    }
+  ],
+  "live_tool_calls_in_this_maintenance": false,
+  "thread": "01a1ac1e-25a4-7e51-9d79-808cf847f144"
+}

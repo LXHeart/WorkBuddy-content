@@ -1,0 +1,50 @@
+[
+  {
+    "project": "/Users/LXH/claude/CC Helper",
+    "subtree": "docs/requirements",
+    "markdown_files_including_history": 310,
+    "bytes_including_history": 10301126,
+    "markdown_files_excluding_history_snapshots": 78,
+    "bytes_excluding_history_snapshots": 1896208
+  },
+  {
+    "project": "/Users/LXH/claude/CC Helper",
+    "subtree": "docs/development",
+    "markdown_files_including_history": 49,
+    "bytes_including_history": 630465,
+    "markdown_files_excluding_history_snapshots": 43,
+    "bytes_excluding_history_snapshots": 493375
+  },
+  {
+    "project": "/Users/LXH/claude/CC Helper",
+    "subtree": "docs/testing",
+    "markdown_files_including_history": 34,
+    "bytes_including_history": 871198,
+    "markdown_files_excluding_history_snapshots": 29,
+    "bytes_excluding_history_snapshots": 843909
+  },
+  {
+    "project": "/Users/LXH/claude/y-2",
+    "subtree": "docs/requirements",
+    "markdown_files_including_history": 237,
+    "bytes_including_history": 2205861,
+    "markdown_files_excluding_history_snapshots": 52,
+    "bytes_excluding_history_snapshots": 621243
+  },
+  {
+    "project": "/Users/LXH/claude/y-2",
+    "subtree": "docs/development",
+    "markdown_files_including_history": 1980,
+    "bytes_including_history": 143532976,
+    "markdown_files_excluding_history_snapshots": 438,
+    "bytes_excluding_history_snapshots": 7673176
+  },
+  {
+    "project": "/Users/LXH/claude/y-2",
+    "subtree": "docs/testing",
+    "markdown_files_including_history": 48,
+    "bytes_including_history": 986535,
+    "markdown_files_excluding_history_snapshots": 48,
+    "bytes_excluding_history_snapshots": 986535
+  }
+]
