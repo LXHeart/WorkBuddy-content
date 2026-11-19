@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "target": "all",
+  "team": "dev",
+  "source_markdown": 44,
+  "source_local_links": 187,
+  "installed_local_links": 130,
+  "cc_installed_local_links": 130,
+  "codex_installed_local_links": 130,
+  "changed_files": [],
+  "cc_changed_files": [],
+  "codex_changed_files": [],
+  "errors": [],
+  "runtime_verified": false
+}

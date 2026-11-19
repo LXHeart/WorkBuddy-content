@@ -1,0 +1,17 @@
+{
+  "metadata_count": 108,
+  "status_counts": {
+    "completed": 103,
+    "failed": 5
+  },
+  "reported_totalTokens_sum": 336356071,
+  "usage_sum": {
+    "inputTokens": 332818004,
+    "outputTokens": 3538067,
+    "totalTokens": 336356071,
+    "cacheReadTokens": 320505792,
+    "cacheWriteTokens": 0
+  },
+  "duration_max_ms": 5742970,
+  "limits": "Per-agent aggregate metadata; not context occupancy, unique tokens, billing or causal proof of savings. Cache counters not added to total."
+}

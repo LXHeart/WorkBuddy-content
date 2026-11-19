@@ -1,0 +1,32 @@
+[
+  {
+    "host": ".codex",
+    "capture_exit": 0,
+    "verify": {
+      "schema": "fused-file-baseline-v1",
+      "ok": true,
+      "changed_files": [],
+      "aggregate_sha256": "32fdbb099c47550ff6caa9cd88839aa33d72a4d1c817d398777a19096636f7eb"
+    }
+  },
+  {
+    "host": ".zcode",
+    "capture_exit": 0,
+    "verify": {
+      "schema": "fused-file-baseline-v1",
+      "ok": true,
+      "changed_files": [],
+      "aggregate_sha256": "32fdbb099c47550ff6caa9cd88839aa33d72a4d1c817d398777a19096636f7eb"
+    }
+  },
+  {
+    "host": ".claude",
+    "capture_exit": 0,
+    "verify": {
+      "schema": "fused-file-baseline-v1",
+      "ok": true,
+      "changed_files": [],
+      "aggregate_sha256": "32fdbb099c47550ff6caa9cd88839aa33d72a4d1c817d398777a19096636f7eb"
+    }
+  }
+]

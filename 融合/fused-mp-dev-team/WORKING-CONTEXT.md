@@ -1,8 +1,18 @@
-# 工作共识（fused-mp-dev-team 设计过程）
+# 工作共识（fused-mp-dev-team 维护）
 
-适用项目：本融合团设计档案。当前目标：基于 y-2 的 Codex 运行记录完成开发团行为优化（D-U19/D-A10），维护版本 2026-11-05-behavior-review-v1；三宿主源稿、安装与快照同步，优化后实际行为待新会话验证。旧试点/安装状态保留在下方历史记录。
+本文件是技能设计档案恢复入口，不承接业务项目操作授权。
 
-## 个人协作偏好（沿用融合①，本项目内生效）
+## 当前维护检查点
+
+- 本次目标/版本：根据会话 `01a1e629-51d7-7bd2-aad8-2b0bec3044d6` 优化开发团；`2026-11-19-evidence-closure-v1`，重点为完整断言与验证方法不漂移、测试环境生命周期和恢复收口。
+- 范围与授权：用户明确要求检查并优化指定开发团技能，随后要求“zcode也帮我同步改掉”；本团源稿、版本配置、Codex/ZCode 快照和生效安装。业务项目仅作为复盘证据读取。
+- 当前状态/证据：[本轮记录](history/2026-11-19-session-review/report.md) 为权威记录，包含修改前原件/哈希、观察事实及验证；状态在该记录维护。
+- 运行边界：包/链接/哈希及维护测试不能证明新版本的真实派发、GUI或跨会话恢复；不把规则更新当作原业务 AD 已关闭。
+- 约束：保留已有修改与历史；本轮不改 req/test 团或 Claude Code 安装。ZCode 同步保留全部9席原 frontmatter，包括模型及思考设置。磁盘同步不证明旧会话和已有成员已热加载。
+- 调度：团队业务新任务先询问总并发N，同任务续跑沿用有效答复；本轮技能维护的隔离评估不是启动业务团队。
+- 下一步：按本轮记录核同步和验证结果；新会话试点核实际加载版本及组合断言，不继承本档案为生产操作授权。
+
+## 个人协作偏好（本项目内生效）
 
 | ID | 当前偏好 | 依据 |
 |---|---|---|
@@ -11,43 +21,9 @@
 | H-03 | 决定与沟通逐轮留痕，防上下文压缩丢细节 | 承融合① D-U06，本轮继续 |
 | H-04 | 架构与技术选型必须 grill 用户，不擅定 | 用户建团指令明示 |
 
-## 项目习惯
+## 规则与历史索引
 
-| ID | 约定 | 依据 |
-|---|---|---|
-| P-01 | 2026-10-31 已按 D-U17 安装 ZCode（此前仅档案 D-U13）；生效文件在 ~/.zcode/，快照在本团 移植zcode/ | D-U13→D-U17 |
-| P-02 | 10 席编制；席位按 PRD 端组合弹性派发 | D-U03/D-U10 |
-| P-03 | software-team 只吸收方法论不动安装 | D-U11 |
-| P-04 | 花名延续「X得X」家族，与融合①同宇宙 | D-U12 |
-
-## 关键决定索引（全量见 history/decisions.md）
-
-D-U01 建团指令 → D-U02~05 R1（选型/席位/测试/梯子）→ D-U06~09 R2（编排/CR/文档/四补项+定位修正）→ D-U10~13 R3（定位收口/software-team/命名/仅档案）→ D-U14 共识确认开建；D-A01~05 授权细节（缺陷轻量路径/审C与QA边界/需求缺口回流/编号体系/触发词区分）。
-
-当前新增：D-U15用户授权六项规则修正；D-A06在该范围内落实路径映射、原维度复核、结果状态、调用契约、运行能力和周期编号。新增D-U16四项优化授权、D-A07增量/视觉/风险路由/协作交接细则；D-U17授权安装、D-A08落地部署与验证边界。初始决定保留，当前细则以README指向的权威规范为准。
-
-## 产物与恢复指针
-
-- 当前入口：[README](README.md)、[主理人](提示词设计稿/mp-dev-lead.md)
-- 决定台账：[history/decisions.md](history/decisions.md)；沟通记录：[history/conversations/2026-10-30-grill-design.md](history/conversations/2026-10-30-grill-design.md)
-- 未完成验证：已安装并同步当前规范；静态校验与真实运行分列，触发词/派发/盲审隔离/升级梯子仍待新会话实测
-- 本次变更与验证：[六项规则修正](history/2026-10-31-six-rule-fixes.md)；沟通：[2026-10-31](history/conversations/2026-10-31-six-rule-fixes.md)
-- 修改前快照：`history/snapshots/2026-10-31-before-six-rule-fixes/`（非当前稿、不可安装；用于追溯原文）
-- 四项优化：[变更与验证](history/2026-10-31-four-improvements.md)；[沟通记录](history/conversations/2026-10-31-four-improvements.md)；修改前快照 `history/snapshots/2026-10-31-before-four-improvements/`。
-- 安装：[安装记录](history/2026-10-31-install-zcode.md)；[沟通记录](history/conversations/2026-10-31-install.md)；[移植zcode/安装说明](移植zcode/安装说明.md)。生效位置 `~/.zcode/skills/fused-mp-dev-team/` + `~/.zcode/agents/fused-mp-dev-*.md`。
-- 下一步：ZCode 新会话运行实测（触发/9 席派发/盲审隔离/升级梯子/req-team 衔接/跨会话恢复，清单见 SKILL.md 末节）；首次运行仍须真实验证能力、隔离、升级与恢复。
-
-本轮恢复指针：[工作流优化与验证](history/2026-10-31-workflow-optimization.md)，当前决定 D-U18/D-A09。下一步是已授权项目内的真实试点，当前无业务测试进程；不从本设计档案继承业务操作授权。
-
-
-
-当前维护补充（2026-11-05）：基于 Codex 会话 `01a1a735-cc80-75c0-b0f0-eae70a22317d` 的实际运行复核，已增加总目标/本批切片区分、有效修复失败的轮次结算、高风险切片先做最小真实闭环、复核材料集中交接、完成通知与并发排队规则；配置版本为 `2026-11-05-behavior-review-v1`。详细依据见 [运行复核与工作流优化](history/2026-11-05-usage-review.md)。
-当前维护补充（2026-11-01）：按用户要求完成明确交接缺口修复，源稿/安装/快照统一维护；见 [修复记录](history/2026-11-01-handoff-gap-fixes.md)。角色、工具白名单与质量门保持；真实运行仍待项目试点。
-
-
-## Codex 适配修复完成 · 2026-11-05
-
-- 用户已授权修复 Codex 适配复核发现的5项问题；源维护工具、Codex 生效件及移植codex快照已同步。
-- 当前 Codex 清单为 schema=2，派发角色字段按现场接口映射（当前 agent_type）；需求团新版规则已纳入。70项维护回归、独立正确性复核、哈希/引用及重复同步检查通过。
-- 记录与证据：[Codex修复记录](../fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/report.md)。本轮仅同步Codex，其他宿主安装不从本记录推断已升级。
-- 下一步仅在新会话核验加载版本，业务运行以具体项目授权为依据；完整业务协作、微信/浏览器与跨会话恢复仍未实测。
+- 当前规则：[README](README.md)、[主理人](提示词设计稿/mp-dev-lead.md)、[运行规范](references/runtime.md)。
+- 全量决定：[history/decisions.md](history/decisions.md)；本轮依据与取舍引用实施记录。
+- 上轮恢复入口及旧记录指针：[修改前原件](../fused-mp-tooling/history/2026-11-17-audit-implementation/before/source/fused-mp-dev-team/WORKING-CONTEXT.md)；其旧“当前”字段仅为历史，不作为本轮状态。
+- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target codex --team dev` 或 `--target zcode --team dev`；本轮同步使用 `--apply --keep-snapshots 0`，其他宿主另定范围。

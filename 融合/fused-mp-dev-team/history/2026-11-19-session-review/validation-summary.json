@@ -1,0 +1,20 @@
+{
+  "package_check_ok": true,
+  "version": "2026-11-19-evidence-closure-v1",
+  "artifact_hash_and_snapshot_count": 36,
+  "artifact_mismatches": [],
+  "toml_agents": 9,
+  "protected_installations_count": 243,
+  "protected_drift": [],
+  "config_only_dev_version_changed": true,
+  "source_local_links": 192,
+  "installed_local_links": 137,
+  "runtime_verified": false,
+  "tooling_tests": {
+    "passed": 86,
+    "failed": 0
+  },
+  "quick_validate": "PASS",
+  "diff_check": "PASS",
+  "behavioral_validation": "manual rule review only; fresh runtime NOT-VERIFIED"
+}

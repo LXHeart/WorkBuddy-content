@@ -1,0 +1,606 @@
+--- before/fused-mp-dev-team/README.md
++++ after/fused-mp-dev-team/README.md
+@@ -1,8 +1,8 @@
+ # 小程序开发专家团（fused-mp-dev-team）
+ 
+-当前维护版本 `2026-11-11-concurrency-v1`：执行新任务先询问总并发（含主会话），子代理最多同时运行 N - 1 个；同任务续跑沿用已确认值，宿主容量与共享资源另行约束。规则见 [并发预算](../fused-mp-tooling/concurrency.md)，同步与验证见 [本轮记录](../fused-mp-tooling/history/2026-11-11-concurrency/report.md)。
++当前维护版本 `2026-11-13-evidence-convergence-v1`：落实业务结果回链、改动覆盖与测试预期依据、当前恢复检查点、统一文件基线及增量复核/资源交接。并发约定继续沿用。变更、同步与验证见 [本轮修复记录](history/2026-11-13-cross-host-fixes/report.md)。
+ 
+-> 融合团队② · 当前规则：2026-11-11-concurrency-v1 · 同步与验证状态见本轮维护记录
++> 融合团队② · 当前规则：2026-11-13-evidence-convergence-v1 · 同步与验证状态见本轮维护记录
+ 
+ **一句话定位**：需求/原型就绪之后的小程序生态开发团——小程序端 + 配套 Web 管理端 + 后端服务（云开发 / Java / Node 在选型域内），把 PRD 与可走查原型变成**通过评审与测试的代码**，交付到可部署交接。上游天然衔接 fused-mp-req-team 的产物，也接受等价需求文档。
+ 
+@@ -94,7 +94,9 @@
+ 
+ F01～F06见 [六项规则变更](history/2026-10-31-six-rule-fixes.md)，F07～F10见 [四项优化](history/2026-10-31-four-improvements.md)。十项均已落实到设计档案并随 2026-10-31 安装进入 ZCode（依据 D-U17/D-A08，[安装记录](history/2026-10-31-install-zcode.md)）；真实团队冒烟仍未执行。
+ 
+-## 当前维护版本
++## 历次维护记录
++
++当前维护记录见页首。以下为历史：
+ 
+ 2026-11-10-convergence-v1：依据会话 `01a1b8ba-9346-7853-b429-47fa1dbffea2` 增加业务批次收口、低并发角色交接、WF2重复修复计数、支撑设施必要性判断和精简恢复；不固定并发数或更换模型。见 [本轮依据与验证](history/2026-11-10-convergence-review/report.md)。既有UI接线与QA证据改进保留，维护工具仍为 [共享检查与同步工具](../fused-mp-tooling/README.md)。
+ 
+--- before/fused-mp-dev-team/WORKING-CONTEXT.md
++++ after/fused-mp-dev-team/WORKING-CONTEXT.md
+@@ -1,6 +1,6 @@
+ # 工作共识（fused-mp-dev-team 设计过程）
+ 
+-本文件仅为团队设计档案恢复入口。当前版本 `2026-11-11-concurrency-v1`：用户要求三团执行时先询问总并发 N（含主会话），子代理同时活动上限为 N - 1。新规则按任务取值，替代旧记录中与启动询问及统一计数冲突的部分；既有业务收口与角色交接继续适用。同步与验证见 [本轮记录](../fused-mp-tooling/history/2026-11-11-concurrency/report.md)。下方旧状态为历史。
++本文件仅为团队设计档案恢复入口。当前版本 `2026-11-13-evidence-convergence-v1`；用户已授权修复跨宿主复核发现的问题。当前范围是技能、维护工具及三端既有安装/快照，业务项目和原开发会话未操作。变更及实际验证状态见 [本轮修复记录](history/2026-11-13-cross-host-fixes/report.md)。并发N、角色分工和四要件保持。后续运行先核新版本加载，再按真实业务批次检验效果；下方记录仅为历史。
+ 
+ ## 个人协作偏好（沿用融合①，本项目内生效）
+ 
+--- before/fused-mp-dev-team/references/delivery.md
++++ after/fused-mp-dev-team/references/delivery.md
+@@ -42,6 +42,10 @@
+ 
+ 服务责任人与 GUI/用例执行人分别登记，同一人可兼任。共享栈从首个用例保持到最后一个依赖消费者完成；子任务结束不自动关闭后续 QA、复核或用户查看仍需的服务。交接前核真实进程与健康状态，记录进程/日志、停止方式、数据边界、接收人及保留或清理决定。用户要求保留时照做；无人接续且已无依赖时仅清理本任务自有资源。记录服务正在运行不等于承诺后台监控或自动重启。
+ 
++跨会话/宿主续接沿用同一资源表：启动命令（凭据只引用）、cwd、端口、PID 与启动时间、创建任务/负责人、当前消费者、日志/健康检查、保留或释放条件。先核进程身份及实际版本再复用；PID 或端口单独不足以证明所有权，不靠反复换端口绕开未知占用。仅清理已证实归本任务且无消费者的资源，归属不明保留并记录待确认。
++
++QA 简报引用已验证的测试运行形态：拆批命令/顺序、共享库与连接池/上下文预算、重型任务负责人及每批退出/清理结果。恢复优先沿用该形态；合批、提高并发或改池配置前核资源约束。资源耗尽先诊断运行前提并保留失败输出，不把环境错误计为产品修复失败或反复全量重跑。
++
+ ## 迁移、失败与恢复交付
+ 
+ 按 [开发交接模板](../templates/dev-handoff.md) 填实际步骤与证据，不只列标题：
+--- before/fused-mp-dev-team/references/documents.md
++++ after/fused-mp-dev-team/references/documents.md
+@@ -54,6 +54,8 @@
+ 
+ ## 证据失效与恢复
+ 
++文件摘要优先复用项目已有确定性工具；缺少统一口径时使用包内 [基线工具说明](baseline.md)。同一检查点共享一份逐文件 manifest、聚合摘要及生成命令；写明项目根、显式文件范围和工具版本。清单可重算不代表范围完整，QA/审查仍核 diff 与漏项。摘要冲突比较原输入清单、命令、算法版本与原输出，定位到文件或口径，不穷举算法、不以多数复算作裁决。活动日志先按下文冻结。
++
+ 代码、需求、契约、测试或环境发生相关变化后，旧 PASS 作为历史事实保留，当前回链标待复核，并对受影响项登记新执行任务（NOT-RUN；已知环境障碍则 BLOCKED）。其他项只有在责任人记录无影响依据后才能引用旧证据，必须显示原验证版本；不能改写成新版本已重跑。
+ 
+ 工作共识至少记录 cycle-id、入口/范围、输入和代码基线、当前阶段、CR 当前轮及已结束轮次（含失败）、联调修复回归次数、架构升级是否已用、用户裁决 D-ID、活动修改单路径、未闭环 AD/BUG、未完成派发、模块验证状态、视觉基线/对照记录、风险路由依据、共享文件/依赖/Git/环境责任表、证据待复核项和下一步。恢复先核对这些记录与实际文件，不默认旧阶段等于当前状态。
+@@ -84,7 +86,7 @@
+ 
+ 阶段切换、实质回传、压缩前或中断时更新既有恢复入口，不另建记忆库：当前目标/范围/输入及代码构建版本、有效授权指针、未答问题、已用修订/升级计数、进行中任务、已完成但尚未消费的回传、实际副作用/待核写入、资源持有者、证据失效与具体下一步。不能预知自动压缩时逐次落盘仍有效；旧摘要缺字段写 unknown。
+ 
+-恢复入口顶部保留一份可直接执行的当前检查点，实质变化时原位更新；过程记录放 history 或链接既有原证据，不只在长文末尾不断追加更新。刷新前对照活动任务、服务/GUI 所有权及已消费结果，清除顶部过期的“待答/无服务/待回传”等状态。若顶端与历史或实物冲突，先核相关证据并修正当前摘要，不能要求续接者按最后一段猜哪个版本有效。
++恢复入口顶部按 [当前检查点模板](../templates/current-checkpoint.md) 原位更新同一开发区块；已有字段直接复用，不复制一套状态。过程放 history 或链接原证据。刷新或恢复时核三件事：当前批次是否已关闭（已关闭则指向下一任务或具体阻塞）；活动席位是否已结束（结束结果转未消费或已消费）；下一步必需指针是否存在且版本吻合。再核服务/GUI 所有权，移走过期状态。顶端与历史或实物冲突先核原证据、修正当前摘要，不按最后一段猜版本。长度以无需重读长历史即可续跑为准，原始步骤不塞回检查点。
+ 
+ 当前检查点同时保留本批业务结果/剩余 AC、退出条件、已知缺陷的 development/integration/CR 实际计数、下一专业席位、已读规范包版本及本阶段引用。长总目标用任务索引承接，原始步骤只存证据文件；不把每次红绿测试和消息全文追加进恢复入口。旧用户答复仅保留其仍适用的授权/前提状态和来源，不当新输入重复回复。
+ 
+--- before/fused-mp-dev-team/references/orchestration.md
++++ after/fused-mp-dev-team/references/orchestration.md
+@@ -16,6 +16,8 @@
+ 最小依据仍有小缺口，由主理人 grill 补充并记 D-ID；大缺口回需求侧，独立部分可继续。缺陷入口没有既有 AC 时，将有依据的预期整理为最小 AC 并映射原报告，歧义须澄清，不伪造用户确认。原型、契约、模型仅在相关任务适用时要求，缺失与 N/A 分开记录。
+ 
+ 大任务先在既有任务书/共识区分用户总目标、本批可验收切片和仍待实施范围；按依赖切批属于实施安排，不等于用户同意删减总目标。每批交接明确“本批完成/总目标剩余”。已授权且前提齐备的下一批继续推进；需要新业务选择、外部授权或受阻时，只暂停依赖部分并列具体下一步，不因一批 COMPLETE 自动结束整个请求。
++
++长任务沿用一个任务索引，按“F/AC → 可用入口 → 已验证范围/证据 → 剩余工作 → 下一任务及就绪条件”更新，不以内部批次数折算功能完成数。支撑设施批次写明解锁的业务链与返回该链的条件；连续支撑批次说明为何仍必要。每批出口及最终回复均据此给用户总目标状态、剩余项和下一动作；空 ready 队列还须区分待规划、待资源、未消费回传与真正完成。生产发布由用户执行，不免除开发侧已授权的运行准备和必需验证。
+ 
+ ### 批次范围与收口
+ 
+--- before/fused-mp-dev-team/references/review.md
++++ after/fused-mp-dev-team/references/review.md
+@@ -33,6 +33,8 @@
+ 
+ 关闭采纳问题必须同时具备：责任人回执及修复基线、原维度技术复核 PASS、适用 QA 回归 PASS（确实不适用须说明依据）、没有未处理的相关新阻塞。QA 与复核须对当前修复的实际影响范围成立：相同组件内容可引用旧结果及无影响依据，变化的行为须重新验证；不能因全局快照改名就推翻无关结果。评审官核对这些证据后关闭，不能替原审查员重新读代码作新技术判断。
+ 
++覆盖缺口和预期变更按 testing 的“改动覆盖与预期依据”核证。方法替代须有 QA 的适用性说明及 testing 结论；评审官不能用其他套件通过数、旧绿态或主理人追认替代必需运行证据，也不能凭当前实现裁定新的业务预期。
++
+ 原维度审查员写 `recheck-{N}-{track}.md`，逐 AD-ID 记录代码基线、PASS/FAIL/BLOCKED/NOT-RUN/N/A、依据、新问题 R-ID 与影响范围。合并问题涉及多个维度时，所有相关维度均需给结论，不仅选一个最容易通过的结论。
+ 
+ ## 复核材料就绪与增量核证
+@@ -41,7 +43,7 @@
+ - 主理人在原修改单列本批 AD/BUG、修复回执、源码/测试/构建基线、QA 记录和各维度所需证据。正式核证前确认所需文件已落盘且版本可用；不把“QA 稍后补”当就绪。可先派有独立价值的静态技术复核，回传后释放该任务，不让审查员常驻等待 GUI/日志。
+ - 修复和所需 QA 材料齐备后按影响范围集中派发原维度复核。代码不变、只新增运行证据时，只核对应 AD 的证据与断言，不重做全代码发现；内容或契约改变则提供具体差异、失效项和需重新验证的范围。多个相关维度都要结论，但无需反复生成全量“final”报告。
+ - 评审官收到齐备的关闭材料后做一次本批核证。缺件集中回传“AD→缺什么→责任人→达到何种结果可关闭”；主理人补齐后再派，不逐条催写。个别项材料已齐可独立关闭，不让全表都等最后一项；关闭依据与原失败保留。
+-- 报告正文结论稳定后才冻结下游引用；修正笔误/来源行号可追加勘误，不触发无关技术复审。证据索引只摘要原始日志、构建和截图等稳定输入，不相互哈希活动修改单与交接，避免编辑状态引发循环失效。发现实际矛盾仍按原维度处理，不能以“只补文档”掩盖结论变化。
++- 报告正文结论稳定后才冻结下游引用。纯笔误、行号、指向同一原件的路径更正或不改变覆盖/结论的计数勘误，由作者合并一次更正、主理人机械核验并通知引用方，不重启三审/评审官；保留原件和更正映射。计数若改变实际通过范围、路径若换成不同证据、或修改预期/安全/关闭依据，交相关原维度及适用 QA。证据索引只摘要原始日志、构建和截图等稳定输入，不相互哈希活动修改单与交接，避免编辑状态引发循环失效。
+ - 每次增量派发先写“新增材料→可能改变的 AD/AC/方法判断→所需维度”。仅补进程状态、账号准备说明或恢复摘要，且不改变验收判断时，由主理人更新交接，不为确认状态未变重启三审/评审官。新增业务结果、测试方法修正或关闭依据变化时，仍由相关原维度核证；评审官只消费会改变裁定/关闭状态的增量，集中更新一次本批结果。
+ 
+ ## 轮次与交付
+--- before/fused-mp-dev-team/references/testing.md
++++ after/fused-mp-dev-team/references/testing.md
+@@ -17,6 +17,14 @@
+ 静态核对不能证明真实授权交互、支付回调、真机表现已运行。手工用例不是“没有测试”；未实际操作的说明不能算手工通过。Mock、模拟器、真机、真实第三方链路分别标明，只对实际边界给结论。工具缺失则检查是否有同等有效且可实际执行的替代路径，没有就记录 BLOCKED，不能用走查替代必需运行证据。
+ 
+ 接口验证按 IF-ID 的调用类型设计，HTTP 请求与云函数/事件输入各按契约；覆盖正常、边界、无权限、重复请求和相关失败状态。按改动影响选回归，记录所选范围及依据。
++
++### 改动覆盖与预期依据
++
++送验时对照本批实际 diff，在测试记录列“改动文件/行为 → 对应 TC/方法 → 当前版本实际结果/证据”。同因文件可合并；纯注释/格式可记有据 N/A。先验证改变的行为（包括测试执行逻辑、配置读取与断言本身），再做受影响回归和项目必需门槛。大套件通过数、旧基线绿态不能覆盖本批未运行的改动类；命令选择了类也不等于实际执行，须核原始结果中的类/用例及失败、跳过情况。
++
++需要静态替代运行时，QA 写明适用断言、等价依据与不能证明的部分，由 testing 独立核对；要求本身必须运行的，仍保留 NOT-RUN/BLOCKED。主理人或评审官不能单方将必需证据缺口延期为非阻塞。无关内容变化不要求重跑已有效结果，引用时保留原版本及无影响依据。
++
++旧测试迁移若涉及预期翻转、删除/弱化断言或适用模式迁移，在既有测试记录补“原预期 → 新预期 → 已确认 AC/契约版本/变更决定 → 适用模式 → 原红例及新验证”。当前实现和兄弟测试说明实际行为，不能单独证明应有行为；“生产零改动”也不预设生产正确。依据明确的 fixture/模式修正可直接做；依据冲突先交架构核对，真实未决业务取舍才请用户决定。保留原失败证据，未决项不改写为通过，独立就绪项继续。
+ 
+ ## 统一结果状态
+ 
+--- before/fused-mp-dev-team/templates/dev-handoff.md
++++ after/fused-mp-dev-team/templates/dev-handoff.md
+@@ -5,8 +5,9 @@
+ 唯一恢复入口：{context_path}　决定台账：{decision_log_path}
+ 输入映射：{requirements_path / requirements_handoff_path / prototype_path / design_direction_path / design_tokens_path / platform_risks_path；各自实际路径、版本、确认依据或缺失/有据N/A}
+ 本次输出映射：{development_handoff_path / development_reviews_path / contract_path；实际路径、cycle-id及版本}
+-交付状态：{COMPLETE / BLOCKED / PARTIAL；咨询产物注明仅咨询}
+-用户总目标与后续切片：{本批达成范围、未完成项/原ID、下一批就绪条件与已有授权；本批完成不等于总请求完成}
++本批交付状态：{COMPLETE / BLOCKED / PARTIAL；咨询产物注明仅咨询}
++用户总目标状态与后续切片：{完整F/AC的已验证范围、未完成项/原ID、既有任务索引指针、下一任务就绪条件与已有授权；内部批次完成数不折算功能数}
++对用户的本次说明：{可用入口与已得结果、总目标剩余、下一动作/具体阻塞；支撑批次说明返回业务链的条件，不能只报告技术收官或发布归用户}
+ 
+ ## 产物清单
+ 
+@@ -34,7 +35,7 @@
+ | 迁移前置 | {源/目标模型版本、权限、备份位置引用与负责人、兼容窗口} | {…} |
+ | 迁移执行 | {脚本路径/顺序、重复或中断续跑约束、验数方法} | {实际执行环境/结果；未执行明确标注} |
+ | 失败与恢复 | {触发/停止条件、回滚或前向修复/备份恢复步骤及负责人、数据损失/停机影响} | {测试环境演练结果；仅有方案不算执行PASS} |
+-| 资源收尾 | {进程/环境继续维护人、数据清理、遗留资源与解除条件} | {…} |
++| 资源收尾 | {资源表指针：命令/cwd/端口/PID及启动时间/创建任务/消费者/保留或释放条件；继续维护人及数据边界} | {实际身份/健康核验；归属不明不清理} |
+ 
+ Git交付：{指定提交人、commit或含脏工作区的快照、本次未提交范围、既有用户改动保护说明}
+ 共享配置/依赖：{路径→维护人、包管理器/lockfile版本、依赖验证记录}
+--- before/fused-mp-dev-team/templates/dispatch-brief.md
++++ after/fused-mp-dev-team/templates/dispatch-brief.md
+@@ -11,12 +11,15 @@
+ - 入口/范围/周期/阶段：{entry / F-AC-view / cycle-id / round或其他阶段}
+ - 输入精确路径与版本：{requirements/handoff/prototype/design-direction/design-tokens/platform-risks，含视觉确认依据；缺失与N/A分开}
+ - 代码与测试基线：{code-baseline / test-baseline；未提交内容需摘要或快照}
++- 输入预检：{已核存在的准确文件/源码根、本批diff、manifest及生成命令/范围；缺件明确标出，不让下游全仓猜路径}
+ - 任务与依赖：{T/IF/AD/BUG-ID，前置产物}
+ - 已有确认与授权：{D-ID及适用范围}
+ - 可读输入/可写输出：{具体文件范围；审查员源码只读、各自报告可写}
+ - 并发预算：{总并发 N（含主会话）、答复来源/适用任务与任务树根、子代理上限 N - 1、宿主容量/生效上限、活动/预留名额；恢复/唤醒同样核名额，再委派先报主理人预留}
+ - 实际能力与限制：{真实调度标识、工具、并发、命令/图片/微信能力；约束是否由宿主强制}
+ - 验证要求：{AC适用方法、环境、证据和统一状态}
++- 改动验证：{改动文件/行为→TC/方法→结果表的位置；测试预期翻转/断言删除/模式迁移的独立依据；无该变化则省略}
++- 运行形态（适用）：{既有拆批命令/顺序、连接池/上下文预算、重型任务唯一负责人；资源表指针、服务消费者和保留条件}
+ - 完成与停止条件：{本次应交产物/证据；范围完成、缺前置或授权、到达既定升级边界时的停止与回传条件}
+ - 截止或检查点：{带时区时间/可观察阶段；到点先核真实进程和副作用，再续跑/取消/报告受阻；无法监测时注明限制}
+ - 回传：{文件、基线、结论、证据、未完成/受阻；只读角色可完整回传由主理人原样落盘}
+--- before/fused-mp-dev-team/templates/task-brief.md
++++ after/fused-mp-dev-team/templates/task-brief.md
+@@ -46,6 +46,8 @@
+ - 就绪条件：{前置任务已通过所需验证、当前契约版本已对齐、必要账号数据/能力可用、写入路径与资源无冲突}
+ - 首条验证：{实现前已明确的例子/断言、判断依据、入口与证据要求}
+ - 本批收口：{固定的必需验证、退出条件、下一QA/审查席；剩余总目标引用任务索引}
++- 业务回链：{既有任务索引中的 F/AC→可用入口→已验证范围/证据→剩余工作→下一任务及就绪条件；内部片关闭不直接关闭完整F}
++- 支撑批次返回点（适用）：{本批解锁哪条业务链、返回条件及下一T-ID；连续支撑批次仍必要的原因}
+ - 新增支撑设施（适用）：{对应AC/可达风险、现有工具为何不足、较小方案、维护成本与结束条件}
+ - 已知缺陷修复：{BUG/根因组、development_attempt或integration/CR计数、修复及有效失败证据；初始红例与环境故障分开}
+ - 重构例外：{跨模块兼容迁移可按依赖迁移步骤拆分；兼容窗口、过渡检查、旧路径退场条件，或不适用}
+--- before/fused-mp-dev-team/templates/test-record.md
++++ after/fused-mp-dev-team/templates/test-record.md
+@@ -11,7 +11,17 @@
+ 
+ N/A说明理由、评估人和依据；静态核对不替代必需的实际运行；历史结果保留，新执行使用新run-id。
+ 
+-## 缺陷与路由
++## 改动覆盖
++
++| 改动文件/行为（可合并同因组） | 对应TC/方法及选取依据 | 当前版本实际结果/原始证据 | 缺口或有据N/A |
++|---|---|---|---|
++
++{对照实际diff；改变执行逻辑/配置/断言的测试验证自身。核原始结果的类/用例及跳过情况；无关套件绿态不能填补缺口。静态替代写QA适用性依据、testing结论和保留限制。}
++
++预期迁移（仅适用时）：{原预期→新预期→已确认AC/契约版本/D-ID及模式→原红例/新验证；当前实现不能单独作预期来源。}
++运行形态（资源相关时）：{拆批命令与顺序、池/上下文预算、负责人、每批退出/清理结果；引用既有有效配置。}
++
++## 缺陷台账
+ 
+ | BUG-ID | 现象/复现依据 | 源码/测试/契约/环境归属 | 责任人 | 关联R/AD-ID | 修复基线 | 回归结果/证据 | 当前状态 |
+ |---|---|---|---|---|---|---|---|
+--- before/fused-mp-dev-team/提示词设计稿/mp-dev-adjudicator.md
++++ after/fused-mp-dev-team/提示词设计稿/mp-dev-adjudicator.md
+@@ -29,6 +29,8 @@
+ 
+ 责任人“已修”仅进入已修待核。由原维度审查员判断改对与关联新问题，QA运行适用回归；你核对两者与修复基线一致、结论和证据完整后才关闭。多维度问题需全部相关复核结果。不能用自己的推断替代缺失复核，也不能将不适用理由空白的N/A视作通过。
+ 
++按 review 的覆盖关闭条件核 QA/testing 对改动覆盖及方法替代的结论，不单方豁免必需运行证据。纯机械勘误按增量路由由作者/主理人一次核验；改变覆盖、预期或关闭依据才进入相应专业核证。
++
+ 按 review 的材料就绪规则核本批清单；齐备项独立关闭，缺件集中列明 AD、责任人和关闭判据后回传，不常驻等每份报告。对已送验修复的有效失败标明 fix_attempt_id、本轮失败及下一轮/升级建议，不能把反复修复都藏在“已修待核”；轮次由主理人据此结算。仅记录补齐或无影响证据追加不算新的失败尝试。
+ 
+ 执行状态用待修/已修待核/复核失败/证据受阻/闭环/已驳回/延期；只有非阻塞可延期并留处理依据，不能伪称修复。争议交架构师说明后仍保留原审查员复核。不同版本结论不能拼接成当前通过。
+--- before/fused-mp-dev-team/提示词设计稿/mp-dev-lead.md
++++ after/fused-mp-dev-team/提示词设计稿/mp-dev-lead.md
+@@ -59,7 +59,7 @@
+ 
+ 用户限制同时活动成员数量时，按阶段串行交接不同专业席位；不据此把架构师固定为唯一终身成员，或让主理人包办开发与 QA。作者咨询不能替代独立审查。具体角色交接和宿主容量不足处理见 runtime。
+ 
+-我写共识、沟通/决定台账、交接汇总；成员各写其专业产物。只读成员完整回传时可原样落盘，署明作者与保存方式，不改写其结论。核验文件存在、基线一致、证据可追溯再转下游。每阶段及压缩/交接前保存当前周期、轮次、升级状态、修改单、未完成派发和待复核证据。
++我写共识、沟通/决定台账、交接汇总；成员各写其专业产物。只读成员完整回传时可原样落盘，署明作者与保存方式，不改写其结论。核验准确源码根、文件存在、本批diff及基线一致再转下游。每阶段及压缩/交接前按文档规范原位更新当前检查点，核过期批次、活动席位和下一步指针；最终回复从任务索引说明可用结果、总目标剩余及下一动作。
+ 
+ ## 协作纪律
+ 
+--- before/fused-mp-dev-team/提示词设计稿/mp-dev-qa.md
++++ after/fused-mp-dev-team/提示词设计稿/mp-dev-qa.md
+@@ -28,7 +28,7 @@
+    高风险例子在实现前给出，具体按 testing 的风险表选择；首个切片可运行即从真实入口验证核心闭环和关键恢复，不等最终审查才首次做端到端操作。核实负向/并发测试确实命中目标分支。
+ 2. 自动测试、手工执行、静态核对分别记录证据。手工必须实际操作；静态不能证明真实回调/授权交互已运行；Mock、模拟器、真机和外部链路覆盖边界明确。
+ 3. 结果统一PASS/FAIL/BLOCKED/NOT-RUN/N/A，后者说明理由、评估人及依据。无法运行如实记录障碍和复现步骤，不把未验证写成通过。
+-4. 缺陷用BUG-ID，关联AC/IF/R/AD、源/测试版本、现象、预期/实际、证据、责任人和回归结果；Q-ID继续留给需求未决。测试自修须有需求依据，不能弱化断言凑绿灯。
++4. 缺陷用BUG-ID，关联AC/IF/R/AD、源/测试版本、现象、预期/实际、证据、责任人和回归结果；Q-ID继续留给需求未决。按 testing 的“改动覆盖与预期依据”对照实际diff填覆盖表，测试自修、预期翻转及模式迁移保留独立依据和原红例，不能弱化断言凑绿灯。
+ 5. 联调验证跨端业务闭环及适用平台红项，平台风险缺失须先评估，不自动填N/A。按修复基线回归影响面；当前CR内回归计入该轮，联调有效修复回归次数单独记，升级按编排规范。
+ 6. 将AC/P-ID→TC-ID→方法/环境/版本→证据→结果写入回链表。相关输入变化后标旧证据待复核，保留历史结果并追加新执行。
+ 
+--- before/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md
++++ after/fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md
+@@ -26,7 +26,7 @@
+ 3. 状态/边界/负向：关键状态边、非法输入、无权限、重复/并发和失败路径是否实际触达。
+    核对 testing 风险表的适用场景：无效登录不能证明对象隔离，串行或早期拒绝不能证明并发控制，相同内容的新业务不能被当作同申请重试；缺少响应正文须核替代证据是否支持同一断言。
+ 4. 断言：检查真实业务结果，不能只恒真或不抛错；手工用例也必须有预期/实际和证据。
+-5. 证据与版本：PASS/FAIL/BLOCKED/NOT-RUN/N/A是否如实、N/A有无依据；当前输入变化是否仍错用旧PASS。
++5. 证据与版本：PASS/FAIL/BLOCKED/NOT-RUN/N/A是否如实、N/A有无依据；按 testing 的改动覆盖表核当前diff与实际执行结果，检查预期翻转/断言删除/模式迁移依据及静态替代适用性；其他套件数量或旧PASS不抵本批缺口。
+ 6. 测试可重复性、隔离性和环境/数据前提是否明确；平台红项与权限路径是否有适用验证。
+ 
+ 分级为🔴阻塞（必需AC缺有效验证、断言造假、关键状态边缺失）、🟡建议、💭提示。每条R-ID带AC/TC、基线、证据、影响及补测方向。必需验证无法判定时保留受阻，不编造已执行缺陷。
+--- before/fused-mp-tooling/README.md
++++ after/fused-mp-tooling/README.md
+@@ -83,3 +83,8 @@
+ ## 真实试点与维护边界
+ 
+ 试点见各团 [工作流变更记录（需求）](../fused-mp-req-team/history/2026-10-31-workflow-optimization.md)、[开发](../fused-mp-dev-team/history/2026-10-31-workflow-optimization.md)、[测试](../fused-mp-test-team/history/2026-10-31-workflow-optimization.md)。先在明确业务项目和授权环境验证适用场景，记录任务总成本与质量；本工具不自动触发模型、安装、联网或发布。第三方上游按固定版本选择性吸收，更新须审差异，不直接覆盖本地角色、授权和门槛。
++
++
++### 开发团文件基线工具（2026-11-13）
++
++生成器支持各团队包根 `scripts/*.py` 按原始字节打包，纳入 source/files 哈希与运行引用闭包；不做宿主文案转换。当前仅开发团使用，其他团队内容不因此同步。工具调用、清单范围与算法见 [开发团基线说明](../fused-mp-dev-team/references/baseline.md)。`test_baseline_manifest.py` 验证确定性、变动定位、坏输入与CLI；打包回归验证三端脚本字节及指纹。
+--- before/fused-mp-tooling/package-config.json
++++ after/fused-mp-tooling/package-config.json
+@@ -65,7 +65,7 @@
+     },
+     "dev": {
+       "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
+-      "version": "2026-11-11-concurrency-v1",
++      "version": "2026-11-13-evidence-convergence-v1",
+       "agents": {
+         "mp-dev-adjudicator": {
+           "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+--- before/fused-mp-tooling/team_package.py
++++ after/fused-mp-tooling/team_package.py
+@@ -113,8 +113,9 @@
+     this graph. This proves packaging closure, not agent/tool availability.
+     """
+     zcode = zcode.resolve()
+-    files = {zcode / rel: prompt_text(data, rel.suffix) for rel, data in rendered.items()
+-             if rel.suffix in {'.md', '.toml'}}
++    files = {zcode / rel: prompt_text(data, rel.suffix)
++             if rel.suffix in {'.md', '.toml'} else ''
++             for rel, data in rendered.items()}
+     if entries is None:
+         pending = [zcode / 'skills' / slug / 'SKILL.md']
+         pending.extend(p for p in files if p.parent == zcode / 'agents')
+@@ -156,13 +157,16 @@
+             extra_sources.append(adapter_source)
+         for filename in config.get('shared_references', []):
+             mapping[repo / '融合/fused-mp-tooling' / filename] = skill / 'references' / filename
+-        for folder in ['references', 'templates']:
+-            for p in sorted((team / folder).glob('*.md')):
++        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
++            for p in sorted((team / folder).glob(pattern)):
+                 mapping[p] = skill / folder / p.name
+         for agent in settings['agents']:
+             mapping[team / '提示词设计稿' / f'{agent}.md'] = zcode / 'agents' / f'fused-{agent}.md'
+         rendered = {}
+         for source, dest in mapping.items():
++            if source.parent.name == 'scripts':
++                rendered[dest.relative_to(zcode)] = source.read_bytes()
++                continue
+             raw = source.read_text()
+             if source == lead:
+                 _, body = split_prompt(raw)
+@@ -265,8 +269,8 @@
+         skill_rel = Path('skills') / slug
+         team = repo / '融合' / slug
+         mapping = {team / '提示词设计稿' / f'mp-{kind}-lead.md': codex_root / skill_rel / 'SKILL.md'}
+-        for folder in ['references', 'templates']:
+-            for source in (team / folder).glob('*.md'):
++        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
++            for source in (team / folder).glob(pattern):
+                 mapping[source] = codex_root / skill_rel / folder / source.name
+         for name in config.get('shared_references', []):
+             mapping[repo / '融合/fused-mp-tooling' / name] = codex_root / skill_rel / 'references' / name
+@@ -278,6 +282,9 @@
+         rendered = {}
+         for rel, data in source_files.items():
+             if rel.name == 'package-manifest.json':
++                continue
++            if rel.parent == skill_rel / 'scripts':
++                rendered[rel] = data
+                 continue
+             raw = rewrite_links(codex_prose(data.decode()), codex_root / rel, member_links)
+             if rel.parent == Path('agents'):
+@@ -379,8 +386,8 @@
+             extra_sources.append(adapter_source)
+         for filename in config.get('shared_references', []):
+             mapping[repo / '融合/fused-mp-tooling' / filename] = skill / 'references' / filename
+-        for folder in ['references', 'templates']:
+-            for p in sorted((team / folder).glob('*.md')):
++        for folder, pattern in [('references', '*.md'), ('templates', '*.md'), ('scripts', '*.py')]:
++            for p in sorted((team / folder).glob(pattern)):
+                 mapping[p] = skill / folder / p.name
+         for agent in settings['agents']:
+             mapping[team / '提示词设计稿' / f'{agent}.md'] = skill / 'agents' / f'fused-{agent}.md'
+@@ -391,6 +398,9 @@
+             extra_sources.append(appendix_source)
+         rendered = {}
+         for source, dest in mapping.items():
++            if source.parent.name == 'scripts':
++                rendered[dest.relative_to(cc_root)] = source.read_bytes()
++                continue
+             raw = source.read_text()
+             if appendix_source and source.name == 'runtime.md' and source.parent.name == 'references':
+                 raw = raw.rstrip() + '\n\n' + rewrite_links(
+--- before/fused-mp-tooling/test_codex_package.py
++++ after/fused-mp-tooling/test_codex_package.py
+@@ -72,6 +72,27 @@
+         path = self.team / '提示词设计稿' / (name + '.md')
+         path.write_text(f'---\nname: {name}\ndescription: fixture\n---\n' + body,
+                         encoding='utf-8')
++
++    def test_scripts_are_byte_exact_closed_and_fingerprinted_on_all_hosts(self):
++        scripts = self.team / 'scripts'; scripts.mkdir()
++        source = scripts / 'helper.py'
++        content = b'# ZCode [literal](../not-a-reference)\r\nprint("ZCode")\r\n'
++        source.write_bytes(content)
++        (self.team / 'references/runtime.md').write_text('[Helper](../scripts/helper.py)\n')
++        self.config['teams']['req']['self_contained_runtime'] = True
++        for builder, root in [(package.build_artifacts, self.zcode),
++                              (package.build_codex_artifacts, self.codex),
++                              (package.build_cc_artifacts, self.cc)]:
++            with self.subTest(builder=builder.__name__):
++                artifacts, manifests = builder(self.repo, root, self.config)
++                rel = self.skill / 'scripts/helper.py'
++                self.assertEqual(artifacts['req'][rel], content)
++                self.assertIn({'path': str(rel), 'sha256': sha256(content)}, manifests['req']['files'])
++                self.assertIn({'path': 'scripts/helper.py', 'sha256': sha256(content)}, manifests['req']['source_files'])
++                source.write_bytes(content + b'# changed\n')
++                changed, _ = builder(self.repo, root, self.config)
++                self.assertNotEqual(artifacts['req'][rel], changed['req'][rel])
++                source.write_bytes(content)
+ 
+     def render(self):
+         return package.build_codex_artifacts(self.repo, self.codex, self.config)
+--- /dev/null
++++ after/fused-mp-dev-team/scripts/baseline_manifest.py
+@@ -0,0 +1,101 @@
++#!/usr/bin/env python3
++"""Hash an explicit project-relative file list; stdout only, never changes inputs."""
++import argparse
++import hashlib
++import json
++from pathlib import Path, PurePosixPath
++import sys
++
++VERSION = 'fused-file-baseline-v1'
++ALGORITHM = 'sha256(utf8(LF.join(sorted_path + ":" + sha256(file_bytes))));no-final-LF'
++
++
++def sha(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def paths_checked(paths):
++    if not isinstance(paths, list) or not paths:
++        raise ValueError('files must be a nonempty JSON array of project-relative file paths')
++    for name in paths:
++        if not isinstance(name, str) or not name or any(ord(c) < 32 for c in name):
++            raise ValueError('invalid file path')
++        p = PurePosixPath(name)
++        if p.is_absolute() or '..' in p.parts or '\\' in name or p.as_posix() != name or name == '.':
++            raise ValueError('paths must be canonical project-relative POSIX paths')
++    if len(set(paths)) != len(paths):
++        raise ValueError('duplicate file paths')
++    return sorted(paths)
++
++
++def signature(path):
++    s = path.stat()
++    return s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns
++
++
++def capture(root, paths):
++    root = Path(root).resolve(strict=True)
++    if not root.is_dir():
++        raise ValueError('root must be a directory')
++    entries, stamps = [], []
++    for name in paths_checked(paths):
++        p = root / name
++        if p.resolve(strict=True) != p:
++            raise ValueError('symlinks in selected paths are unsupported: ' + name)
++        if not p.is_file():
++            raise ValueError('selected path is not a regular file: ' + name)
++        before = signature(p)
++        digest = hashlib.sha256()
++        with p.open('rb') as stream:
++            for block in iter(lambda: stream.read(1024 * 1024), b''):
++                digest.update(block)
++        stamps.append((p, before))
++        entries.append({'path': name, 'size': before[2], 'sha256': digest.hexdigest()})
++    if any(signature(p) != before for p, before in stamps):
++        raise ValueError('selected files changed during capture; freeze writers and retry')
++    joined = '\n'.join(e['path'] + ':' + e['sha256'] for e in entries)
++    return {'schema': VERSION, 'algorithm': ALGORITHM, 'path_base': 'project-root',
++            'root': str(root), 'files': entries, 'aggregate_sha256': sha(joined.encode('utf-8'))}
++
++
++def verify(root, expected):
++    if not isinstance(expected, dict) or expected.get('schema') != VERSION or expected.get('algorithm') != ALGORITHM or expected.get('path_base') != 'project-root':
++        raise ValueError('unsupported manifest schema or algorithm')
++    entries = expected.get('files')
++    if not isinstance(entries, list) or not all(isinstance(e, dict) for e in entries):
++        raise ValueError('invalid manifest files')
++    paths = paths_checked([e.get('path') for e in entries])
++    if paths != [e['path'] for e in entries]:
++        raise ValueError('manifest files must be sorted')
++    for e in entries:
++        h = e.get('sha256')
++        if not isinstance(h, str) or len(h) != 64 or any(c not in '0123456789abcdef' for c in h) or type(e.get('size')) is not int or e['size'] < 0:
++            raise ValueError('invalid file digest or size')
++    aggregate = sha('\n'.join(e['path'] + ':' + e['sha256'] for e in entries).encode('utf-8'))
++    if aggregate != expected.get('aggregate_sha256'):
++        raise ValueError('manifest aggregate does not match its file entries')
++    current = capture(root, paths)
++    changed = [a['path'] for a, b in zip(entries, current['files']) if a != b]
++    return {'schema': VERSION, 'ok': not changed, 'changed_files': changed,
++            'aggregate_sha256': current['aggregate_sha256']}
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--root', type=Path, required=True)
++    mode = parser.add_mutually_exclusive_group(required=True)
++    mode.add_argument('--files', type=Path, help='JSON array of explicit file paths')
++    mode.add_argument('--verify', type=Path, help='Previously captured manifest')
++    args = parser.parse_args(argv)
++    try:
++        data = json.loads((args.files or args.verify).read_text(encoding='utf-8'))
++        result = capture(args.root, data) if args.files else verify(args.root, data)
++        print(json.dumps(result, ensure_ascii=False, indent=2))
++        return 0 if result.get('ok', True) else 1
++    except (OSError, ValueError) as exc:
++        print(json.dumps({'ok': False, 'error': str(exc)}, ensure_ascii=False), file=sys.stderr)
++        return 2
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+--- /dev/null
++++ after/fused-mp-dev-team/references/baseline.md
+@@ -0,0 +1,15 @@
++# 文件基线的统一口径
++
++已有项目工具能给出相同可复现信息时直接复用。否则使用 [baseline_manifest.py](../scripts/baseline_manifest.py)，仅依赖 Python 3 标准库。脚本只读输入、向 stdout 输出 JSON，不扫描整个仓库，不创建证据保管设施。
++
++在本批既有证据目录保存 `files.json`，内容为显式文件数组，例如 `["backend/src/a.java", "backend/src/test/aTest.java"]`。范围由实际 diff 和依赖分析确定，包括适用的未跟踪文件；删除的文件由 diff 保留删除事实。各角色引用同一清单，不自行换根或猜摘要算法。文件名相对项目根（保留 backend 等前缀），使用 POSIX 路径；符号链接、重复、越界、非规范路径和空清单会报错。输出 manifest 放在清单范围外。
++
++```sh
++python3 /实际包根/scripts/baseline_manifest.py --root /业务项目根 --files /证据目录/files.json > /证据目录/baseline.json
++python3 /实际包根/scripts/baseline_manifest.py --root /业务项目根 --verify /证据目录/baseline.json
++```
++
++- schema/工具版本为 `fused-file-baseline-v1`。文件按路径字符串的 Unicode 码点排序；逐文件 SHA-256 读取原始字节，不转换换行/编码。聚合输入是 `path:sha256` 的 UTF-8 文本，以 LF 连接且末尾无 LF。manifest 带逐文件路径、大小、摘要及聚合算法；绝对 root 仅定位，不进入聚合值，因此同内容跨根结果相同。
++- 生成成功退出 0；verify 一致退出 0、内容变化退出 1 并列具体文件；输入/版本无效、文件缺失或读取期间发现变化退出 2。非 0 输出不能当有效新基线。缺失文件保留原manifest，检查是否属本批有意删除。
++- 工具不证明所选范围完整、业务正确或测试执行过。verify 只核原清单，不发现范围外新增文件；新 diff 必须重新检查清单。暂停该范围写入后取摘要；脚本检查文件读取期间的状态变化，但不是原子快照。活动日志先冻结段副本再纳入。
++- 摘要争议先比较清单、算法/schema、命令与实际文件差异。相同清单和字节必须产生同值；不按复算人数表决，不让专业席反复试算法变体。
+--- /dev/null
++++ after/fused-mp-dev-team/templates/current-checkpoint.md
+@@ -0,0 +1,15 @@
++# 开发当前检查点（嵌入项目唯一 WORKING-CONTEXT）
++
++更新时间：{可信时钟及时区}　规范包版本：{…}
++
++- 总目标/任务索引：{原用户范围；索引保存 F/AC→可用入口→已验证范围/证据→剩余工作→下一任务及就绪条件}
++- 当前周期/批次/阶段：{cycle-id、T-ID、当前业务结果及退出条件；已关闭批次移历史，下一步写具体任务或阻塞}
++- 输入/源码/测试/运行基线：{实际路径与版本；manifest/本批diff指针}
++- 授权/待决：{仍有效D-ID、用户并发N及来源、实际容量/占用；未答选择或无}
++- 修复计数：{development/integration/CR实际已用计数及原记录；升级层级/裁决D-ID；不按报告份数计次}
++- 必需验证/阻塞：{改动覆盖、AC、AD/BUG的当前结论及原记录；缺失证据、责任人/解除条件}
++- 活动与未消费回传：{task-id/执行席、状态、开始/检查点、日志/退出码、结果是否已消费；沿用现有活动表，无则写无}
++- 资源/现场：{资源表与已验证测试拆批/池预算指针、GUI持有者；对象号/在途写/未知副作用及先查后续动作}
++- 下一动作：{谁做什么、依赖已核证据；空ready队列注明待规划/待资源/未消费结果/真正完成}
++
++更新前核：当前批次未过期、已结束席位已移入正确结果状态、下一步必需路径存在且基线吻合。既有字段原位复用，详细历史、日志和逐次红绿结果只引用原文件，不追加到此区块。
+--- /dev/null
++++ after/fused-mp-tooling/test_baseline_manifest.py
+@@ -0,0 +1,104 @@
++"""Behavior tests for explicit file baselines. All data stays in temporary roots."""
++import copy
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from unittest.mock import patch
++
++SCRIPT = Path(__file__).resolve().parent.parent / 'fused-mp-dev-team/scripts/baseline_manifest.py'
++spec = importlib.util.spec_from_file_location('baseline_manifest', SCRIPT)
++baseline = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(baseline)
++
++
++class BaselineChecks(unittest.TestCase):
++    def setUp(self):
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++        self.root = Path(self.tmp.name).resolve()
++        self.project = self.root / 'project space'
++        self.project.mkdir()
++        (self.project / 'a.txt').write_bytes(b'first\r\n')
++        (self.project / '中文.txt').write_bytes(b'last\n')
++        self.names = ['中文.txt', 'a.txt']
++
++    def test_known_digest_order_and_cross_root(self):
++        result = baseline.capture(self.project, self.names)
++        expected = '\n'.join(name + ':' + hashlib.sha256((self.project / name).read_bytes()).hexdigest()
++                             for name in ['a.txt', '中文.txt'])
++        self.assertEqual(result['aggregate_sha256'], hashlib.sha256(expected.encode()).hexdigest())
++        self.assertEqual(result, baseline.capture(self.project, self.names[::-1]))
++        other = self.root / 'second'; other.mkdir()
++        for name in self.names:
++            (other / name).write_bytes((self.project / name).read_bytes())
++        self.assertEqual(result['aggregate_sha256'], baseline.capture(other, self.names)['aggregate_sha256'])
++
++    def test_verify_change_and_no_content_disclosure(self):
++        old = baseline.capture(self.project, self.names)
++        self.assertTrue(baseline.verify(self.project, old)['ok'])
++        (self.project / 'a.txt').write_bytes(b'sensitive example changed')
++        result = baseline.verify(self.project, old)
++        self.assertFalse(result['ok'])
++        self.assertEqual(result['changed_files'], ['a.txt'])
++        self.assertNotIn('sensitive example', json.dumps(result))
++
++    def test_reject_bad_scopes(self):
++        for paths in [[], ['../a.txt'], ['/a.txt'], ['a.txt', 'a.txt'], ['a.txt\n'], ['x//y'], ['./a.txt'], ['x\\y'], ['.'], [3]]:
++            with self.subTest(paths=paths), self.assertRaises(ValueError):
++                baseline.capture(self.project, paths)
++        with self.assertRaises(OSError):
++            baseline.capture(self.project, ['missing'])
++        with self.assertRaises(ValueError):
++            baseline.capture(self.root, ['project space'])
++
++    def test_symlink_files_and_parent_directories_rejected(self):
++        (self.project / 'linked').symlink_to(self.project / 'a.txt')
++        (self.project / 'parent').symlink_to(self.root, target_is_directory=True)
++        for name in ['linked', 'parent/project space/a.txt']:
++            with self.subTest(name=name), self.assertRaises(ValueError):
++                baseline.capture(self.project, [name])
++
++    def test_manifest_corruption_and_missing_file_fail_closed(self):
++        old = baseline.capture(self.project, self.names)
++        for key, value in [('schema', 'future'), ('algorithm', 'guess'), ('aggregate_sha256', '0' * 64), ('files', []), ('files', [{'path': '../out'}])]:
++            bad = copy.deepcopy(old); bad[key] = value
++            with self.subTest(key=key), self.assertRaises(ValueError):
++                baseline.verify(self.project, bad)
++        (self.project / 'a.txt').unlink()
++        with self.assertRaises(OSError):
++            baseline.verify(self.project, old)
++
++    def test_change_during_capture_rejected(self):
++        original = baseline.signature
++        calls = 0
++        def changing(path):
++            nonlocal calls
++            calls += 1
++            value = original(path)
++            return value if calls == 1 else (*value[:-1], value[-1] + 1)
++        with patch.object(baseline, 'signature', side_effect=changing), self.assertRaises(ValueError):
++            baseline.capture(self.project, ['a.txt'])
++
++    def test_cli_exit_codes_and_read_only(self):
++        files = self.root / 'files.json'; files.write_text(json.dumps(self.names))
++        command = [sys.executable, str(SCRIPT), '--root', str(self.project)]
++        result = subprocess.run([*command, '--files', str(files)], capture_output=True, text=True)
++        self.assertEqual(result.returncode, 0, result.stderr)
++        manifest = self.root / 'manifest.json'; manifest.write_text(result.stdout)
++        self.assertEqual(subprocess.run([*command, '--verify', str(manifest)], capture_output=True).returncode, 0)
++        (self.project / 'a.txt').write_bytes(b'changed')
++        self.assertEqual(subprocess.run([*command, '--verify', str(manifest)], capture_output=True).returncode, 1)
++        (self.project / 'a.txt').unlink()
++        result = subprocess.run([*command, '--verify', str(manifest)], capture_output=True)
++        self.assertEqual(result.returncode, 2)
++        self.assertEqual(result.stdout, b'')
++        self.assertEqual(sorted(p.name for p in self.project.iterdir()), ['中文.txt'])
++
++
++if __name__ == '__main__':
++    unittest.main()

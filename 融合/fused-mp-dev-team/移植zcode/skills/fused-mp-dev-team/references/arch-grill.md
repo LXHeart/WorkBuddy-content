@@ -40,4 +40,4 @@
 
 ## 升级时的架构 grill
 
-升级状态与计数以 [编排规范](/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md) 为准。架构介入后的规定闭环仍受阻时，主理人grill用户：问题背景、已试方案与失败原因、改范围/改方案/接受遗留等候选及代价。裁决记D-ID，执行后最后一次原维度复核与必要QA；仍不满足门槛输出BLOCKED/PARTIAL，不把接受遗留改写成PASS。
+升级状态与计数以 [编排规范](/Users/LXH/.zcode/skills/fused-mp-dev-team/references/orchestration.md) 为准。架构修正后的有效闭环仍确认需再修正的阻塞时，主理人grill用户：问题背景、已试方案与失败原因、改范围/改方案/接受遗留等候选及代价。纯环境或取证缺口不触发形式化选向，已有授权先执行；确需用户资源或范围选择时只问缺少的具体决定。修复升级裁决记D-ID，执行后最后一次原维度复核与必要QA；仍不满足门槛输出BLOCKED/PARTIAL，不把接受遗留改写成PASS。

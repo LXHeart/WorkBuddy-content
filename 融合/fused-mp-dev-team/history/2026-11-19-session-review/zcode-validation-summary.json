@@ -1,0 +1,14 @@
+{
+  "version": "2026-11-19-evidence-closure-v1",
+  "previous_version": "2026-11-17-audit-v1",
+  "package_check_ok": true,
+  "source_links": 192,
+  "installed_links": 137,
+  "artifact_count": 36,
+  "artifact_mismatches": [],
+  "agent_frontmatter_count": 9,
+  "agent_frontmatter_changed": [],
+  "protected_file_count": 243,
+  "protected_drift": [],
+  "runtime_verified": false
+}

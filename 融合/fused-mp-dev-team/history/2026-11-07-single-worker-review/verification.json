@@ -1,0 +1,37 @@
+{
+  "package_check": {
+    "ok": true,
+    "target": "all",
+    "team": "dev",
+    "source_markdown": 38,
+    "source_local_links": 164,
+    "installed_local_links": 110,
+    "cc_installed_local_links": 110,
+    "codex_installed_local_links": 110,
+    "changed_files": [],
+    "cc_changed_files": [],
+    "codex_changed_files": [],
+    "errors": [],
+    "runtime_verified": false
+  },
+  "protected_other_team_files": 324,
+  "other_team_drift": [],
+  "targets": {
+    ".codex": {
+      "version": "2026-11-07-single-worker-v1",
+      "files": 31,
+      "hash_or_snapshot_errors": []
+    },
+    ".zcode": {
+      "version": "2026-11-07-single-worker-v1",
+      "files": 31,
+      "hash_or_snapshot_errors": []
+    },
+    ".claude": {
+      "version": "2026-11-07-single-worker-v1",
+      "files": 34,
+      "hash_or_snapshot_errors": []
+    }
+  },
+  "codex_agent_toml_count": 9
+}

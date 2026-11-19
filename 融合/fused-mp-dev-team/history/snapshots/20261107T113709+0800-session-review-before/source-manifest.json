@@ -1,0 +1,18 @@
+{
+  "fused-mp-dev-team/提示词设计稿/mp-dev-lead.md": "6507d93bb21636e048d1244c9c91eb7dbd314cac585c7e1d989f59b51b1b2c5c",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-architect.md": "7b1617d5797f27dabb7330ce7efa5e35e5000bce92f44c391352176b5db4d659",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-qa.md": "dd92d899fb1b77d17d165aff4debb88965e5a90da2482f9fb01700ec7dbd46fc",
+  "fused-mp-dev-team/references/orchestration.md": "5f587ee35c14a8d5742a57fe480db3e681a85c0e2704075d934a3f51c30a8d4f",
+  "fused-mp-dev-team/references/runtime.md": "561c2e1db0e8f305706a64990a05ff67175216e2bb80a1d9e006f749b4415a82",
+  "fused-mp-dev-team/references/delivery.md": "6fb68fbcc63aa52f18bcca43f1ca173f63d526239eaa4fa7a2e9abe545d77f3c",
+  "fused-mp-dev-team/references/documents.md": "7bcfbd2c6b901ffa96ce39f2a883d90a40d5122fa145913265b51892cf99a306",
+  "fused-mp-dev-team/references/review.md": "9223c5ed8f990932a319dee0a0e38247372aecae0d673b28a1ff88f410802a7f",
+  "fused-mp-dev-team/references/arch-grill.md": "728a66d3b82fa400421eb18facfce5dd10a877dc4583d6e14b3e872f061ef9a8",
+  "fused-mp-dev-team/templates/dispatch-brief.md": "61533a8f49d87acd7e118dc0c9d219396748a2b7bdcd3c6094b45e233529b439",
+  "fused-mp-dev-team/templates/dev-handoff.md": "1b7843ca5872c8c47f51ee3d957e3a2e0d13a057bfd6de9df02cef5083d32889",
+  "fused-mp-dev-team/templates/review-round.md": "040447f101ed42359a9259593e874f49e273d650d3ac36323f78a6ab0958524f",
+  "fused-mp-dev-team/README.md": "42ed98487ca93c447cabd16e8c5eb5d3ae472a3bf3ee3fe0925fb67c2220f9f1",
+  "fused-mp-dev-team/WORKING-CONTEXT.md": "31a0e57528e15c70ca36a7fdb9da5e5aebc7e3e1040a50f4eab58b2b14f376e7",
+  "fused-mp-dev-team/history/decisions.md": "fea55145ac43e87db54f82854de45fb762389331c23543d7b2cf2b8b1777a96b",
+  "fused-mp-tooling/package-config.json": "49bac29ea609c05139c2b95d12f6d0a55ce74242e143f659ea7cfcaa47f4e1b7"
+}

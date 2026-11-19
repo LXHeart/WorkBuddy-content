@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-11-16T21:21:30.116862+08:00",
+  "packages": [
+    {
+      "host": ".zcode",
+      "version": "2026-11-16-channel-boundaries-v4",
+      "manifest_hashes_and_snapshot_equality": true,
+      "files": 35
+    },
+    {
+      "host": ".claude",
+      "version": "2026-11-16-channel-boundaries-v4",
+      "manifest_hashes_and_snapshot_equality": true,
+      "files": 38
+    },
+    {
+      "host": ".codex",
+      "version": "2026-11-16-channel-boundaries-v4",
+      "manifest_hashes_and_snapshot_equality": true,
+      "files": 35
+    }
+  ],
+  "skill_validation": "Skill is valid!",
+  "runtime_verified": false,
+  "shared_channel_section_equal": true,
+  "protected_req_files_unchanged": 1142,
+  "tooling_tests": 86,
+  "tooling_tests_passed": true
+}

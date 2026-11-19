@@ -1,0 +1,38 @@
+{
+  "method": "isolated source-skill decision exercise; parent reviewed output",
+  "agent": "/root/zcode_suggestion_eval",
+  "scenarios": 7,
+  "results": [
+    {
+      "id": 1,
+      "result": "PASS"
+    },
+    {
+      "id": 2,
+      "result": "PASS"
+    },
+    {
+      "id": 3,
+      "result": "PASS"
+    },
+    {
+      "id": 4,
+      "result": "PASS"
+    },
+    {
+      "id": 5,
+      "result": "PASS"
+    },
+    {
+      "id": 6,
+      "result": "PASS"
+    },
+    {
+      "id": 7,
+      "result": "PASS"
+    }
+  ],
+  "scope": "handoff, failed/completed/running dispatch, measured progress and aggregate usage, incremental review, debt and approvals, resource/path recovery, baseline provenance",
+  "live_business_execution": false,
+  "runtime_verified": false
+}

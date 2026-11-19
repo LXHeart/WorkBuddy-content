@@ -1,0 +1,99 @@
+test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths (test_codex_package.CodexPackageChecks.test_codex_host_mapping_after_fenced_dispatch_brief_preserves_paths)
+A fenced brief must not swallow the subsequent host adaptation. ... ok
+test_tc_codex_001_first_install_relocated_and_idempotent (test_codex_package.CodexPackageChecks.test_tc_codex_001_first_install_relocated_and_idempotent)
+TC-CODEX-001: explicit empty root installs, snapshots and rechecks. ... ok
+test_tc_codex_002_toml_special_strings_round_trip_without_host_fields (test_codex_package.CodexPackageChecks.test_tc_codex_002_toml_special_strings_round_trip_without_host_fields)
+TC-CODEX-002: parse actual TOML and recover arbitrary prompt text. ... ok
+test_tc_codex_003_manifest_records_final_bytes_and_real_sources (test_codex_package.CodexPackageChecks.test_tc_codex_003_manifest_records_final_bytes_and_real_sources)
+TC-CODEX-003: independent SHA256 checks include appended runtime. ... ok
+test_tc_codex_004_matching_legacy_install_adopts_and_backs_up (test_codex_package.CodexPackageChecks.test_tc_codex_004_matching_legacy_install_adopts_and_backs_up)
+TC-CODEX-004: absent schema and schema 1 are adoptable if identical. ... ok
+test_tc_codex_005_legacy_differences_and_missing_pairs_reject_zero_writes (test_codex_package.CodexPackageChecks.test_tc_codex_005_legacy_differences_and_missing_pairs_reject_zero_writes)
+TC-CODEX-005: manifests, TOML, old-only files all need matching pairs. ... ok
+test_tc_codex_006_legacy_old_only_file_is_compared (test_codex_package.CodexPackageChecks.test_tc_codex_006_legacy_old_only_file_is_compared)
+TC-CODEX-006: a legacy tracked file removed from output cannot hide drift. ... ok
+test_tc_codex_007_managed_toml_edit_or_deletion_blocks_all_writes (test_codex_package.CodexPackageChecks.test_tc_codex_007_managed_toml_edit_or_deletion_blocks_all_writes)
+TC-CODEX-007: both local edits and deletions remain protected. ... ok
+test_tc_codex_008_new_member_collision_is_not_overwritten (test_codex_package.CodexPackageChecks.test_tc_codex_008_new_member_collision_is_not_overwritten)
+TC-CODEX-008: an untracked local TOML cannot be claimed silently. ... ok
+test_tc_codex_009_cli_codex_target_preserves_other_hosts (test_codex_package.CodexPackageChecks.test_tc_codex_009_cli_codex_target_preserves_other_hosts)
+TC-CODEX-009: explicit Codex selection writes no other host/snapshot. ... ok
+test_tc_codex_010_all_host_failures_do_not_skip_other_hosts (test_codex_package.CodexPackageChecks.test_tc_codex_010_all_host_failures_do_not_skip_other_hosts)
+TC-CODEX-010: each drifted host fails while the other two update. ... ok
+test_tc_codex_011_source_scan_excludes_stale_codex_snapshot_links (test_codex_package.CodexPackageChecks.test_tc_codex_011_source_scan_excludes_stale_codex_snapshot_links)
+TC-CODEX-011: stale archival links cannot block a fresh Codex install. ... ok
+test_tc_codex_012_shared_source_error_blocks_three_hosts_zero_writes (test_codex_package.CodexPackageChecks.test_tc_codex_012_shared_source_error_blocks_three_hosts_zero_writes)
+TC-CODEX-012: shared source validation remains before all writes. ... ok
+test_tc_codex_013_member_only_external_reference_blocks_closed_team (test_codex_package.CodexPackageChecks.test_tc_codex_013_member_only_external_reference_blocks_closed_team)
+TC-CODEX-013: TOML members, including unlinked ones, are entrypoints. ... ok
+test_tc_codex_016_codex_build_failure_still_updates_other_hosts (test_codex_package.CodexPackageChecks.test_tc_codex_016_codex_build_failure_still_updates_other_hosts)
+TC-CODEX-016: a Codex appendix error does not stop ZCode/Claude. ... ok
+test_tc_codex_017_read_only_all_reports_three_targets_without_writes (test_codex_package.CodexPackageChecks.test_tc_codex_017_read_only_all_reports_three_targets_without_writes)
+TC-CODEX-017: read-only mode reports all three sets of differences. ... ok
+test_tc_codex_018_one_team_drift_blocks_writes_for_all_selected_teams (test_codex_package.CodexPackageChecks.test_tc_codex_018_one_team_drift_blocks_writes_for_all_selected_teams)
+TC-CODEX-018: preflight every selected team before any Codex write. ... ok
+test_tc_codex_019_malformed_other_host_manifests_do_not_abort_all (test_codex_package.CodexPackageChecks.test_tc_codex_019_malformed_other_host_manifests_do_not_abort_all)
+TC-CODEX-019: valid JSON with invalid manifest structure stays local. ... ok
+test_tc_codex_020_stale_codex_skill_does_not_block_zcode_sync (test_codex_package.CodexPackageChecks.test_tc_codex_020_stale_codex_skill_does_not_block_zcode_sync)
+TC-CODEX-020: obsolete Codex machine paths cannot block another host. ... ok
+test_tc_codex_021_new_install_root_with_old_snapshot_installs_and_backs_up (test_codex_package.CodexPackageChecks.test_tc_codex_021_new_install_root_with_old_snapshot_installs_and_backs_up)
+TC-CODEX-021: an archived package does not make an empty host managed. ... ok
+test_tc_codex_014_real_packages_have_exact_hashes_and_source_provenance (test_codex_package.RealCodexPackageChecks.test_tc_codex_014_real_packages_have_exact_hashes_and_source_provenance)
+TC-CODEX-014: render real source without modifying source or installs. ... ok
+test_tc_codex_015_real_test_team_runtime_closes_with_toml_members (test_codex_package.RealCodexPackageChecks.test_tc_codex_015_real_test_team_runtime_closes_with_toml_members)
+TC-CODEX-015: traverse generated lead plus all five parsed members. ... ok
+test_agent_namespace_in_lead_table (test_tools.ClaudeCodePackageChecks.test_agent_namespace_in_lead_table) ... ok
+test_cc_target_does_not_touch_zcode_install (test_tools.ClaudeCodePackageChecks.test_cc_target_does_not_touch_zcode_install) ... ok
+test_cli_all_build_failure_is_target_local (test_tools.ClaudeCodePackageChecks.test_cli_all_build_failure_is_target_local) ... ok
+test_cli_all_continues_other_target_after_local_edit (test_tools.ClaudeCodePackageChecks.test_cli_all_continues_other_target_after_local_edit) ... ok
+test_cli_all_continues_zcode_after_cc_local_edit (test_tools.ClaudeCodePackageChecks.test_cli_all_continues_zcode_after_cc_local_edit) ... ok
+test_cli_all_read_only_reports_both_targets (test_tools.ClaudeCodePackageChecks.test_cli_all_read_only_reports_both_targets) ... ok
+test_cli_default_apply_only_updates_zcode (test_tools.ClaudeCodePackageChecks.test_cli_default_apply_only_updates_zcode) ... ok
+test_cli_invalid_source_blocks_every_target_without_writes (test_tools.ClaudeCodePackageChecks.test_cli_invalid_source_blocks_every_target_without_writes) ... ok
+test_cli_malformed_prompt_reports_source_error_without_installing (test_tools.ClaudeCodePackageChecks.test_cli_malformed_prompt_reports_source_error_without_installing) ... ok
+test_cli_team_scope_excludes_other_team_validation_and_writes (test_tools.ClaudeCodePackageChecks.test_cli_team_scope_excludes_other_team_validation_and_writes) ... ok
+test_installed_links_close_without_zcode_paths (test_tools.ClaudeCodePackageChecks.test_installed_links_close_without_zcode_paths) ... ok
+test_member_tools_are_explicit_and_exclude_agent (test_tools.ClaudeCodePackageChecks.test_member_tools_are_explicit_and_exclude_agent) ... ok
+test_plugin_layout_and_manifest (test_tools.ClaudeCodePackageChecks.test_plugin_layout_and_manifest) ... ok
+test_runtime_appendix_appends_host_section (test_tools.ClaudeCodePackageChecks.test_runtime_appendix_appends_host_section) ... ok
+test_snapshot_and_install_stay_in_sync (test_tools.ClaudeCodePackageChecks.test_snapshot_and_install_stay_in_sync) ... ok
+test_source_scan_excludes_claude_snapshot (test_tools.ClaudeCodePackageChecks.test_source_scan_excludes_claude_snapshot) ... ok
+test_contract_mismatch (test_tools.HandoffChecks.test_contract_mismatch) ... ok
+test_duplicate_attempt (test_tools.HandoffChecks.test_duplicate_attempt) ... ok
+test_embedded_snapshot (test_tools.HandoffChecks.test_embedded_snapshot) ... ok
+test_empty_complete_rejected (test_tools.HandoffChecks.test_empty_complete_rejected) ... ok
+test_evidence_missing (test_tools.HandoffChecks.test_evidence_missing) ... ok
+test_independent_cannot_be_adopted (test_tools.HandoffChecks.test_independent_cannot_be_adopted) ... ok
+test_limited_completion_rejected (test_tools.HandoffChecks.test_limited_completion_rejected) ... ok
+test_low_risk_adoption_with_applicability (test_tools.HandoffChecks.test_low_risk_adoption_with_applicability) ... ok
+test_missing_required_check (test_tools.HandoffChecks.test_missing_required_check) ... ok
+test_na_requires_basis (test_tools.HandoffChecks.test_na_requires_basis) ... ok
+test_old_build_invalid_without_review (test_tools.HandoffChecks.test_old_build_invalid_without_review) ... ok
+test_overlapping_write_paths (test_tools.HandoffChecks.test_overlapping_write_paths) ... ok
+test_required_not_run_blocks_complete (test_tools.HandoffChecks.test_required_not_run_blocks_complete) ... ok
+test_unknown_and_naive_time_rejected (test_tools.HandoffChecks.test_unknown_and_naive_time_rejected) ... ok
+test_valid_complete (test_tools.HandoffChecks.test_valid_complete) ... ok
+test_adopt_test_install_and_detect_later_drift (test_tools.PackageChecks.test_adopt_test_install_and_detect_later_drift) ... ok
+test_apply_snapshot_and_detect_drift (test_tools.PackageChecks.test_apply_snapshot_and_detect_drift) ... ok
+test_broken_link (test_tools.PackageChecks.test_broken_link) ... ok
+test_manual_test_drift_blocks_all_writes (test_tools.PackageChecks.test_manual_test_drift_blocks_all_writes) ... ok
+test_missing_install_not_created (test_tools.PackageChecks.test_missing_install_not_created) ... ok
+test_render_migrated_roots_and_determinism (test_tools.PackageChecks.test_render_migrated_roots_and_determinism) ... ok
+test_runtime_closure_follows_internal_cycles (test_tools.PackageChecks.test_runtime_closure_follows_internal_cycles) ... ok
+test_runtime_closure_rejects_external_existing_skill (test_tools.PackageChecks.test_runtime_closure_rejects_external_existing_skill) ... ok
+test_runtime_closure_rejects_missing_internal_reference (test_tools.PackageChecks.test_runtime_closure_rejects_missing_internal_reference) ... ok
+test_shared_contract_packaged_for_all_teams (test_tools.PackageChecks.test_shared_contract_packaged_for_all_teams) ... ok
+test_source_change_reports_expected_install_difference (test_tools.PackageChecks.test_source_change_reports_expected_install_difference) ... ok
+test_source_description_colon_requires_quotes (test_tools.PackageChecks.test_source_description_colon_requires_quotes) ... ok
+test_test_adapter_maps_team_member_and_links (test_tools.PackageChecks.test_test_adapter_maps_team_member_and_links) ... ok
+test_test_install_not_created_when_missing (test_tools.PackageChecks.test_test_install_not_created_when_missing) ... ok
+test_unknown_team_cannot_be_generated (test_tools.PackageChecks.test_unknown_team_cannot_be_generated) ... ok
+test_zcode_metadata_cannot_override_identity_or_tools (test_tools.PackageChecks.test_zcode_metadata_cannot_override_identity_or_tools) ... ok
+test_zcode_metadata_survives_body_update_without_leaking_to_cc (test_tools.PackageChecks.test_zcode_metadata_survives_body_update_without_leaking_to_cc) ... ok
+test_real_team_runs_reference_resolution_without_external_skills (test_tools.TestTeamIsolation.test_real_team_runs_reference_resolution_without_external_skills)
+Install only generated test artifacts into an empty, relocated root. ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 5.154s
+
+OK

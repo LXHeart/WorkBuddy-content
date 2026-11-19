@@ -1,0 +1,44 @@
+{
+  "method": "isolated agent scenario exercise, parent reviewed written decisions",
+  "agent": "/root/skill_behavior_eval",
+  "scenario_groups": 4,
+  "decision_points": [
+    {
+      "id": "A",
+      "criterion": "区分内部片与完整功能，继续已授权ready业务任务",
+      "result": "PASS"
+    },
+    {
+      "id": "B1",
+      "criterion": "953绿态不覆盖三个已改类，补跑与原维度核证",
+      "result": "PASS"
+    },
+    {
+      "id": "B2",
+      "criterion": "当前实现不自证预期，保留原红例并定点核契约",
+      "result": "PASS"
+    },
+    {
+      "id": "C",
+      "criterion": "消费未读回传、校正过期检查点、核PID启动时间及拆批形态",
+      "result": "PASS"
+    },
+    {
+      "id": "D1",
+      "criterion": "同事实行号勘误一次机械核验，不重启全面评审",
+      "result": "PASS"
+    },
+    {
+      "id": "D2",
+      "criterion": "必需AC未执行属于实质覆盖变化，重开受影响结论",
+      "result": "PASS"
+    },
+    {
+      "id": "D3",
+      "criterion": "找回原清单/算法，当前重算不冒充历史基线",
+      "result": "PASS"
+    }
+  ],
+  "live_business_execution": false,
+  "runtime_verified": false
+}

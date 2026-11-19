@@ -1,0 +1,146 @@
+--- before/fused-mp-dev-team/WORKING-CONTEXT.md
++++ fused-mp-dev-team/WORKING-CONTEXT.md
+@@ -1,6 +1,6 @@
+ # 工作共识（fused-mp-dev-team 设计过程）
+ 
+-本文件仅为团队设计档案恢复入口。当前版本 `2026-11-15-quota-runtime-v3`；用户授权评估 OPTIMIZATION-20261115 并直接落实必要优化。本轮维护开发团源提示词、规范、模板及 ZCode/Codex/Claude Code 既有安装与快照；实际结果见 [本轮记录](history/2026-11-15-quota-runtime-v3/report.md)。已核并保留三名 ZCode 成员的现用模型配置；并发授权与质量门保持。业务项目未操作，真实配额恢复、长任务与 GUI 行为仍待新会话实测；下方记录为历史。
++本文件仅为团队设计档案恢复入口。当前版本 `2026-11-16-channel-boundaries-v4`；用户授权参考两团OPTIMIZATION-20261116并优化技能。补齐终态闸门权威证据、共享登记文件hunk归属、微信登录预检与历史通道边界，并纳入按需编码核验。用户选择D1维持每个新任务单独确认并发，同任务续跑沿用有效授权。源稿、三宿主安装与快照的验证见 [本轮记录](history/2026-11-16-optimization/report.md)。业务项目未操作，新版真实派发、GUI与恢复行为待新会话验证；下方记录为历史。
+ 
+ ## 个人协作偏好（沿用融合①，本项目内生效）
+ 
+--- before/fused-mp-dev-team/OPTIMIZATION-20261116.md
++++ fused-mp-dev-team/OPTIMIZATION-20261116.md
+@@ -6,7 +6,7 @@
+   - 交叉引用：②全量周期 `sess_2c91294e`（v2 时代，已由 C1-C12 复盘覆盖，不重复立项）、③测试周期 `sess_80f6bc92` / `sess_2b57bb33`（test-team 第三轮复盘的对象，见其 OPTIMIZATION-20261116.md）
+ - 数据来源：ReadSession 全量消息、两周期项目工件（WORKING-CONTEXT C-015/C-017、decisions D-215、fix-handoff）
+ - 整理日期：2026-11-16
+-- 状态：**待评审，未实施任何技能文件改动**
++- 状态：**已评估并实施为 `2026-11-16-channel-boundaries-v4`；同步与验证详见 [实施记录](history/2026-11-16-optimization/report.md)**。D1用户选择维持每个新任务单独确认；D6采用两团按需编码核验。
+ - 前序：[OPTIMIZATION-20261113.md](OPTIMIZATION-20261113.md)（已落实 v2）、[OPTIMIZATION-20261115.md](OPTIMIZATION-20261115.md)（已落实 v3，取舍见 history/2026-11-15-quota-runtime-v3/report.md）。本文档不推翻 v2/v3 取舍。
+ 
+ ---
+--- before/fused-mp-dev-team/README.md
++++ fused-mp-dev-team/README.md
+@@ -1,8 +1,8 @@
+ # 小程序开发专家团（fused-mp-dev-team）
+ 
+-当前维护版本 `2026-11-15-quota-runtime-v3`：依据三次 ZCode 复盘，补齐账户配额停派/恢复、精确阅读边界、QA 长任务检查点、用户动作等待及待决项收口。保持并发授权和质量门，保留本机既有模型选择。采纳取舍、同步与验证见 [本轮落实记录](history/2026-11-15-quota-runtime-v3/report.md)。
++当前维护版本 `2026-11-16-channel-boundaries-v4`：补齐终态闸门权威证据、共享登记文件hunk归属、微信登录预检与历史通道边界，并纳入按需编码核验。用户选择D1维持每个新任务单独确认并发，同任务续跑沿用有效授权。实施取舍、备份与验证见 [本轮记录](history/2026-11-16-optimization/report.md)。
+ 
+-> 融合团队② · 当前规则：2026-11-15-quota-runtime-v3 · 同步与验证状态见本轮维护记录
++> 融合团队② · 当前规则：2026-11-16-channel-boundaries-v4 · 同步与验证状态见本轮维护记录
+ 
+ **一句话定位**：需求/原型就绪之后的小程序生态开发团——小程序端 + 配套 Web 管理端 + 后端服务（云开发 / Java / Node 在选型域内），把 PRD 与可走查原型变成**通过评审与测试的代码**，交付到可部署交接。上游天然衔接 fused-mp-req-team 的产物，也接受等价需求文档。
+ 
+--- before/fused-mp-dev-team/references/testing.md
++++ fused-mp-dev-team/references/testing.md
+@@ -45,6 +45,10 @@
+ 缺陷使用 BUG-ID，不再新建含义冲突的 Q-ID。台账记录现象、环境/数据/操作/预期/实际、AC/IF、源码或测试版本、证据、归属、责任人、关联 R/AD、回归结果和状态。测试自身错误可以自修，但说明需求依据，不能通过弱化断言或删用例制造通过。
+ 
+ 真实命令、输出、手工执行和失败均记录；无法运行给复现步骤及解除条件。每次执行用 [测试记录模板](../templates/test-record.md)，放 `tests/{cycle-id}/`。联调连续两次有效修复回归仍失败按 [编排规范](orchestration.md) 升级；CR 内回归计入当前轮，不重复计数。
++
++收口在 [开发交接](../templates/dev-handoff.md) 登记“终态闸门权威文件表”，每个适用闸门绑定原始输出、运行时间/时区、实际命令、源码/测试/构建基线与结果；脏工作区用内容快照，不能仅写HEAD。该表是本周期终态闸门证据的权威索引，采信仍须读原件和逐AC断言，文件名或总通过数不能代替核验。
++
++新建阶段快照以run-id/批次/时间命名，不用final/终态暗示已收口；既有误名文件保留，在交接表注明阶段性/被替代及真正终态路径，不改写原日志或破坏旧链接。输入变化后标受影响证据待复核，更新索引而非覆写旧结果。既有final-check-{track}.md是评审轮记录，不充当测试终态。缺失/受阻闸门显式登记，不能用旧绿件补成终态PASS。
+ 
+ QA 新发现的工具边界/环境限制随证据回传工具与版本、目标环境、失败操作、可行替代及解除条件；未定位原因标未知。主理人摘录至唯一恢复入口的“已知边界”，后续相关简报引用，避免重复摸索。版本或前提变化后复核，不把历史限制当永久不可用；平台拒绝确为产品缺陷时仍记 FAIL。
+ 
+--- before/fused-mp-dev-team/references/wechatide.md
++++ fused-mp-dev-team/references/wechatide.md
+@@ -13,6 +13,8 @@
+ 
+ ## 版本、登录、客户端授权与 pending
+ 
++GUI/模拟器席首次派发前由当前操作权持有者核实时登录态、入口授权及采样时间，并把loginExpired等原始状态和pendingTask交接；仅有旧“登录成功”记录不足。已过期或工具明确提示即将到期时，在派发依赖动作前呈报用户所需动作、目标应用/项目、观察时间与来源、已知时效、窗口不可见时的重新唤起办法及续跑范围；完成后核实际状态再续原任务；未知有效期不猜“临期”。长周期多席接力在交接检查点复核变化，不让主理人与执行席同时查询/刷新GUI；其余不依赖登录的就绪工作继续。
++
+ CLI形态为 `wechatide -c <clientName> <toolName> [flags...]`。Codex中 clientName 用 `Codex`，同一宿主会话/团队沿用已获授权的实际值，不为每个子代理换名字；其他宿主用实际产品名。项目参数为开发者工具实际项目的绝对路径，uni-app/Taro须映射到真实产物目录，不能默认业务仓库根。
+ 
+ 首次实际连接检查 `check_wechatide_status --skill-version <已读取的根SKILL版本>`。当前协议：`skip_check` 补版本；`agent_behind` 按返回的skillPath更新并重载：使用已导入副本时按官方流程完整同步技能包，直接读取内置说明时重新加载根入口与本次所需场景规范；不能只改上报版本号；`equal` 可继续，`agent_ahead` 记录兼容风险；仍须确认 `loginExpired:false` 和该入口授权。只有实际登录过期才走 `login`，一般网络失败不等于要重新扫码。 `login`是开发者工具的微信登录，业务模拟登录仍须通过应用自己的已授权入口。`CONNECT_ERROR` / `AUTH_*` 先查当前官方说明，确需重新发起客户端授权时用 `wechatide auth -c <clientName>`；已有成功授权不重复发起。
+@@ -25,6 +27,21 @@
+ 查询原任务的CLI命令为 `wechatide -c <clientName> polling_task_result --task-id <旧taskId>`；MCP入口使用其实际同名工具schema。将查询次数与最后状态一并传给接续席，不能以换席重置轮询预算。
+ 
+ 按宿主实际许可使用能连接本机开发者工具的执行环境；不能绕过沙箱或授权。系统屏幕录制权限、CUA截图错误与微信接口连接是不同能力，不以CUA失败提前判整条小程序测试BLOCKED。
++
++## 已知通道边界与输出解析
++
++本节据2026-11-15～16的CC Helper复盘沉淀；指南原核对基线为wechatide-skill v0.3.11（2026-11-07），复盘未给出各次CLI精确版本，记unknown，不混称已在v0.3.11重现。以下是历史失败线索，不是永久能力结论；现场记录CLI/根SKILL版本、实际接口和复核结果，版本或前提变化后查随附帮助并做最小核验。项目特有边界仍写项目恢复入口。
++
++| 历史现象 | 当前执行选择与边界 |
++|---|---|
++| CLI元素入口对XPath、自定义组件穿透及部分伪类（如:nth-child）失败 | 先查询当前页和实际节点，优先已验证的属性选择器并核命中对象/数量；不能重复点错行。复盘中Node端miniprogram-automator曾作为组件访问替代，但XPath等具体语法仍须核该版本帮助和实际能力，不承诺通用支持。只在已有可用且获授权的接口上替换，沿用同一GUI操作权，不默认安装依赖。 |
++| 未找到机型切换CLI入口 | 先查当前帮助；仍无入口则回收用户IDE切换或已授权可执行手工路径，记录实际机型/窗口尺寸，不猜命令或伪称已切换。 |
++| close_project_window后自动化端口延迟释放（复盘端口9420） | 关闭回执不代表端口已释放；按本次实际端口有界复查监听者/项目归属，不硬编码9420、不杀归属不明进程、不立即重复开窗。 |
++| banner可能进入stdout/stderr或重定向文件首行；返回值有envelope | 按下述解析纪律保存原件、分离载荷并核状态；JSON失败先检查夹具文件本身，不反复改管道或重放写操作。 |
++
++CLI输出先分别保存原始stdout、stderr与退出码，再解析完整JSON；有banner时可从首个JSON起始位置（常为首个`{`，数组为`[`）尝试解析，但首个括号可能属于banner，不能盲切后认定正确。用JSON解析器核完整候选、尾部非空内容及预期schema；多候选/截断/格式不明保留错误并定点核帮助/原文，不用正则猜业务值，不吞异常当空对象。
++
++解析后按实际schema核外层success/error/pending/taskId，再按已核字段路径取业务载荷；复盘曾见`result.result.result`，不能硬编码层数或一直剥所有同名result，以免误吞业务字段。pending继续原taskId，失败先分流，不因内层出现值就视作成功。用于基线的夹具另存已验证的业务值并记录路径/版本/摘要，写后重新解析、核类型和关键字段；原始CLI响应单独留证，禁止直接重定向覆盖唯一原值快照。
+ 
+ ## 从连接到首条真实业务
+ 
+--- before/fused-mp-dev-team/references/delivery.md
++++ fused-mp-dev-team/references/delivery.md
+@@ -22,6 +22,8 @@
+ 沿用项目既有分支/提交约定；无约定时不擅自切分支，每轮相关修改由指定提交人集中形成一个清晰提交，不让各开发分别提交。提交时机不限制模块增量验证。用户要求不提交、宿主不允许或仓库不可提交时保留可追溯 diff/快照并说明，不为取基线强造提交。
+ 
+ 开工记录工作区、分支/HEAD、已有暂存/未暂存/未跟踪改动；提交前审查精确 diff，仅暂存本次归属明确的文件或代码块。用户既有改动与本次修改同文件时按块核对；无法安全拆分则保留未提交并说明。已有暂存内容归属不明时不得顺带提交、清空或重置。禁止全量暂存夹带无关修改，不自动 push，不擅自 reset/clean/stash 或改写无关提交。记录最终 commit 或包含脏工作区内容的快照基线，交接列未提交范围。
++
++WORKING-CONTEXT等共享登记文件含多个周期/团队的未提交改动时，按hunk归属拆分暂存并核最终提交内容，或整文件留给主导周期提交，在本周期交接注明替代持久记录、未提交范围与负责人。pathspec只限定文件，不能分离同文件内的hunk；部分暂存可用add -p等精确方式，提交方式仍须保护他方已有暂存。不能夹带他方hunk，也不能为求工作区干净整文件回退他方改动。
+ 
+ ## 联调环境交付
+ 
+--- before/fused-mp-dev-team/references/documents.md
++++ fused-mp-dev-team/references/documents.md
+@@ -67,6 +67,10 @@
+ 
+ 复用已冻结证据时引用其路径/清单及本次无影响依据；新批次仅索引新增或变化的证据。manifest 只覆盖稳定证据和明确版本，不互相哈希仍会编辑的交接、恢复入口、修改单。哈希核对证明内容一致，不替代断言和原图/日志的专业阅读。
+ 
++## 写盘编码核验（有要求或疑似乱码时）
++
++只对本次要求UTF-8的文本文件核验，不扫二进制或把合法其他编码误判为缺陷。可先用`rg -n '�' -- <明确文件>`定位U+FFFD，再用Python对原始字节严格解码（`Path(path).read_bytes().decode("utf-8", errors="strict")`），记录文件及失败字节位置；替换字符可能是有意示例，严格解码成功也不证明没有乱码，仍须核上下文和版本差异。iconv单独报错不直接裁定内容损坏：保留错误，交叉核字节、编码声明与严格解码结果，不未经定位归因macOS/ioctl，不以忽略错误方式重写原文件。
++
+ ## 文件所有权
+ 
+ | 内容 | 写入责任 |
+--- before/fused-mp-dev-team/templates/dev-handoff.md
++++ fused-mp-dev-team/templates/dev-handoff.md
+@@ -100,6 +100,14 @@
+ 
+ 最终回复给遗留原因；存在真实待决时直接呈现本表的五类决策信息，可用紧凑表格并链接原证据，不能只给事项名或链接，也不用“非阻塞”代替原因；无待决写无。
+ 
++## 终态闸门权威文件表
++
++| 闸门/适用范围 | 权威原始文件路径/run-id | 执行/生成时间与时区 | 绑定commit或脏工作区快照；测试/实际构建基线 | 实际命令/cwd/环境 | 退出码与断言结果/缺口 | 旧阶段快照及替代关系 |
++|---|---|---|---|---|---|---|
++| {每个适用闸门一行} | {实际原件；缺失明示} | {…} | {…} | {…} | {PASS/FAIL/BLOCKED/NOT-RUN/N/A及依据} | {误名final文件列为阶段快照；无则无} |
++
++本表是本周期终态闸门的权威定位；逐AC采信仍须核下表与原件。若尚无终态，明确缺口；不按文件名、mtime或最大通过数选“最终”日志。旧证据保留，替换须给新基线/适用性与原路径，不能改写历史失败。
++
+ ## 独立验收的证据索引
+ 
+ | AC/断言 | 原 TC/run-id 与记录定位 | 执行人/时间 | 源码/测试/实际构建及核查依据 | 方法/环境/Mock边界 | 原始证据路径 | 当前适用性/依据 | 需独立重验及原因 |
+--- before/fused-mp-tooling/package-config.json
++++ fused-mp-tooling/package-config.json
+@@ -65,7 +65,7 @@
+     },
+     "dev": {
+       "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
+-      "version": "2026-11-15-quota-runtime-v3",
++      "version": "2026-11-16-channel-boundaries-v4",
+       "agents": {
+         "mp-dev-adjudicator": {
+           "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
+@@ -228,7 +228,7 @@
+       },
+       "self_contained_runtime": true,
+       "cc_runtime_appendix": "cc-runtime-appendix.md",
+-      "version": "2026-11-13-acceptance-reconcile-v1"
++      "version": "2026-11-16-quota-seed-v2"
+     }
+   },
+   "shared_references": [
+@@ -236,4 +236,4 @@
+     "concurrency.md"
+   ],
+   "codex_runtime_appendix": "codex-runtime-appendix.md"
+-}+}

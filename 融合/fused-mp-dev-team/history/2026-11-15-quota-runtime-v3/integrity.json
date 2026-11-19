@@ -1,0 +1,27 @@
+{
+  "hosts": {
+    ".zcode": {
+      "version": "2026-11-15-quota-runtime-v3",
+      "files_verified": 35,
+      "source_files_verified": 35,
+      "snapshot_equal": true
+    },
+    ".claude": {
+      "version": "2026-11-15-quota-runtime-v3",
+      "files_verified": 38,
+      "source_files_verified": 36,
+      "snapshot_equal": true
+    },
+    ".codex": {
+      "version": "2026-11-15-quota-runtime-v3",
+      "files_verified": 35,
+      "source_files_verified": 36,
+      "snapshot_equal": true
+    }
+  },
+  "errors": [],
+  "runtime_verified": false,
+  "protected_files_unchanged": 1704,
+  "shared_concurrency_unchanged": true,
+  "installed_agent_frontmatter_semantics_preserved": true
+}

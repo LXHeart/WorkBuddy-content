@@ -1,0 +1,21 @@
+[
+  "fused-mp-dev-team/README.md",
+  "fused-mp-dev-team/WORKING-CONTEXT.md",
+  "fused-mp-dev-team/history/decisions.md",
+  "fused-mp-tooling/package-config.json",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-lead.md",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-mini-frontend.md",
+  "fused-mp-dev-team/提示词设计稿/mp-dev-qa.md",
+  "fused-mp-dev-team/references/orchestration.md",
+  "fused-mp-dev-team/references/testing.md",
+  "fused-mp-dev-team/references/coding.md",
+  "fused-mp-dev-team/references/runtime.md",
+  "fused-mp-dev-team/references/review.md",
+  "fused-mp-dev-team/references/documents.md",
+  "fused-mp-dev-team/templates/dispatch-brief.md",
+  "fused-mp-dev-team/templates/review-round.md",
+  "fused-mp-dev-team/templates/test-record.md",
+  "fused-mp-dev-team/移植codex/安装说明.md",
+  "fused-mp-dev-team/移植zcode/安装说明.md"
+]

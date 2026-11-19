@@ -1,0 +1,6 @@
+{
+  "command": "python3 /Users/LXH/.codex/skills/.system/skill-creator/scripts/quick_validate.py /Users/LXH/.codex/skills/fused-mp-dev-team",
+  "exit_code": 0,
+  "stdout": "Skill is valid!\n",
+  "scope": "frontmatter and skill scaffolding only"
+}

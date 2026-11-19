@@ -1,0 +1,29 @@
+[
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-dev-backend.md",
+    "old_model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+    "preserved_model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+    "manifest_sha_before": "954e923f627482aa3024b73efe6f03e116e16c5e4a83ae6aadcbf664c0f01c95",
+    "accepted_sha": "69923b1efa53d0234d3c8d28f4a628387394a02bb3ae2aa9a56e12465e14798a",
+    "body_unchanged": true,
+    "other_frontmatter_semantically_equal": true
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-dev-qa.md",
+    "old_model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+    "preserved_model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+    "manifest_sha_before": "9cb5d4a4f1c05a02c1008f6f5b36d0abd58062478804ab9ec3091ee4c4bc858d",
+    "accepted_sha": "df6575d952acb6f281cca099cfb782b14de4a1146549b339d15ac38837cfa115",
+    "body_unchanged": true,
+    "other_frontmatter_semantically_equal": true
+  },
+  {
+    "path": "/Users/LXH/.zcode/agents/fused-mp-dev-reviewer-security.md",
+    "old_model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+    "preserved_model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+    "manifest_sha_before": "0debc3ea81f163e3a25ad27588b4e572823e4860762154d861d5cdca72664cbe",
+    "accepted_sha": "e343cfbf3a3b8efdad953b276679f0651c507e2e338e709e30f4cb235afaa1d4",
+    "body_unchanged": true,
+    "other_frontmatter_semantically_equal": true
+  }
+]

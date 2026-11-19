@@ -1,0 +1,25 @@
+{
+  "zcode": {
+    "version": "2026-11-10-convergence-v1",
+    "files_verified_install_and_snapshot": 31,
+    "manifest_identical": true
+  },
+  "cc": {
+    "version": "2026-11-10-convergence-v1",
+    "files_verified_install_and_snapshot": 34,
+    "manifest_identical": true
+  },
+  "codex": {
+    "version": "2026-11-10-convergence-v1",
+    "files_verified_install_and_snapshot": 31,
+    "manifest_identical": true
+  },
+  "protected_other_team_files": 324,
+  "other_team_changes": 0,
+  "codex_tomls_valid": 9,
+  "quick_validate": "Skill is valid!",
+  "package_unittests": 72,
+  "scenario_cases": 8,
+  "scenario_scope": "text-based independent forward test; no real business or host dispatch validation",
+  "runtime_verified": false
+}

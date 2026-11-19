@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "target": "all",
+  "team": "dev",
+  "source_markdown": 46,
+  "source_local_links": 193,
+  "installed_local_links": 130,
+  "cc_installed_local_links": 0,
+  "codex_installed_local_links": 0,
+  "changed_files": [],
+  "cc_changed_files": [],
+  "codex_changed_files": [],
+  "pruned_snapshots": [],
+  "errors": [
+    "cc out of sync: /Users/LXH/.claude/skills/fused-mp-dev-team/package-manifest.json",
+    "cc out of sync: /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植claude/skills/fused-mp-dev-team/package-manifest.json",
+    "codex out of sync: /Users/LXH/.codex/skills/fused-mp-dev-team/package-manifest.json",
+    "codex out of sync: /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team/移植codex/skills/fused-mp-dev-team/package-manifest.json"
+  ],
+  "runtime_verified": false
+}

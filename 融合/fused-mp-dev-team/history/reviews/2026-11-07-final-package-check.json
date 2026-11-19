@@ -1,0 +1,54 @@
+{
+  "package_check": {
+    "ok": true,
+    "target": "all",
+    "team": "dev",
+    "source_markdown": 37,
+    "source_local_links": 154,
+    "installed_local_links": 102,
+    "cc_installed_local_links": 102,
+    "codex_installed_local_links": 102,
+    "changed_files": [],
+    "cc_changed_files": [],
+    "codex_changed_files": [],
+    "errors": [],
+    "runtime_verified": false
+  },
+  "manifest_checks": [
+    {
+      "host": "codex",
+      "version": "2026-11-07-session-review-v2",
+      "files_checked": 30,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "host": "zcode",
+      "version": "2026-11-07-session-review-v2",
+      "files_checked": 30,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    },
+    {
+      "host": "cc",
+      "version": "2026-11-07-session-review-v2",
+      "files_checked": 33,
+      "mismatches": [],
+      "manifest_matches_snapshot": true
+    }
+  ],
+  "codex_toml_count": 9,
+  "other_team_protected_files": 206,
+  "other_team_drift": [],
+  "maintenance_tests": {
+    "passed": 71,
+    "exit_code": 0
+  },
+  "skill_frontmatter_validation": "PASS after installation",
+  "independent_scenarios": {
+    "count": 7,
+    "subagent": "/root/skill_forward_check",
+    "scope": "read-only rule reasoning, not live business verification"
+  },
+  "runtime_verified": false
+}

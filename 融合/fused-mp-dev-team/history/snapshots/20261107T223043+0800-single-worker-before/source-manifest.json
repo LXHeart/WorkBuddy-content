@@ -1,0 +1,146 @@
+[
+  {
+    "path": "fused-mp-dev-team/README.md",
+    "sha256": "77511da491edf52f6e37f4e6f3b2b9b9e82f83ea76bb9ff8e35c41e6141326a8"
+  },
+  {
+    "path": "fused-mp-dev-team/WORKING-CONTEXT.md",
+    "sha256": "8cfe18ba38ac2872b0da5e09041159b00e524927c071b42b2cd8e1d220acd21b"
+  },
+  {
+    "path": "fused-mp-dev-team/history/decisions.md",
+    "sha256": "3d254a85344e96bbc54aa6a61c8b556350f13be1ccb0647ae61eb6a7a2b19f6d"
+  },
+  {
+    "path": "fused-mp-tooling/package-config.json",
+    "sha256": "00c16f2d4032ce7af9e7500b98b9f5a68afc64072d404ae39904dcb6a6151b1f"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-backend.md",
+    "sha256": "64debf69f1f24a3f11ef82d20954700c370bc92f40f6388d58bee5fd92916cae"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-security.md",
+    "sha256": "dfd5fceac0ea50747575a92d2f751ea524cd0a0354b995d0974f37bb069f2b05"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+    "sha256": "d4ff850d99e0e8a0299a446697870521384c696c762dfd72169eb36cdabe248a"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-admin-frontend.md",
+    "sha256": "9704fb59f5808ee966fe7978df2dde75480df0ccc1b3bb3cd6276c2862a3bfcf"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-correct.md",
+    "sha256": "13730778f8af01ad76332cbd33df36637f4f2f533f9f538ae97ad5d05d89f843"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-lead.md",
+    "sha256": "e3d4f7301bc37a486cb321cd61dc90258043de3f49c775cde64c13a41f574d01"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-adjudicator.md",
+    "sha256": "8ba894a4aa231bfc1f2bc7e8c06505cd97bde5dd8f1634ed699cc80aec211a92"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-mini-frontend.md",
+    "sha256": "217c1c67cdac0ed646f93d8967feee70e6627b96cc3239c70e720135b21b1341"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-qa.md",
+    "sha256": "1d0bdcaa3353051de6627d25b631fc067000b3f785291f55f1b04b71f1032a6f"
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-architect.md",
+    "sha256": "ec71e55d2fe9fc37d829da05b0b9cb696403ad349b5b3187de2f23eeccfb4f35"
+  },
+  {
+    "path": "fused-mp-dev-team/references/visual.md",
+    "sha256": "dab7fc03b0e960e68ef23c2ac785343180df544f7531ff92c6afa52fbb030af8"
+  },
+  {
+    "path": "fused-mp-dev-team/references/orchestration.md",
+    "sha256": "b508b369bf9a04b506c1337b00a7697e945817501ee918cacef03e50c33f7114"
+  },
+  {
+    "path": "fused-mp-dev-team/references/arch-grill.md",
+    "sha256": "0b73d5bf2c6bab5a3b54cea0040c764f1fd1d45cd1975c0bca76fae1421c46f6"
+  },
+  {
+    "path": "fused-mp-dev-team/references/sources.md",
+    "sha256": "01bf5f095067244fae3b9f919c592857cb2af96641fb68c7d63421a87da5e48a"
+  },
+  {
+    "path": "fused-mp-dev-team/references/testing.md",
+    "sha256": "5b8356fa84a89554125ad72dc84aeeca55c4efb625fe35361dc1566ab07e91a2"
+  },
+  {
+    "path": "fused-mp-dev-team/references/wechatide.md",
+    "sha256": "8a03f831903c11deb4103d2ae0cad7fab0b5949b347476cdedcd7be1c5f9616a"
+  },
+  {
+    "path": "fused-mp-dev-team/references/coding.md",
+    "sha256": "6b79395a98571aa37f0cb0a249a35251e87a7cef5c9509b3c7147831362845f0"
+  },
+  {
+    "path": "fused-mp-dev-team/references/delivery.md",
+    "sha256": "a0768f2bbc40459d31c31d6a9cab16d05d8d234be0748829a1d2cb03994907da"
+  },
+  {
+    "path": "fused-mp-dev-team/references/runtime.md",
+    "sha256": "1c0f3b2bd7ba8de44eefd33c7e8122f7a5a9e013532f3fb4cbae80e9211f8957"
+  },
+  {
+    "path": "fused-mp-dev-team/references/review.md",
+    "sha256": "05c8196aa97f374825095a8af7eff1acec17f52cf2b5b0ebf87310c96ed7e345"
+  },
+  {
+    "path": "fused-mp-dev-team/references/documents.md",
+    "sha256": "da9f721790701141c734d2f05fa75f64993ea4ef9a779504d7bc93f9b9bd6723"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/dispatch-brief.md",
+    "sha256": "913fa7d7795f430ad906cc5f314cde10dad280318dd007daf70b234b557aef7c"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/architecture.md",
+    "sha256": "b8adfa7291860ecc3c7744d2838ae8fa1a3e39dae866baf7e60a316ba3495e3e"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/visual-check.md",
+    "sha256": "7ea688962766a57f3a893af91f8d33c4a949d34467b2ba86a78d6b72af005c83"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/api-contract.md",
+    "sha256": "b95dde03b1374a358f0276441a3a18e11baf41a6c94211ac47319cf277bf3e2b"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/task-brief.md",
+    "sha256": "e71ea5e0b1cdab6474b02051eb90cf0af124e80258dd711b635583d587e14608"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/data-model.md",
+    "sha256": "1b42efa733d6ac859a729f991529505300c2118eee5a96f33320ec9de263a3fc"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/review-round.md",
+    "sha256": "817ee6f68d47f46b25f4e49ab9be55606be2def0e01f1cd123862c2690fb8857"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/test-record.md",
+    "sha256": "47b07c1dcd37c4e6637d86c8b043566475ead66e0cdec23a9256803b19138fe7"
+  },
+  {
+    "path": "fused-mp-dev-team/templates/dev-handoff.md",
+    "sha256": "d2c49447bf8b8e1f9a3c3720cae3247817bfd0561d2cd668c5852977ba592b78"
+  },
+  {
+    "path": "fused-mp-dev-team/移植codex/安装说明.md",
+    "sha256": "244d3c53855be602c0ae6a98a856100341a762538eaa3a1e9febf67e8180b6ce"
+  },
+  {
+    "path": "fused-mp-dev-team/移植zcode/安装说明.md",
+    "sha256": "e9b27eafeec426c92a11fc5e3cc7231bb08b8f7b253b358d9d56d803d6d2dc33"
+  }
+]
