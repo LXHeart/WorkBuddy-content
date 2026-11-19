@@ -8,7 +8,7 @@
 
 所有历史统一进入专门的 history 目录。已有项目采用其他目录时沿用其唯一入口并记录映射；不要再建第二套。迁移现有日志时保留内容、更新引用，不将旧文件悄悄丢弃。
 
-交给②③时使用 [交接约定](/Users/LXH/.zcode/skills/fused-mp-req-team/references/handoff-contract.md) 的规范路径字段，写入现有 handoff；不额外创建状态文件。
+交给②③或恢复核对时按 [交接约定](/Users/LXH/.zcode/skills/fused-mp-req-team/references/handoff-contract.md) 区分本次需求、实现/运行、新需求实施状态与旧证据，核当前摘要唯一、指针/版本和统计；写入现有 handoff，不额外创建状态文件。
 
 ## 生成业务项目的默认目录
 

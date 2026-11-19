@@ -1,8 +1,16 @@
-# 工作共识
+# 工作共识（fused-mp-req-team 维护）
 
-适用项目：小程序需求与原型融合专家团维护（`fused-mp-req-team`）。
-当前目标：根据指定两段会话继续优化；版本 `2026-11-07-long-session-v1`。
-当前状态：源优化、独立情景核验、三宿主安装/快照同步及最终核验完成；2026-11-07，Asia/Shanghai。
+本文件是技能设计档案恢复入口，不承接业务项目操作授权。
+
+## 当前维护检查点
+
+- 本次目标/版本：按双项目审计优化三团；`2026-11-17-audit-v1`，重点为版本/实施状态区分、唯一当前摘要与连续操作实例。
+- 范围与授权：用户明确要求“根据这轮审计结果，帮我优化调整这三个技能团”；源稿、共用约定、ZCode快照和生效安装。
+- 当前状态/证据：[实施与验证](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md) 为本轮权威记录；修改前原件与哈希在其中定位。更新进度、未完成项和验证结果只在该记录维护。
+- 运行边界：包/链接/哈希校验及隔离情景试用不能证明真实ZCode派发、GUI或跨会话恢复；当前版本真实宿主场景保持未验证。
+- 约束：用户已有改动、原版档案和业务项目记录保留；本轮未同步Codex/Claude Code安装，不把源版本当其他宿主已生效。
+- 调度：团队业务新任务先询问总并发N，同任务续跑沿用有效答复；本轮技能维护的隔离评估不是启动业务团队。
+- 下一步：按权威记录核本轮收口；后续真实业务试点按实际版本/场景留证，不继承本档案为生产操作授权。
 
 ## 个人协作偏好
 
@@ -14,31 +22,9 @@
 
 以上为本使用者在本项目的已记录偏好，不自动传播到其他用户或项目。
 
-## 当前约定与决定
+## 规则与历史索引
 
-- 六席专业分工、开发前边界与原档案只读保持；当前规范为唯一有效设计，过程归history。
-- D-U17 / D-A08：[本轮来源](history/conversations/2026-11-07-long-session-optimization.md)，补共享状态、证据归属、首载恢复和调度交接。
-- D-A07：需求/原型各自动返修最多2次，行为视觉共用原型预算；已有追加授权按原记录沿用。
-- D-U10：未答不能当选定，已有明确代选授权按适用范围沿用；详见视觉设计规范。
-- P-05：记录留在本项目，跨项目复用偏好先核对，不自动修改全局记忆（D-A03）。
-- 单席并发是指定SaaS会话要求，本轮隔离验证也串行；不新增所有业务项目的默认限制。
-- 全量决定见 [台账](history/decisions.md)，旧工作共识已[保存](history/snapshots/20261107T074934+0800-long-session-before/source/fused-mp-req-team/WORKING-CONTEXT.md)。
-
-## 当前未决与依赖
-
-- 两业务项目仅取证；本次维护不改变其PASS/NOT-VERIFIED结论或未决条件。
-- 独立情景与包校验不能证明完整业务流程的运行效果或耗时改善。
-
-## 产物与恢复指针
-
-- 当前入口：[主理人](提示词设计稿/mp-req-lead.md)、[团队说明](README.md)。
-- 实施/验证：[本轮记录](history/reviews/2026-11-07-long-session-optimization.md)。
-- 备份/证据：[基线索引](history/reviews/2026-11-07-long-session-evidence/baseline.json)。
-- 沟通/决定/变更：C-20261107-long-session / D-U17 / D-A08 / CHG-DESIGN-011。
-- 维护命令：融合目录 `python3 fused-mp-tooling/team_package.py --target all --team req`；同步加 `--apply`。
-- 验证：71项工具回归、4个独立决策情景、技能及5个TOML、三宿主零差异；2223份保护文件哈希未变。
-- 下一步：后续实际业务任务验证运行效果；本轮维护无待办。
-
-## 活动任务检查点
-
-当前无运行任务。`req_skill_forward_test` 首次429无产物，核停止后同席有限接续完成；报告已核读消费，结果与限制见本轮验证。
+- 当前规则：[README](README.md)、[主理人](提示词设计稿/mp-req-lead.md)、[运行规范](references/runtime.md)。
+- 全量决定：[history/decisions.md](history/decisions.md)；本轮依据与取舍引用实施记录。
+- 上轮恢复入口及旧记录指针：[修改前原件](../fused-mp-tooling/history/2026-11-17-audit-implementation/before/source/fused-mp-req-team/WORKING-CONTEXT.md)；其旧“当前”字段仅为历史，不作为本轮状态。
+- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target zcode --team req`；授权同步使用 `--apply --keep-snapshots 0`，其他宿主另定范围。

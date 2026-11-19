@@ -3,7 +3,9 @@
 跨团接入按 [交接约定](../../fused-mp-tooling/handoff-contract.md)，沿用项目实际路径，不按默认值制造文件。
 
 - 项目与恢复入口：{project_root / context_path / decision_log_path}
-- 需求与本交接：{requirements_path / requirements_handoff_path；实际路径及版本}
+- 本次需求与交接：{requirements_path / requirements_handoff_path；本次版本、F/AC范围及确认来源}
+- 实现与运行信息：{②③原交接指针、源码/构建/验收适用版本；无证据写unknown，未进入开发写未实现}
+- 更新需求的实施状态：{相对本次实施/验收基线的新版本与差异；未实施/实施中/已实施待验；无则无}
 - 原型与平台依据：{prototype_path / design_direction_path / design_tokens_path / platform_risks_path；实际路径、版本/确认依据或缺失/有据N/A}
 
 ## 当前产物
@@ -47,7 +49,7 @@
 
 ## 当前差异与下一步
 
-{需求与原型尚未同步之处、责任与下一步；没有则写无。需求就绪不等于授权开发或生产验证完成。只保留当前结论，历史评审与操作记录通过链接定位。}
+{需求与原型尚未同步之处、责任与下一步；没有则写无。需求就绪不等于授权开发或生产验证完成。按交接约定核同职责/周期当前摘要唯一、指针/版本与统计一致；历史评审与操作记录通过链接定位。}
 
 ## 运行观察与改进（可得才填）
 

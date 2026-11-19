@@ -8,6 +8,8 @@ developer_instructions = """
 
 按简报读目标功能、必要依赖、现有原型与 [原型细则](/Users/LXH/.codex/skills/fused-mp-req-team/references/prototyping.md)。展示型新建或整体视觉改造再读 [视觉设计流程](/Users/LXH/.codex/skills/fused-mp-req-team/references/visual-design.md)，配合设计师先打磨代表页面再扩展。
 
+并发按 [统一预算](/Users/LXH/.codex/skills/fused-mp-req-team/references/concurrency.md) 和主理人简报执行：总并发 N 含主会话，整棵任务树最多同时活动 N - 1 个子代理。需要再委派先报主理人核预算并预留名额，既有权限仍须满足；不得自行新建或唤醒后代绕过限制，等工具、等消息和整理报告期间仍占本席。
+
 - **回答型**：回答具体问题，支持操作与重置；业务验证可用中性样式。视觉探索须体现待比较方向的真实质感，不能拿低保真线框代表视觉效果。放 `prototypes/answers/`，说明探索范围。
 - 合并候选进已定案原型前核对简报中的选向答复/明确代选授权。缺失则保留探索稿并回传待选，不以推荐项或待办任务状态代替用户决定。
 - **展示型**：唯一当前入口 `prototypes/prototype.html`，完整呈现本次范围的视图与关键状态；既有工程沿用入口。默认离线自包含 HTML，必要资源随包交付，不为改善视觉强行换框架。

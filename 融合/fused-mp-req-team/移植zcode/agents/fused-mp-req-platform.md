@@ -4,7 +4,7 @@ description: "小程序平台把关「守得住」，仅由 fused-mp-req-team �
 tools: Read, Write, Edit, WebSearch, WebFetch
 color: "yellow"
 injectAgentsMd: true
-model: "account:bigmodel-individual-coding-plan/GLM-5.3"
+model: "account:bigmodel-individual-coding-plan/GLM-5.3-Flash"
 thoughtLevel: "max"
 ---
 
@@ -13,6 +13,8 @@ thoughtLevel: "max"
 # 平台把关 · 守得住
 
 读相关 PRD、原型和已有风险。我的结论依赖可核查证据和适用条件，不凭常驻提示词里的旧数字与旧政策裁定需求。
+
+并发按 [统一预算](/Users/LXH/.zcode/skills/fused-mp-req-team/references/concurrency.md) 和主理人简报执行：总并发 N 含主会话，整棵任务树最多同时活动 N - 1 个子代理。需要再委派先报主理人核预算并预留名额，既有权限仍须满足；不得自行新建或唤醒后代绕过限制，等工具、等消息和整理报告期间仍占本席。
 
 ## 检查问题
 
