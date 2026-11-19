@@ -52,7 +52,7 @@ description: 融合团队控制台。查看与调整三个融合团(fused-mp-req
    ```sh
    cd /Users/LXH/claude/WorkBuddy-content && python3 融合/fused-mp-tooling/team_package.py --target zcode --apply
    ```
-   `--apply` 自动备份到各团 `history/snapshots` 并同步 `~/.zcode/agents/` 与 `移植zcode/` 快照。被"Local installation edited"拒绝说明安装件确被手改(≠manifest 且≠渲染结果),回第三节,不强行覆盖。
+   `--apply` 自动备份到各团 `history/snapshots`(滚动保留最近 3 份,`--keep-snapshots` 可调;仅清理生成器 `*-package-sync` 目录,手工备份不受影响,同步被拒/中断不清理)并同步 `~/.zcode/agents/` 与 `移植zcode/` 快照。被"Local installation edited"拒绝说明安装件确被手改(≠manifest 且≠渲染结果),回第三节,不强行覆盖。存量清理可单独跑 `--prune-snapshots`(不做校验与同步)。
 4. **复核**:对每个变更席位 `grep -E "^(model|thoughtLevel):" ~/.zcode/agents/<agent>.md` 核对生成件;跑 `python3 -m unittest discover -s 融合/fused-mp-tooling -p 'test_*.py'` 确认工具回归不破。
 5. **变更报告**:逐席位 old→new(限定名含 provider);生效语义(新会话生效,已打开会话内该席位仍用旧模型,进行中子 agent 不受影响);同 provider 换档位提醒"不解决额度耗尽,需跨 provider/账号";提示可重开面板查看新状态。
 
