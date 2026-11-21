@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-11-21T08:58:35.605349+08:00",
+  "scope": "local emulator installation and MCP basic interaction smoke test",
+  "mcp_version": "1.0.18",
+  "mcp_device": "Fused_Android_API_36",
+  "emulator_serial": "emulator-5554",
+  "recorded_requests": 22,
+  "protocol_or_tool_errors": [],
+  "checks": {
+    "boot_completed": true,
+    "screenshot_exists": true,
+    "input_and_results_observed": true,
+    "home_observed": true
+  },
+  "limitations": [
+    "Cold boot showed System UI ANR once, then recovered after MCP Wait action.",
+    "Codex and ZCode fresh-session registration not runtime tested.",
+    "No business APK, network/backend connectivity, real device or iOS tested."
+  ]
+}

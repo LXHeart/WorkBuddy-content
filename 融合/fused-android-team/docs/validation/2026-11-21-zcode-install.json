@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-21",
+  "version": "2026-11-21-parallel-v2",
+  "host": "zcode",
+  "status": "installed-static-verified",
+  "runtime_verified": false,
+  "payload_files": 35,
+  "member_files": 12,
+  "snapshot_files_including_manifest": 36,
+  "resolved_runtime_links": 74,
+  "checks": {
+    "generator_tests": "6 PASS",
+    "skill_frontmatter": "PASS",
+    "source_hashes": "PASS",
+    "three_review_bundles_match_render": "PASS",
+    "installed_payload_hashes": "PASS",
+    "snapshot_byte_equality": "PASS",
+    "member_frontmatter": "PASS",
+    "runtime_local_links": "PASS",
+    "other_100_zcode_skill_agent_files_unchanged_at_install": "PASS"
+  },
+  "not_verified": [
+    "fresh ZCode session registration",
+    "real member dispatch",
+    "member MCP access",
+    "full product workflow"
+  ]
+}

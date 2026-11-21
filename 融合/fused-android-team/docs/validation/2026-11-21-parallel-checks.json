@@ -1,0 +1,20 @@
+{
+  "codex": {
+    "files": 36,
+    "current_bytes_match": true
+  },
+  "zcode": {
+    "files": 36,
+    "current_bytes_match": true
+  },
+  "claude": {
+    "files": 36,
+    "current_bytes_match": true
+  },
+  "quick_validate": "source and all 3 hosts passed",
+  "current_markdown_links": {
+    "files": 44,
+    "broken": 0
+  },
+  "runtime_parallel_verified": false
+}

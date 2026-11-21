@@ -1,0 +1,344 @@
+mobile-mcp 1.0.18 (mcp sdk 2.4.0) server running on stdio
+Invoking mobile_list_available_devices with args: {}
+=> {"devices":[],"hint":"No local device, simulator or emulator is available. Real devices are available from the remote cloud fleet, which has a free tier. Tell the user, and ask whether they want to use one. If they agree, call mobile_list_remote_devices."}
+Invoking mobile_list_available_devices with args: {}
+=> {"devices":[{"id":"Fused_Android_API_36","name":"Fused Android API 36","platform":"android","type":"emulator","version":"16","state":"online","model":"sdk_gphone64_arm64"}]}
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="android:id/content" at=70,1021 size=940x430
+@e2 LinearLayout id="android:id/parentPanel" at=70,1021 size=940x430
+@e3 LinearLayout id="android:id/topPanel" at=70,1021 size=940x118
+@e4 LinearLayout id="android:id/title_template" at=70,1021 size=940x118
+@e5 TextView text="System UI isn't responding" id="android:id/alertTitle" at=133,1068 size=814x71
+@e6 FrameLayout id="android:id/customPanel" at=70,1139 size=940x312
+@e7 FrameLayout id="android:id/custom" at=70,1139 size=940x312
+@e8 Button text="Close app" id="android:id/aerr_close" at=70,1178 size=940x126
+@e9 Button text="Wait" id="android:id/aerr_wait" at=70,1304 size=940x126
+Invoking mobile_click_on_screen_at_coordinates with args: {"device":"Fused_Android_API_36","ref":"@e9"}
+=> Clicked on element @e9
+Invoking mobile_launch_app with args: {"device":"Fused_Android_API_36","packageName":"com.android.settings"}
+=> Launched app com.android.settings
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e2 ScrollView id="com.android.settings:id/settings_homepage_container" at=0,0 size=1080x2337
+@e3 LinearLayout id="com.android.settings:id/app_bar" at=0,0 size=1080x388
+@e4 LinearLayout id="com.android.settings:id/app_bar_container" at=0,0 size=1080x388
+@e5 LinearLayout id="com.android.settings:id/search_action_bar" at=42,157 size=996x189
+@e6 ImageView id="com.android.settings:id/imageView" at=105,220 size=63x63
+@e7 TextView text="Search Settings" id="com.android.settings:id/search_bar_title" at=189,216 size=389x71
+@e8 ScrollView id="com.android.settings:id/main_content_scrollable_container" at=0,388 size=1080x1949
+@e9 LinearLayout id="com.android.settings:id/homepage_container" at=0,388 size=1080x1949
+@e10 FrameLayout id="com.android.settings:id/main_content" at=0,388 size=1080x1949
+@e11 LinearLayout id="com.android.settings:id/container_material" at=0,388 size=1080x1949
+@e12 FrameLayout id="android:id/list_container" at=0,388 size=1080x1949
+@e13 RecyclerView id="com.android.settings:id/recycler_view" at=0,388 size=1080x1949
+@e14 LinearLayout at=0,388 size=1080x248
+@e15 LinearLayout id="com.android.settings:id/icon_frame" at=42,438 size=147x105
+@e16 ImageView id="android:id/icon" at=84,438 size=105x105
+@e17 RelativeLayout id="com.android.settings:id/text_frame" at=168,388 size=870x206
+@e18 TextView text="Google" id="android:id/title" at=210,430 size=167x71
+@e19 TextView text="Services & preferences" id="android:id/summary" at=210,501 size=379x51
+@e20 LinearLayout at=0,636 size=1080x206
+@e21 LinearLayout id="com.android.settings:id/icon_frame" at=42,686 size=147x105
+@e22 ImageView id="android:id/icon" at=84,686 size=105x105
+@e23 RelativeLayout id="com.android.settings:id/text_frame" at=168,636 size=870x206
+@e24 TextView text="Network & internet" id="android:id/title" at=210,678 size=436x71
+@e25 TextView text="Mobile, Wi‑Fi, hotspot" id="android:id/summary" at=210,749 size=351x51
+@e26 LinearLayout at=0,842 size=1080x248
+@e27 LinearLayout id="com.android.settings:id/icon_frame" at=42,892 size=147x105
+@e28 ImageView id="android:id/icon" at=84,892 size=105x105
+@e29 RelativeLayout id="com.android.settings:id/text_frame" at=168,842 size=870x206
+@e30 TextView text="Connected devices" id="android:id/title" at=210,884 size=447x71
+@e31 TextView text="Bluetooth, pairing" id="android:id/summary" at=210,955 size=287x51
+@e32 LinearLayout at=0,1090 size=1080x206
+@e33 LinearLayout id="com.android.settings:id/icon_frame" at=42,1140 size=147x105
+@e34 ImageView id="android:id/icon" at=84,1140 size=105x105
+@e35 RelativeLayout id="com.android.settings:id/text_frame" at=168,1090 size=870x206
+@e36 TextView text="Apps" id="android:id/title" at=210,1132 size=122x71
+@e37 TextView text="Assistant, recent apps, default apps" id="android:id/summary" at=210,1203 size=585x51
+@e38 LinearLayout at=0,1296 size=1080x206
+@e39 LinearLayout id="com.android.settings:id/icon_frame" at=42,1346 size=147x105
+@e40 ImageView id="android:id/icon" at=84,1346 size=105x105
+@e41 RelativeLayout id="com.android.settings:id/text_frame" at=168,1296 size=870x206
+@e42 TextView text="Notifications" id="android:id/title" at=210,1338 size=300x71
+@e43 TextView text="Notification history, conversations" id="android:id/summary" at=210,1409 size=556x51
+@e44 LinearLayout at=0,1502 size=1080x206
+@e45 LinearLayout id="com.android.settings:id/icon_frame" at=42,1552 size=147x105
+@e46 ImageView id="android:id/icon" at=84,1552 size=105x105
+@e47 RelativeLayout id="com.android.settings:id/text_frame" at=168,1502 size=870x206
+@e48 TextView text="Sound & vibration" id="android:id/title" at=210,1544 size=412x71
+@e49 TextView text="Volume and haptics" id="android:id/summary" at=210,1615 size=325x51
+@e50 LinearLayout at=0,1708 size=1080x206
+@e51 LinearLayout id="com.android.settings:id/icon_frame" at=42,1758 size=147x105
+@e52 ImageView id="android:id/icon" at=84,1758 size=105x105
+@e53 RelativeLayout id="com.android.settings:id/text_frame" at=168,1708 size=870x206
+@e54 TextView text="Modes" id="android:id/title" at=210,1750 size=161x71
+@e55 TextView text="Do Not Disturb, Bedtime" id="android:id/summary" at=210,1821 size=393x51
+@e56 LinearLayout at=0,1914 size=1080x206
+@e57 LinearLayout id="com.android.settings:id/icon_frame" at=42,1964 size=147x105
+@e58 ImageView id="android:id/icon" at=84,1964 size=105x105
+@e59 RelativeLayout id="com.android.settings:id/text_frame" at=168,1914 size=870x206
+@e60 TextView text="Display & touch" id="android:id/title" at=210,1956 size=364x71
+@e61 TextView text="Dark theme, font size, touch" id="android:id/summary" at=210,2027 size=454x51
+@e62 LinearLayout at=0,2120 size=1080x217
+@e63 LinearLayout id="com.android.settings:id/icon_frame" at=42,2170 size=147x105
+@e64 ImageView id="android:id/icon" at=84,2170 size=105x105
+@e65 RelativeLayout id="com.android.settings:id/text_frame" at=168,2120 size=870x206
+@e66 TextView text="Wallpaper & style" id="android:id/title" at=210,2162 size=406x71
+@e67 TextView text="Colors, themed icons, app grid" id="android:id/summary" at=210,2233 size=496x51
+Invoking mobile_click_on_screen_at_coordinates with args: {"device":"Fused_Android_API_36","ref":"@e7"}
+=> Clicked on element @e7
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 LinearLayout id="com.google.android.settings.intelligence:id/action_bar_root" at=0,0 size=1080x2400
+@e2 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e3 FrameLayout id="com.google.android.settings.intelligence:id/main_content" at=0,0 size=1080x2400
+@e4 FrameLayout id="com.google.android.settings.intelligence:id/search_view" at=0,0 size=1080x2400
+@e5 View id="com.google.android.settings.intelligence:id/open_search_view_scrim" at=0,0 size=1080x2400
+@e6 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_root" at=0,0 size=1080x2400
+@e7 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_background" at=0,0 size=1080x2400
+@e8 View id="com.google.android.settings.intelligence:id/open_search_view_status_bar_spacer" at=0,0 size=1080x136
+@e9 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_toolbar_container" at=0,136 size=1080x189
+@e10 ViewGroup id="com.google.android.settings.intelligence:id/open_search_view_toolbar" at=0,136 size=1080x189
+@e11 ImageButton label="Back" at=0,136 size=126x189
+@e12 EditText id="com.google.android.settings.intelligence:id/open_search_view_edit_text" at=126,136 size=954x189 focused
+@e13 View id="com.google.android.settings.intelligence:id/open_search_view_divider" at=0,325 size=1080x3
+@e14 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_content_container" at=0,328 size=1080x2072
+@e15 ScrollView id="com.google.android.settings.intelligence:id/search_scrollview" at=0,328 size=1080x2072
+@e16 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_suggestion_container" at=0,328 size=1080x269
+@e17 ScrollView id="com.google.android.settings.intelligence:id/main_content_scrollable_container" at=0,328 size=1080x269
+@e18 FrameLayout id="com.google.android.settings.intelligence:id/layout_results" at=0,328 size=1080x269
+@e19 LinearLayout id="com.google.android.settings.intelligence:id/zero_state_layout" at=0,328 size=1080x269
+@e20 TextView text="Search settings" at=0,517 size=1080x80
+Invoking mobile_type_keys with args: {"device":"Fused_Android_API_36","text":"display"}
+=> Typed text: display
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 LinearLayout id="com.google.android.settings.intelligence:id/action_bar_root" at=0,0 size=1080x2400
+@e2 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e3 FrameLayout id="com.google.android.settings.intelligence:id/main_content" at=0,0 size=1080x2400
+@e4 FrameLayout id="com.google.android.settings.intelligence:id/search_view" at=0,0 size=1080x2400
+@e5 View id="com.google.android.settings.intelligence:id/open_search_view_scrim" at=0,0 size=1080x2400
+@e6 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_root" at=0,0 size=1080x2400
+@e7 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_background" at=0,0 size=1080x2400
+@e8 View id="com.google.android.settings.intelligence:id/open_search_view_status_bar_spacer" at=0,0 size=1080x136
+@e9 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_toolbar_container" at=0,136 size=1080x189
+@e10 ViewGroup id="com.google.android.settings.intelligence:id/open_search_view_toolbar" at=0,136 size=1080x189
+@e11 ImageButton label="Back" at=0,136 size=126x189
+@e12 EditText text="display" value="display" id="com.google.android.settings.intelligence:id/open_search_view_edit_text" at=126,136 size=807x189 focused
+@e13 ImageButton label="Clear text" id="com.google.android.settings.intelligence:id/open_search_view_clear_button" at=933,157 size=147x147
+@e14 View id="com.google.android.settings.intelligence:id/open_search_view_divider" at=0,325 size=1080x3
+@e15 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_content_container" at=0,328 size=1080x2072
+@e16 ScrollView id="com.google.android.settings.intelligence:id/search_scrollview" at=0,328 size=1080x2072
+@e17 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_suggestion_container" at=0,328 size=1080x2072
+@e18 ScrollView id="com.google.android.settings.intelligence:id/main_content_scrollable_container" at=0,328 size=1080x2072
+@e19 FrameLayout id="com.google.android.settings.intelligence:id/layout_results" at=0,328 size=1080x2072
+@e20 RecyclerView id="com.google.android.settings.intelligence:id/list_results" at=0,328 size=1080x2072
+@e21 LinearLayout at=0,328 size=1080x223
+@e22 TextView text="Display size" id="android:id/title" at=63,370 size=281x80
+@e23 TextView text="Display & touch > Display size and text" label="Display & touch, Display size and text" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,450 size=637x59
+@e24 LinearLayout at=0,551 size=1080x223
+@e25 TextView text="Display & touch" id="android:id/title" at=63,593 size=376x80
+@e26 TextView text="Display & touch" label="Display & touch" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,673 size=260x59
+@e27 LinearLayout at=0,774 size=1080x223
+@e28 TextView text="Display size and text" id="android:id/title" at=63,816 size=493x80
+@e29 TextView text="Accessibility" label="Accessibility" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,896 size=207x59
+@e30 LinearLayout at=0,997 size=1080x223
+@e31 TextView text="Display over other apps" id="android:id/title" at=63,1039 size=570x80
+@e32 TextView text="Apps > Special app access" label="Apps, Special app access" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,1119 size=443x59
+@e33 LinearLayout at=0,1220 size=1080x223
+@e34 TextView text="Lock screen" id="android:id/title" at=63,1262 size=293x80
+@e35 TextView text="Display & touch" label="Display & touch" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,1342 size=260x59
+@e36 LinearLayout at=0,1443 size=1080x202
+@e37 ImageView id="android:id/icon" at=63,1443 size=63x139
+@e38 TextView text="Bedtime mode" id="android:id/title" at=189,1443 size=353x80
+@e39 TextView text="Digital Wellbeing > Bedtime mode" label="Digital Wellbeing > Bedtime mode" id="com.google.android.settings.intelligence:id/breadcrumb" at=189,1523 size=562x59
+Invoking mobile_save_screenshot with args: {"device":"Fused_Android_API_36","saveTo":"/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team/docs/environment/evidence/2026-11-21/mcp-settings-search.png","maxSize":1200}
+=> Screenshot saved to: /Users/LXH/claude/WorkBuddy-content/融合/fused-android-team/docs/environment/evidence/2026-11-21/mcp-settings-search.png
+Invoking mobile_click_on_screen_at_coordinates with args: {"device":"Fused_Android_API_36","ref":"@e25"}
+=> Clicked on element @e25
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="com.android.systemui:id/status_bar_launch_animation_container" at=0,0 size=1080x136
+@e2 FrameLayout id="com.android.systemui:id/status_bar_container" at=0,0 size=1080x136
+@e3 FrameLayout id="com.android.systemui:id/status_bar" at=0,0 size=1080x136
+@e4 LinearLayout id="com.android.systemui:id/status_bar_contents" at=47,0 size=980x136
+@e5 FrameLayout id="com.android.systemui:id/status_bar_start_side_container" at=47,1 size=412x135
+@e6 FrameLayout id="com.android.systemui:id/status_bar_start_side_content" at=47,1 size=162x135
+@e7 LinearLayout id="com.android.systemui:id/status_bar_start_side_except_heads_up" at=47,1 size=162x135
+@e8 TextView text="8:55" label="8:55 AM" id="com.android.systemui:id/clock" at=47,47 size=104x43
+@e9 FrameLayout id="com.android.systemui:id/notification_icon_area" at=151,1 size=58x135
+@e10 ViewGroup id="com.android.systemui:id/notificationIcons" at=151,1 size=58x135
+@e11 ImageView label="Android System notification: " at=151,1 size=58x135
+@e12 View id="com.android.systemui:id/cutout_space_view" at=459,1 size=145x135
+@e13 FrameLayout id="com.android.systemui:id/status_bar_end_side_container" at=604,1 size=412x135
+@e14 LinearLayout id="com.android.systemui:id/status_bar_end_side_content" at=876,1 size=140x135
+@e15 LinearLayout id="com.android.systemui:id/system_icons" at=876,39 size=140x58
+@e16 LinearLayout id="com.android.systemui:id/statusIcons" at=884,39 size=101x58
+@e17 FrameLayout id="com.android.systemui:id/wifi_combo" at=884,39 size=46x58
+@e18 LinearLayout id="com.android.systemui:id/wifi_group" at=891,39 size=39x58
+@e19 FrameLayout id="com.android.systemui:id/wifi_combo" at=891,48 size=39x39
+@e20 ImageView label="Wifi signal full.,No internet" id="com.android.systemui:id/wifi_signal" at=891,48 size=39x39
+@e21 FrameLayout label="T-Mobile, three bars." id="com.android.systemui:id/mobile_combo" at=930,39 size=39x58
+@e22 LinearLayout id="com.android.systemui:id/mobile_group" at=930,39 size=39x58
+@e23 ImageView id="com.android.systemui:id/mobile_signal" at=930,48 size=39x39
+@e24 LinearLayout label="Battery 100 percent." id="com.android.systemui:id/battery" at=985,51 size=20x34
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e2 ScrollView id="com.android.settings:id/content_parent" at=0,136 size=1080x2201
+@e3 LinearLayout id="com.android.settings:id/app_bar" at=0,136 size=1080x470
+@e4 FrameLayout label="Display & touch" id="com.android.settings:id/collapsing_toolbar" at=0,136 size=1080x470
+@e5 ViewGroup id="com.android.settings:id/action_bar" at=0,136 size=1080x147
+@e6 ImageButton label="Navigate up" at=0,136 size=147x147
+@e7 FrameLayout id="com.android.settings:id/content_frame" at=0,606 size=1080x1731
+@e8 FrameLayout id="com.android.settings:id/main_content" at=0,606 size=1080x1731
+@e9 LinearLayout id="com.android.settings:id/container_material" at=0,606 size=1080x1731
+@e10 FrameLayout id="android:id/list_container" at=0,606 size=1080x1731
+@e11 RecyclerView id="com.android.settings:id/recycler_view" at=0,606 size=1080x1731 focused
+@e12 TextView text="Brightness" id="android:id/title" at=63,669 size=975x51
+@e13 LinearLayout at=0,741 size=1080x206
+@e14 TextView text="Brightness level" id="android:id/title" at=63,783 size=372x71
+@e15 TextView text="83%" id="android:id/summary" at=63,854 size=69x51
+@e16 TextView text="Lock display" id="android:id/title" at=63,1010 size=975x51
+@e17 LinearLayout at=0,1082 size=1080x206
+@e18 TextView text="Lock screen" id="android:id/title" at=63,1124 size=285x71
+@e19 TextView text="Show all notification content" id="android:id/summary" at=63,1195 size=464x51
+@e20 LinearLayout at=0,1288 size=1080x206
+@e21 TextView text="Screen timeout" id="android:id/title" at=63,1330 size=355x71
+@e22 TextView text="Not set" id="android:id/summary" at=63,1401 size=119x51
+@e23 TextView text="Appearance" id="android:id/title" at=63,1557 size=975x51
+@e24 LinearLayout at=0,1629 size=1080x206
+@e25 TextView text="Dark theme" id="android:id/title" at=63,1671 size=270x71
+@e26 TextView text="Will turn on when Bedtime starts" id="android:id/summary" at=63,1742 size=532x51
+@e27 LinearLayout id="com.android.settings:id/two_target_divider" at=804,1629 size=45x206
+@e28 LinearLayout id="android:id/widget_frame" at=849,1629 size=189x206
+@e29 Switch label="Dark theme" id="com.android.settings:id/switchWidget" at=901,1669 size=137x126
+@e30 LinearLayout at=0,1835 size=1080x206
+@e31 TextView text="Screen saver" id="android:id/title" at=63,1877 size=302x71
+@e32 TextView text="On / Clock" id="android:id/summary" at=63,1948 size=170x51
+@e33 LinearLayout at=0,2041 size=1080x155
+@e34 TextView text="Display size and text" id="android:id/title" at=63,2083 size=481x71
+@e35 LinearLayout at=0,2196 size=1080x141
+@e36 TextView text="Navigation mode" id="android:id/title" at=63,2238 size=401x71
+@e37 TextView text="Gesture navigation" id="android:id/summary" at=63,2309 size=308x28
+Invoking mobile_swipe_on_screen with args: {"device":"Fused_Android_API_36","direction":"up","distance":900}
+=> Swiped up on screen
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e2 ScrollView id="com.android.settings:id/content_parent" at=0,136 size=1080x2201
+@e3 LinearLayout id="com.android.settings:id/app_bar" at=0,136 size=1080x147
+@e4 FrameLayout label="Display & touch" id="com.android.settings:id/collapsing_toolbar" at=0,136 size=1080x147
+@e5 ViewGroup id="com.android.settings:id/action_bar" at=0,136 size=1080x147
+@e6 ImageButton label="Navigate up" at=0,136 size=147x147
+@e7 FrameLayout id="com.android.settings:id/content_frame" at=0,283 size=1080x2054
+@e8 FrameLayout id="com.android.settings:id/main_content" at=0,283 size=1080x2054
+@e9 LinearLayout id="com.android.settings:id/container_material" at=0,283 size=1080x2054
+@e10 FrameLayout id="android:id/list_container" at=0,283 size=1080x2054
+@e11 RecyclerView id="com.android.settings:id/recycler_view" at=0,283 size=1080x2054 focused
+@e12 TextView text="Brightness" id="android:id/title" at=63,283 size=975x44
+@e13 LinearLayout at=0,348 size=1080x206
+@e14 TextView text="Brightness level" id="android:id/title" at=63,390 size=372x71
+@e15 TextView text="83%" id="android:id/summary" at=63,461 size=69x51
+@e16 TextView text="Lock display" id="android:id/title" at=63,617 size=975x51
+@e17 LinearLayout at=0,689 size=1080x206
+@e18 TextView text="Lock screen" id="android:id/title" at=63,731 size=285x71
+@e19 TextView text="Show all notification content" id="android:id/summary" at=63,802 size=464x51
+@e20 LinearLayout at=0,895 size=1080x206
+@e21 TextView text="Screen timeout" id="android:id/title" at=63,937 size=355x71
+@e22 TextView text="Not set" id="android:id/summary" at=63,1008 size=119x51
+@e23 TextView text="Appearance" id="android:id/title" at=63,1164 size=975x51
+@e24 LinearLayout at=0,1236 size=1080x206
+@e25 TextView text="Dark theme" id="android:id/title" at=63,1278 size=270x71
+@e26 TextView text="Will turn on when Bedtime starts" id="android:id/summary" at=63,1349 size=532x51
+@e27 LinearLayout id="com.android.settings:id/two_target_divider" at=804,1236 size=45x206
+@e28 LinearLayout id="android:id/widget_frame" at=849,1236 size=189x206
+@e29 Switch label="Dark theme" id="com.android.settings:id/switchWidget" at=901,1276 size=137x126
+@e30 LinearLayout at=0,1442 size=1080x206
+@e31 TextView text="Screen saver" id="android:id/title" at=63,1484 size=302x71
+@e32 TextView text="On / Clock" id="android:id/summary" at=63,1555 size=170x51
+@e33 LinearLayout at=0,1648 size=1080x155
+@e34 TextView text="Display size and text" id="android:id/title" at=63,1690 size=481x71
+@e35 LinearLayout at=0,1803 size=1080x206
+@e36 TextView text="Navigation mode" id="android:id/title" at=63,1845 size=401x71
+@e37 TextView text="Gesture navigation" id="android:id/summary" at=63,1916 size=308x51
+@e38 TextView text="Color" id="android:id/title" at=63,2072 size=975x51
+@e39 LinearLayout at=0,2144 size=1080x155
+@e40 TextView text="Colors" id="android:id/title" at=63,2186 size=153x71
+@e41 LinearLayout at=0,2299 size=1080x38
+Invoking mobile_press_button with args: {"device":"Fused_Android_API_36","button":"BACK"}
+=> Pressed the button: BACK
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 LinearLayout id="com.google.android.settings.intelligence:id/action_bar_root" at=0,0 size=1080x2400
+@e2 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e3 FrameLayout id="com.google.android.settings.intelligence:id/main_content" at=0,0 size=1080x2400
+@e4 FrameLayout id="com.google.android.settings.intelligence:id/search_view" at=0,0 size=1080x2400
+@e5 View id="com.google.android.settings.intelligence:id/open_search_view_scrim" at=0,0 size=1080x2400
+@e6 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_root" at=0,0 size=1080x2400
+@e7 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_background" at=0,0 size=1080x2400
+@e8 View id="com.google.android.settings.intelligence:id/open_search_view_status_bar_spacer" at=0,0 size=1080x136
+@e9 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_toolbar_container" at=0,136 size=1080x189
+@e10 ViewGroup id="com.google.android.settings.intelligence:id/open_search_view_toolbar" at=0,136 size=1080x189
+@e11 ImageButton label="Back" at=0,136 size=126x189
+@e12 EditText text="display" value="display" id="com.google.android.settings.intelligence:id/open_search_view_edit_text" at=126,136 size=807x189
+@e13 ImageButton label="Clear text" id="com.google.android.settings.intelligence:id/open_search_view_clear_button" at=933,157 size=147x147
+@e14 View id="com.google.android.settings.intelligence:id/open_search_view_divider" at=0,325 size=1080x3
+@e15 FrameLayout id="com.google.android.settings.intelligence:id/open_search_view_content_container" at=0,328 size=1080x2072
+@e16 ScrollView id="com.google.android.settings.intelligence:id/search_scrollview" at=0,328 size=1080x2072
+@e17 LinearLayout id="com.google.android.settings.intelligence:id/open_search_view_suggestion_container" at=0,328 size=1080x2072
+@e18 ScrollView id="com.google.android.settings.intelligence:id/main_content_scrollable_container" at=0,328 size=1080x2072
+@e19 FrameLayout id="com.google.android.settings.intelligence:id/layout_results" at=0,328 size=1080x2072
+@e20 RecyclerView id="com.google.android.settings.intelligence:id/list_results" at=0,328 size=1080x2072
+@e21 LinearLayout at=0,328 size=1080x223
+@e22 TextView text="Display size" id="android:id/title" at=63,370 size=281x80
+@e23 TextView text="Display & touch > Display size and text" label="Display & touch, Display size and text" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,450 size=637x59
+@e24 LinearLayout at=0,551 size=1080x223
+@e25 TextView text="Display & touch" id="android:id/title" at=63,593 size=376x80
+@e26 TextView text="Display & touch" label="Display & touch" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,673 size=260x59
+@e27 LinearLayout at=0,774 size=1080x223
+@e28 TextView text="Display size and text" id="android:id/title" at=63,816 size=493x80
+@e29 TextView text="Accessibility" label="Accessibility" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,896 size=207x59
+@e30 LinearLayout at=0,997 size=1080x223
+@e31 TextView text="Display over other apps" id="android:id/title" at=63,1039 size=570x80
+@e32 TextView text="Apps > Special app access" label="Apps, Special app access" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,1119 size=443x59
+@e33 LinearLayout at=0,1220 size=1080x223
+@e34 TextView text="Lock screen" id="android:id/title" at=63,1262 size=293x80
+@e35 TextView text="Display & touch" label="Display & touch" id="com.google.android.settings.intelligence:id/breadcrumb" at=63,1342 size=260x59
+@e36 LinearLayout at=0,1443 size=1080x202
+@e37 ImageView id="android:id/icon" at=63,1443 size=63x139
+@e38 TextView text="Bedtime mode" id="android:id/title" at=189,1443 size=353x80
+@e39 TextView text="Digital Wellbeing > Bedtime mode" label="Digital Wellbeing > Bedtime mode" id="com.google.android.settings.intelligence:id/breadcrumb" at=189,1523 size=562x59
+Invoking mobile_press_button with args: {"device":"Fused_Android_API_36","button":"HOME"}
+=> Pressed the button: HOME
+Invoking mobile_list_elements_on_screen with args: {"device":"Fused_Android_API_36","format":"text"}
+=> One element per line: @ref Type text= label= name= value= id= at=x,y size=WxH [focused] [selected] [checked] [disabled]
+@e1 FrameLayout id="android:id/content" at=0,0 size=1080x2400
+@e2 FrameLayout id="com.google.android.apps.nexuslauncher:id/launcher" at=0,0 size=1080x2400
+@e3 FrameLayout id="com.google.android.apps.nexuslauncher:id/drag_layer" at=0,0 size=1080x2400
+@e4 View id="com.google.android.apps.nexuslauncher:id/scrim_view" at=0,0 size=1080x2400
+@e5 ScrollView id="com.google.android.apps.nexuslauncher:id/workspace" at=0,0 size=1080x2400
+@e6 FrameLayout id="com.google.android.apps.nexuslauncher:id/search_container_workspace" at=67,231 size=946x273
+@e7 FrameLayout id="com.google.android.apps.nexuslauncher:id/bc_smartspace_view" at=67,231 size=946x273
+@e8 ViewPager label="At a glance" id="com.google.android.apps.nexuslauncher:id/smartspace_card_pager" at=67,231 size=946x273
+@e9 ViewGroup id="com.google.android.apps.nexuslauncher:id/base_template_card_with_date" at=67,231 size=946x273
+@e10 ViewGroup id="com.google.android.apps.nexuslauncher:id/text_group" at=83,337 size=914x62
+@e11 TextView text="Sat, Nov 21" label="Sat, Nov 21" id="com.google.android.apps.nexuslauncher:id/date" at=83,337 size=267x62
+@e12 TextView text="Gmail" label="Gmail" at=314,1491 size=205x273
+@e13 TextView text="Photos" label="Photos" at=561,1491 size=205x273
+@e14 TextView text="YouTube" label="YouTube" at=808,1491 size=205x273
+@e15 View label="Home" id="com.google.android.apps.nexuslauncher:id/accessibility_action_view" at=0,136 size=1080x2201
+@e16 View id="com.google.android.apps.nexuslauncher:id/page_indicator" at=0,1810 size=1080x63
+@e17 ViewGroup id="com.google.android.apps.nexuslauncher:id/hotseat" at=0,1873 size=1080x527
+@e18 TextView text="Phone" label="Phone" at=83,1873 size=173x195
+@e19 TextView text="Messages" label="Messages" at=330,1873 size=173x195
+@e20 TextView text="Chrome" label="Chrome" at=577,1873 size=173x195
+@e21 TextView text="Gmail" label="Predicted app: Gmail" at=824,1873 size=173x195
+@e22 FrameLayout label="Google search" id="com.google.android.apps.nexuslauncher:id/search_container_hotseat" at=90,2125 size=900x165
+@e23 ImageView label="Google app" id="com.google.android.apps.nexuslauncher:id/g_icon" at=101,2144 size=126x126
+@e24 LinearLayout id="com.google.android.apps.nexuslauncher:id/end_part" at=727,2125 size=252x165
+@e25 ImageView label="Voice search" id="com.google.android.apps.nexuslauncher:id/mic_icon" at=727,2125 size=126x165
+@e26 ImageButton label="Google Lens" id="com.google.android.apps.nexuslauncher:id/lens_icon" at=853,2125 size=126x165
+@e27 FrameLayout id="com.google.android.apps.nexuslauncher:id/overview_actions_view" at=0,2010 size=1080x390
