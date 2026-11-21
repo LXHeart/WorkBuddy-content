@@ -1,0 +1,14 @@
+test_all_runtime_links_closed_after_relocation (test_build_package.PackageTests.test_all_runtime_links_closed_after_relocation) ... ok
+test_changed_generated_file_blocks_all_writes (test_build_package.PackageTests.test_changed_generated_file_blocks_all_writes) ... ok
+test_host_root_symlink_cannot_write_outside_team (test_build_package.PackageTests.test_host_root_symlink_cannot_write_outside_team) ... ok
+test_idempotence_and_hashes (test_build_package.PackageTests.test_idempotence_and_hashes) ... ok
+test_path_traversal_and_symlink_escape_rejected (test_build_package.PackageTests.test_path_traversal_and_symlink_escape_rejected) ... ok
+test_roles_and_host_schemas (test_build_package.PackageTests.test_roles_and_host_schemas) ... ok
+test_unmapped_dependency_rejected (test_build_package.PackageTests.test_unmapped_dependency_rejected) ... ok
+test_untracked_output_not_overwritten (test_build_package.PackageTests.test_untracked_output_not_overwritten) ... ok
+test_upstream_change_stops_before_any_generation_write (test_build_package.PackageTests.test_upstream_change_stops_before_any_generation_write) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.956s
+
+OK

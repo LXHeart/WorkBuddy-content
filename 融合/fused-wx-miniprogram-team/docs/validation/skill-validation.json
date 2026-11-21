@@ -1,0 +1,18 @@
+{
+  "portable": {
+    "exit_code": 0,
+    "output": "Skill is valid!"
+  },
+  "codex": {
+    "exit_code": 0,
+    "output": "Skill is valid!"
+  },
+  "zcode": {
+    "exit_code": 0,
+    "output": "Skill is valid!"
+  },
+  "claude": {
+    "exit_code": 0,
+    "output": "Skill is valid!"
+  }
+}

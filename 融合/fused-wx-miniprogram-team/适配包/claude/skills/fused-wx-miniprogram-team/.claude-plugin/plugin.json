@@ -1,0 +1,6 @@
+{
+  "name": "fused-wx-miniprogram-team",
+  "version": "1.0.0",
+  "description": "微信小程序全流程专家团。统一需求澄清、PRD、交互原型、开发、独立验收及缺陷回归；关键阶段与用户确认，支持局部任务和续跑。入口 /fused-wx-miniprogram-team。",
+  "agents": "./agents/"
+}
