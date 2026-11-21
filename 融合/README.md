@@ -18,4 +18,8 @@
 | [fused-mp-dev-team](./fused-mp-dev-team/) 小程序开发专家团 | 需求/原型就绪后的开发团:架构师 grill 选型 → 契约先行三轨并行(小程序/管理端/后端 Java/Node) → 三审盲审+评审官裁定 → ≤2 轮升级梯子;10 席,AC 回链+可部署交付 | 2026-10-31 经六项规则修正+四项优化(F01~F10)后评审通过并安装到 ZCode 用户级(fused-mp-dev-team 技能 + 9 agents,运行实测待新会话;上游衔接 fused-mp-req-team) |
 | [fused-mp-test-team](./fused-mp-test-team/) 小程序测试专家团 | ②交付后的独立功能验收团：三档重验、③实测与②采信分列、方法/环境/断言三维证据、双端GUI串行、缺陷由用户转交②、独立门禁；6席，视觉为本团看得清；设计/微信指南内置 | 2026-10-31整体审查+工作流优化后评审通过并安装到 ZCode 用户级(fused-mp-test-team 技能 + 5个本团agents（2026-11-01完成包内整合）,2026-11-01已纳入共享工具同步;运行实测待新会话;上游衔接 fused-mp-dev-team) |
 
-Codex 适配：三个团队已完成安装及持续同步修复，入口为同名技能，成员为 Codex TOML 角色；2026-11-05 完成核验，详见 [修复与验证记录](fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/report.md)。完整业务流程仍待新会话按项目实测。
+新增融合档案：[fused-android-team](./fused-android-team/) ★ 安卓优先的跨平台应用专家团。覆盖需求、轻量高保真原型、客户端／后端／Web后台开发、审查、测试和自动缺陷闭环；2026-11-21已完成ZCode用户级安装（1个技能＋12成员）与移植快照，支持同角色多实例；Codex/Claude Code为待安装适配包，团队运行试点尚未完成。
+
+新增融合档案：[fused-wx-miniprogram-team](./fused-wx-miniprogram-team/) ★ 微信小程序全流程专家团。一个总主理人统得好加19个专业席，统一需求/原型、开发与独立验收，关键节点与用户确认，确认后内部完成缺陷修复与回归；2026-11-21在指定目录建立独立技能及Codex/ZCode/Claude Code待安装适配包，原三个团保持不动。验证范围见该团记录，用户级安装及真实业务试点尚未执行。
+
+Codex 适配：三个小程序团队已完成安装及持续同步修复，入口为同名技能，成员为 Codex TOML 角色；2026-11-05 完成核验，详见 [修复与验证记录](fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/report.md)。完整业务流程仍待新会话按项目实测。
