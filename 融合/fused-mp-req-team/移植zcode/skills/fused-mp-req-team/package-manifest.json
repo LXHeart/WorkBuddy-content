@@ -3,7 +3,7 @@
   "team": "fused-mp-req-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team",
   "install_root": "/Users/LXH/.zcode",
-  "config_sha256": "ddd83da4eb205f78b2dee9d23073af1d16da24e3127c3f6cddaa8313058cedc5",
+  "config_sha256": "ab1baba1331de9fe41d9809da18f0be85a17bdd6fd13b4d2965bf7ae7eb89d0d",
   "generator_sha256": "4bdb02709bb9d50b07e67b8cf6ac5b1bdd55a8606b91f805b7f0725913618a43",
   "source_files": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "path": "agents/fused-mp-req-platform.md",
-      "sha256": "3be0fa0c628bde56fb5fa5a97c20d7bc01d17dbd468822f5c0c2c68b341f9264"
+      "sha256": "983078a334338a5a176248b479d87638a3c678495e8a6b0e62a820660e11a97c"
     },
     {
       "path": "agents/fused-mp-req-prototyper.md",
@@ -122,7 +122,7 @@
     },
     {
       "path": "agents/fused-mp-req-reviewer.md",
-      "sha256": "57bbbcf65e68cb1c0ccc07c6de52be4b48d26601923b342a68719bb8b26ba925"
+      "sha256": "5f29c862f818e585fe200d82a178afe8365f4dc50a465733ab2387dc9446a495"
     },
     {
       "path": "skills/fused-mp-req-team/SKILL.md",

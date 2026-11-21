@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-11-20T16:49:52.733114+08:00",
+  "hosts": {
+    "codex": {
+      "version": "2026-11-20-regression-scope-v1",
+      "artifact_count": 36,
+      "source_count": 37,
+      "artifact_hash_and_snapshot_mismatches": [],
+      "source_hash_mismatches": [],
+      "manifest_equal": true
+    },
+    "zcode": {
+      "version": "2026-11-20-regression-scope-v1",
+      "artifact_count": 36,
+      "source_count": 36,
+      "artifact_hash_and_snapshot_mismatches": [],
+      "source_hash_mismatches": [],
+      "manifest_equal": true
+    }
+  },
+  "checks": {
+    "toml_agents_parsed": 9,
+    "zcode_frontmatter_preserved": [
+      "fused-mp-dev-mini-frontend.md",
+      "fused-mp-dev-backend.md",
+      "fused-mp-dev-reviewer-testing.md",
+      "fused-mp-dev-adjudicator.md",
+      "fused-mp-dev-reviewer-correct.md",
+      "fused-mp-dev-qa.md",
+      "fused-mp-dev-admin-frontend.md",
+      "fused-mp-dev-architect.md",
+      "fused-mp-dev-reviewer-security.md"
+    ],
+    "protected_files_count": 450,
+    "protected_files_changed": [],
+    "config_only_dev_version": true,
+    "quick_validate": {
+      "exit": 0,
+      "stdout": "Skill is valid!"
+    }
+  },
+  "validation_scope": "Package/source integrity and installation invariants; manual scenario review recorded in report; no new business runtime test",
+  "runtime_verified": false
+}

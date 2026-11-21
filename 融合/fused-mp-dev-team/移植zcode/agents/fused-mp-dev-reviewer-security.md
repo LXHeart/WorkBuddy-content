@@ -4,7 +4,7 @@ description: "安全合规审查员「守得牢」，仅由 fused-mp-dev-team �
 tools: Read, Write, Glob, Grep, Bash
 color: "yellow"
 injectAgentsMd: true
-model: "account:bigmodel-individual-coding-plan/GLM-5.3-Flash"
+model: "account:bigmodel-start-plan/GLM-5.3-Flash"
 thoughtLevel: "max"
 ---
 

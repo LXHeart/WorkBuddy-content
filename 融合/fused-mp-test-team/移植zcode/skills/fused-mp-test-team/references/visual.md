@@ -36,4 +36,22 @@
 
 caseId/file 必须对应输入；保留 caseId/file/verdict/evidence，issues 可选。未知字段不作为通过依据。对比项在 evidence 标明配对文件，主理人保存原始回传与作者、读图通道和基线；无效 JSON 或缺字段只视为未完成回传，不补造专业结论。
 
+### 派发清单与机械索引
+
+取景描述来自当前attempt原件，尤其核输入值/单位、页面、对象和时点；不能从另一个成功样本复制。先冻结清单及原图摘要，再送判；收到回传后分别从原图字节计算`imageSha256`、从原始JSONL字节计算`responseSha256`，不用含义不明的`sha256`混装两者。配对图也各有路径与摘要。更正判据保留原清单和回传，用新判据ID标明替代关系，不能直接覆盖旧失败。
+
+多批汇总可用包内[visual_index.py](/Users/LXH/.zcode/skills/fused-mp-test-team/scripts/visual_index.py)减少手工映射；它只输出单批派生索引，不改变判定、不生成PASS、不证明看过图，也不另建手工状态库。原始JSONL仍是专业回传，跨批取舍由主理人按已有对账规则处理。旧资料可继续按上述字段人工核对，不强制迁移历史文件。
+
+输入清单示例（摘要须在派发前从实际文件计算；占位值不可用于验证）：
+
+```json
+{"schema":1,"batchId":"visual-01","baseline":"本轮实际基线","reader":"实际视觉席","imageChannel":"已核原生通道","criteria":[{"caseId":"TC01-visible","criterion":"保存按钮完整可见","file":"/abs/current.png","imageSha256":"实际原图SHA256","expectedSource":"需求AC及版本","captureSource":"results中当前attempt的页面和值","references":[]}]}
+```
+
+对比项的`references`填`{"file":"/abs/reference.png","imageSha256":"实际摘要"}`；主图与配对图合计≤8张。回传需与清单逐项一一对应，缺项/重复、错误文件、图像漂移或无效JSON会失败并保留原件；核原因后补证，不能重算派发摘要掩盖漂移。
+
+```sh
+python3 /absolute/package/scripts/visual_index.py --manifest /abs/batch.json --responses /abs/raw.jsonl --output /abs/new-index.json
+```
+
 视觉输出不是第六种执行状态。用例五态、必需断言与最终门禁仍按 [证据规范](/Users/LXH/.zcode/skills/fused-mp-test-team/references/evidence.md)：必需视觉无法判断且无独立失败则 BLOCKED；已有必需断言失败则 FAIL 并披露视觉缺口；只有经确认不适用才记 N/A。

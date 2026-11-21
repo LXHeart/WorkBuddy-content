@@ -1,0 +1,618 @@
+[
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/WORKING-CONTEXT.md",
+    "sha256": "ce4c22633117bf4c550038123019e194fe41cf201ea6df8a9409eab60d86d91f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/OPTIMIZATION-20261116.md",
+    "sha256": "b5bd6b5b120283716be6af32d8d4c161c24cc1e6b936f966b82255b8f97b847c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/OPTIMIZATION-20261113.md",
+    "sha256": "8b58cf510103f3dd1bb7ea2f6e5292f4bb9f2b2bcd37bd34eed96dfe92736a61"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/README.md",
+    "sha256": "68e6f591e3a648ec28def99353dd4c3acda8e029ac9166fea60a4a47d4753457"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-adjudicator.md",
+    "sha256": "bc31ba3aa02c044cb2b655b030f83ef608c4f1f07288ca91afe0fda65f8ef7c2"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-visual-judge.md",
+    "sha256": "e60b9d758b708bb873bf37c0d9340d46bbe7487251f578d35b5cfbf6117eb54b"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-lead.md",
+    "sha256": "29be9019e624381bd32ecbc030389d33e827f4fcc23babdf8603a05dacd68ba2"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-web.md",
+    "sha256": "44a110955eea13d2febb41b02fbd105a143626ceeba803cc116d134ce418c36a"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-mini.md",
+    "sha256": "f57e9bbfb128f2fda3d352b3ca7f80f12226e912089c49e445323c1603bd4ea5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-designer.md",
+    "sha256": "33ce348c7250ab5ecf88d81d215018fd229363c79ee99cd0e9dc0975078da7d4"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/安装说明.md",
+    "sha256": "f1e6bfdb510103998f06bb413c539dfc98ff17f92483c4bb5de5db8bbd7a0d14"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/visual.md",
+    "sha256": "2d285ce03f6b18216bb8349ac88f9bec32106e4dc33b7feb9d0486c890999610"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/orchestration.md",
+    "sha256": "f3e4d0bf7bb00941174189649ea8469017f435d4a687f19dbcab6fb9ae238dd8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/sources.md",
+    "sha256": "aed83e48fabae1d3a91ecf5d3a40e32f93b89258b335f852c39027f8f803525f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/evidence.md",
+    "sha256": "8fc7844f8666da1779b4994618ab42ef75a908bcb2f387e1f2cbfdb87276da7e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/self-check.md",
+    "sha256": "65ed45744257fd339fa05a86562762ba25fc80d310527a7ec587d71905344f4f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/test-design.md",
+    "sha256": "17d15c45f6cfdeb8fb45d77a7bb915567f0805bbb785c0033786244bd2f68efa"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/wechatide.md",
+    "sha256": "5f60b8a2e90684de7309d2d9948ac50b0019a52ff39779ccabada0dc95e5d20b"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/execution.md",
+    "sha256": "d4a1e92b5c4eb8a7ba92e53b34472260646caea66c763f08734cae661effefaa"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/runtime.md",
+    "sha256": "9a3b18991b9d29195287001cc3a30c23dfd977d46d20c27af515d2be7cfdcaaa"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/defects.md",
+    "sha256": "43e278c28a4237c4df1bd622c87384cb418b6637b1af9986e44e3c3c7da6cddb"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/documents.md",
+    "sha256": "16738146aab1c9bf8dc55b013933f5fdb34556b3d502f1b5acf79df0d5b2f412"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/安装说明.md",
+    "sha256": "a2edd380520aef13c8760f5fb36f957f1a2e28d4930ee3ffa09e7a73235fc069"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/安装说明.md",
+    "sha256": "551058f36e0c19cc3ffbdbc9bce2f1c2c21979e0618660aafeaadad8e7c99c19"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "045e07e3b2ff5d6887f3aec25309db03776e1cebf2a30523a40b1febc56ecf26"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/state.md",
+    "sha256": "1e867c09d4bf9e52d818d00142565adb9186a83afe604e4441487b22bb29872c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/coverage.md",
+    "sha256": "99dac6b4e5b8a9fb62020bb773e60b4d2e9390a1f3ed250f8052047690c39ad7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a311e9fdced30febf070bc340ac8dc20d96a463318d0487126ed4d67ac15a3c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "98148b5b48c9f3b0933aa7e7110468a9611bd7a4d6b77dfc0f24925982e59b58"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "cbf3ea02c24eea198d823adb0306773b5fcffe2da2943f2a875378ba91dd0687"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "68703305aad568cf49b423182d3e706684c14f65fb94a36c5d7a0ab61f2de5c7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/LICENSE",
+    "sha256": "303d4ed32df4ca2ae80b058c273c5e483d5c9c884b9f06ae0158db398ca87665"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/README.md",
+    "sha256": "e53ae7de7dd46c1d292331d5f46c46687a9c71073e458d1a984e8f45f79af790"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "d646c9959705495e82ddfd385bb6e9919a5950336e5edb35189662e6c90a7708"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "72718b3e66702c8c86225cd8fc14b21281ac8cd194fe4e1567affebd99c0aee9"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "803314e8db9ab483bb8f1ccd2a1a8be1a3264a5b471b7c66937d9b973bde3c66"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "ffa897ddbf654a85150ed194e128265e7ac3cb34b5c3a1aba718f0fbc8992648"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "fc134415c9a86d9d10aca80a650dfab61e3c59c5d85cb9341e87c1fa9d8f4764"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "a1b761db6bf90c1ea54cc24284360ee90368d63e3533aa22b2b3708fe15b161a"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "76947f2a9cf7e872ec595d568011aac1bae4e61e23a810d91b25523df34ec00d"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "18cc5735811ae23f380f27024d14daac2165fff8aff188b8f72327b9bf1242cf"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "4d833e60709d1f2ddbfbf82d609c3fd5a05d0c55c27bb6288d5a93d9bc6088db"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "ce3833ac196f8422da027543079c28d64b1739ecd5be5a17b9de7888b14e6d14"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "5ccc092f33249b58e93e58a4cb6bb2062ed1dd19f959e924174e646180acab8d"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/agents/fused-mp-test-executor-mini.md",
+    "sha256": "61bb2bf31c78b6c5ff7a2ec641aacaf6cea4958963e2cc5aabacebd6daa1ca4b"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/agents/fused-mp-test-designer.md",
+    "sha256": "c2b849369303bd68e021cf99327bc3a82e084a237d5b21b0f52bdfd599402797"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/agents/fused-mp-test-adjudicator.md",
+    "sha256": "6e8ae537dab71b0c138f4c2c17415bb84178c08e0cba4fb8c292cc9519958728"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/agents/fused-mp-test-visual-judge.md",
+    "sha256": "23984f9daa8423745e68dbb18b36efbc9e4471da830f3a9607a22d6b82f23e0e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/agents/fused-mp-test-executor-web.md",
+    "sha256": "3a8be28957f19d3cb72ee315f0d0b0d47b365777f692ddbcedf34fc57b1874fc"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/.claude-plugin/plugin.json",
+    "sha256": "3eec2018d2391dc92e60b4f997b4ab14b39e74b553dee7a48d026f9949edd0b8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "d14bc5ca29b24466e7553a431486fa5f3d28bd66f5205eca43e6feb100a6dbbc"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "b4f622a682ac020c4841da76834e7986bc62903ffdeaebc019e6e15a4d94a1e1"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植claude/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "2be25bbf50efe30a2b5fa8fca59efc68578b4661d0bcefd05954a7825fa4a6d5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/agents/fused-mp-test-executor-mini.md",
+    "sha256": "cd1149a9947734f0d3e19d9ef4f14e9645b7698ec835227fea8ff3f948e16a8e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/agents/fused-mp-test-designer.md",
+    "sha256": "97ed33b6b68b87830e15c0f4368cce0cf614077d9b6f1c6c85b86008ceefd538"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/agents/fused-mp-test-adjudicator.md",
+    "sha256": "3ce8fb2ccdf1e19d352542b9a76d66fa640b0efaf031fb026af7a75d56eb3620"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/agents/fused-mp-test-visual-judge.md",
+    "sha256": "5fda3015ebaec73230fde7c5c9480982be9eab99e789190ace0349d55b6dafb6"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/agents/fused-mp-test-executor-web.md",
+    "sha256": "8bfb88ec221a377da34cdd75fdd8e1dbcda0d10cd19cbe1fc96081a4d89a5408"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "9362a157638dd929ff3cb0344301978e0a277f8bb043b56ca660e3691b71162f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "066545f5ff752f3be6d95d7e9628b3c0f47b45b89211da282c7c7a4e53549065"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/runtime-evidence.md",
+    "sha256": "be34e60c42453b527b2b644bbf34e7c4a974b96c1a67408418a613c798887081"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "75c91da4ebffa2a519e951352a263d8a23c7821c0b59b623aff84f2b618ecd10"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "fa7eb9c5af9ae01be39b683b59b164db3e5e1b12fd1be9c3292d3513b9d5bfb7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "add8b54882329722d61bff5cd11931325f38310cc41b32913395ec4e81aed0e1"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "5246b54a428c7f3e4a3eafcb8680fed1611cc2d012d777f72c8610d27ea44b97"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "65ed45744257fd339fa05a86562762ba25fc80d310527a7ec587d71905344f4f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "8642a16efb6a3fa9fb276f7aead2214ba40a9e0949ca9e9afdd56992e4e9e50f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "a4e17b519877e05e3e6d8ffa01b07ea6489ebaea9fe03f1ecf810e5f754a8669"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "e7de0a0b5bd05b212494081c14aec2ef77ff5a031f02eb0a5e46d8be51b36d6c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "a8056af9c97f57edfb171dc50200c9dd77fd20cdaa7b066fb100f15221a9cf14"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "2929c3d8a0b7fc256b96f81400c496d32973bb32a8af650e7572b4e88c960999"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "75dcf8aa659c333f1ca9eac5487823267196ebf9efcab0e22f032a52a2444a5e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "0d84937eaf40238fd3a8233e0f56d6208f7ffd0cb53da0fad7f857e9d37e67bb"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "44bea85f8003a740b31f5c13e24356fd103908508255b7177b722b457247c926"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "b57c3bd734df8980d5d2ee6643fb45704cd3aa9ea12de58d4841a47b1ceaf8ea"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "99dac6b4e5b8a9fb62020bb773e60b4d2e9390a1f3ed250f8052047690c39ad7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a311e9fdced30febf070bc340ac8dc20d96a463318d0487126ed4d67ac15a3c"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "98148b5b48c9f3b0933aa7e7110468a9611bd7a4d6b77dfc0f24925982e59b58"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植zcode/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "ea46e45ffeb8758a390e9ed3abe1d53a8c9c60558fdfa0098407aaf21f69c6f7"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/agents/fused-mp-test-visual-judge.toml",
+    "sha256": "1e832289907c8c6d3deb2bd5b3fab0b3320ea15e8a721049f4c6599169b5c7c1"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/agents/fused-mp-test-executor-mini.toml",
+    "sha256": "e3e24c3d156b06c25ad050b87be1ece9962d44e1ed6f8d24d633eb0c7510b7a6"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/agents/fused-mp-test-adjudicator.toml",
+    "sha256": "44077e70188e338d2e34e03b1c1b73db1ff2fb27a8d5ed8b0a668447e162df9f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/agents/fused-mp-test-executor-web.toml",
+    "sha256": "81d86b2991fc36b3139da41b2bfd6c37120afd575184067e6f9de87abfc58ce8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/agents/fused-mp-test-designer.toml",
+    "sha256": "3745883e6a02ff261b2080350c7220ff2bd7b83798a8308b4b1e65b391d639cb"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "7d9895803e2523545199bdb762d59162556270429f82cf9e05c71226165334a5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "e23e2101f128b3bf081a7a200c1e15fdb9af3f582a35f61c4aba24f879d79236"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "eb44707b16c0be7b1ed4afc79602e6145c3c6a9996913bbf3db70b2dec14f98d"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "4439ed2298f1c87c89aa0aff9b17f00b95072247db0c116f97e070d04fab3d5f"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "ca30b4bd259a34f00659fd30cfcdf00b936567f963e4dd5eaae4e5217d1776a3"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "05e1828adc54cd4b142b98e9c7d358222aa08d4ae56b76994acedb43e14aabc9"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "fe3042d65afe6d5723ab535ecae1365705b0f34160116816d83c07dfc4bc027e"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "3e0d71351e544b2e70c428cdd06d194789cb50a568e3cf1e70ee52560f3997d6"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "7a1ffb924f88084744c797c943fb805f5cd83d90ef53b83235255af930d29614"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "0cc10797bad8d22e51c021feed19124c6dc5c73581e14994dfed544a0b0195ef"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "2afae2778e1749cf814dac454b2ccc6c8f0fcde623cb878d2d1670d2497a6053"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "3ab2e832513edb6dc618c698800d524745fb85660d65e76ec6e7efb6223e2cc1"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "21d4836a8c53bc1d9e61a562cd9ca90ab32ccf9867c286ef840941374ba18dbd"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "684285db3fbd2ec7e8328f8bc4832cac59ce37b63faaa8ed6fe6a1d9ed3e1506"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/移植codex/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "268aa0c66dd5f5e301b5a7ffd61d4123f28b8231eeb0fcbe8d340cc3fdb75562"
+  },
+  {
+    "path": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/package-config.json",
+    "sha256": "d8149ce81c7afd4030657f017524003ed01a1fc2ec85f11e1ef7ff1be3704d61"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/package-manifest.json",
+    "sha256": "7d9895803e2523545199bdb762d59162556270429f82cf9e05c71226165334a5"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/SKILL.md",
+    "sha256": "e23e2101f128b3bf081a7a200c1e15fdb9af3f582a35f61c4aba24f879d79236"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/visual.md",
+    "sha256": "eb44707b16c0be7b1ed4afc79602e6145c3c6a9996913bbf3db70b2dec14f98d"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/orchestration.md",
+    "sha256": "4439ed2298f1c87c89aa0aff9b17f00b95072247db0c116f97e070d04fab3d5f"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/sources.md",
+    "sha256": "ca30b4bd259a34f00659fd30cfcdf00b936567f963e4dd5eaae4e5217d1776a3"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/evidence.md",
+    "sha256": "05e1828adc54cd4b142b98e9c7d358222aa08d4ae56b76994acedb43e14aabc9"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/self-check.md",
+    "sha256": "dc6767d65d98d53dbb7cc7b5b23eebe77a69cb491be75d418597798418a7adc3"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/handoff-contract.md",
+    "sha256": "cd46c86156ff68fea44164ec816daf2487675802dd17c8526768812948fe5d56"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/discussion.md",
+    "sha256": "5422153374a4a15f6cbfc8e57469696283509064bf7c891fbf34c547f52b0ec5"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/test-design.md",
+    "sha256": "fe3042d65afe6d5723ab535ecae1365705b0f34160116816d83c07dfc4bc027e"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/wechatide.md",
+    "sha256": "3e0d71351e544b2e70c428cdd06d194789cb50a568e3cf1e70ee52560f3997d6"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/execution.md",
+    "sha256": "7a1ffb924f88084744c797c943fb805f5cd83d90ef53b83235255af930d29614"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/runtime.md",
+    "sha256": "0cc10797bad8d22e51c021feed19124c6dc5c73581e14994dfed544a0b0195ef"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/concurrency.md",
+    "sha256": "a73fed071933cdb8ba40d90b1c4182af95ea8f26466d16bc1f31ccc2e362ad97"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/defects.md",
+    "sha256": "2afae2778e1749cf814dac454b2ccc6c8f0fcde623cb878d2d1670d2497a6053"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/references/documents.md",
+    "sha256": "3ab2e832513edb6dc618c698800d524745fb85660d65e76ec6e7efb6223e2cc1"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/dispatch-brief.md",
+    "sha256": "21d4836a8c53bc1d9e61a562cd9ca90ab32ccf9867c286ef840941374ba18dbd"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/defect-report.md",
+    "sha256": "70836e72a6c3b3f02af179e409923e9a8f240840892b05b9085377ec65dc0243"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/state.md",
+    "sha256": "684285db3fbd2ec7e8328f8bc4832cac59ce37b63faaa8ed6fe6a1d9ed3e1506"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/results.md",
+    "sha256": "4e6ff77bc88863c55404e5b9d1ad2f30e5727c501ad77aef5e27f36b37997884"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/coverage.md",
+    "sha256": "48d5bd017fff63cc108fbe29f0eeb56a52c635c0e2abccaa232b8e4eef88c974"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-cases.md",
+    "sha256": "9a9ce91bd540482c289e471c968a1bf95b63fa9527bfc3015bca694bd2d465be"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/acceptance-report.md",
+    "sha256": "ac1941998bd8ca4056b043c867db2a50b0881b8625fb2f33a98580aefc7671e8"
+  },
+  {
+    "path": "/Users/LXH/.codex/skills/fused-mp-test-team/templates/test-plan.md",
+    "sha256": "268aa0c66dd5f5e301b5a7ffd61d4123f28b8231eeb0fcbe8d340cc3fdb75562"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-visual-judge.toml",
+    "sha256": "1e832289907c8c6d3deb2bd5b3fab0b3320ea15e8a721049f4c6599169b5c7c1"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-executor-mini.toml",
+    "sha256": "e3e24c3d156b06c25ad050b87be1ece9962d44e1ed6f8d24d633eb0c7510b7a6"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-adjudicator.toml",
+    "sha256": "44077e70188e338d2e34e03b1c1b73db1ff2fb27a8d5ed8b0a668447e162df9f"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-executor-web.toml",
+    "sha256": "81d86b2991fc36b3139da41b2bfd6c37120afd575184067e6f9de87abfc58ce8"
+  },
+  {
+    "path": "/Users/LXH/.codex/agents/fused-mp-test-designer.toml",
+    "sha256": "3745883e6a02ff261b2080350c7220ff2bd7b83798a8308b4b1e65b391d639cb"
+  }
+]

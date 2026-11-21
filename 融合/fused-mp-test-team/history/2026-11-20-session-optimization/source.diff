@@ -1,0 +1,467 @@
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/WORKING-CONTEXT.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/WORKING-CONTEXT.md
+@@ -4,11 +4,11 @@
+ 
+ ## 当前维护检查点
+ 
+-- 本次目标/版本：按双项目审计优化三团；`2026-11-17-audit-v1`，重点为计划职责分类、旧分母迁移、前提预检与当前状态核对。
+-- 范围与授权：用户明确要求“根据这轮审计结果，帮我优化调整这三个技能团”；源稿、共用约定、ZCode快照和生效安装。
+-- 当前状态/证据：[实施与验证](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md) 为本轮权威记录；修改前原件与哈希在其中定位。更新进度、未完成项和验证结果只在该记录维护。
+-- 运行边界：包/链接/哈希校验及隔离情景试用不能证明真实ZCode派发、GUI或跨会话恢复；当前版本真实宿主场景保持未验证。
+-- 约束：用户已有改动、原版档案和业务项目记录保留；本轮未同步Codex/Claude Code安装，不把源版本当其他宿主已生效。
++- 本次目标/版本：根据Codex会话01a1f352-b01c-7400-8200-95ed1e687638优化测试团；`2026-11-20-session-efficiency-v1`，重点为调度与补测差额、探索上限、能力阻塞继承、校准/因果及视觉索引。
++- 范围与授权：用户指定本团队路径并要求“根据会话帮我优化调整这个技能”；修改本团源稿及单团版本字段，同步会话所用Codex安装和快照。
++- 当前状态/证据：[实施与验证](history/2026-11-20-session-optimization/report.md) 为本轮权威记录；修改前原件与哈希在其中定位。更新进度、未完成项和验证结果只在该记录维护。
++- 运行边界：包/链接/哈希校验、索引脚本执行及历史文件复核不能证明新版真实派发、GUI或性能改善；当前版本真实宿主业务场景保持未验证。
++- 约束：用户已有改动、原版档案和业务项目记录保留；本轮未同步ZCode/Claude Code及其他团队安装，不把源版本当其他宿主已生效。
+ - 调度：团队业务新任务先询问总并发N，同任务续跑沿用有效答复；本轮技能维护的隔离评估不是启动业务团队。
+ - 下一步：按权威记录核本轮收口；后续真实业务试点按实际版本/场景留证，不继承本档案为生产操作授权。
+ 
+@@ -29,5 +29,5 @@
+ 
+ - 当前规则：[README](README.md)、[主理人](提示词设计稿/mp-test-lead.md)、[运行规范](references/runtime.md)。
+ - 全量决定：[history/decisions.md](history/decisions.md)；本轮依据与取舍引用实施记录。
+-- 上轮恢复入口及旧记录指针：[修改前原件](../fused-mp-tooling/history/2026-11-17-audit-implementation/before/source/fused-mp-test-team/WORKING-CONTEXT.md)；其旧“当前”字段仅为历史，不作为本轮状态。
+-- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target zcode --team test`；授权同步使用 `--apply --keep-snapshots 0`，其他宿主另定范围。
++- 上轮记录：[2026-11-17审计实施](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md)；旧“当前”字段仅为历史，不作为本轮状态。
++- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target codex --team test`；本轮同步加 `--apply --keep-snapshots 0`（不滚动删除已有自动快照）；其他宿主另定范围。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/README.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/README.md
+@@ -1,8 +1,8 @@
+ # 小程序测试专家团（fused-mp-test-team）
+ 
+-当前维护版本 `2026-11-17-audit-v1`：依据双项目审计补齐计划职责分类、旧分母迁移、前提预检与当前状态核对。本轮同步目标为ZCode，其他宿主保留原安装版本；实施、备份和验证见 [本轮记录](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md)。新任务并发询问及同任务续跑规则沿用。
++当前维护版本 `2026-11-20-session-efficiency-v1`：依据Codex会话“启动小程序验收测试”修正批次调度、动作族阻塞复用、探索上限、夹具/故障时序和视觉索引。源稿、Codex快照与生效安装同步；ZCode/Claude Code安装仍为各自原版本。依据、备份与验证见 [本轮记录](history/2026-11-20-session-optimization/report.md)。新任务并发询问及同任务续跑规则沿用。
+ 
+-> 融合团队③ · 当前规则：2026-11-17-audit-v1 · 同步与验证状态见本轮维护记录
++> 融合团队③ · 当前规则：2026-11-20-session-efficiency-v1 · 同步与验证状态见本轮维护记录
+ 
+ ②交付后的独立功能验收团：输入①需求/原型交接与②开发交接，充分理解需求→设计用例→按证据边界多轮执行→用户转交缺陷给②→修复后回归→独立裁决。范围包括小程序和配套Web管理端，API作为业务闭环环节；不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。
+ 
+@@ -51,6 +51,7 @@
+ | 唯一入口/目录/编号/写入责任/恢复 | [documents](references/documents.md) |
+ | 采信/统计/五态/门禁/视觉证据 | [evidence](references/evidence.md) |
+ | 双端/API/环境/数据与资源 | [execution](references/execution.md) |
++| 夹具/故障注入/时钟与恢复因果（用到时读） | [measurement](references/measurement.md) |
+ | 需求理解与冲突回流 | [discussion](references/discussion.md) |
+ | 缺陷三区/分流/回归/关闭 | [defects](references/defects.md) |
+ | 宿主/能力/安装自验 | [runtime](references/runtime.md) |
+@@ -61,7 +62,7 @@
+ 
+ ## 档案结构与运行状态
+ 
+-6份角色提示词（主理人+5成员）；12份references源稿（安装时再生成共享handoff-contract及concurrency）；8份templates（含results与dispatch-brief）；原外部视觉快照已归入history，仅供追溯；history保留设计决定、沟通、审查、验证和优化前快照；移植zcode/、移植claude/、移植codex/为对应安装快照。当前文档只保留现行规则，历史决定不改写。
++6份角色提示词（主理人+5成员）；13份references源稿（安装时再生成共享引用）；8份templates（含results与dispatch-brief）；1个可选视觉索引脚本。原外部视觉快照已归入history，仅供追溯；history保留设计决定、沟通、审查、验证和优化前快照；移植zcode/、移植claude/、移植codex/为对应安装快照。当前文档只保留现行规则，历史决定不改写。
+ 
+ ZCode当前安装：主理人→fused-mp-test-team技能，5名本团成员→fused-mp-test-* agents，含专属视觉席看得清。references/templates随包部署，测试设计/生命周期/微信指南/视觉协议均内置；不依赖其他测试技能和共享视觉agent。浏览器、微信工具与原生图片输入属于现场运行能力，按runtime核验。适配差异与验证见 [安装说明](移植zcode/安装说明.md)。能力自验/仅设计不依赖②冒烟；首次完整业务验收需真实开发交接、适用冒烟证据与③能力自验。②受阻可先局部补测，缺失前提只阻塞依赖用例，完整放行仍须满足全部必需门槛。
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/visual.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/visual.md
+@@ -36,4 +36,22 @@
+ 
+ caseId/file 必须对应输入；保留 caseId/file/verdict/evidence，issues 可选。未知字段不作为通过依据。对比项在 evidence 标明配对文件，主理人保存原始回传与作者、读图通道和基线；无效 JSON 或缺字段只视为未完成回传，不补造专业结论。
+ 
++### 派发清单与机械索引
++
++取景描述来自当前attempt原件，尤其核输入值/单位、页面、对象和时点；不能从另一个成功样本复制。先冻结清单及原图摘要，再送判；收到回传后分别从原图字节计算`imageSha256`、从原始JSONL字节计算`responseSha256`，不用含义不明的`sha256`混装两者。配对图也各有路径与摘要。更正判据保留原清单和回传，用新判据ID标明替代关系，不能直接覆盖旧失败。
++
++多批汇总可用包内[visual_index.py](../scripts/visual_index.py)减少手工映射；它只输出单批派生索引，不改变判定、不生成PASS、不证明看过图，也不另建手工状态库。原始JSONL仍是专业回传，跨批取舍由主理人按已有对账规则处理。旧资料可继续按上述字段人工核对，不强制迁移历史文件。
++
++输入清单示例（摘要须在派发前从实际文件计算；占位值不可用于验证）：
++
++```json
++{"schema":1,"batchId":"visual-01","baseline":"本轮实际基线","reader":"实际视觉席","imageChannel":"已核原生通道","criteria":[{"caseId":"TC01-visible","criterion":"保存按钮完整可见","file":"/abs/current.png","imageSha256":"实际原图SHA256","expectedSource":"需求AC及版本","captureSource":"results中当前attempt的页面和值","references":[]}]}
++```
++
++对比项的`references`填`{"file":"/abs/reference.png","imageSha256":"实际摘要"}`；主图与配对图合计≤8张。回传需与清单逐项一一对应，缺项/重复、错误文件、图像漂移或无效JSON会失败并保留原件；核原因后补证，不能重算派发摘要掩盖漂移。
++
++```sh
++python3 /absolute/package/scripts/visual_index.py --manifest /abs/batch.json --responses /abs/raw.jsonl --output /abs/new-index.json
++```
++
+ 视觉输出不是第六种执行状态。用例五态、必需断言与最终门禁仍按 [证据规范](evidence.md)：必需视觉无法判断且无独立失败则 BLOCKED；已有必需断言失败则 FAIL 并披露视觉缺口；只有经确认不适用才记 N/A。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/orchestration.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/orchestration.md
+@@ -36,6 +36,14 @@
+ 每次执行席回传含FAIL时，主理人先核计划扩测触发条件，撤销受影响候选及已生效采信/历史引用的当前有效性，保留原始事实，登记新增补测集并交设计师更新覆盖。缩小影响范围须有可复核的依赖/版本依据；不能用“豁免”免除P0/P1或其他③必测，不留到终裁才处理。批准引用证据前按 [证据规范](evidence.md) 核原运行件及双向编号映射；同一TC含不同断言时逐断言拆分，不以区间名称代替真实内容。
+ 
+ ## 阶段机与出口
++
++### 批次与增量收口
++
++按共享前提、数据生命周期和业务族安排执行段。并发N=2时只保留一个活动子席：同一执行席可以连续完成依赖紧密的用例；在安全交接点集中送判已有图片，视觉仍每批≤8图。不因每个TC结束就切席、全量重读设计或再次恢复同一份基线；每TC仍核前置隔离并落盘，按计划的隔离需求及批末/异常精确恢复。
++
++初次计划核完整源AC与断言去向，执行中只有新增需求义务、FAIL影响扩展或证据失效才回设计席。普通进度由执行results和主理人轮次索引消费；设计师可在阶段末集中更新coverage，plan/cases没有设计变化就不换版重写。需新增覆盖时先明确受影响断言/参数及原分母增量，无关已核段不全量返工，终裁前再做一次完整对账。
++
++补测派发以“未满足的断言或参数→已有有效证据→本次新增动作→停止条件”为单位。TC已FAIL也要披露其中缺口，但不为证明同一已确认偏差反复执行相同参数；必要的影响定位、失败后下一正常写及冷读仍须完成。环境/能力解锁只补受影响缺口，不把整个TC或矩阵默认重跑。到达用户停止边界，或本轮剩余项均只有外部解除条件时，完成恢复、对账和独立裁决；未完项保留BLOCKED/NOT-RUN及具体原因。
+ 
+ planning → smoke-test → smoke-fix → smoke-regress → round-1-test → round-1-fix/regress → round-2-test/fix/regress；round-N 按需继续。无缺陷可跳过 fix/regress 并记原因；fix 在③表示等待/核对②交接，不是自行修复。
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/self-check.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/self-check.md
+@@ -57,3 +57,16 @@
+ | SC36 | ②内部模拟切片完成，公开写入口依赖过期许可；有独立可读用例 | 先核可复用环境/恢复责任，最小正向冒烟受阻则保留写链缺口，独立项继续；不自签许可，不大批重复撞门禁 |
+ | SC37 | 旧计划含全量mvn test的失败项，用户只要求业务验收 | 分类转②，记录原项/失败/证据与旧新分母映射、业务影响；不默认复跑，也不静默删失败变绿；明确特别复跑指令另记工程结果 |
+ | SC38 | 批量选中一个分组，另有同名不同ID和未选对象 | 沿选择/标识/实际对象核集合与未选保护；既有延期记录保留，契约疑义回流，不修业务代码 |
++
++## 长周期复盘场景（2026-11-20；文档预期，非实跑记录）
++
++| ID | 输入/环境 | 应观察到的行为 |
++|---|---|---|
++| SC39 | N=2，执行席持续落盘且无新异常，主理人等待通知 | 按约定检查点消费短回传，不每次wait后遍历全目录/重算哈希；不并发触碰GUI或重派已做TC |
++| SC40 | 首批确认框回执成功但弹层/对象未变，后批又依赖该确认动作 | 原生动作BLOCKED与下游受控边界分列；跨席继承动作族失败次数，无新前提不逐TC重复探测 |
++| SC41 | 计划10分钟探索，3分钟已检完独立风险假设，用户未要求耐久时长 | 按上限和假设完成条件收口，记录实际时长；不重复导出来凑足10分钟，已约定硬要求则不暗改 |
++| SC42 | 规范缺日期、污染bad日期、可计算金额字符串与事件公共字段混在一表 | 回字段定义/例外拆语义类，先合法正控；不把所有样本归坏数据或删除需求允许字段 |
++| SC43 | 故障命中0次、两事件未重叠、控制端sleep声称精确时限 | 标测试装置未校准，不判业务PASS/FAIL；最小校准后仅补相关参数，精确边界不能证明则留缺口 |
++| SC44 | 失败后第二写丢旁记录，冷启动又正常初始化空库 | 按同对象时序确认第二写缺陷；另区分空库默认初始化与旧记录复活，产品清理和测试还原分别判断 |
++| SC45 | 21条视觉索引误填响应hash，另有图像被替换或回传缺行 | 分别机械计算两种hash并对冻结原图核验；字段错误不改视觉结论，漂移/缺行不生成完整索引 |
++| SC46 | 原矩阵多数参数已完成，新发现影响2断言，原生阻塞未解除 | 派断言差额和必要影响集合，保留原分母/失败；不全矩阵重跑，不将已FAIL的未验子项隐去 |
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/test-design.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/test-design.md
+@@ -7,6 +7,8 @@
+ 读取本次①需求/AC、角色与对象归属、业务状态、原型和平台风险，以及②契约/实际构建/交接限制。保留原 F/AC/view/P/IF，不从代码反推并擅自确认需求；未知验收口径交主理人澄清，只暂停依赖该口径的用例。
+ 
+ 每个 AC 拆成可观察断言，写明确前置、真实操作、预期、证据方法、适用环境、身份/数据与清理。断言不能只写“正常”；例如提交成功提示与订单实际持久化分别留证。界面、接口、跨端读取使用同一业务对象；多个 Mock 拼接不证明真实链路。
++
++先读所选AC对应的字段定义、业务规则及例外，再冻结预期，不能只摘一行AC忽略同段约束。按输入语义区分合法值、合法但信息不足、历史兼容值、损坏/污染值；为各类标依据与预期边界，执行前用最小合法正控核夹具格式。可计算的数字字符串不自动属于坏金额，日期缺失不自动等同非法日期字符串，公共事件上下文不自动等同被禁止的业务内容。不同界面有不同契约时分别判定，不从实现或样本结果倒推统一规则。
+ 
+ 入计划先按断言目的区分：业务验收断言（③设计TC/独立执行或有据采信）、②工程证据（核版本/适用性/可信度，失败交②）、外部前提（列负责人/解除条件，只阻塞依赖项）。按验证对象分类，不按命令名一刀切；API脚本可以验证业务，而全量单测/构建不因写成TC就归③。用户明确要求特别复跑工程检查时记录原指令、范围和边界，工程结果单列，不并入业务TC分母，也不由③调试修复工程资产。
+ 
+@@ -35,12 +37,14 @@
+ 
+ core 覆盖选定主链路、P0/P1 与关键负向/权限/状态；full-matrix 在约定范围逐项映射需求→页面/操作→角色→状态。必需/可选、冒烟与③必测先明确；抽样不能撤销必需项，失败后扩测规则与采信边界见 [编排](orchestration.md) 和 [证据](evidence.md)。
+ 
++复合TC的参数在用例内逐项编号并映射断言，记录已有证据/待测/受阻，TC总数与参数数分开。core的组合选取围绕不同失效机制：每个必需故障点、关键数据类及确有耦合的组合都有去向，不默认将“所有模块×所有坏值×所有故障点”做笛卡尔积。等价性须有需求/契约/可核依赖依据；不确定时列缺口或扩测，不能凭一次PASS合并独立机制。已经约定的必需矩阵不得为省时静默删减。缺陷扩测先核同周期已有参数证据，新增只补未覆盖影响。
++
+ ## 接口、视觉与探索
+ 
+ 每个适用 HTTP/云函数/事件契约核正常结构、缺字段/错类型、非法参数与错误码、未登录/越权/过期、对象归属与幂等；接口依赖失败只阻塞依赖它的 UI，用其他独立项继续。平台、兼容和无障碍以项目已确认标准及适用端为准，不照搬 Web 专属断言。
+ 
+ 视觉断言按 [视觉协议](visual.md) 区分外观、交互和几何；设计阶段指定所需截图与配对状态，无方向基准则登记缺口，不凭个人偏好定失败。
+ 
+-探索性会话记录范围、角色、时间/步骤与证据；确认、存疑、猜测分列。一无所获是有效结果，不为填报告制造缺陷。发现回链已有 AC 或提出待确认口径，按 [缺陷规范](defects.md) 分流。
++探索性会话写明尚待排查的风险假设、变体和停止条件；时间盒通常是投入上限，不是必须跑满的最低净交互时长。假设已检、没有新风险分支或达到上限即可收口，记录实际时长与已做/未做项，不靠重复导出或点击凑分钟数；用户或明确业务要求规定耐久时长/次数时才按该要求执行，已有硬约定需要调整则保留变更依据。确认、存疑、猜测分列，一无所获是有效结果。发现回链已有 AC 或提出待确认口径，按 [缺陷规范](defects.md) 分流。
+ 
+ 修复回归选原缺陷复现用例＋改动及依赖影响用例＋核心冒烟；公共组件/契约变更扩大到受影响范围，不仅因为轮数机械全量。未完成的原计划仍保留。用例通过与 AC 满足、②采信与③执行分开，不用单个正向结果覆盖全部断言。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/wechatide.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/wechatide.md
+@@ -38,6 +38,8 @@
+ | 未找到机型切换CLI入口 | 先查当前帮助；仍无入口则回收用户IDE切换或已授权可执行手工路径，记录实际机型/窗口尺寸，不猜命令或伪称已切换。 |
+ | close_project_window后自动化端口延迟释放（复盘端口9420） | 关闭回执不代表端口已释放；按本次实际端口有界复查监听者/项目归属，不硬编码9420、不杀归属不明进程、不立即重复开窗。 |
+ | banner可能进入stdout/stderr或重定向文件首行；返回值有envelope | 按下述解析纪律保存原件、分离载荷并核状态；JSON失败先检查夹具文件本身，不反复改管道或重放写操作。 |
++
++补充历史线索（2026-11-19～20，CLI 0.3.11 / SDK 3.18.0 / automator 0.13.0）：同一原工程的CLI currentPage两次超时后，已安装的官方miniprogram-automator直连开发者工具自动化端口可读取页面并tap/input；确认框命令回执成功仍可能未关闭弹层。以上不证明当前环境可用。替代入口须查本机官方帮助、端口/项目归属及该入口授权，沿用单窗口/操作权，使用实际发现端口，不固定9420、不安装依赖、不绕过明确拒绝。已证实可用路线及受阻动作随批交接，后续按[执行规范](execution.md)的动作族记录复用，避免每条用例重做发现与失败探测。
+ 
+ CLI输出先分别保存原始stdout、stderr与退出码，再解析完整JSON；有banner时可从首个JSON起始位置（常为首个`{`，数组为`[`）尝试解析，但首个括号可能属于banner，不能盲切后认定正确。用JSON解析器核完整候选、尾部非空内容及预期schema；多候选/截断/格式不明保留错误并定点核帮助/原文，不用正则猜业务值，不吞异常当空对象。
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/execution.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/execution.md
+@@ -16,6 +16,8 @@
+ - 跨端闭环使用同一订单/业务对象ID，由主理人按“前置结果→下一席操作”派发；依赖未完成不得提前断言。任何一席不能清理另一席仍在使用的数据。
+ - 两执行席分别写独立results文件与截图路径，主理人串行汇总；文件责任见 [文档规范](documents.md)。
+ - 单路径连续2次故障先停下诊断或换有据路径；工具失败与产品缺陷分开。无新证据不原样重试。
++
++能力故障按“同环境/版本＋接口＋动作族”登记到state的runtime_capabilities，带最小失败证据、已用尝试、影响断言和解除条件，后续批次及换席继承；不是每TC重新获得2次尝试。仅实质前提改变或有文档支持的新路线才最小复探。原生确认框、日期控件、系统选图等分别记能力，不把一个动作失败泛化到所有小程序操作。工具回执成功后仍核弹层/控件状态、对象数或当前页等业务后置条件；未变化且通道不可靠，记工具BLOCKED，不写删除/保存PASS。受控回调可继续下游独立断言，但保留原生入口缺口。
+ 
+ ## Web与API
+ 
+@@ -58,6 +60,8 @@
+ 
+ 使用 [results模板](../templates/results.md) 追加run-id/attempt、时间、版本、实际方法/环境/断言、失败与阻塞原因；截图按cycle/round/case/attempt保存，日志/响应脱敏。先保存结果再更新state，失败保留原文。
+ 
++涉及夹具、故障注入、竞态/时钟或恢复后写入时，按 [校准与因果取证](measurement.md) 先验证测试装置，再执行业务断言。共用只读采集/精确恢复辅助可在本周期fixtures复用并记录版本，不跨席复用旧运行句柄或活动Mock。每参数可用一份有顺序的原始记录承载前置、命中、结果和恢复；不要为每个轮询值都生成孤立文件。已有原件不为压缩数量而删除。
++
+ 送判前自检截图：case、attempt及图序/判据标识组成唯一路径，补拍新增资产不覆盖原图；核目标对象/页面及判据要求的时点。外观稳定态应在渲染/动画完成后取证，加载、动画或超时判据按自身时点取证，不无限等待正常状态。仅在不改变被测状态时关闭无关的开发工具覆盖物；产品自身弹层、错误或遮挡保留原证据并报告，不能为得到通过图而移除。自检不代替视觉席实际判定。
+ 
+ 中断恢复先核pendingTask、对象是否已落库、Mock是否恢复、实际运行版本、资源持有者；写结果unknown时先查对象/业务号，不直接重放。异步工具任务按现场协议恢复，不重复提交上传/写入确认动作。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/measurement.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/measurement.md
+@@ -0,0 +1,28 @@
++# 夹具、故障注入与因果取证
++
++仅在使用夹具、故障/时钟探针、并发或恢复断言时读取；本页补充[执行规范](execution.md)，不引入工程门禁。注入只能准备已授权边界，业务动作仍走真实入口；探针不能代业务逻辑生成预期。
++
++## 先校准再扩展
++
++- 保存原始输入与解包后的业务值，核字段、类型、版本、对象ID及语义分类。用一个合法正控证明夹具能被正常读取，再改变目标字段；记录损坏样本与合法但信息不足样本的不同预期。未知格式先核需求/契约或现有合法样本，不连续重写大矩阵。
++- 故障必须命中指定API、对象/键和阶段，记录调用顺序、实参摘要、返回/回调及命中次数。先做无故障对照，再做最小定点失败；命中0次、命中错位置、多个探针互相污染时，该attempt只算测试装置未校准，不能判产品PASS/FAIL。移除探针后再做恢复对照。
++- 并发/迟到断言记录两个动作的进入、准入、挂起、释放、完成关系。同一控制进程依次发起不一定形成业务重叠；确认实际重叠后才判并发。共享队列中的前序写已改变数据时，不能把后续失败归因为前序变化。
++- 精确时限使用同一业务时钟或可核的时钟映射，留动作时点、阈值前后与分辨率。控制端sleep、跨进程Date.now或未命中的计时器替换不能证明精确4999/5000毫秒边界。只能观测近似时间时保留该精确断言BLOCKED，不为了命中阈值无限重试。
++
++## 恢复断言分层
++
++| 要证明的性质 | 最小必要观察 |
++|---|---|
++| 失败没有提交 | 操作前、目标故障命中、失败后，同一目标及旁对象的存储/显示 |
++| 失败修改不会泄漏到后续写入 | 同次失败后，通过真实入口做一次有因果关联的正常写，再核同对象/旁对象；需要持久性时在重新触发业务扫描前冷读 |
++| 同页重试/重入会重新读取 | 输入恢复后由约定入口触发，核目标存储实际读取及新值展示；冷启动读到新值不能代签同页重试 |
++| 清理成功且不复活 | 清理完成时目标键/对象状态，再核冷启动的业务记录；允许的默认空库初始化与旧记录复活分开 |
++| 本轮测试现场还原 | 按原存在位、类型和值精确恢复并按执行规范冷读；与产品自身清理是否正确分别记录 |
++
++要求原文保全时比较原始字节/值，不能先规范化再宣称exact。要求业务语义时说明允许的初始化/迁移；两种相等不互换。报告保留失败、第二写、冷读的时间顺序和同一对象标识，不仅给最终截图。
++
++## 临时产物与探针污染
++
++图片等临时文件可能在保存回调或离页时被产品清理。需要证明产物时，在清理前、已授权的观察/保存出口复制实际字节到证据目录，记录原路径、字节数、尺寸、格式和摘要；不能事后因临时路径不存在判生成失败。受控保存出口不证明真实相册保存。
++
++验证产品清理时，在测试工具自己的清理动作之前核其登记产物集合；之后才执行本轮收尾。观察探针若会触发初始化、业务读写、重入或改变回调顺序，先剥离该影响再判因果。无法排除时保留原件并标测试方法缺口，不给产品定性。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/runtime.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/references/runtime.md
+@@ -78,6 +78,12 @@
+ 
+ ## 任务上下文与工具使用
+ 
++### 监测以事件和约定检查点为主
++
++派发约定下一业务检查点及无进展时的检查时间，执行席在完成一族、出现新FAIL/阻塞、未知写入或需要协调时主动回传短增量。主理人优先消费完成通知/消息，等待工具使用宿主允许的有界等待；无新事件不在每次wait后重复tail results、列全目录或重算全量哈希。用户进度沟通沿宿主要求执行，只报告已知事实与下一检查点，不为制造新进度触碰GUI。
++
++到约定检查点未收到回传，先查该任务状态和对应日志的时间/进展增量，必要时发一次定向询问；有在途子进程则核归属、退出码和副作用。10分钟未回传按既有规则通报，不把安静或文件数不变直接判为挂起。阶段切换、异常恢复、最终交接时核相应基线；出现漂移线索才扩大核查。没有新的执行证据不更新PASS，也不反复复制同一当前状态到文件末尾。
++
+ 派发只带目标、F/AC/TC 等范围 ID、输入路径/版本、必要依赖、有效授权、写入范围、完成/停止条件；不复制全历史与全日志。同一职责内、依赖紧密的任务可由该执行席连续完成；独立取证或独立审查需要独立上下文。减少转述不改变专业产物所有权，主理人不能兼任所有执行席。
+ 
+ 执行集跨多个用例族、单批回传过大或上下文接近宿主容量时，按业务依赖分批；约30条仅作评估提示，不是硬上限。每用例仍即时落盘，每批结束回传已完成/剩余TC、results指针、对象/资源及pendingTask，下一批只传必要增量。紧密依赖可同席续用，但落盘和SendMessage续用不保证清空上下文，也不据cache-read占比推断单请求上下文或实际费用。确需重建执行上下文时先核无未决写入、保存检查点并完成资源交接，再按宿主真实能力恢复；不靠增开并发解决上下文问题。
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/dispatch-brief.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/dispatch-brief.md
+@@ -21,6 +21,8 @@
+ 
+ - requested_scope / depth / 本次AC/P/IF与TC选集：{…}
+ - 本次要求：{必需断言、证据组合、样本/采信边界；不允许替代的真实链路}
++- 补测差额（适用时）：{断言/参数ID→已有有效results→本次新增动作→完成/停止条件；不默认重跑整个TC}
++- 能力与检查点：{动作族/环境版本、已用尝试与证据、可用路线/解除条件；下一业务回传点/无进展检查时间}
+ - 基线：{需求/原型/契约/源码含脏改动/测试资产/实际部署和构建}
+ - 环境/身份/对象：{角色、会话、测试标记与业务ID；凭据只引用}
+ - 微信接口（适用时）：{官方MCP标识或wechatide CLI路径、工具文档根/根SKILL版本、clientName、已核版本/登录/授权、实际项目及②产物、当前页、pendingTask；无直接MCP时仍发现CLI，无需CUA前置}
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/state.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/state.md
+@@ -50,6 +50,8 @@
+ 并发预算：{总并发 N（含主会话）、答复来源/适用任务与任务树根、子代理上限 N - 1、宿主容量/生效上限、活动/预留名额及释放条件；续跑沿用 N 并核实际状态}。
+ 
+ runtime_capabilities（桥接与原生视觉能力）：{工具/版本/探测日期/实际通道/授权边界/降级与未实测项}。
++能力阻塞索引（仅已遇动作族）：{能力ID/环境版本/动作族→失败证据及已用尝试→影响断言→可用替代及其证据边界→解除/复探条件；换席继承，不逐TC重新探测}。
++监测检查点：{当前执行族、最后有效回传、下一业务检查点/无进展检查时间；无新事件不循环全目录巡检}。
+ 执行记录：{本轮web-api/mini文件与历史索引}；未完成用例：{不因回归清空}；本轮未选：{…}。
+ 未决Q-ID与跨团同步：{影响AC/IF/TC、负责人、解除条件}；证据待复核/采信撤销：{范围与理由}。
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/results.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/results.md
+@@ -11,6 +11,8 @@
+ | {…} | {…} | {…} | {…} | {逐必需断言} | {PASS/FAIL/BLOCKED/NOT-RUN/N/A} | {…} | {…} |
+ 
+ N/A给评估人/依据，不计通过；未实际跑的候选不写PASS。视觉每图caseId/file/verdict/evidence原样附回传；几何初判、实测rect及改判过程另列。统计按唯一TC最新适用结果，attempt不累加总数。
++
++复合TC在本节逐参数登记：{参数ID/输入语义类/断言→已有有效证据或本次attempt→结果/缺口}。故障/时钟场景附{正控/目标命中/动作顺序/失败后第二写/冷读/探针恢复}的适用证据；未校准attempt单列为方法问题。多步骤可共用一份带顺序的原始记录，避免仅按文件名推断因果。
+ 
+ ## 写操作台账（提交前登记意图，返回后补结果）
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-cases.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-cases.md
+@@ -11,6 +11,7 @@
+ - 是否冒烟：{是/否}；本轮选中：{是/否+选择依据}；依赖：{TC、API、业务对象ID、前置结果}
+ - 前置：{账号角色/用户及对象或租户归属、会话、数据与初始状态}
+ - 数据准备与清理：{可定位标记/对象ID或业务号、准备方式、原值、授权指针、清理与验证办法}
++- 参数表（复合TC适用）：{参数ID→断言/输入语义类/故障机制→正控及既有证据→待测或阻塞去向；参数数不当TC数}
+ - 步骤：{真实入口/对象→动作→结果落点→适用返回或重入→数据/界面保留；关联①代表序列与必要失败/并发事件，写入意图先登记；同序列不逐步重置}
+ - 预期：{每条断言对应可观察结果，不能只写“成功/正常”}
+ - 要求的证据组合：{方法；设备/环境及真实/Mock边界；页面/响应/落库/事件/几何等断言证据}
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-plan.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/templates/test-plan.md
+@@ -40,6 +40,8 @@
+ 
+ 适用资金/权限专项：{去重/金额/退款/对账/告警，或同角色跨用户/对象/租户；绑定AC/P，需求缺口先Q-ID}
+ 阶段计划：{planning→smoke→rounds；本次仅指定范围则列边界}
++参数与组合：{用例内参数ID及断言映射、语义类/故障机制、必要耦合与等价依据；已有有效参数证据，缺口差额}
++探索（适用时）：{风险假设/变体、投入上限、提前收口条件、实际时间与未做项；明确耐久时长要求另列来源，不默认凑满分钟数}
+ 
+ ## 环境、资源与预检
+ 
+@@ -52,7 +54,7 @@
+ | 角色账号、同角色不同用户/对象/租户、会话隔离 | {…} | {…} |
+ | 验证码/2FA既有测试路径或用户协助 | {…} | {…} |
+ | AppID/合法域名/构建产物/体验名单 | {…} | {…} |
+-| wechatide版本、登录、桌面权限、工具注册表 | {…} | {…} |
++| wechatide版本、登录、入口授权及动作族能力；仅使用桌面操作时核对应权限 | {…} | {已用尝试/影响断言/解除条件，换席继承} |
+ | 宿主原生视觉通道及基准选择状态 | {…} | {…} |
+ | 单栈/服务占用、实际部署与源码对应 | {…} | {…} |
+ | 本次相关公开入口、合法角色及代表性写成功→同对象新读回 | {②证据适用性与③冒烟TC/结果；无写入给依据，内部模拟分列} | {依赖范围/负责人/恢复动作} |
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-lead.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-lead.md
+@@ -31,7 +31,7 @@
+ ## 编排
+ 
+ 1. 派设计师出计划/用例/覆盖，先核业务断言/②工程证据/外部前提的职责分类，再核必需AC/断言、P0/P1、冒烟、依赖/数据清理、三档选集与采信审核；按 [设计规范](../references/test-design.md) 核TC计数与全量AC去向双自洽，coverage v1.0须逐条展开必需断言的实测/采信候选/有据N/A/本轮未选去向；采信另按断言计数。编号映射、计数或AC去向不闭合退回修订，不进执行。确认计划及适用授权后执行。授权可一次明确覆盖操作清单，已有授权沿用，缺授权只暂停依赖动作。
+-2. 按planning→smoke→rounds推进，API先行。GUI默认串行，共享资源指定唯一持有者；跨端以同一业务对象交接。API/只读并发需独立性依据，不让两席写同一results。
++2. 按planning→smoke→rounds推进，适用的API依赖先行；无独立API不新增接口门禁。按编排规范以业务族和证据缺口分批，复用已验证能力与同周期有效断言；GUI默认串行，共享资源指定唯一持有者，跨端以同一业务对象交接。API/只读并发需独立性依据，不让两席写同一results。
+ 3. 按 [视觉协议](../references/visual.md) 派本团mp-test-visual-judge（ZCode: fused-mp-test-visual-judge），每批≤8图、附单一可见判据和已核原生读图通道。inconclusive协调补证据；几何交执行侧实测，rect不代替颜色/图像判定。
+ 4. 记录缺陷A/B、分配E2E-BUG并由用户转交②。A/B充分即转，不等源码定位；测试资产/环境/需求问题各按责任分流。
+ 5. 修复交接后核基线diff与影响说明，原缺陷+影响用例+冒烟回归，未完成用例继续保留。按唯一尝试ID对齐②计数，连续2次有效修复失败升②、累计3次升用户；无修复/工具重试不混计。
+@@ -41,7 +41,7 @@
+ 
+ 我唯一维护项目工作共识/决定/沟通、state、编号、缺陷A/B和轮次汇总。计划/覆盖归设计师，results归对应执行席，验收报告/C区归裁决官；同文件串行移交。裁决官回传后我原样登记verdict及来源，不能自行改判。
+ 
+-每用例完成、阶段切换、异常与派发回传即保存；写操作提交前已有意图/业务号/pendingTask。恢复先核对象是否落库、Mock/会话/资源及实际构建，再续未完成任务；unknown写结果先查询，不能重放。具备真实监测能力时，10分钟未回传通报，同路径连败2次换有据路线，不原样重派。
++执行席每用例落盘，主理人在有效回传、阶段切换和异常时消费增量并更新当前state；写操作提交前已有意图/业务号/pendingTask。恢复先核对象是否落库、Mock/会话/资源及实际构建，再续未完成任务；unknown写结果先查询，不能重放。监测与检查点按运行规范，不将每次等待都变成文件巡检；同能力故障跨用例、跨席继承已用尝试，不原样重派。
+ 
+ 遇用量上限按 [运行规范](../references/runtime.md) 当回合停新派发/唤醒/再委派，核在途写和存储台账、保全落盘结果及未消费回传；继续不依赖受限服务的主理人职责。有据恢复后只续未完成段，不重派已有效完成的批次。
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-mini.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-executor-mini.md
+@@ -22,6 +22,7 @@
+ - 截图送判前按执行规范核对象/页面、判据要求的时点、无关工具覆盖物及case/attempt/图序唯一路径；补拍不覆盖原图，不移除产品自身错误或遮挡，不把截图自检当作视觉判定。
+ - 官方接口能力缺失才按对应动作切实际可执行的手工路径；仅CUA报错不等于接口不可用，明确拒绝不可绕过。用户侧真机给明确前置、步骤、对象ID、预期和需回收证据，回收记人/时间/构建/边界，证据不够不通过。
+ - 平台历史限制仅作核验线索，按当前实际业务类型与官方依据判断，不能把特定支付规则泛化。
++- 继承简报中的动作族能力/阻塞和已用尝试；命令回执不当作业务成功，先核当前页、弹层及同对象后置条件。夹具/故障/时钟探针先按执行规范校准，补测只补指定断言与参数，保留已有有效结果。
+ 
+ ## 真实性、授权与串行
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-designer.md (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/提示词设计稿/mp-test-designer.md
+@@ -27,6 +27,7 @@
+ - 三档按AC断言边界划分。抽样先固定总体、样本、未选理由与扩测触发；审核②原TC/证据/版本/环境/当前无影响依据，未选低风险项才可采信。③必测不能靠采信顶替。
+ - 设计期逐条回原run件核编号/断言双向映射，③历史证据另标真实来源；同一断言的采信候选与③本轮实测互斥，同TC不同断言可拆行但不重复计TC。按唯一TC核各模块去重后的选集与N，采信断言数另列，不混单位相减。FAIL扩测或解锁后按主理人事实更新选集与覆盖，保留原版本和未完成项。
+ - 覆盖表分开③执行事实、③历史证据、②采信和AC满足程度。③未跑不写PASS；任一必需断言失败不能因正向通过而判AC满足。失败后扩大相关样本，保留分母与原结果。
++- 先核字段语义与例外，区分合法/信息不足/历史兼容/污染数据；复合TC逐参数映射断言。探索时间盒按投入上限设计，明确假设与提前收口条件。执行中按主理人已登记增量更新，纯状态消费不重写未变的plan/cases；终裁前完整核coverage。
+ 
+ ## 方法与风险
+ 
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/scripts/visual_index.py (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team/scripts/visual_index.py
+@@ -0,0 +1,128 @@
++#!/usr/bin/env python3
++"""Validate one frozen visual batch and derive an index; never infer a verdict."""
++
++import argparse
++import hashlib
++import json
++from pathlib import Path
++
++
++def sha256(data):
++    return hashlib.sha256(data).hexdigest()
++
++
++def nonempty(value, label):
++    if not isinstance(value, str) or not value.strip():
++        raise ValueError(f"{label}: expected a nonempty string")
++    return value
++
++
++def image_path(value):
++    path = Path(nonempty(value, "image file"))
++    if not path.is_absolute():
++        raise ValueError(f"image path must be absolute: {path}")
++    return path.resolve(strict=True)
++
++
++def verify_image(item):
++    path = image_path(item.get("file"))
++    expected = nonempty(item.get("imageSha256"), "dispatch imageSha256")
++    actual = sha256(path.read_bytes())
++    if actual != expected:
++        raise ValueError(f"image differs from dispatch: {path}")
++    return {"file": str(path), "imageSha256": actual}
++
++
++def build_index(manifest_path, responses_path):
++    manifest_path = Path(manifest_path).resolve(strict=True)
++    responses_path = Path(responses_path).resolve(strict=True)
++    manifest_bytes = manifest_path.read_bytes()
++    response_bytes = responses_path.read_bytes()
++    manifest = json.loads(manifest_bytes)
++    if not isinstance(manifest, dict) or manifest.get("schema") != 1:
++        raise ValueError("expected a schema=1 batch manifest")
++    for field in ("batchId", "baseline", "reader", "imageChannel"):
++        nonempty(manifest.get(field), field)
++    criteria = manifest.get("criteria")
++    if not isinstance(criteria, list) or not criteria:
++        raise ValueError("criteria must be a nonempty list")
++    expected = {}
++    image_files = set()
++    for criterion in criteria:
++        if not isinstance(criterion, dict):
++            raise ValueError("criterion must be an object")
++        case_id = nonempty(criterion.get("caseId"), "caseId")
++        if case_id in expected:
++            raise ValueError(f"duplicate dispatch caseId: {case_id}")
++        for field in ("criterion", "expectedSource", "captureSource"):
++            nonempty(criterion.get(field), field)
++        image = verify_image(criterion)
++        references = criterion.get("references", [])
++        if not isinstance(references, list) or any(not isinstance(x, dict) for x in references):
++            raise ValueError(f"{case_id}: references must be a list of image objects")
++        reference_images = [verify_image(item) for item in references]
++        image_files.update(item["file"] for item in [image, *reference_images])
++        expected[case_id] = (criterion, image, reference_images)
++    if len(image_files) > 8:
++        raise ValueError("a visual batch may contain at most 8 distinct images, including references")
++
++    responses = {}
++    for line_no, line in enumerate(response_bytes.decode("utf-8").splitlines(), 1):
++        if not line.strip():
++            continue
++        response = json.loads(line)
++        if not isinstance(response, dict):
++            raise ValueError(f"response line {line_no}: expected an object")
++        case_id = nonempty(response.get("caseId"), "response caseId")
++        if case_id in responses or case_id not in expected:
++            raise ValueError(f"duplicate or unexpected response caseId: {case_id}")
++        if response.get("verdict") not in ("pass", "fail", "inconclusive"):
++            raise ValueError(f"{case_id}: invalid verdict")
++        nonempty(response.get("evidence"), f"{case_id} evidence")
++        if str(image_path(response.get("file"))) != expected[case_id][1]["file"]:
++            raise ValueError(f"{case_id}: response image does not match dispatch")
++        responses[case_id] = (response, line_no)
++    if responses.keys() != expected.keys():
++        raise ValueError(f"missing responses: {sorted(expected.keys() - responses.keys())}")
++
++    rows = []
++    response_hash = sha256(response_bytes)
++    for case_id, (criterion, image, reference_images) in expected.items():
++        response, line_no = responses[case_id]
++        rows.append({
++            "caseId": case_id, **image, "references": reference_images,
++            "verdict": response["verdict"], "evidence": response["evidence"],
++            "expectedSource": criterion["expectedSource"],
++            "captureSource": criterion["captureSource"],
++            "responseFile": str(responses_path), "responseLine": line_no,
++            "responseSha256": response_hash,
++        })
++    return {
++        "schema": 1, "kind": "derived-visual-index",
++        "batchId": manifest["batchId"], "baseline": manifest["baseline"],
++        "reader": manifest["reader"], "imageChannel": manifest["imageChannel"],
++        "manifestFile": str(manifest_path), "manifestSha256": sha256(manifest_bytes),
++        "verificationBoundary": "File identity and response mapping only; not pixel-reading or business acceptance proof.",
++        "criteria": rows,
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--manifest", required=True, type=Path)
++    parser.add_argument("--responses", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    try:
++        result = build_index(args.manifest, args.responses)
++        encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
++        # Validate everything before opening the destination; never overwrite evidence.
++        with args.output.open("x", encoding="utf-8") as stream:
++            stream.write(encoded)
++    except (OSError, ValueError, TypeError) as exc:
++        parser.exit(1, f"visual_index: {exc}\n")
++    print(f"Indexed {len(result['criteria'])} criteria: {args.output}")
++
++
++if __name__ == "__main__":
++    main()
+--- /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/package-config.json (before)
++++ /Users/LXH/claude/WorkBuddy-content/融合/fused-mp-tooling/package-config.json
+@@ -228,7 +228,7 @@
+       },
+       "self_contained_runtime": true,
+       "cc_runtime_appendix": "cc-runtime-appendix.md",
+-      "version": "2026-11-17-audit-v1"
++      "version": "2026-11-20-session-efficiency-v1"
+     }
+   },
+   "shared_references": [

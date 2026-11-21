@@ -4,11 +4,11 @@
 
 ## 当前维护检查点
 
-- 本次目标/版本：按双项目审计优化三团；`2026-11-17-audit-v1`，重点为计划职责分类、旧分母迁移、前提预检与当前状态核对。
-- 范围与授权：用户明确要求“根据这轮审计结果，帮我优化调整这三个技能团”；源稿、共用约定、ZCode快照和生效安装。
-- 当前状态/证据：[实施与验证](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md) 为本轮权威记录；修改前原件与哈希在其中定位。更新进度、未完成项和验证结果只在该记录维护。
-- 运行边界：包/链接/哈希校验及隔离情景试用不能证明真实ZCode派发、GUI或跨会话恢复；当前版本真实宿主场景保持未验证。
-- 约束：用户已有改动、原版档案和业务项目记录保留；本轮未同步Codex/Claude Code安装，不把源版本当其他宿主已生效。
+- 本次目标/版本：根据Codex会话01a1f352-b01c-7400-8200-95ed1e687638优化测试团；`2026-11-20-session-efficiency-v1`，重点为调度与补测差额、探索上限、能力阻塞继承、校准/因果及视觉索引。
+- 范围与授权：用户指定本团队路径并要求“根据会话帮我优化调整这个技能”，随后明确“帮我也同步到zcode和claude code”；本团源稿及Codex、ZCode、Claude Code安装和快照均纳入授权范围。
+- 当前状态/证据：[优化实施与验证](history/2026-11-20-session-optimization/report.md)及[追加双端同步](history/2026-11-20-zcode-cc-sync/report.md)为对应阶段权威记录；修改前原件与哈希在其中定位。
+- 运行边界：包/链接/哈希校验、索引脚本执行及历史文件复核不能证明新版真实派发、GUI或性能改善；当前版本真实宿主业务场景保持未验证。
+- 约束：用户已有改动、原版档案和业务项目记录保留；三端只同步测试团，其他团队安装未改；静态同步不等于新版运行已验证。
 - 调度：团队业务新任务先询问总并发N，同任务续跑沿用有效答复；本轮技能维护的隔离评估不是启动业务团队。
 - 下一步：按权威记录核本轮收口；后续真实业务试点按实际版本/场景留证，不继承本档案为生产操作授权。
 
@@ -29,5 +29,5 @@
 
 - 当前规则：[README](README.md)、[主理人](提示词设计稿/mp-test-lead.md)、[运行规范](references/runtime.md)。
 - 全量决定：[history/decisions.md](history/decisions.md)；本轮依据与取舍引用实施记录。
-- 上轮恢复入口及旧记录指针：[修改前原件](../fused-mp-tooling/history/2026-11-17-audit-implementation/before/source/fused-mp-test-team/WORKING-CONTEXT.md)；其旧“当前”字段仅为历史，不作为本轮状态。
-- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target zcode --team test`；授权同步使用 `--apply --keep-snapshots 0`，其他宿主另定范围。
+- 上轮记录：[2026-11-17审计实施](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md)；旧“当前”字段仅为历史，不作为本轮状态。
+- 维护命令（融合目录）：`python3 fused-mp-tooling/team_package.py --target all --team test`检查三端；按授权宿主选择`--target zcode|cc|codex`，同步加`--apply --keep-snapshots 0`（不滚动删除已有自动快照）。

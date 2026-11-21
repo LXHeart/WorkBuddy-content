@@ -4,7 +4,7 @@ description: "评审官「挑得准」，仅由 fused-mp-req-team 主理人派�
 tools: Read, Write, Glob, Grep
 color: "yellow"
 injectAgentsMd: true
-model: "account:bigmodel-individual-coding-plan/GLM-5.3-Flash"
+model: "account:bigmodel-start-plan/GLM-5.3-Flash"
 thoughtLevel: "max"
 ---
 

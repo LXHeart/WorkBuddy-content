@@ -1,8 +1,8 @@
 # 小程序开发专家团（fused-mp-dev-team）
 
-当前维护版本 `2026-11-19-evidence-closure-v1`：依据会话「根据审查结果优化小程序」补齐组合断言、验证方法变更依据、隔离环境保留、最新授权恢复和单一写入责任。本轮已同步 Codex 与 ZCode 安装及快照；Claude Code 保留原安装版本。依据、修改前备份和验证见 [本轮记录](history/2026-11-19-session-review/report.md)。
+当前维护版本 `2026-11-20-regression-scope-v1`：依据会话「修复测试发现的缺陷」优化共享层正常行为保留、红例归因、低成本检查前置、争议澄清后的修复路由与基线/恢复记录范围。维护范围为源稿及 Codex、ZCode 安装和快照；验证结果与运行边界见 [本轮记录](history/2026-11-20-session-review/report.md)。
 
-> 融合团队② · 当前规则：2026-11-19-evidence-closure-v1 · 同步与验证状态见本轮维护记录
+> 融合团队② · 当前规则：2026-11-20-regression-scope-v1 · 同步与验证状态见本轮维护记录
 
 **一句话定位**：需求/原型就绪之后的小程序生态开发团——小程序端 + 配套 Web 管理端 + 后端服务（云开发 / Java / Node 在选型域内），把 PRD 与可走查原型变成**通过评审与测试的代码**，交付到可部署交接。上游天然衔接 fused-mp-req-team 的产物，也接受等价需求文档。
 
@@ -97,6 +97,8 @@ F01～F06见 [六项规则变更](history/2026-10-31-six-rule-fixes.md)，F07～
 ## 历次维护记录
 
 当前维护记录见页首。以下为历史：
+
+2026-11-19-evidence-closure-v1：组合断言、验证方法不漂移、隔离环境保留、最新授权恢复与单一写入责任；Codex/ZCode 同步及验证见 [维护记录](history/2026-11-19-session-review/report.md)。
 
 2026-11-10-convergence-v1：依据会话 `01a1b8ba-9346-7853-b429-47fa1dbffea2` 增加业务批次收口、低并发角色交接、WF2重复修复计数、支撑设施必要性判断和精简恢复；不固定并发数或更换模型。见 [本轮依据与验证](history/2026-11-10-convergence-review/report.md)。既有UI接线与QA证据改进保留，维护工具仍为 [共享检查与同步工具](../fused-mp-tooling/README.md)。
 

@@ -4,7 +4,7 @@ description: "后端工程师「撑得起」，仅由 fused-mp-dev-team 主理�
 tools: Read, Write, Edit, Bash, Glob, Grep
 color: "yellow"
 injectAgentsMd: true
-model: "account:bigmodel-individual-coding-plan/GLM-5.3-Flash"
+model: "account:bigmodel-start-plan/GLM-5.3-Flash"
 thoughtLevel: "max"
 ---
 

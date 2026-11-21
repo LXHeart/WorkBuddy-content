@@ -1,0 +1,110 @@
+[
+  {
+    "path": "fused-mp-dev-team/README.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/WORKING-CONTEXT.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/history/decisions.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/references/baseline.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/references/coding.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/references/documents.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/references/review.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/references/testing.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/templates/current-checkpoint.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/templates/dispatch-brief.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/templates/task-brief.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/templates/test-record.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-adjudicator.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-architect.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-lead.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-qa.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-dev-team/提示词设计稿/mp-dev-reviewer-testing.md",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "path": "fused-mp-tooling/package-config.json",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+]

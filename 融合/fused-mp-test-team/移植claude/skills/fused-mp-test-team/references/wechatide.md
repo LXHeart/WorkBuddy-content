@@ -39,6 +39,8 @@ CLI形态为 `wechatide -c <clientName> <toolName> [flags...]`。Codex中 client
 | close_project_window后自动化端口延迟释放（复盘端口9420） | 关闭回执不代表端口已释放；按本次实际端口有界复查监听者/项目归属，不硬编码9420、不杀归属不明进程、不立即重复开窗。 |
 | banner可能进入stdout/stderr或重定向文件首行；返回值有envelope | 按下述解析纪律保存原件、分离载荷并核状态；JSON失败先检查夹具文件本身，不反复改管道或重放写操作。 |
 
+补充历史线索（2026-11-19～20，CLI 0.3.11 / SDK 3.18.0 / automator 0.13.0）：同一原工程的CLI currentPage两次超时后，已安装的官方miniprogram-automator直连开发者工具自动化端口可读取页面并tap/input；确认框命令回执成功仍可能未关闭弹层。以上不证明当前环境可用。替代入口须查本机官方帮助、端口/项目归属及该入口授权，沿用单窗口/操作权，使用实际发现端口，不固定9420、不安装依赖、不绕过明确拒绝。已证实可用路线及受阻动作随批交接，后续按[执行规范](/Users/LXH/.claude/skills/fused-mp-test-team/references/execution.md)的动作族记录复用，避免每条用例重做发现与失败探测。
+
 CLI输出先分别保存原始stdout、stderr与退出码，再解析完整JSON；有banner时可从首个JSON起始位置（常为首个`{`，数组为`[`）尝试解析，但首个括号可能属于banner，不能盲切后认定正确。用JSON解析器核完整候选、尾部非空内容及预期schema；多候选/截断/格式不明保留错误并定点核帮助/原文，不用正则猜业务值，不吞异常当空对象。
 
 解析后按实际schema核外层success/error/pending/taskId，再按已核字段路径取业务载荷；复盘曾见`result.result.result`，不能硬编码层数或一直剥所有同名result，以免误吞业务字段。pending继续原taskId，失败先分流，不因内层出现值就视作成功。用于基线的夹具另存已验证的业务值并记录路径/版本/摘要，写后重新解析、核类型和关键字段；原始CLI响应单独留证，禁止直接重定向覆盖唯一原值快照。

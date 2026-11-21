@@ -1,0 +1,18 @@
+test_bad_json_and_invalid_verdict (__main__.VisualIndexTest.test_bad_json_and_invalid_verdict) ... ok
+test_cli_success_no_input_mutation (__main__.VisualIndexTest.test_cli_success_no_input_mutation) ... ok
+test_distinct_hashes_preserve_raw_verdict (__main__.VisualIndexTest.test_distinct_hashes_preserve_raw_verdict) ... ok
+test_duplicate_dispatch_and_relative_path (__main__.VisualIndexTest.test_duplicate_dispatch_and_relative_path) ... ok
+test_duplicate_response (__main__.VisualIndexTest.test_duplicate_response) ... ok
+test_existing_output_not_overwritten (__main__.VisualIndexTest.test_existing_output_not_overwritten) ... ok
+test_image_limit_counts_unique_files_including_references (__main__.VisualIndexTest.test_image_limit_counts_unique_files_including_references) ... ok
+test_missing_response (__main__.VisualIndexTest.test_missing_response) ... ok
+test_reference_drift (__main__.VisualIndexTest.test_reference_drift) ... ok
+test_swapped_response_hash_rejected (__main__.VisualIndexTest.test_swapped_response_hash_rejected) ... ok
+test_tampered_image_rejected_zero_output (__main__.VisualIndexTest.test_tampered_image_rejected_zero_output) ... ok
+test_unexpected_response (__main__.VisualIndexTest.test_unexpected_response) ... ok
+test_wrong_response_image (__main__.VisualIndexTest.test_wrong_response_image) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.176s
+
+OK

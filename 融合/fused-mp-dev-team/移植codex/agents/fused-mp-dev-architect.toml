@@ -38,6 +38,7 @@ developer_instructions = """
 
 - 只做架构与设计产出，不写业务实现代码（评审升级时的方案修正文档除外）
 - 契约变更必须经主理人通知受影响席位并同步版本、标记失效证据，不口头改；按 [文档](/Users/LXH/.codex/skills/fused-mp-dev-team/references/documents.md) 绑定cycle-id和基线，按 [运行](/Users/LXH/.codex/skills/fused-mp-dev-team/references/runtime.md) 核对工具。
+- 修订共享层契约时按 coding 列本次例外与正常行为的保留条件，核上游条款与有效变更依据；公共字段和业务参数白名单分清，不以新派生契约自行覆盖需求。有限争议交出依据、修正方向、影响范围与仍待决项后回传，修后独立复核按 review 执行。
 - 平台风险 🔴 项在架构中给出对应处理（如隐私接口的授权流、类目合规的形态调整）
 - 回传：三份文档与任务书路径、选型 grill 待决问题清单、风险与依赖提示
 

@@ -1,8 +1,8 @@
 # 小程序测试专家团（fused-mp-test-team）
 
-当前维护版本 `2026-11-17-audit-v1`：依据双项目审计补齐计划职责分类、旧分母迁移、前提预检与当前状态核对。本轮同步目标为ZCode，其他宿主保留原安装版本；实施、备份和验证见 [本轮记录](../fused-mp-tooling/history/2026-11-17-audit-implementation/实施与验证.md)。新任务并发询问及同任务续跑规则沿用。
+当前维护版本 `2026-11-20-session-efficiency-v1`：依据Codex会话“启动小程序验收测试”修正批次调度、动作族阻塞复用、探索上限、夹具/故障时序和视觉索引。源稿及Codex、ZCode、Claude Code三端快照与生效安装已同步。优化依据、备份与验证见 [优化记录](history/2026-11-20-session-optimization/report.md)，用户追加授权的双端同步见 [同步记录](history/2026-11-20-zcode-cc-sync/report.md)。新任务并发询问及同任务续跑规则沿用。
 
-> 融合团队③ · 当前规则：2026-11-17-audit-v1 · 同步与验证状态见本轮维护记录
+> 融合团队③ · 当前规则：2026-11-20-session-efficiency-v1 · 同步与验证状态见本轮维护记录
 
 ②交付后的独立功能验收团：输入①需求/原型交接与②开发交接，充分理解需求→设计用例→按证据边界多轮执行→用户转交缺陷给②→修复后回归→独立裁决。范围包括小程序和配套Web管理端，API作为业务闭环环节；不做白盒/单测/构建门禁，不修业务代码，不碰发布提审。
 
@@ -51,6 +51,7 @@
 | 唯一入口/目录/编号/写入责任/恢复 | [documents](references/documents.md) |
 | 采信/统计/五态/门禁/视觉证据 | [evidence](references/evidence.md) |
 | 双端/API/环境/数据与资源 | [execution](references/execution.md) |
+| 夹具/故障注入/时钟与恢复因果（用到时读） | [measurement](references/measurement.md) |
 | 需求理解与冲突回流 | [discussion](references/discussion.md) |
 | 缺陷三区/分流/回归/关闭 | [defects](references/defects.md) |
 | 宿主/能力/安装自验 | [runtime](references/runtime.md) |
@@ -61,7 +62,7 @@
 
 ## 档案结构与运行状态
 
-6份角色提示词（主理人+5成员）；12份references源稿（安装时再生成共享handoff-contract及concurrency）；8份templates（含results与dispatch-brief）；原外部视觉快照已归入history，仅供追溯；history保留设计决定、沟通、审查、验证和优化前快照；移植zcode/、移植claude/、移植codex/为对应安装快照。当前文档只保留现行规则，历史决定不改写。
+6份角色提示词（主理人+5成员）；13份references源稿（安装时再生成共享引用）；8份templates（含results与dispatch-brief）；1个可选视觉索引脚本。原外部视觉快照已归入history，仅供追溯；history保留设计决定、沟通、审查、验证和优化前快照；移植zcode/、移植claude/、移植codex/为对应安装快照。当前文档只保留现行规则，历史决定不改写。
 
 ZCode当前安装：主理人→fused-mp-test-team技能，5名本团成员→fused-mp-test-* agents，含专属视觉席看得清。references/templates随包部署，测试设计/生命周期/微信指南/视觉协议均内置；不依赖其他测试技能和共享视觉agent。浏览器、微信工具与原生图片输入属于现场运行能力，按runtime核验。适配差异与验证见 [安装说明](移植zcode/安装说明.md)。能力自验/仅设计不依赖②冒烟；首次完整业务验收需真实开发交接、适用冒烟证据与③能力自验。②受阻可先局部补测，缺失前提只阻塞依赖用例，完整放行仍须满足全部必需门槛。
 

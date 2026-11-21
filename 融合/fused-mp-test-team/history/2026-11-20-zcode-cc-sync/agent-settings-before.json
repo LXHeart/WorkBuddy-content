@@ -1,0 +1,32 @@
+{
+  "/Users/LXH/.zcode/agents/fused-mp-test-executor-mini.md": {
+    "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+    "thoughtLevel": "max",
+    "color": "yellow",
+    "injectAgentsMd": true
+  },
+  "/Users/LXH/.zcode/agents/fused-mp-test-designer.md": {
+    "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+    "thoughtLevel": "max",
+    "color": "yellow",
+    "injectAgentsMd": true
+  },
+  "/Users/LXH/.zcode/agents/fused-mp-test-adjudicator.md": {
+    "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+    "thoughtLevel": "max",
+    "color": "yellow",
+    "injectAgentsMd": true
+  },
+  "/Users/LXH/.zcode/agents/fused-mp-test-visual-judge.md": {
+    "model": "minimax-m-plan-cn/MiniMax-M3.1-Flash",
+    "thoughtLevel": "max",
+    "color": "yellow",
+    "injectAgentsMd": true
+  },
+  "/Users/LXH/.zcode/agents/fused-mp-test-executor-web.md": {
+    "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+    "thoughtLevel": "max",
+    "color": "yellow",
+    "injectAgentsMd": true
+  }
+}

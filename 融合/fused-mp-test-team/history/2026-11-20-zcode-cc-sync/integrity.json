@@ -1,0 +1,40 @@
+{
+  "scope": "fused-mp-test-team only; added ZCode and Claude Code sync",
+  "hosts": {
+    ".zcode": {
+      "version": "2026-11-20-session-efficiency-v1",
+      "installedManifestFiles": 31,
+      "sourceFiles": 32,
+      "parsedMarkdownFrontmatters": 6,
+      "hashesMatch": true,
+      "snapshotMatches": true,
+      "scriptMatchesSource": true,
+      "runtime_verified": false
+    },
+    ".claude": {
+      "version": "2026-11-20-session-efficiency-v1",
+      "installedManifestFiles": 34,
+      "sourceFiles": 32,
+      "parsedMarkdownFrontmatters": 6,
+      "hashesMatch": true,
+      "snapshotMatches": true,
+      "scriptMatchesSource": true,
+      "runtime_verified": false
+    },
+    ".codex": {
+      "version": "2026-11-20-session-efficiency-v1",
+      "installedManifestFiles": 31,
+      "sourceFiles": 33,
+      "parsedMarkdownFrontmatters": 1,
+      "hashesMatch": true,
+      "snapshotMatches": true,
+      "scriptMatchesSource": true,
+      "runtime_verified": false
+    }
+  },
+  "protectedFiles": 540,
+  "protectedChanges": [],
+  "zcodeAgentSettingsPreserved": true,
+  "automaticSnapshotsDeleted": 0,
+  "runtime_verified": false
+}

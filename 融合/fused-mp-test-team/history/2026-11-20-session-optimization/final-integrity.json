@@ -1,0 +1,20 @@
+{
+  "version": "2026-11-20-session-efficiency-v1",
+  "protectedFilesChecked": 588,
+  "protectedChanges": [],
+  "otherHostSnapshotFilesChecked": 64,
+  "otherHostSnapshotChanges": [],
+  "manifestFilesChecked": 31,
+  "manifestErrors": [],
+  "sourceFilesChecked": 33,
+  "sourceHashErrors": [],
+  "agentsParsed": [
+    "fused-mp-test-adjudicator.toml",
+    "fused-mp-test-designer.toml",
+    "fused-mp-test-executor-mini.toml",
+    "fused-mp-test-executor-web.toml",
+    "fused-mp-test-visual-judge.toml"
+  ],
+  "codexSnapshotEqualsInstalled": true,
+  "runtime_verified": false
+}

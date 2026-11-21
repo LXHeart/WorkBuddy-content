@@ -2,6 +2,7 @@
 
 落盘路径：{testing_root}/cycles/{cycle-id}/state.md；唯一写入者：主理人。
 状态是调度索引，原执行记录是事实依据；更新失败先保留材料，暂停后续有副作用操作。
+本周期只维护以下一个当前块；更新原位替换，历史链接原件。按 [交接约定](/Users/LXH/.codex/skills/fused-mp-test-team/references/handoff-contract.md) 核重复键/冲突结论、版本/必需指针、统计及下一步；其他职责/周期状态分别引用，不能代换本周期裁决。
 
 ~~~yaml
 cycle_id: "{TEST-ID}"
@@ -13,7 +14,9 @@ decision_log_path: "{项目唯一决定台账}"
 plan_path: "{当前计划}"
 requested_scope: "{全周期|冒烟|一轮|指定回归|仅设计|状态查询}"
 scope_version: "{范围与决定D-ID}"
-input_baseline: "{需求/原型/契约/模型版本}"
+input_baseline: "{本次验收需求/原型/契约/模型版本、范围及确认来源}"
+newer_requirements: "{更新版本与差异、未实施/实施中/已实施待验；无则无，unknown不猜}"
+prior_evidence_ref: "{原版本与无影响依据的coverage索引；无则无}"
 code_baseline: "{commit+工作区改动快照}"
 test_asset_version: "{用例/脚本/夹具版本}"
 project_type: "{原生|uni-app|Taro|Web}"
@@ -47,6 +50,8 @@ updated: "{含时区时间}"
 并发预算：{总并发 N（含主会话）、答复来源/适用任务与任务树根、子代理上限 N - 1、宿主容量/生效上限、活动/预留名额及释放条件；续跑沿用 N 并核实际状态}。
 
 runtime_capabilities（桥接与原生视觉能力）：{工具/版本/探测日期/实际通道/授权边界/降级与未实测项}。
+能力阻塞索引（仅已遇动作族）：{能力ID/环境版本/动作族→失败证据及已用尝试→影响断言→可用替代及其证据边界→解除/复探条件；换席继承，不逐TC重新探测}。
+监测检查点：{当前执行族、最后有效回传、下一业务检查点/无进展检查时间；无新事件不循环全目录巡检}。
 执行记录：{本轮web-api/mini文件与历史索引}；未完成用例：{不因回归清空}；本轮未选：{…}。
 未决Q-ID与跨团同步：{影响AC/IF/TC、负责人、解除条件}；证据待复核/采信撤销：{范围与理由}。
 
