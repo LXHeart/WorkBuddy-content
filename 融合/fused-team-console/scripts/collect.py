@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """fused-team-console 只读采集器。
 
-采集三个融合团(fused-mp-req/dev/test)席位配置、漂移、使用量、派发流转与跨团交接,输出一份 JSON。
+采集四个融合团(fused-mp-req/dev/test-team 与 fused-android-team)席位配置、漂移、
+使用量、派发流转与跨团交接,输出一份 JSON。
 - 只读:sqlite 以 mode=ro 打开;不写任何文件(除 --out);无网络;无服务。
 - 凭据隔离:绝不读取/输出 provider_config.json 中 providerRules[].config 的任何内容
   (那里有 apiKey);只取 providerId / providerName 与 providerModelRules 的 modelId。
@@ -11,7 +12,7 @@
 用法:
   python3 collect.py [--out PATH] [--drift] [--sessions N] [--errors N]
       [--db PATH] [--agents-dir PATH] [--skills-dir PATH] [--package-config PATH]
-      [--provider-config PATH] [--catalog-config PATH]
+      [--android-package-config PATH] [--provider-config PATH] [--catalog-config PATH]
   python3 collect.py --last-call AGENT_NAME   # 查某席位最近一次调用的模型(供应用后自证生效)
 
 默认路径:
@@ -23,11 +24,15 @@
   package-config 按序探测:环境变量 FUSED_TEAM_PACKAGE_CONFIG → 本脚本仓库位置
                  (脚本在 融合/fused-team-console/scripts 下时取 ../../fused-mp-tooling/)
                  → ~/claude/WorkBuddy-content/融合/fused-mp-tooling/package-config.json
+  android-package-config 同链:环境变量 FUSED_ANDROID_PACKAGE_CONFIG → ../../fused-android-team/
+                 → ~/claude/WorkBuddy-content/融合/fused-android-team/package-config.json;
+                 缺失则安卓团缺席(config.android_config=null),不致命
 
 跨团交接(handoff 节,仅非 --drift 模式):按 usage.projects 调用次数降序取前 8 个项目根,
 有界扫描各根 docs/ 下①需求(handoff.md/WORKING-CONTEXT.md)②开发(handoff-dev.md)
 ③测试(cycles/*/state.md|report.md、acceptance-report.md、三件套、E2E-BUG 计数)交接工件,
 按文档头部约定行提取状态与日期;提取不到如实标「未识别(见原文)」,不猜状态。
+安卓团不在①②③交接链内,handoff 节不涉及其工件。
 """
 
 import argparse
@@ -40,12 +45,20 @@ import re
 import sqlite3
 import sys
 
-AGENT_PREFIX = "zcode-fused-mp-"
+AGENT_PREFIXES = ("zcode-fused-mp-", "zcode-fused-android-")
+AGENT_LIKE = "(" + " OR ".join("agent LIKE ?" for _ in AGENT_PREFIXES) + ")"
+MU_AGENT_LIKE = "(" + " OR ".join("mu.agent LIKE ?" for _ in AGENT_PREFIXES) + ")"
+AGENT_PARAMS = tuple(p + "%" for p in AGENT_PREFIXES)
 # 漂移追踪的 frontmatter 字段(与 team_package.py 保留集合一致)
 DRIFT_FIELDS = ("model", "thoughtLevel", "color", "injectAgentsMd")
-TEAM_ORDER = ("req", "dev", "test")
-TEAM_LABELS = {"req": "需求团", "dev": "开发团", "test": "测试团"}
-TEAM_SKILLS = {"req": "fused-mp-req-team", "dev": "fused-mp-dev-team", "test": "fused-mp-test-team"}
+TEAM_ORDER = ("req", "dev", "test", "android")
+TEAM_LABELS = {"req": "需求团", "dev": "开发团", "test": "测试团", "android": "安卓团"}
+TEAM_SKILLS = {"req": "fused-mp-req-team", "dev": "fused-mp-dev-team",
+               "test": "fused-mp-test-team", "android": "fused-android-team"}
+ANDROID_TOOLS = "Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch"
+ANDROID_DESCRIPTION = ("安卓优先的跨平台应用专家团。用于团队模式下的需求澄清、高保真可点击原型、"
+                       "客户端及业务需要的后端与Web管理后台开发、代码审查、测试和缺陷闭环;"
+                       "Android确认完成后再推进其他平台,不负责生产部署或发布。")
 
 # ---- 跨团交接扫描(二期) ----
 HANDOFF_MAX_PROJECTS = 8   # 按用量降序取前 8 个项目根(usage.projects 天然降序)
@@ -114,6 +127,44 @@ def find_package_config(explicit):
     return None
 
 
+def find_android_package_config(explicit):
+    """安卓团配置发现链(同 find_package_config;缺失则该团缺席,不致命)。"""
+    if explicit:
+        return explicit
+    env = os.environ.get("FUSED_ANDROID_PACKAGE_CONFIG")
+    if env and os.path.exists(env):
+        return env
+    here = os.path.dirname(os.path.abspath(__file__))
+    cand = os.path.normpath(
+        os.path.join(here, "..", "..", "fused-android-team", "package-config.json"))
+    if os.path.exists(cand):
+        return cand
+    home = os.path.expanduser(
+        "~/claude/WorkBuddy-content/融合/fused-android-team/package-config.json")
+    if os.path.exists(home):
+        return home
+    return None
+
+
+def android_spec(acfg):
+    """把安卓团 package-config(roles[])转成与 mp 团同构的内部 spec。
+
+    tools 用渲染器固定白名单(build_package.py zcode 分支);席位键即角色ID
+    (android-*),统一命名 agent="fused-"+键 后与 mp 团一致。"""
+    agents = {}
+    for role in acfg.get("roles", []):
+        rid = role.get("id") or ""
+        if not rid:
+            continue
+        agents[rid] = {
+            "description": role.get("description", ""),
+            "tools": ANDROID_TOOLS,
+            "label": "%s %s" % (role.get("title", rid), role.get("nickname", "")),
+            "zcode_frontmatter": role.get("zcode_frontmatter") or {},
+        }
+    return {"description": ANDROID_DESCRIPTION, "agents": agents}
+
+
 def parse_frontmatter_region(path):
     """轻量 frontmatter 解析:返回 (顶层标量 dict 或 None[读失败], 原样 frontmatter 区或 None)。
 
@@ -167,10 +218,11 @@ def file_sha256(path):
 
 
 def load_manifest_hashes(skills_dir, team):
-    """读 <skills_dir>/fused-mp-<team>-team/package-manifest.json 的 files 哈希表。
+    """读 <skills_dir>/<团slug>/package-manifest.json 的 files 哈希表。
 
+    files 兼容两种 schema:mp 团为 [{path, sha256}] 列表,安卓团为 {path: sha256} 映射。
     返回 (path->sha256 或 None[manifest 缺失/损坏], manifest 路径);只读。"""
-    mpath = os.path.join(skills_dir, "fused-mp-%s-team" % team, "package-manifest.json")
+    mpath = os.path.join(skills_dir, TEAM_SKILLS[team], "package-manifest.json")
     try:
         with open(mpath, encoding="utf-8") as f:
             m = json.load(f)
@@ -183,24 +235,41 @@ def load_manifest_hashes(skills_dir, team):
             if (isinstance(item, dict) and isinstance(item.get("path"), str)
                     and isinstance(item.get("sha256"), str)):
                 hashes[item["path"]] = item["sha256"]
+    elif isinstance(files, dict):
+        for path, sha in files.items():
+            if isinstance(path, str) and isinstance(sha, str):
+                hashes[path] = sha
     return hashes, mpath
 
 
-def collect_config(package_config_path, agents_dir, skills_dir):
-    """席位配置面 + 漂移信号(统一口径,与 team_package/unlock_drift 对齐):
+def collect_config(package_config_path, android_config_path, agents_dir, skills_dir):
+    """席位配置面 + 漂移信号(统一口径,与 team_package/unlock_drift/install_zcode 对齐):
 
+    - 席位命名统一 agent="fused-"+键:mp 团键带 mp- 前缀,安卓团键即 android-*;
     - drift_fields/value_drift:四个 frontmatter 字段的**键并集值对比**(任一侧缺失该键
       且另一侧有值也算漂移,不再只看安装件已有字段);
     - format_drift:安装件 frontmatter 区字节≠生成器期望风格(引号/排序/行尾,含
       config 侧 description/tools 变更导致的前移);
     - installed_edited:安装件 sha256 ≠ 所属团 package-manifest 记录(True=确有手改,
-      即 team_package「Local installation edited」同口径;False=待应用状态;
+      即 team_package/install_zcode「Local installation edited」同口径;False=待应用状态;
       null=manifest 缺失/损坏/无该席条目,无法判定);
     - drift_seats=值或格式漂移席位数;edited_seats=确有手改席位数(§2 闸门口径);
-      manifest_unknown_seats=无法判定 manifest 状态的已安装席位数。"""
+      manifest_unknown_seats=无法判定 manifest 状态的已安装席位数。
+    安卓团配置缺失时该团缺席,android_config 置 null,不致命。"""
     with open(package_config_path, encoding="utf-8") as f:
         pkg = json.load(f)
-    teams = pkg.get("teams", {})
+    teams = dict(pkg.get("teams", {}))
+    android_path_used = None
+    if android_config_path:
+        try:
+            with open(android_config_path, encoding="utf-8") as f:
+                acfg = json.load(f)
+            if acfg.get("name") != "fused-android-team":
+                raise ValueError("unexpected package name: %r" % acfg.get("name"))
+            teams["android"] = android_spec(acfg)
+            android_path_used = android_config_path
+        except (OSError, ValueError):
+            teams.pop("android", None)
     result = []
     drift_seats = 0
     edited_seats = 0
@@ -213,7 +282,7 @@ def collect_config(package_config_path, agents_dir, skills_dir):
         seats = []
         for key, agent_cfg in spec.get("agents", {}).items():
             short = key[3:] if key.startswith("mp-") else key
-            agent_name = "fused-mp-" + short
+            agent_name = "fused-" + key
             fm, region = parse_frontmatter_region(
                 os.path.join(agents_dir, agent_name + ".md"))
             installed = {
@@ -294,10 +363,11 @@ def collect_config(package_config_path, agents_dir, skills_dir):
         )
     return {
         "teams": result,
+        "android_config": android_path_used,
         "drift_seats": drift_seats,
         "edited_seats": edited_seats,
         "manifest_unknown_seats": manifest_unknown_seats,
-        "drift_note": "drift=值(键并集)+frontmatter格式;edited=安装件sha256≠package-manifest(team_package口径)",
+        "drift_note": "drift=值(键并集)+frontmatter格式;edited=安装件sha256≠package-manifest(team_package/install_zcode口径)",
     }
 
 
@@ -383,8 +453,8 @@ def collect_models(db, provider_config_path, config_face, catalog):
     if db is not None:
         rows = db.execute(
             "SELECT DISTINCT provider_id, model_id FROM model_usage "
-            "WHERE agent LIKE ? ",
-            (AGENT_PREFIX + "%",),
+            "WHERE " + AGENT_LIKE,
+            AGENT_PARAMS,
         ).fetchall()
         for prov, model in rows:
             used.add("%s/%s" % (prov, model))
@@ -442,8 +512,8 @@ def collect_usage(db, config_face, errors_n):
     seats_meta = {}
     for team in config_face["teams"]:
         for seat in team["seats"]:
-            # 键=库中真实 agent 名(seat["agent"] 已含 fused-mp- 前缀,AGENT_PREFIX 会拼成
-            # zcode-fused-mp-fused-mp-* 双段,永不匹配)
+            # 键=库中真实 agent 名(seat["agent"] 已含 fused-mp-/fused-android- 前缀,
+            # 再拼 AGENT_PREFIXES 会形成双段前缀,永不匹配)
             seats_meta["zcode-" + seat["agent"]] = seat
 
     result = {"seats": {}, "projects": [], "overall": {}}
@@ -456,17 +526,17 @@ def collect_usage(db, config_face, errors_n):
         "cast(avg(duration_ms) as int), max(duration_ms), "
         "sum(status='error'), sum(status='cancelled'), "
         "min(started_at), max(started_at) "
-        "FROM model_usage WHERE agent LIKE ? GROUP BY agent",
-        (AGENT_PREFIX + "%",),
+        "FROM model_usage WHERE " + AGENT_LIKE + " GROUP BY agent",
+        AGENT_PARAMS,
     ).fetchall()
 
     per_day = {}
     for agent, day, calls, tokens, errors, dur in db.execute(
         "SELECT agent, date(started_at/1000, 'unixepoch', 'localtime'), count(*), "
         "sum(computed_total_tokens), sum(status='error'), sum(duration_ms) "
-        "FROM model_usage WHERE agent LIKE ? "
+        "FROM model_usage WHERE " + AGENT_LIKE + " "
         "GROUP BY agent, date(started_at/1000, 'unixepoch', 'localtime')",
-        (AGENT_PREFIX + "%",),
+        AGENT_PARAMS,
     ):
         per_day.setdefault(agent, []).append(
             {"d": day, "c": calls or 0, "t": tokens or 0, "e": errors or 0, "ms": dur or 0}
@@ -477,8 +547,8 @@ def collect_usage(db, config_face, errors_n):
         "SELECT mu.agent, s.directory, count(*), sum(mu.computed_total_tokens), "
         "sum(mu.status='error'), sum(mu.duration_ms) "
         "FROM model_usage mu JOIN session s ON s.id = mu.session_id "
-        "WHERE mu.agent LIKE ? GROUP BY mu.agent, s.directory",
-        (AGENT_PREFIX + "%",),
+        "WHERE " + MU_AGENT_LIKE + " GROUP BY mu.agent, s.directory",
+        AGENT_PARAMS,
     ):
         root = project_root(directory)
         bucket = per_project.setdefault(agent, {})
@@ -491,8 +561,8 @@ def collect_usage(db, config_face, errors_n):
     per_model = {}
     for agent, prov, model, calls, tokens in db.execute(
         "SELECT agent, provider_id, model_id, count(*), sum(computed_total_tokens) "
-        "FROM model_usage WHERE agent LIKE ? GROUP BY agent, provider_id, model_id",
-        (AGENT_PREFIX + "%",),
+        "FROM model_usage WHERE " + AGENT_LIKE + " GROUP BY agent, provider_id, model_id",
+        AGENT_PARAMS,
     ):
         per_model.setdefault(agent, []).append(
             {"m": "%s/%s" % (prov, model), "c": calls, "t": tokens or 0}
@@ -506,9 +576,9 @@ def collect_usage(db, config_face, errors_n):
         "SELECT agent, started_at, provider_id, model_id, error_message FROM ("
         " SELECT agent, started_at, provider_id, model_id, error_message,"
         " ROW_NUMBER() OVER (PARTITION BY agent ORDER BY started_at DESC) AS rn"
-        " FROM model_usage WHERE agent LIKE ? AND status='error'"
+        " FROM model_usage WHERE " + AGENT_LIKE + " AND status='error'"
         ") WHERE rn <= ? ORDER BY started_at DESC",
-        (AGENT_PREFIX + "%", errors_n),
+        AGENT_PARAMS + (errors_n,),
     ):
         recent_errors.setdefault(agent, []).append(
             {
@@ -563,8 +633,8 @@ def collect_usage(db, config_face, errors_n):
     proj_rows = db.execute(
         "SELECT s.project_id, s.directory, count(*), max(mu.started_at) "
         "FROM model_usage mu JOIN session s ON s.id = mu.session_id "
-        "WHERE mu.agent LIKE ? GROUP BY s.project_id",
-        (AGENT_PREFIX + "%",),
+        "WHERE " + MU_AGENT_LIKE + " GROUP BY s.project_id",
+        AGENT_PARAMS,
     ).fetchall()
     rolled = {}
     for pid, directory, calls, last in proj_rows:
@@ -579,18 +649,23 @@ def collect_usage(db, config_face, errors_n):
     return result
 
 
-def collect_flow(db, sessions_n, max_points=500):
+def collect_flow(db, sessions_n, config_face=None, max_points=500):
     if db is None:
         return {"sessions": []}
+    short_of = {}
+    if config_face:
+        for team in config_face["teams"]:
+            for seat in team["seats"]:
+                short_of[seat["agent"]] = seat["short"]
     parents = db.execute(
         "SELECT sa.parent_id, p.title, p.directory, p.project_id, "
         "count(DISTINCT sa.id), min(mu.started_at), max(mu.completed_at) "
         "FROM model_usage mu "
         "JOIN session sa ON sa.id = mu.session_id "
         "LEFT JOIN session p ON p.id = sa.parent_id "
-        "WHERE mu.agent LIKE ? AND sa.parent_id IS NOT NULL "
+        "WHERE " + MU_AGENT_LIKE + " AND sa.parent_id IS NOT NULL "
         "GROUP BY sa.parent_id ORDER BY min(mu.started_at) DESC LIMIT ?",
-        (AGENT_PREFIX + "%", sessions_n),
+        AGENT_PARAMS + (sessions_n,),
     ).fetchall()
 
     out = []
@@ -601,16 +676,16 @@ def collect_flow(db, sessions_n, max_points=500):
             "max(mu.completed_at), group_concat(DISTINCT mu.provider_id || '/' || mu.model_id), "
             "sum(mu.status='error'), sa.title "
             "FROM model_usage mu JOIN session sa ON sa.id = mu.session_id "
-            "WHERE sa.parent_id = ? AND mu.agent LIKE ? "
+            "WHERE sa.parent_id = ? AND " + MU_AGENT_LIKE + " "
             "GROUP BY mu.session_id ORDER BY min(mu.started_at)",
-            (pid, AGENT_PREFIX + "%"),
+            (pid,) + AGENT_PARAMS,
         ):
             end = end or start
             name = agent[len("zcode-"):]
             dispatches.append(
                 {
                     "agent": name,
-                    "short": name.replace("fused-mp-", "", 1),
+                    "short": short_of.get(name, name.replace("fused-mp-", "", 1)),
                     "title": (child_title or "")[:120],
                     "start": start, "end": end,
                     "calls": calls,
@@ -1019,7 +1094,12 @@ def last_call(db, agent):
     if name.startswith("mp-"):
         name = name[3:]
     if not name.startswith("zcode-"):
-        name = "zcode-" + (name if name.startswith("fused-mp-") else "fused-mp-" + name)
+        if name.startswith("fused-mp-") or name.startswith("fused-android-"):
+            name = "zcode-" + name
+        elif name.startswith("android-"):
+            name = "zcode-fused-" + name
+        else:
+            name = "zcode-fused-mp-" + name
     if db is None:
         return {"found": False, "agent": name, "error": "db 不可用(文件不存在或无法打开)"}
     row = db.execute(
@@ -1060,6 +1140,8 @@ def main():
         help="逐模型思考档目录(只读;仅取 reasoning.variants/defaultVariant)",
     )
     ap.add_argument("--package-config", default=None)
+    ap.add_argument("--android-package-config", default=None,
+                    help="安卓团 package-config.json(默认按脚本位置/家目录探测;缺失则该团缺席)")
     args = ap.parse_args()
 
     # --last-call 只查 sqlite(供应用后自证生效,应随时可跑),不依赖 package-config,
@@ -1081,6 +1163,11 @@ def main():
     if not pkg_path:
         print("错误:找不到 package-config.json,用 --package-config 指定", file=sys.stderr)
         return 2
+    android_pkg_path = find_android_package_config(args.android_package_config)
+    if args.android_package_config and not os.path.exists(args.android_package_config):
+        print("错误:--android-package-config 指定的文件不存在:%s" % args.android_package_config,
+              file=sys.stderr)
+        return 2
     if args.skills_dir is None:
         parent = os.path.dirname(os.path.abspath(args.agents_dir.rstrip("/")))
         args.skills_dir = os.path.join(parent, "skills")
@@ -1089,7 +1176,8 @@ def main():
 
     try:
         try:
-            config_face = collect_config(pkg_path, args.agents_dir, args.skills_dir)
+            config_face = collect_config(pkg_path, android_pkg_path,
+                                         args.agents_dir, args.skills_dir)
         except (OSError, ValueError) as e:
             print("错误:package-config.json 读取/解析失败:%s" % e, file=sys.stderr)
             return 2
@@ -1099,6 +1187,7 @@ def main():
             ),
             "paths": {
                 "package_config": pkg_path,
+                "android_package_config": android_pkg_path,
                 "agents_dir": args.agents_dir,
                 "skills_dir": args.skills_dir,
                 "db": None if db is None else args.db,
@@ -1111,7 +1200,7 @@ def main():
             data["models"] = collect_models(db, args.provider_config, config_face, catalog)
             usage = collect_usage(db, config_face, args.errors)
             data["usage"] = usage
-            data["flow"] = collect_flow(db, args.sessions)
+            data["flow"] = collect_flow(db, args.sessions, config_face)
             data["handoff"] = collect_handoff(usage)
 
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

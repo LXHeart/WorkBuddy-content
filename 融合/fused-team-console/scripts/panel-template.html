@@ -3,7 +3,7 @@
   #ftc-panel .ftc-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;border:1px solid var(--border,rgba(26,28,31,0.08));font-size:12px;background:var(--muted,rgba(26,28,31,0.10));color:var(--muted-foreground,rgba(26,28,31,0.494));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ftc-panel .ftc-chip model{font-weight:500;color:var(--card-foreground,rgb(26,28,31))}
   #ftc-panel .ftc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-  #ftc-panel .ftc-team-1{background:var(--viz-series-1,rgb(51,156,255))}#ftc-panel .ftc-team-2{background:var(--viz-series-2,rgb(243,136,59))}#ftc-panel .ftc-team-3{background:var(--viz-series-3,rgb(93,201,119))}
+  #ftc-panel .ftc-team-1{background:var(--viz-series-1,rgb(51,156,255))}#ftc-panel .ftc-team-2{background:var(--viz-series-2,rgb(243,136,59))}#ftc-panel .ftc-team-3{background:var(--viz-series-3,rgb(93,201,119))}#ftc-panel .ftc-team-4{background:var(--viz-series-4,rgb(170,112,230))}
   #ftc-panel .ftc-drift{background:rgba(255,195,0,0.14);border:1px solid var(--yellow,rgb(255,195,0));color:var(--foreground,rgb(26,28,31))}
   #ftc-panel .ftc-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--muted,rgba(26,28,31,0.10));min-width:120px}
   #ftc-panel .ftc-bar i{display:block;height:100%}
@@ -280,7 +280,7 @@
   function providerShort(m){ if(!m) return ''; var i = m.lastIndexOf('/'); return i>=0 ? m.slice(0,i) : ''; }
   function providerAlias(p){ var i = p.lastIndexOf(':'); return i>=0 ? p.slice(i+1) : p; }
   function qualified(m){ return m ? providerAlias(providerShort(m)) + '/' + modelShort(m) : '默认'; }
-  var TEAM_COLOR = {req:'ftc-team-1', dev:'ftc-team-2', test:'ftc-team-3'};
+  var TEAM_COLOR = {req:'ftc-team-1', dev:'ftc-team-2', test:'ftc-team-3', android:'ftc-team-4'};
   var TAG_TEXT = {'in-use':'在用', 'used':'历史用过', 'available':'未用过'};
 
   var allSeats = [];
@@ -419,7 +419,7 @@
     refreshPending();
   });
 
-  // 席位表:三团各占一个 tabpanel(hidden 切换,DOM 常驻——pending select、已填思考档 options、
+  // 席位表:四团各占一个 tabpanel(hidden 切换,DOM 常驻——pending select、已填思考档 options、
   // widgetState restore 均不受页签影响;querySelector 对 hidden 子树照常生效)
   var teamsBox = $('ftc-seat-teams');
   var teamTabs = $('ftc-team-tabs');
@@ -1300,7 +1300,7 @@
         rect.setAttribute('width', rw); rect.setAttribute('height', LANE_H - 12);
         rect.setAttribute('rx', 4);
         rect.setAttribute('class', 'ftc-mark');
-        rect.setAttribute('fill', 'var(--viz-series-' + ({req:1, dev:2, test:3}[teamOf[a]] || 1) + ', ' + ({1:'rgb(51,156,255)',2:'rgb(243,136,59)',3:'rgb(93,201,119)'}[{req:1, dev:2, test:3}[teamOf[a]] || 1] || 'rgb(51,156,255)') + ')');
+        rect.setAttribute('fill', 'var(--viz-series-' + ({req:1, dev:2, test:3, android:4}[teamOf[a]] || 1) + ', ' + ({1:'rgb(51,156,255)',2:'rgb(243,136,59)',3:'rgb(93,201,119)',4:'rgb(170,112,230)'}[{req:1, dev:2, test:3, android:4}[teamOf[a]] || 1] || 'rgb(51,156,255)') + ')');
         rect.setAttribute('fill-opacity', '0.85');
         if (d.errors){
           rect.setAttribute('stroke', 'var(--destructive, rgb(226,85,7))');
