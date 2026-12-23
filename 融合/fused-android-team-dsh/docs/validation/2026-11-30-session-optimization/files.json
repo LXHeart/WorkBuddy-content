@@ -1,0 +1,33 @@
+{
+  "modified": [
+    "bundle/cordis.patch.yml",
+    "bundle/README.md",
+    "bundle/package.json",
+    "bundle/scope.mjs",
+    "bundle/tooling/build-presets.mjs",
+    "bundle/test/model-pool-confirmation.test.mjs",
+    "bundle/test/runtime.test.mjs",
+    "bundle/test/model-config-runtime.test.mjs",
+    "bundle/test/host-contract.test.mjs",
+    "bundle/test/parallel-evaluation.test.mjs",
+    "bundle/test/setup.test.mjs",
+    "bundle/test/baseline.test.mjs",
+    "bundle/runtime/setup.mjs",
+    "bundle/runtime/adapter.mjs",
+    "bundle/runtime/input-schemas.mjs",
+    "bundle/runtime/evidence.mjs",
+    "bundle/runtime/model-pool-confirmation.mjs",
+    "bundle/runtime/parallel-evaluation.mjs",
+    "bundle/lib/API.md",
+    "bundle/lib/redaction.mjs",
+    "bundle/lib/controller.mjs",
+    "bundle/lib/queue.mjs"
+  ],
+  "added": [
+    "bundle/test/context-host.test.mjs",
+    "bundle/test/project-tests.test.mjs",
+    "bundle/runtime/context.mjs",
+    "bundle/runtime/project-tests.mjs"
+  ],
+  "frozenFilesVerified": 97
+}

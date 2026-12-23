@@ -1,21 +1,21 @@
-# 本机 Android 模拟器与 MCP
+# 本机 Android 模拟器与 MCP 历史环境记录
 
-安装与验证日期：2026-11-21，Asia/Shanghai。
+安装与验证日期：2026-11-21，Asia/Shanghai。以下设备、AVD 与 MCP 安装数据仅描述当时事实，不是当前操作授权或可执行流程。自 2026-12-16 起，当前规则为：只在用户明确授权时通过 MCP 操作已连接的真实 Android 设备；禁止启动或使用本机模拟器/AVD及远程云设备。历史记录保留，不追溯改写。
 
-## 使用约定
+## 历史约定（2026-11-21 时点）
 
-- Android 测试使用 Mac 本机 Android 模拟器，通过 MCP 操作界面；不使用用户真机，也不租用云端真机。
-- 每次开始需要模拟器的任务前，先核本机安装、指定 AVD、运行状态与当前会话 MCP 可用性。历史安装成功不能代替当前连接检查。
-- 编译、单元测试、启动服务与模拟器生命周期管理可以使用命令行；界面的点击、输入、滑动、返回与截图通过 MCP 执行。
-- 同一模拟器同一时刻只有一个操作负责人。客户端、后端与后台的业务测试需要具体项目和测试环境，安装自验不代表业务验收通过。
-- Android 完成并得到用户明确确认后，才推进 iOS 等平台的实现和测试；本次没有安装或启动 iOS 测试环境。
+- 当时的 Android 测试计划使用 Mac 本机 Android 模拟器，不使用用户真机或云端真机；该约定已被当前规则取代。
+- 历史预检要求核本机安装、指定 AVD、运行状态与 MCP 可用性；这些检查步骤不再适用于当前真实设备测试。
+- 编译、单元测试与服务诊断仍可使用命令行，但当前 GUI 点击、输入、滑动、返回与截图只允许通过 MCP 操作已授权的真实设备。
+- 同一设备同一时刻只有一个操作负责人。客户端、后端与后台业务测试需要具体项目和测试环境，安装自验不代表业务验收通过。
+- Android 完成并得到用户明确确认后，才推进 iOS 等平台的实现和测试；当时没有安装或启动 iOS 测试环境。
 
 ## 安装清单
 
 | 项目 | 当前配置 |
 |---|---|
 | 主机 | Apple Silicon / arm64，macOS 27.2.1，16 GiB 内存 |
-| Android SDK | `/Users/LXH/Library/Android/sdk`，复用既有安装 |
+| Android SDK | `~/Library/Android/sdk`，复用既有安装 |
 | Android Emulator | 37.3.10，使用 macOS Hypervisor.Framework 硬件加速 |
 | 系统镜像 | Android 16 / API 36，Google APIs ARM64，revision 7 |
 | AVD | `Fused_Android_API_36`，Pixel 7 配置，1080 × 2400 |
@@ -24,18 +24,18 @@
 | MCP 设备标识 | 本次实际发现为 `Fused_Android_API_36`；操作前仍从 MCP 发现结果取值 |
 | Mobile MCP | `@mobilenext/mobile-mcp@1.0.18`，本地固定版本及 package-lock |
 | Mobile CLI | 随依赖安装，实测版本 1.0.24 |
-| Node.js | 使用现有 `/Users/LXH/.nvm/versions/node/v22.22.3/bin/node` |
+| Node.js | 使用现有 `~/.nvm/versions/node/v22.22.3/bin/node` |
 
 只补齐官方模拟器和系统镜像，没有额外安装 Android Studio IDE。SDK 原有 build-tools、platform-tools、平台、NDK 等组件保留。
 
-MCP 安装目录：`/Users/LXH/.local/share/fused-android/mobile-mcp/`。
+MCP 安装目录：`~/.local/share/fused-android/mobile-mcp/`。
 
 ## 启动与接入
 
 启动模拟器：
 
 ```sh
-/Users/LXH/.local/bin/fused-android-start
+~/.local/bin/fused-android-start
 ```
 
 脚本检测同名模拟器是否已经运行，不重复创建实例；发现端口冲突时报告并停止。首次启动可能较慢，应等系统就绪后再测试。日常关闭可以直接关闭模拟器窗口。
@@ -43,7 +43,7 @@ MCP 安装目录：`/Users/LXH/.local/share/fused-android/mobile-mcp/`。
 统一 MCP 启动入口：
 
 ```text
-/Users/LXH/.local/bin/fused-android-mcp
+~/.local/bin/fused-android-mcp
 ```
 
 该入口显式设置 SDK 和 Node 路径，使用本地 stdio 通信，无需每次 npx 下载。关闭 Mobile MCP 使用统计；不改变宿主模型或权限配置。它是标准 Mobile MCP 服务，工具本身支持多类设备；“只操作本地模拟器”是本项目的执行约束，不宣称已经实现设备权限沙箱。
@@ -92,9 +92,9 @@ MCP 安装目录：`/Users/LXH/.local/share/fused-android/mobile-mcp/`。
 
 ## 维护与恢复
 
-- 模拟器日志：`/Users/LXH/.local/share/fused-android/emulator.log`。
-- 本次 MCP 探测脚本：`/Users/LXH/.local/share/fused-android/mcp-probe.py`。
-- 配置修改前备份：`/Users/LXH/.local/share/fused-android/backups/20261121-085052/`，文件权限 0600；备份可能包含原配置敏感信息，不复制进仓库。
+- 模拟器日志：`~/.local/share/fused-android/emulator.log`。
+- 本次 MCP 探测脚本：`~/.local/share/fused-android/mcp-probe.py`。
+- 配置修改前备份：`~/.local/share/fused-android/backups/20261121-085052/`，文件权限 0600；备份可能包含原配置敏感信息，不复制进仓库。
 - 若移除 MCP，只移除三个宿主中新增的 `mobile-mcp` 配置。不要整份覆盖后续已有变化的用户配置。
 - Node 升级并删除上述固定版本时，需要同步更新 `fused-android-mcp` 中的 Node 路径，再验证握手和操作。
 - 一个 API 36 AVD 是初始测试环境；将来按具体项目最低系统版本和兼容范围添加其他 AVD，不默认为已覆盖所有 Android 版本。

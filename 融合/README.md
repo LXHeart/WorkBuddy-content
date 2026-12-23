@@ -1,25 +1,43 @@
 # 融合
 
-本文件夹用于**组合新专家团**:从 `../专家/` 的单专家与 `../专家团/` 的既有专家团中挑选角色/成员,融合成新的专家团。
+本目录是团队定义与工程工具的实验区：重新设计多角色智能体团队的角色与编排，把提示词当源码构建/安装到多种 Agent 宿主，并提供运行期控制台与原生运行时。
 
-约定:
+## 团队定义
 
-- 每个融合出的新团队单独建一个文件夹(命名自定,建议能看出成员来源);
-- 文件夹内写一份 README,注明:新团队定位、主理人人选、成员名单及各自来源(来自哪个专家/专家团)、编排规则(SOP/路由/质量关卡);
-- 成员提示词直接复用 `../专家/`、`../专家团/` 中的原版提示词或其 ZCode 移植版,不重复存放。
+| 团队 | 规模 | 定位 | 入口 |
+|---|---|---|---|
+| [fused-mp-req-team](./fused-mp-req-team/) | 主理人 + 5 席 | 需求与原型：需求澄清、PRD、可走查原型、开发前评审 | [README](./fused-mp-req-team/README.md) |
+| [fused-mp-dev-team](./fused-mp-dev-team/) | 主理人 + 9 席 | 开发：架构选型 → 契约先行 → 多端开发 → 三审盲审 + 评审官裁定 → ≤2 轮升级梯子 | [README](./fused-mp-dev-team/README.md) |
+| [fused-mp-test-team](./fused-mp-test-team/) | 主理人 + 5 席 | 独立验收：三档重验、证据分列、双端 GUI 串行、缺陷回流 | [README](./fused-mp-test-team/README.md) |
+| [fused-android-team](./fused-android-team/) | 13 个角色 | Android 优先的跨平台应用：需求 → 原型 → 开发 → 审查 → 测试 → 缺陷闭环 | [README](./fused-android-team/README.md) |
+| [fused-wx-miniprogram-team](./fused-wx-miniprogram-team/) | 35 个成员配置 | 微信小程序全流程：统一需求/原型、开发与独立验收 | [README](./fused-wx-miniprogram-team/README.md) |
+| [fused-android-team-dsh](./fused-android-team-dsh/) | 39 个角色 | DSH 原生 Android 开发系统（v0.5.3）：持久控制器、评估队列、并行评估、进程约束 | [README](./fused-android-team-dsh/README.md) |
 
-结构约定与背景见根目录《[专家与专家团逆向介绍](../专家与专家团逆向介绍.md)》。
+## 工具与控制台
 
-## 已融合团队
-
-| 团队 | 定位 | 状态 |
+| 目录 | 说明 | 入口 |
 |---|---|---|
-| [fused-mp-req-team](./fused-mp-req-team/) 小程序需求与原型专家团 | 需求调研与深度沟通 + 主子需求文档 + 可走查原型;5 位成员加主理人,含工作共识与独立历史记录 | 2026-10-29 设计优化完成并安装到 ZCode 用户级(fused-mp-req-team 技能 + 5 agents,运行实测待新会话试跑) |
-| [fused-mp-dev-team](./fused-mp-dev-team/) 小程序开发专家团 | 需求/原型就绪后的开发团:架构师 grill 选型 → 契约先行三轨并行(小程序/管理端/后端 Java/Node) → 三审盲审+评审官裁定 → ≤2 轮升级梯子;10 席,AC 回链+可部署交付 | 2026-10-31 经六项规则修正+四项优化(F01~F10)后评审通过并安装到 ZCode 用户级(fused-mp-dev-team 技能 + 9 agents,运行实测待新会话;上游衔接 fused-mp-req-team) |
-| [fused-mp-test-team](./fused-mp-test-team/) 小程序测试专家团 | ②交付后的独立功能验收团：三档重验、③实测与②采信分列、方法/环境/断言三维证据、双端GUI串行、缺陷由用户转交②、独立门禁；6席，视觉为本团看得清；设计/微信指南内置 | 2026-10-31整体审查+工作流优化后评审通过并安装到 ZCode 用户级(fused-mp-test-team 技能 + 5个本团agents（2026-11-01完成包内整合）,2026-11-01已纳入共享工具同步;运行实测待新会话;上游衔接 fused-mp-dev-team) |
+| [fused-mp-tooling](./fused-mp-tooling/) | 三团共享构建/安装/校验工具：`team_package.py`（758 行，纯标准库）、`check_handoff.py`、`package-config.json`（席位模型/思考档与降级链配置） | [README](./fused-mp-tooling/README.md) |
+| [fused-team-console](./fused-team-console/) | 团队运行控制台（v0.3.3）：只读采集、单文件面板、确认式变更协议、降级链、漂移解锁、同步守卫 | [SKILL](./fused-team-console/SKILL.md) |
+| [plugins/fused-team-console](./plugins/fused-team-console/) | 控制台插件市场快照（真源 = `fused-team-console/`，scripts 逐字节一致） | [plugin.json](./plugins/fused-team-console/.zcode-plugin/plugin.json) |
+| [fused-mp-suite-融合方案.md](./fused-mp-suite-融合方案.md) | 小程序团队方案综述 | — |
 
-新增融合档案：[fused-android-team](./fused-android-team/) ★ 安卓优先的跨平台应用专家团。覆盖需求、轻量高保真原型、客户端／后端／Web后台开发、审查、测试和自动缺陷闭环；2026-11-21已完成ZCode用户级安装（1个技能＋12成员）与移植快照，支持同角色多实例；Codex/Claude Code为待安装适配包，团队运行试点尚未完成。
+## 核心约定
 
-新增融合档案：[fused-wx-miniprogram-team](./fused-wx-miniprogram-team/) ★ 微信小程序全流程专家团。一个总主理人统得好加19个专业席，统一需求/原型、开发与独立验收，关键节点与用户确认，确认后内部完成缺陷修复与回归；2026-11-21在指定目录建立独立技能及Codex/ZCode/Claude Code待安装适配包，原三个团保持不动。验证范围见该团记录，用户级安装及真实业务试点尚未执行。
+- **真源**：各团 `提示词设计稿/`、`references/`、`templates/`、`scripts/` 与 `fused-mp-tooling/package-config.json`。
+- **生成物**：`移植zcode/`、`移植claude/`、`移植codex/`、`移植pi/`、`适配包/` 与各宿主用户目录由构建管线生成，不手改；`package-manifest.json` 记录版本与哈希，用于漂移守卫与快照回滚。
+- **只读优先**：控制台采集以 `mode=ro` 读取会话数据库；脚本默认只检查，写操作必须显式 `--apply`。
+- **过程留在目录里**：各团 `history/` 保存决策、复盘与同步备份，`OPTIMIZATION-*.md` 记录迭代轮次。
 
-Codex 适配：三个小程序团队已完成安装及持续同步修复，入口为同名技能，成员为 Codex TOML 角色；2026-11-05 完成核验，详见 [修复与验证记录](fused-mp-tooling/history/2026-11-04-codex-adaptation-fixes/report.md)。完整业务流程仍待新会话按项目实测。
+## 运行与检查
+
+```sh
+# 仓库级：4 个 Python 测试套件（240 用例）+ 可移植性检查
+bash scripts/test_all.sh
+
+# 三团提示词工具链只读检查（检查既有安装，需要本机已安装对应团队）
+python3 融合/fused-mp-tooling/team_package.py
+
+# 控制台同步守卫（全新 clone 未安装时直接通过）
+python3 融合/fused-team-console/scripts/check_sync.py
+```

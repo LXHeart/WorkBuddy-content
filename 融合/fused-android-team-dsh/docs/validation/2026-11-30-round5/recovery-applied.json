@@ -1,0 +1,43 @@
+{
+  "id": "fb2d3ba0-a569-47f6-a423-4434eb658c1f",
+  "applied": true,
+  "status": "interrupted",
+  "passed": false,
+  "originalHash": "131cc489ac48f2a9897376fb5b8963738a774f4c49cc5be1e01385c52244c6ab",
+  "backup": ".dsh/android-team/recovery/fb2d3ba0-a569-47f6-a423-4434eb658c1f-131cc489ac48f2a9897376fb5b8963738a774f4c49cc5be1e01385c52244c6ab.json",
+  "inspection": {
+    "kind": "operator-reviewed-legacy-release",
+    "originalHash": "131cc489ac48f2a9897376fb5b8963738a774f4c49cc5be1e01385c52244c6ab",
+    "originalStatus": "unknown",
+    "originalPassed": false,
+    "at": 1796045559009,
+    "reason": "用户明确要求修复 session-da9eeb0d；核对原子会话结束、原输出哈希与两次宿主进程检查后，有据释放遗留工程占用，保留不完整和失败结果。",
+    "ownerSession": {
+      "id": "551f8ca9-3462-4e00-bbcb-9fc1a6f32925",
+      "parentId": "session-8e8d60c1-0b05-41d6-8a3b-f1a468cfb625",
+      "endSeq": 212,
+      "endTime": 1796034887301,
+      "hash": "1d2f45a3feafb3947dfd0d85088c3c33f6be5ec173c34c651e9e767dd58131d7"
+    },
+    "snapshots": [
+      {
+        "at": 1796045557676,
+        "psHash": "af57f71b90c2a7f1e027e7d3a31d985411ab74280bb9c1df05a1ca6b8523a70d",
+        "lsofHash": "c3b5bd591348dffb89b73d8199b8aa67a985c63b612c47ef674d3cb32c235a4a",
+        "workloads": [],
+        "openFiles": [],
+        "boundary": "Visible host process and open-file snapshot; not a process-tree stop proof"
+      },
+      {
+        "at": 1796045559006,
+        "psHash": "0184700be2555304288126c60ef43f9e62f45d6b0c09013a966c5b8f8fb00162",
+        "lsofHash": "c48625f8414d0ece5d9474fe5e9a77794a1c88fc7cf9182481fc99d98a54dfc9",
+        "workloads": [],
+        "openFiles": [],
+        "boundary": "Visible host process and open-file snapshot; not a process-tree stop proof"
+      }
+    ],
+    "stopProof": false,
+    "boundary": "Administrative release of a settled legacy engineering lease after session/output/process inspection. Unknown process ancestry cannot be reconstructed. Original test remains incomplete and non-passing; rerun required."
+  }
+}

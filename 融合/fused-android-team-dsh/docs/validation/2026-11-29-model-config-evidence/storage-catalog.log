@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: catalog is deduplicated metadata, partial errors expose no provider diagnostic secrets
+ok 1 - catalog is deduplicated metadata, partial errors expose no provider diagnostic secrets
+  ---
+  duration_ms: 0.952416
+  type: 'test'
+  ...
+# Subtest: missing, malformed, failed, cancelled and timed-out catalogs return clear failures
+ok 2 - missing, malformed, failed, cancelled and timed-out catalogs return clear failures
+  ---
+  duration_ms: 12.770667
+  type: 'test'
+  ...
+# Subtest: readModelPool is read-only and exposes authorized routes and catalog roles
+ok 3 - readModelPool is read-only and exposes authorized routes and catalog roles
+  ---
+  duration_ms: 2.79775
+  type: 'test'
+  ...
+# Subtest: uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+ok 4 - uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+  ---
+  duration_ms: 24.585375
+  type: 'test'
+  ...
+# Subtest: new unauthorized route and unknown role are rejected
+ok 5 - new unauthorized route and unknown role are rejected
+  ---
+  duration_ms: 14.130125
+  type: 'test'
+  ...
+# Subtest: unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+ok 6 - unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+  ---
+  duration_ms: 22.786458
+  type: 'test'
+  ...
+# Subtest: initialized model save preserves engineering setup, runtime record and all ledger bytes
+ok 7 - initialized model save preserves engineering setup, runtime record and all ledger bytes
+  ---
+  duration_ms: 103.810167
+  type: 'test'
+  ...
+# Subtest: model preferences never claim that engineering checks are configured
+ok 8 - model preferences never claim that engineering checks are configured
+  ---
+  duration_ms: 111.694708
+  type: 'test'
+  ...
+# Subtest: business ledger changes and active work do not block a future model preference save
+ok 9 - business ledger changes and active work do not block a future model preference save
+  ---
+  duration_ms: 178.871708
+  type: 'test'
+  ...
+# Subtest: an existing unauthorized route may only be preserved, disabled, or removed
+ok 10 - an existing unauthorized route may only be preserved, disabled, or removed
+  ---
+  duration_ms: 31.19825
+  type: 'test'
+  ...
+# Subtest: completed comparisons and candidates remain immutable and do not block model saves
+ok 11 - completed comparisons and candidates remain immutable and do not block model saves
+  ---
+  duration_ms: 109.025625
+  type: 'test'
+  ...
+# Subtest: source-sync journal recovers a crash between source and frozen renames
+ok 12 - source-sync journal recovers a crash between source and frozen renames
+  ---
+  duration_ms: 207.034125
+  type: 'test'
+  ...
+# Subtest: workspace source symlink is refused without following it
+ok 13 - workspace source symlink is refused without following it
+  ---
+  duration_ms: 1.381166
+  type: 'test'
+  ...
+# Subtest: new projects have no machine-specific default models and only save independent preferences
+ok 14 - new projects have no machine-specific default models and only save independent preferences
+  ---
+  duration_ms: 15.238709
+  type: 'test'
+  ...
+# Subtest: model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+ok 15 - model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+  ---
+  duration_ms: 25.222959
+  type: 'test'
+  ...
+# Subtest: registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+ok 16 - registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+  ---
+  duration_ms: 37.532125
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 951.372583

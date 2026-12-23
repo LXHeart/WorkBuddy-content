@@ -1,0 +1,36 @@
+{
+  "version": "2026-12-01-quality-efficiency-v3",
+  "tests": {
+    "total": 29,
+    "passed": 29
+  },
+  "installed_hashes": {
+    "total": 144,
+    "mismatches": []
+  },
+  "protected_hashes": {
+    "total": 301,
+    "changed": []
+  },
+  "codex_agents": 35,
+  "changed_installed_files": 51,
+  "backup": "/Users/LXH/claude/WorkBuddy-content/融合/fused-wx-miniprogram-team/docs/history/20261201T030347535512Z-codex-sync",
+  "forward_check": {
+    "scenarios": 8,
+    "method": "targeted_not_blind",
+    "initial_findings": 1,
+    "remaining_findings": 0
+  },
+  "runtime_probe": {
+    "method": "generic_agent_explicit_member_prompt",
+    "parser_tests_passed": 3,
+    "actual_producer_to_consumer": "FAIL_detected",
+    "source_inputs_unchanged": true,
+    "meaning": "Correctly rejected intentionally incompatible fixture; not a business acceptance"
+  },
+  "new_session_auto_loading_verified": false,
+  "y2_business_tests_run": false,
+  "real_efficiency_gain_measured": false,
+  "zcode_installation_updated": false,
+  "claude_installation_updated": false
+}

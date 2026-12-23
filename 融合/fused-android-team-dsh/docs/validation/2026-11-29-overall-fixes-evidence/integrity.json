@@ -1,0 +1,38 @@
+{
+  "beforeBackup": "/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-overall-fixes-before-7ux6ixcn",
+  "changedFiles": [
+    "README.md",
+    "bundle/README.md",
+    "bundle/lib/API.md",
+    "bundle/lib/controller.mjs",
+    "bundle/lib/queue.mjs",
+    "bundle/lib/release.mjs",
+    "bundle/package.json",
+    "bundle/runtime/adapter.mjs",
+    "bundle/runtime/commands.mjs",
+    "bundle/runtime/evidence.mjs",
+    "bundle/runtime/input-schemas.mjs",
+    "bundle/runtime/validation.mjs",
+    "bundle/scope.mjs",
+    "bundle/test/baseline.test.mjs",
+    "bundle/test/commands.test.mjs",
+    "bundle/test/host-contract.test.mjs",
+    "bundle/test/runtime-quota-review.test.mjs",
+    "bundle/test/runtime.test.mjs",
+    "bundle/test/validation.test.mjs",
+    "docs/WORKING-CONTEXT.md"
+  ],
+  "addedImplementationFiles": [
+    "bundle/lib/evaluation-input.mjs",
+    "bundle/lib/redaction.mjs",
+    "bundle/runtime/results.mjs",
+    "bundle/test/redaction.test.mjs"
+  ],
+  "frozenAssetsChecked": 91,
+  "frozenChanged": [],
+  "presetUnchanged": true,
+  "modelPoolPanelUnchanged": true,
+  "desktopInstallLink": "/Users/LXH/.dsh/profiles/desktop/node_modules/@local/fused-android-team-dsh",
+  "desktopLinkTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+  "desktopSourceVersion": "0.1.3"
+}

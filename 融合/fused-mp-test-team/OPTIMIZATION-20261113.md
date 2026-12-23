@@ -1,6 +1,6 @@
 # fused-mp-test-team 技能优化清单（基于会话 sess_87bb477c 实战复盘）
 
-- 复盘对象：会话 `sess_87bb477c-d75e-4636-8445-02259d67fe20`（周期 TEST-FULL-20261113-01，项目 `/Users/LXH/claude/y-2`，一轮 full-matrix 整体测试，终裁**不通过**）
+- 复盘对象：会话 `sess_87bb477c-d75e-4636-8445-02259d67fe20`（周期 TEST-FULL-20261113-01，项目 `~/claude/y-2`，一轮 full-matrix 整体测试，终裁**不通过**）
 - 数据来源：会话消息流（ReadSession 全量）、`~/.zcode/cli/agents/sess_87bb477c-.../`（5 份子 agent metadata）、`~/.zcode/cli/rollout/model-io-...jsonl`（39 请求）、项目产物 `docs/testing/`（acceptance-report / state / results / bugs）、技能包现状逐文件对照
 - 整理日期：2026-11-13
 - 状态：**已评估并修正实施，三端同步与静态验证通过**（2026-11-13；原草案保留，下文before/after为评审输入，最终取舍及验证见 `history/2026-11-13-optimization/report.md`；新版新会话行为仍待实测）。

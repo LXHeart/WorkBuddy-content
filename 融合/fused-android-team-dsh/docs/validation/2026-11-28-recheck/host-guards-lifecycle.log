@@ -1,0 +1,21 @@
+{
+  "directForbiddenRead": "Forbidden task path",
+  "recursiveGrepGuard": null,
+  "forbiddenSearchMatches": [
+    "src/private/secret.txt"
+  ],
+  "leadLedgerGrepGuard": null,
+  "ledgerSearchMatches": [
+    ".dsh/android-team/controller/state.json"
+  ],
+  "leadInternalList": {
+    "entries": [
+      {
+        "name": "state.json",
+        "type": "file"
+      }
+    ],
+    "limit": 200
+  }
+}
+{"afterActualCordisDispose":{"runtimeMapSize":1,"heartbeatStopped":false}}

@@ -1,0 +1,19 @@
+{
+  "version": "2026-12-01-user-concurrency-v4",
+  "tests_passed": 29,
+  "fixed_concurrency_default": null,
+  "fixed_child_cap": null,
+  "ask_if_unspecified": true,
+  "includes_root": true,
+  "installed_files": 144,
+  "installed_mismatches": [],
+  "changed_installation_files": 13,
+  "protected_files_unchanged": 301,
+  "package_differences": 0,
+  "install_planned_changes": 0,
+  "install_record_changed": false,
+  "fresh_session_runtime_verified": false,
+  "zcode_installation_updated": false,
+  "claude_installation_updated": false,
+  "backup": "/Users/LXH/claude/WorkBuddy-content/融合/fused-wx-miniprogram-team/docs/history/20261201T035545964924Z-codex-sync"
+}

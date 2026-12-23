@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: init waits for the actual human answer; unconfirmed execution has no task or slot side effects
+ok 1 - init waits for the actual human answer; unconfirmed execution has no task or slot side effects
+  ---
+  duration_ms: 4186.194167
+  type: 'test'
+  ...
+# Subtest: skip, refusal, custom text, malformed and pending answers never authorize execution
+ok 2 - skip, refusal, custom text, malformed and pending answers never authorize execution
+  ---
+  duration_ms: 3055.09775
+  type: 'test'
+  ...
+# Subtest: concurrent initialization asks once; pool, authorization and current model changes invalidate receipt
+ok 3 - concurrent initialization asks once; pool, authorization and current model changes invalidate receipt
+  ---
+  duration_ms: 2991.273542
+  type: 'test'
+  ...
+# Subtest: missing answerer, cancellation and stale answers fail closed
+ok 4 - missing answerer, cancellation and stale answers fail closed
+  ---
+  duration_ms: 3034.134208
+  type: 'test'
+  ...
+# Subtest: authorization revoked while route resolution waits blocks dispatch before attempt or activation
+ok 5 - authorization revoked while route resolution waits blocks dispatch before attempt or activation
+  ---
+  duration_ms: 2996.573875
+  type: 'test'
+  ...
+# Subtest: a child cannot request a root confirmation
+ok 6 - a child cannot request a root confirmation
+  ---
+  duration_ms: 2808.303334
+  type: 'test'
+  ...
+# Subtest: a refreshed confirmation cannot authorize a route selected before authorization changed
+ok 7 - a refreshed confirmation cannot authorize a route selected before authorization changed
+  ---
+  duration_ms: 3155.076083
+  type: 'test'
+  ...
+# Subtest: readModelPool is read-only and exposes authorized routes and catalog roles
+ok 8 - readModelPool is read-only and exposes authorized routes and catalog roles
+  ---
+  duration_ms: 13.328291
+  type: 'test'
+  ...
+# Subtest: uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+ok 9 - uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+  ---
+  duration_ms: 96.68
+  type: 'test'
+  ...
+# Subtest: new unauthorized route and unknown role are rejected
+ok 10 - new unauthorized route and unknown role are rejected
+  ---
+  duration_ms: 81.915292
+  type: 'test'
+  ...
+# Subtest: unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+ok 11 - unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+  ---
+  duration_ms: 119.61625
+  type: 'test'
+  ...
+# Subtest: initialized model save preserves engineering setup, runtime record and all ledger bytes
+ok 12 - initialized model save preserves engineering setup, runtime record and all ledger bytes
+  ---
+  duration_ms: 421.200458
+  type: 'test'
+  ...
+# Subtest: model preferences never claim that engineering checks are configured
+ok 13 - model preferences never claim that engineering checks are configured
+  ---
+  duration_ms: 388.904791
+  type: 'test'
+  ...
+# Subtest: business ledger changes and active work do not block a future model preference save
+ok 14 - business ledger changes and active work do not block a future model preference save
+  ---
+  duration_ms: 377.619917
+  type: 'test'
+  ...
+# Subtest: an existing unauthorized route may only be preserved, disabled, or removed
+ok 15 - an existing unauthorized route may only be preserved, disabled, or removed
+  ---
+  duration_ms: 141.27775
+  type: 'test'
+  ...
+# Subtest: completed comparisons and candidates remain immutable and do not block model saves
+ok 16 - completed comparisons and candidates remain immutable and do not block model saves
+  ---
+  duration_ms: 415.199625
+  type: 'test'
+  ...
+# Subtest: source-sync journal recovers a crash between source and frozen renames
+ok 17 - source-sync journal recovers a crash between source and frozen renames
+  ---
+  duration_ms: 608.3445
+  type: 'test'
+  ...
+# Subtest: workspace source symlink is refused without following it
+ok 18 - workspace source symlink is refused without following it
+  ---
+  duration_ms: 22.055833
+  type: 'test'
+  ...
+# Subtest: new projects have no machine-specific default models and only save independent preferences
+ok 19 - new projects have no machine-specific default models and only save independent preferences
+  ---
+  duration_ms: 48.641458
+  type: 'test'
+  ...
+# Subtest: model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+ok 20 - model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+  ---
+  duration_ms: 122.975958
+  type: 'test'
+  ...
+# Subtest: registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+ok 21 - registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+  ---
+  duration_ms: 166.923208
+  type: 'test'
+  ...
+# Subtest: legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+ok 22 - legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+  ---
+  duration_ms: 120.834417
+  type: 'test'
+  ...
+# Subtest: blank-session consent follows Host selected model and fences changes before first request
+ok 23 - blank-session consent follows Host selected model and fences changes before first request
+  ---
+  duration_ms: 86.074625
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22334.8965

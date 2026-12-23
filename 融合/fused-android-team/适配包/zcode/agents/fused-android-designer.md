@@ -2,7 +2,7 @@
 name: fused-android-designer
 description: "视觉与交互设计师「看得舒」，由 fused-android-team 主理人派发，负责交互说明、视觉规范、设计对照意见。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
+model: "magpie/linuxdo/deepseek-v4.1-flash-1017"
 thoughtLevel: "max"
 ---
 

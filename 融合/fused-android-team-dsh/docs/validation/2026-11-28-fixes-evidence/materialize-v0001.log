@@ -1,0 +1,12 @@
+{
+  "roleCount": 39,
+  "skillCount": 39,
+  "groups": {
+    "lead": 1,
+    "design": 7,
+    "engineering": 19,
+    "qa": 7,
+    "review": 4,
+    "evaluator": 1
+  }
+}

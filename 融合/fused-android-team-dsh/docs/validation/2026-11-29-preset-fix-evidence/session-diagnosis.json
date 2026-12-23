@@ -1,0 +1,266 @@
+{
+  "checked_date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "sessions": [
+    {
+      "id": "session-e737bcdd-4a3f-4605-9677-b9c472c8e556",
+      "source": "/Users/LXH/.dsh/sessions/--Users-LXH-claude-CC-Helper-Android--/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/session.v4.jsonl.zstd",
+      "initial_preset": "fused-android-lead-v0001",
+      "created_at": "2026-11-29T11:53:30.741000+08:00",
+      "events": [
+        {
+          "seq": 0,
+          "type": "permission/preset",
+          "data": {
+            "preset": "danger-full-access"
+          }
+        },
+        {
+          "seq": 1,
+          "type": "sandbox/mode",
+          "data": {
+            "mode": "danger-full-access"
+          }
+        },
+        {
+          "seq": 2,
+          "type": "approval/policy",
+          "data": {
+            "policy": "never"
+          }
+        },
+        {
+          "seq": 5,
+          "type": "agent-preset/selected",
+          "data": {
+            "agentPreset": "cordis"
+          }
+        },
+        {
+          "seq": 15,
+          "type": "request/header",
+          "provider": "magpie-responses",
+          "model": "xingchiapi/gpt-6.1-sol",
+          "tools": [
+            "read",
+            "read_image"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "session-d5aabf1c-22fb-4d8b-a5fe-32963b352c71",
+      "source": "/Users/LXH/.dsh/sessions/--Users-LXH-claude-CC-Helper-Android--/session-d5aabf1c-22fb-4d8b-a5fe-32963b352c71/session.v4.jsonl.zstd",
+      "initial_preset": "fused-android-lead-v0001",
+      "created_at": "2026-11-29T12:38:19.992000+08:00",
+      "events": [
+        {
+          "seq": 0,
+          "type": "permission/preset",
+          "data": {
+            "preset": "danger-full-access"
+          }
+        },
+        {
+          "seq": 1,
+          "type": "sandbox/mode",
+          "data": {
+            "mode": "danger-full-access"
+          }
+        },
+        {
+          "seq": 2,
+          "type": "approval/policy",
+          "data": {
+            "policy": "never"
+          }
+        },
+        {
+          "seq": 5,
+          "type": "agent-preset/selected",
+          "data": {
+            "agentPreset": "standard"
+          }
+        },
+        {
+          "seq": 15,
+          "type": "request/header",
+          "provider": "magpie-responses",
+          "model": "xingchiapi/gpt-6.1-sol",
+          "tools": [
+            "read",
+            "read_image"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6bad8fc7-2388-431c-bac9-d1fbf99d8e32",
+      "source": "/Users/LXH/.dsh/sessions/--Users-LXH-claude-CC-Helper-Android--/6bad8fc7-2388-431c-bac9-d1fbf99d8e32/session.v4.jsonl.zstd",
+      "initial_preset": "fused-android-engineering-v0001",
+      "created_at": "2026-11-29T11:31:33.210000+08:00",
+      "events": [
+        {
+          "seq": 0,
+          "type": "agent-preset/selected",
+          "data": {
+            "agentPreset": "fused-android-engineering-v0001"
+          }
+        },
+        {
+          "seq": 2,
+          "type": "sandbox/mode",
+          "data": {
+            "mode": "danger-full-access",
+            "source": "delegation"
+          }
+        },
+        {
+          "seq": 3,
+          "type": "approval/policy",
+          "data": {
+            "policy": "never",
+            "source": "delegation"
+          }
+        },
+        {
+          "seq": 4,
+          "type": "permission/preset",
+          "data": {
+            "preset": "danger-full-access"
+          }
+        },
+        {
+          "seq": 12,
+          "type": "request/header",
+          "provider": "magpie-responses",
+          "model": "xingchiapi/gpt-6.1-sol",
+          "tools": [
+            "android_check",
+            "android_list",
+            "android_report",
+            "android_status",
+            "edit",
+            "read",
+            "read_image",
+            "write"
+          ]
+        },
+        {
+          "seq": 47,
+          "type": "tool/result",
+          "name": "write",
+          "isError": false,
+          "operation": "create"
+        },
+        {
+          "seq": 57,
+          "type": "tool/result",
+          "name": "edit",
+          "isError": false,
+          "operation": null
+        }
+      ]
+    }
+  ],
+  "source_equivalence": {
+    "dsh-tools": {
+      "desktop_cli_equal": true,
+      "sha256": "bf71a6ce1e95c5dfba06be7f69827bab19c5d2d9cf272875d92013ba2a8dadb0"
+    },
+    "dsh-scope": {
+      "desktop_cli_equal": true,
+      "sha256": "2829df71d76e08941457d4dd173eac60783e55354921137c8b75e8b5c0d2ecca"
+    },
+    "dsh-agent-preset-registry": {
+      "desktop_cli_equal": true,
+      "sha256": "7365e9c7ce8442bb11df4c94a0c0f152be5fb18001dc60c740d07224bb80da18"
+    },
+    "dsh-agent": {
+      "desktop_cli_equal": true,
+      "sha256": "bc2a39dea1174c2b2dc0641f08094f840d3a1e414bef42ac93c945f7235d7ead"
+    }
+  },
+  "reproduction": {
+    "method": "Real DSH ToolsService and scope lifecycle; installed Android scope plugin; in-memory catalog only",
+    "cases": [
+      {
+        "name": "created directly in standard",
+        "tools": [
+          "ask_user_question",
+          "bash",
+          "edit",
+          "glob",
+          "grep",
+          "read",
+          "read_image",
+          "write"
+        ]
+      },
+      {
+        "name": "created in Android lead",
+        "tools": [
+          "android_accept",
+          "android_dispatch",
+          "android_evaluate",
+          "android_evidence",
+          "android_init",
+          "android_list",
+          "android_prepare_comparison",
+          "android_publish",
+          "android_reconcile",
+          "android_report",
+          "android_rollback",
+          "android_run_comparison",
+          "android_status",
+          "android_validate",
+          "read",
+          "read_image"
+        ]
+      },
+      {
+        "name": "same live agent switched to standard",
+        "tools": [
+          "read",
+          "read_image"
+        ]
+      },
+      {
+        "name": "fresh agent using persisted standard selection",
+        "tools": [
+          "ask_user_question",
+          "bash",
+          "edit",
+          "glob",
+          "grep",
+          "read",
+          "read_image",
+          "write"
+        ]
+      },
+      {
+        "name": "reverse switch preserves ask_user_question visibility because creation hook was not rerun",
+        "tools": [
+          "android_accept",
+          "android_dispatch",
+          "android_evaluate",
+          "android_evidence",
+          "android_init",
+          "android_list",
+          "android_prepare_comparison",
+          "android_publish",
+          "android_reconcile",
+          "android_report",
+          "android_rollback",
+          "android_run_comparison",
+          "android_status",
+          "android_validate",
+          "ask_user_question",
+          "read",
+          "read_image"
+        ]
+      }
+    ],
+    "result": "PASS: exact two-tool failure reproduced without an LLM or gateway"
+  }
+}

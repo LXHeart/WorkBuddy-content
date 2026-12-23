@@ -1,0 +1,37 @@
+{
+  "level": "isolated adapter probes; mocked DSH services; no model or GUI run",
+  "setupWarm": {
+    "sameInstance": true,
+    "commands": 0
+  },
+  "setupCold": {
+    "accepted": false,
+    "error": "Project checks already frozen; use an independent setup change"
+  },
+  "qaTestPath": {
+    "allowed": false,
+    "error": "QA writes only test assets"
+  },
+  "concurrentChildren": {
+    "started": 8,
+    "controllerMaxActive": 8
+  },
+  "ninthChild": {
+    "allowed": false,
+    "code": "CONCURRENCY_LIMIT",
+    "error": "Active attempt limit reached"
+  },
+  "status": {
+    "bytes": 311509,
+    "attempts": 8,
+    "rawEvidenceReturned": true,
+    "fullSkillBodyReturned": true
+  },
+  "frontmatter": {
+    "emptyQuotedDescriptionAccepted": true,
+    "invalidUnclosedYamlAccepted": true
+  },
+  "unknownAuthorizedRoute": {
+    "error": "No authorized, enabled route meets this role"
+  }
+}

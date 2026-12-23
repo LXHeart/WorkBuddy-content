@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "baselines": [
+    {
+      "version": "v0001",
+      "roleCount": 39,
+      "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+    },
+    {
+      "version": "v0002",
+      "roleCount": 39,
+      "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+    }
+  ],
+  "skillCount": 78,
+  "checkedLocalLinks": 117,
+  "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+}

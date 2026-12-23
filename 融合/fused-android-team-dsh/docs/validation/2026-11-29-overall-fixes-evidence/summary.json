@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "package": "@local/fused-android-team-dsh",
+  "version": "0.1.3",
+  "fixedFindings": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+  ],
+  "fullSuite": {
+    "log": "full-suite.log",
+    "exit_code": 0,
+    "tests": 303,
+    "pass": 303,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 147777.371,
+    "node": "24.14.1",
+    "hostPackage": "/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh",
+    "hostVersion": "0.2.2-rc.5"
+  },
+  "desktopRuntime": {
+    "log": "desktop-runtime.log",
+    "exit_code": 0,
+    "tests": 46,
+    "pass": 46,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 137891.914041,
+    "electron": "44.7.0",
+    "node": "24.21.0",
+    "hostPackage": "/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh",
+    "scope": [
+      "host-contract",
+      "preset-lifecycle",
+      "redaction",
+      "runtime"
+    ]
+  },
+  "additionalChecks": {
+    "desktopHostContract": {
+      "log": "desktop-host-contract.log",
+      "exit_code": 0,
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 305.053417
+    },
+    "finalAdapterRegression": {
+      "log": "final-adapter-regression.log",
+      "exit_code": 0,
+      "tests": 45,
+      "pass": 45,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 87855.741375
+    },
+    "redactionRegression": {
+      "log": "redaction-regression.log",
+      "exit_code": 0,
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 63.140458
+    },
+    "syntax": {
+      "checked": 19,
+      "files": [
+        "bundle/scope.mjs",
+        "bundle/test/runtime-quota-review.test.mjs",
+        "bundle/test/runtime.test.mjs",
+        "bundle/test/host-contract.test.mjs",
+        "bundle/test/baseline.test.mjs",
+        "bundle/test/validation.test.mjs",
+        "bundle/test/commands.test.mjs",
+        "bundle/runtime/commands.mjs",
+        "bundle/runtime/adapter.mjs",
+        "bundle/runtime/validation.mjs",
+        "bundle/runtime/input-schemas.mjs",
+        "bundle/runtime/evidence.mjs",
+        "bundle/lib/release.mjs",
+        "bundle/lib/controller.mjs",
+        "bundle/lib/queue.mjs",
+        "bundle/test/redaction.test.mjs",
+        "bundle/runtime/results.mjs",
+        "bundle/lib/redaction.mjs",
+        "bundle/lib/evaluation-input.mjs"
+      ],
+      "passed": true
+    },
+    "static": {
+      "ok": true,
+      "baselines": [
+        {
+          "version": "v0001",
+          "roleCount": 39,
+          "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+        },
+        {
+          "version": "v0002",
+          "roleCount": 39,
+          "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+        }
+      ],
+      "skillCount": 78,
+      "checkedLocalLinks": 117,
+      "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+    },
+    "package": {
+      "name": "@local/fused-android-team-dsh",
+      "version": "0.1.3",
+      "size": 273112,
+      "unpackedSize": 1183304,
+      "entryCount": 161
+    }
+  },
+  "integrity": {
+    "beforeBackup": "/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-overall-fixes-before-7ux6ixcn",
+    "changedFiles": [
+      "README.md",
+      "bundle/README.md",
+      "bundle/lib/API.md",
+      "bundle/lib/controller.mjs",
+      "bundle/lib/queue.mjs",
+      "bundle/lib/release.mjs",
+      "bundle/package.json",
+      "bundle/runtime/adapter.mjs",
+      "bundle/runtime/commands.mjs",
+      "bundle/runtime/evidence.mjs",
+      "bundle/runtime/input-schemas.mjs",
+      "bundle/runtime/validation.mjs",
+      "bundle/scope.mjs",
+      "bundle/test/baseline.test.mjs",
+      "bundle/test/commands.test.mjs",
+      "bundle/test/host-contract.test.mjs",
+      "bundle/test/runtime-quota-review.test.mjs",
+      "bundle/test/runtime.test.mjs",
+      "bundle/test/validation.test.mjs",
+      "docs/WORKING-CONTEXT.md"
+    ],
+    "addedImplementationFiles": [
+      "bundle/lib/evaluation-input.mjs",
+      "bundle/lib/redaction.mjs",
+      "bundle/runtime/results.mjs",
+      "bundle/test/redaction.test.mjs"
+    ],
+    "frozenAssetsChecked": 91,
+    "frozenChanged": [],
+    "presetUnchanged": true,
+    "modelPoolPanelUnchanged": true,
+    "desktopInstallLink": "/Users/LXH/.dsh/profiles/desktop/node_modules/@local/fused-android-team-dsh",
+    "desktopLinkTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "desktopSourceVersion": "0.1.3"
+  },
+  "initialFailures": {
+    "full-suite-first-pass.log": "301/302: previous capability-index assertion omitted new lead tools; corrected explicit runtime extension test without changing immutable index",
+    "desktop-path-attempt.log": "49 tests passed, 2 test-file imports failed because DSH_PACKAGE_ROOT pointed to ASAR root; corrected to bundled dsh package, final Desktop tests passed"
+  },
+  "validationBoundary": {
+    "runtimeModules": true,
+    "officialHostServices": true,
+    "realConfinedProcesses": true,
+    "hostSessions": "synthetic fixtures",
+    "businessProfileModified": false,
+    "liveDesktopRestarted": false,
+    "liveModelInvoked": false,
+    "deviceOperated": false,
+    "androidProductAcceptance": "NOT_VERIFIED"
+  },
+  "commands": {
+    "fullSuite": "DSH_PACKAGE_ROOT=/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh /Users/LXH/.nvm/versions/node/v24.14.1/bin/node --test test/*.test.mjs",
+    "desktopRuntime": "ELECTRON_RUN_AS_NODE=1 DSH_PACKAGE_ROOT='/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh' '/Applications/DeepSeek Harness.app/Contents/MacOS/DeepSeek Harness' --test test/host-contract.test.mjs test/preset-lifecycle.test.mjs test/redaction.test.mjs test/runtime.test.mjs",
+    "cwd": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle"
+  },
+  "knownLimits": [
+    "known-pattern redaction, not arbitrary secret detection or upstream log purge",
+    "legacy queue input cannot recover missing historical report/acceptance",
+    "injected notification is not proof of model consumption; persistent queries are recovery path",
+    "Gradle/ADB/device containment, GUI verifier and trusted recovery CLI are not implemented"
+  ],
+  "artifactSha256": {
+    "before.json": "06024358d7cb862b71d4eec670a038fd5da35e778c9be61571221701cb85de50",
+    "full-suite-before-final-boundary.log": "24ce0158af8907747622a5a20bc29136617e379358ce2bbc8ff3daf0064bb3fa",
+    "redaction-regression.log": "4d3d021c66b804894743e8a1550163b46c5264a90fb5c8925068a3e50026563d",
+    "package-dry-run.json": "b2818178cff31fdfd3746b2ee1d17b3d60887bb6fef7a5f51f3a64b6c14f6d97",
+    "source-hashes.json": "21b9e998572cd795970b820092596aee6b610205a1eb3a6fec18db896eece0ce",
+    "desktop-host-contract.log": "f9adf6b2c1bf63110b044766607c1864ce2763a42f5f5e355614b255a214287c",
+    "full-suite.log": "c913f4559f7e79d9abb83193158c457d139a590cfe5ca8f9351f396207db9586",
+    "static-validation.json": "5b278abc99021d024836d7ead86fd8bcfb4be2481f4c2fd5569a1903622fc78a",
+    "final-adapter-regression.log": "e56f271bcc6c8461d72f0498264199f040e641d146d545f7c14c5e4a7b45b64c",
+    "desktop-path-attempt.log": "0dbc234c8d1365e6e0a3c001a3b32f4b367262e2b32f9b868cf99c0a73e57231",
+    "syntax-checks.json": "9e142c6c1a0d50cb4ed287b991908c9162fab1fbc45fc28ace0e19ea4b8ecdb0",
+    "full-suite-first-pass.log": "0d4f435afba3d6507b57850062187641ce81d077d073e4e44434df387dabce89",
+    "regressions.json": "00175eb26f964a35071263a4494f58fa685ccd9c9059c9d9e96b1e004c439945",
+    "desktop-runtime.log": "952c0c13a0aa2d50c59e623fa95b8a530515e59a640ba0fb78997a39d133e709",
+    "integrity.json": "096e1c6350c162cac6b7723c24cb3d241497b733100b5b9506689dcace6b4092"
+  }
+}

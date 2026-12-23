@@ -1,0 +1,292 @@
+✔ init waits for the actual human answer; unconfirmed execution has no task or slot side effects (4212.783333ms)
+✔ skip, refusal, custom text, malformed and pending answers never authorize execution (2248.82875ms)
+✔ concurrent initialization asks once; pool, authorization and current model changes invalidate receipt (2441.406084ms)
+✔ missing answerer, cancellation and stale answers fail closed (2740.159834ms)
+✖ authorization revoked while route resolution waits blocks dispatch before attempt or activation (2585.672042ms)
+✔ a child cannot request a root confirmation (2446.066208ms)
+✔ a refreshed confirmation cannot authorize a route selected before authorization changed (2754.629958ms)
+✖ panel save preserves concrete active-work blockers in its error response (393.306792ms)
+✔ human save rejects an enabled empty role selection without broadening it to all roles (115.39625ms)
+✔ disabled empty roles remain valid while legacy execution configuration stays compatible (62.879042ms)
+✔ all-role availability summarizes scoped routes without weakening concrete dispatch or frozen routes (9.226083ms)
+✔ runtime status reports multiple role-scoped models without changing durable state (3593.320791ms)
+✔ readModelPool is read-only and exposes authorized routes and catalog roles (4.720334ms)
+✖ uninitialized save uses CAS and changes only source routing while preserving reasoning fields (80.791625ms)
+✔ new unauthorized route and unknown role are rejected (116.990208ms)
+✔ unchanged unauthorized disabled route can be retained, but re-enabling requires authorization (118.000209ms)
+✖ initialized routing-only migration syncs configs, preserves ledger bytes, and invalidates old runtime record (485.546ms)
+✖ saving routing after an unconfigured initialization marks the project configured (297.917958ms)
+✖ initialized migration enforces token CAS and reports active work blockers (379.118875ms)
+✔ an existing unauthorized route may only be preserved, disabled, or removed (118.481375ms)
+✖ fixed comparison history conservatively blocks initialized routing migration (394.502958ms)
+✔ source-sync journal recovers a crash between source and frozen renames (674.939583ms)
+✔ workspace source symlink is refused without following it (23.7235ms)
+✔ panel exposes only a human command, with owned disposal and no tools dependency (1.7785ms)
+✔ mode query is true only for the exact Android lead root preset and fails closed (4.437083ms)
+✔ mode re-query follows same-session preset changes and recovers from Host lookup errors (0.920541ms)
+✔ read and save fail closed outside the exact Android lead root preset (4.169666ms)
+✖ human read and save return the same model-pool snapshot contract (66.374167ms)
+✔ sync discovers the full DSH catalog beyond three project routes without changing authorization or files (45.572958ms)
+✔ agent-initiated and child-session commands cannot mutate routing (20.59825ms)
+✔ invalid, oversized and aborted requests return explicit errors without writes (9.370083ms)
+✖ stale save reports a CAS error and preserves the committed configuration (76.531042ms)
+✔ portable fallback uses only the current authorized session and records its identity (3.694959ms)
+✔ fallback never bypasses disabled models or role restrictions; explicit routes are exact (0.388333ms)
+✔ latest authorization event wins and malformed configuration fails closed (1.085083ms)
+✔ lead tools reach trusted isolated comparison, real checker logs, validation and publication (8447.363125ms)
+✔ JSON validation reads stdout and preserves stderr diagnostics through publication (7439.149416ms)
+✔ frozen runtime policy and checker configuration survive restart and reject drift or raw forged evidence (6747.826709ms)
+✔ runtime refuses missing structured execution report without certifying or publishing (2436.295791ms)
+✔ runtime refuses wrong real session cwd without certifying or publishing (2504.688875ms)
+✔ runtime refuses wrong observed model route without certifying or publishing (2360.257292ms)
+✔ runtime refuses partial sandbox enforcement without certifying or publishing (2820.370375ms)
+✔ runtime refuses wrong actual environment without certifying or publishing (2590.654709ms)
+✔ runtime refuses provider startup failure without certifying or publishing (2379.565708ms)
+✔ runtime refuses CLI-only Android evidence without certifying or publishing (3098.778584ms)
+✔ validation probe without stop proof keeps its Host check quarantined across cold recovery (3117.698167ms)
+✔ lead tools aggregate two cases and two repetitions with fresh independent judges across restart (16221.29625ms)
+✔ lead validation honors an independent judge failed despite passing checks (5112.112209ms)
+✔ lead validation honors an independent judge missing decision despite passing checks (4207.486ms)
+✔ lead publication reauthenticates observed artifacts after validation (3813.050459ms)
+✔ only lead scope has preparation, execution, validation and publication controls (0.347416ms)
+✔ comparison cannot launch when business and evaluator reservations fill the shared quota (3412.897792ms)
+✔ route selection checks Session authorization before provider use (1.088958ms)
+✔ status is a paginated read without evidence bodies, release text, fsync or revision changes (4251.734166ms)
+✔ close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks (2205.661416ms)
+✔ Host adapter freezes scope and release, then records missing report without PASS (3137.630916ms)
+✔ start failure stays an attempt without fabricated bound child identity (2993.248625ms)
+✔ R2 startup failure without a child reaches evaluation with a gap and retains unknown leases (3142.692834ms)
+✔ R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart (3749.334625ms)
+✔ R3 old queues expose only archived summary and never invent a historical report or session window (1970.416834ms)
+✔ R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools (2342.27225ms)
+✔ R4 notification failures remain pending and retry without replaying evaluation (2259.883584ms)
+✔ R5 every unsupported task field is absent from schema and rejected before state or provider side effects (2005.796417ms)
+✔ R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections (2550.639625ms)
+✔ a business caller cannot exclude an execution by marking its task meta (1991.001667ms)
+✔ evaluation report accepts stringified counters but never a wrong fence (2354.655917ms)
+✖ authorization revoked while evaluator evidence is loading prevents evaluator launch (2301.413875ms)
+✔ one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A (3269.429125ms)
+✔ session switch resets end sequences and stale activation callbacks cannot settle the new turn (1647.213833ms)
+✔ rejected evaluator activation records a bounded failure and retires its sequence identity (2330.353084ms)
+✔ cold reconcile recovers only actual final JSON: received (2455.002ms)
+✔ cold reconcile recovers only actual final JSON: missing (2087.628709ms)
+✔ late resolved activation cannot settle a later turn in the same evaluator session (2324.461959ms)
+✔ late rejected activation cannot settle a later turn in the same evaluator session (2391.882667ms)
+✔ turn-end listener reads only assistant output inside that exact event window (1620.104958ms)
+✔ reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary (2103.340083ms)
+✔ business reservations happen before awaits and share exactly two slots with evaluator (1846.665708ms)
+✔ evaluator report does not release its slot before turn end; cold reservations survive (2777.009ms)
+✔ warm and cold initialization reject the same configuration drift and identify unconfigured state (1697.723458ms)
+✔ runtime QA honors configured Android source sets and report operations preserve explicit mismatches (3317.8285ms)
+ℹ tests 80
+ℹ suites 0
+ℹ pass 70
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76811.870917
+
+✖ failing tests:
+
+test at test/model-pool-confirmation.test.mjs:124:1
+✖ authorization revoked while route resolution waits blocks dispatch before attempt or activation (2585.672042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   code: 'MODEL_POOL_CONFIRMATION_REQUIRED'
+  - }
+  
+      at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-confirmation.test.mjs:139:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Fixed comparison route is not authorized for this role
+        at assertFixedRoute (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/routing.mjs:97:134)
+        at resolveRoute (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/routing.mjs:89:28)
+        at async AndroidRuntime.dispatch (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/adapter.mjs:338:19)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-confirmation.test.mjs:139:3)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: { code: 'MODEL_POOL_CONFIRMATION_REQUIRED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at test/model-pool-review.test.mjs:30:1
+✖ panel save preserves concrete active-work blockers in its error response (393.306792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'success' !== 'error'
+  
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-review.test.mjs:47:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'success',
+    expected: 'error',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/model-pool-settings.test.mjs:55:1
+✖ uninitialized save uses CAS and changes only source routing while preserving reasoning fields (80.791625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 20
+  
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-settings.test.mjs:67:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 20,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/model-pool-settings.test.mjs:91:1
+✖ initialized routing-only migration syncs configs, preserves ledger bytes, and invalidates old runtime record (485.546ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-settings.test.mjs:106:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/model-pool-settings.test.mjs:113:1
+✖ saving routing after an unconfigured initialization marks the project configured (297.917958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-settings.test.mjs:119:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/model-pool-settings.test.mjs:124:1
+✖ initialized migration enforces token CAS and reports active work blockers (379.118875ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-settings.test.mjs:127:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at test/model-pool-settings.test.mjs:145:1
+✖ fixed comparison history conservatively blocks initialized routing migration (394.502958ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(view.blockers.includes('comparison-history-requires-engineering-migration'))
+  
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-settings.test.mjs:151:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/panel-command.test.mjs:101:1
+✖ human read and save return the same model-pool snapshot contract (66.374167ms)
+  Error: ENOENT: no such file or directory, open '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-panel-command-pkmZ9U/.android-team.json'
+      at Object.readFileSync (node:fs:440:20)
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/panel-command.test.mjs:113:34)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-panel-command-pkmZ9U/.android-team.json'
+  }
+
+test at test/panel-command.test.mjs:165:1
+✖ stale save reports a CAS error and preserves the committed configuration (76.531042ms)
+  Error: ENOENT: no such file or directory, open '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-panel-command-XoE6pw/.android-team.json'
+      at Object.readFileSync (node:fs:440:20)
+      at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/panel-command.test.mjs:170:21)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-panel-command-XoE6pw/.android-team.json'
+  }
+
+test at test/runtime.test.mjs:260:1
+✖ authorization revoked while evaluator evidence is loading prevents evaluator launch (2301.413875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Comparison {}
+  - Comparison {
+  -   code: 'MODEL_POOL_CONFIRMATION_REQUIRED'
+  - }
+  
+      at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/runtime.test.mjs:264:2)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: No authorized, enabled route meets this role
+        at selectRoute (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/routing.mjs:64:8)
+        at resolveRoute (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/routing.mjs:77:24)
+        at AndroidRuntime.pumpEvaluation (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/adapter.mjs:506:25)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/runtime.test.mjs:264:2)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: { code: 'MODEL_POOL_CONFIRMATION_REQUIRED' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

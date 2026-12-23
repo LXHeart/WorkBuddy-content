@@ -1,0 +1,12 @@
+{
+  "team": "fused-wx-miniprogram-team",
+  "target": "codex",
+  "ok": true,
+  "applied": false,
+  "runtime_verified": false,
+  "planned_changes": 0,
+  "record_changed": false,
+  "version": "2026-12-01-user-concurrency-v4",
+  "review_manifest_sha256": "08cb6c06a3ccaa5196a738ff6eadf16111563e78e20eb43c8d58a885e6fe2504",
+  "errors": []
+}

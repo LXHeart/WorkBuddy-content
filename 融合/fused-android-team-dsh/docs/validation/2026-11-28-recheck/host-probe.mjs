@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {execFileSync} from 'node:child_process';
+import {apply as applyScope} from '../../../bundle/scope.mjs';
+const require=createRequire(process.env.DSH_REVIEW_PACKAGE_JSON ?? '/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh/package.json');
+const {Context}=await import(require.resolve('@deepseek-ai/cordis'));
+const {ToolsService}=await import(require.resolve('@deepseek-ai/dsh-tools'));
+const {createScope}=await import(require.resolve('@deepseek-ai/dsh-scope'));
+const root=fs.mkdtempSync('/private/tmp/android-contract-review-');
+fs.mkdirSync(path.join(root,'src/private'),{recursive:true});
+fs.writeFileSync(path.join(root,'src/private/secret.txt'),'RESTRICTED_CHILD\n');
+const ctx=new Context();
+ctx.provide('systemPrompt',{tools(){return ()=>{}},section(){return ()=>{}}});
+ctx.provide('workingDirectory',{get(){return root;}});
+new ToolsService(ctx);
+function definition(name){return {name,parameters:{type:'object'},output:{schema:{type:'object'},render:()=>[]},execute:async()=>({})};}
+for(const name of ['read','read_image','write','edit','glob','grep','bash','ask_user'])ctx.tools.register(definition(name));
+const presetKey={}, agentKey={id:'root',session:{header:{}}};
+const preset=createScope(ctx,presetKey);
+for(const name of ['read','read_image','ask_user'])preset.ctx.tools.register(definition(name));
+const agent=createScope(ctx,agentKey,{parent:presetKey});
+applyScope(preset.ctx,{group:'lead'});
+const visible=ctx.tools.definitions(agentKey).map(x=>x.name).sort();
+const guard=(name,args)=>ctx.tools.checkGuards({agent:agentKey,name,arguments:args});
+ctx.tools.register(definition('late_shell'));
+console.log(JSON.stringify({visible,leadWriteGuard:guard('write',{file_path:'src/file.txt'})??null,leadAskUserVisible:visible.includes('ask_user'),lateToolVisible:ctx.tools.definitions(agentKey).some(x=>x.name==='late_shell'),lateToolGuard:guard('late_shell',{})??null},null,2));
+await agent.dispose();await preset.dispose();await ctx.fiber.dispose();

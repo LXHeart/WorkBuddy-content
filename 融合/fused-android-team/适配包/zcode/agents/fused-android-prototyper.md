@@ -2,7 +2,7 @@
 name: fused-android-prototyper
 description: "交互原型师「点得通」，由 fused-android-team 主理人派发，负责docs/design/prototypes下的可点击高保真原型。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
+model: "magpie/minimax-cn/MiniMax-M3.1-Flash"
 thoughtLevel: "max"
 ---
 

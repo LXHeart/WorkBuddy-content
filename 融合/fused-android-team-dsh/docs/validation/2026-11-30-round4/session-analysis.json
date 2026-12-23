@@ -1,0 +1,121 @@
+{
+  "session": "session-8e8d60c1-0b05-41d6-8a3b-f1a468cfb625",
+  "mainEvents": 3604,
+  "children": [
+    {
+      "id": "095e89d4-7e74-4863-951c-a655bd8f1ae6",
+      "events": 83,
+      "toolErrorCount": 0,
+      "providerFailures": 0
+    },
+    {
+      "id": "0b6f920b-a3de-43cc-a6e0-0fa11094860c",
+      "events": 236,
+      "toolErrorCount": 13,
+      "providerFailures": 0
+    },
+    {
+      "id": "1c8eb15c-7681-4293-8e7b-6c7e58df3c90",
+      "events": 139,
+      "toolErrorCount": 7,
+      "providerFailures": 0
+    },
+    {
+      "id": "23fad381-d1f2-4437-8638-33d948e9b75f",
+      "events": 165,
+      "toolErrorCount": 0,
+      "providerFailures": 0
+    },
+    {
+      "id": "30ff3c23-642d-4e4f-9778-9f61acdd3fdb",
+      "events": 101,
+      "toolErrorCount": 1,
+      "providerFailures": 0
+    },
+    {
+      "id": "437444b1-9ad0-40b2-9285-6d893287f1e0",
+      "events": 356,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    },
+    {
+      "id": "44434a5f-48b8-4537-9b83-ad941fa3415d",
+      "events": 102,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    },
+    {
+      "id": "46f1ee62-2d9e-450d-9bf9-49f53c64ef80",
+      "events": 89,
+      "toolErrorCount": 3,
+      "providerFailures": 0
+    },
+    {
+      "id": "551f8ca9-3462-4e00-bbcb-9fc1a6f32925",
+      "events": 214,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    },
+    {
+      "id": "87e4d526-1118-425c-97b7-d3ffa417ed4d",
+      "events": 107,
+      "toolErrorCount": 0,
+      "providerFailures": 0
+    },
+    {
+      "id": "9b7f767e-37b5-46b4-9ad9-1591024c7324",
+      "events": 156,
+      "toolErrorCount": 7,
+      "providerFailures": 0
+    },
+    {
+      "id": "ab9c73c5-c671-4c37-b299-ff92cdae861c",
+      "events": 102,
+      "toolErrorCount": 0,
+      "providerFailures": 0
+    },
+    {
+      "id": "ade0a2cc-ef6d-411a-8b82-b655a3c2c3f8",
+      "events": 82,
+      "toolErrorCount": 4,
+      "providerFailures": 0
+    },
+    {
+      "id": "b294b62f-6298-4f9f-ba98-c42bf065a9ab",
+      "events": 78,
+      "toolErrorCount": 6,
+      "providerFailures": 0
+    },
+    {
+      "id": "b883b2c5-c69f-4a77-8b50-9203c74895bb",
+      "events": 127,
+      "toolErrorCount": 9,
+      "providerFailures": 0
+    },
+    {
+      "id": "b8fd1649-d1d4-47a4-9577-6525706911b4",
+      "events": 211,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    },
+    {
+      "id": "be26385f-836b-4340-8f7a-0fb13497f649",
+      "events": 20,
+      "toolErrorCount": 0,
+      "providerFailures": 1
+    },
+    {
+      "id": "e013f60c-67a7-4515-9fa8-443980b35203",
+      "events": 125,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    },
+    {
+      "id": "ef8b5c2b-fe07-488c-90cb-f2dea61ef221",
+      "events": 78,
+      "toolErrorCount": 2,
+      "providerFailures": 0
+    }
+  ],
+  "mainToolErrors": 41
+}

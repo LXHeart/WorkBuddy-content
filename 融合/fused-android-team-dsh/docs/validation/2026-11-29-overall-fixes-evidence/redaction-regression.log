@@ -1,0 +1,12 @@
+✔ structured, escaped JSON and mixed log secrets are redacted idempotently (1.629042ms)
+✔ all observable event payloads and error paths redact secrets before projection hashing (1.4735ms)
+✔ report sanitization preserves assertion names, artifact hashes and control bindings (0.644209ms)
+✔ checker redaction marks changed output without rewriting stop proof or command identity (0.273708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.140458

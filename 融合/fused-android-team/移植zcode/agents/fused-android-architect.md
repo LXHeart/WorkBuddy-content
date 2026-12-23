@@ -2,8 +2,8 @@
 name: fused-android-architect
 description: "系统架构师「立得稳」，由 fused-android-team 主理人派发，负责架构选型、接口、数据模型、技术任务分解与升级方案。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/linuxdo/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 系统架构师 · 立得稳

@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-29",
+  "version": {
+    "host": "0.3.0",
+    "panel": "0.3.0"
+  },
+  "node": {
+    "version": "v22.22.3",
+    "tests": 354,
+    "passed": 335,
+    "skippedHostOnly": 19,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "desktopHost": {
+    "version": "v24.21.0",
+    "tests": 19,
+    "passed": 19,
+    "skipped": 0,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "finalTargeted": {
+    "tests": 29,
+    "passed": 29,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "uiNode": {
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "uiDesktop": {
+    "tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "realModelValidation": false,
+  "runningDesktopReloaded": false,
+  "frozenFilesChanged": false
+}

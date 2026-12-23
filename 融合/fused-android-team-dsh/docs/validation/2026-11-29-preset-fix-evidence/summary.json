@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "package": "@local/fused-android-team-dsh",
+  "version": "0.1.2",
+  "max_concurrent_agents": 3,
+  "child_agents": 2,
+  "target_session": "session-e737bcdd-4a3f-4605-9677-b9c472c8e556",
+  "root_cause": "Agent-owned allow mask outlived Android preset because blank-session selection rebinds parent scope without agent/created",
+  "fix": "Preset-owned global deny restrictions refreshed on tools/change with reentrancy drain; default-deny execution guard retained",
+  "full_suite": {
+    "log": "full-suite-node.log",
+    "exit_code": 0,
+    "node": "24.14.1",
+    "tests": 289,
+    "pass": 289,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 117457.83475
+  },
+  "desktop_host_suite": {
+    "log": "preset-desktop-runtime.log",
+    "exit_code": 0,
+    "electron": "44.7.0",
+    "node": "24.21.0",
+    "host_package_root": "/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh",
+    "fixture_boundary": "Real host registry/scopes/tools; in-memory YAML mount/session; no live profile or model",
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 473.564
+  },
+  "regression_old_scope": {
+    "log": "preset-lifecycle-before.log",
+    "tests": 11,
+    "pass": 2,
+    "fail": 9,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 308.186459
+  },
+  "regression_fixed_scope": {
+    "log": "preset-lifecycle-after.log",
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 332.699541
+  },
+  "integrity": {
+    "preset_before": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee",
+    "preset_after": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee",
+    "preset_unchanged": true,
+    "baseline_files": 164,
+    "frozen_files": 97,
+    "frozen_changed": [],
+    "changed_files": [
+      "bundle/panel.mjs",
+      "bundle/README.md",
+      "bundle/package.json",
+      "bundle/scope.mjs",
+      "bundle/test/model-pool-confirmation.test.mjs",
+      "bundle/test/adapter.test.mjs",
+      "bundle/test/host-contract.test.mjs",
+      "bundle/test/baseline.test.mjs",
+      "bundle/test/preset-lifecycle.test.mjs",
+      "bundle/runtime/routing.mjs",
+      "bundle/runtime/adapter.mjs",
+      "bundle/runtime/model-pool-settings.mjs"
+    ],
+    "added_files": [
+      "bundle/test/model-pool-review.test.mjs"
+    ],
+    "installed_link_target": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "bundle_version": "0.1.2"
+  },
+  "baseline_validation": {
+    "ok": true,
+    "baselines": [
+      {
+        "version": "v0001",
+        "roleCount": 39,
+        "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+      },
+      {
+        "version": "v0002",
+        "roleCount": 39,
+        "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+      }
+    ],
+    "skillCount": 78,
+    "checkedLocalLinks": 117,
+    "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+  },
+  "pack_dry_run": {
+    "name": "@local/fused-android-team-dsh",
+    "version": "0.1.2",
+    "size": 262995,
+    "unpackedSize": 1142773,
+    "entryCount": 157
+  },
+  "syntax_checked": 11,
+  "related_fixes": [
+    "question tool ask_user_question",
+    "model-pool error.detail propagation",
+    "enabled empty-role save rejected",
+    "role-scoped route status and cached availability"
+  ],
+  "live_desktop": {
+    "source_link_updated": true,
+    "process_restarted": false,
+    "original_session_restored": "NOT_VERIFIED",
+    "reason": "Native UI initialization failed with ScreenCaptureKit -3811; local API returned 401; no authentication bypass or active-session restart",
+    "required_next_step": "Finish active work, quit and reopen DSH, verify selected standard/cordis tools and disposable terminal/file operation"
+  },
+  "unchanged_scope": [
+    "immutable v0001/v0002 assets",
+    "business ledgers",
+    "desktop profile",
+    "other teams"
+  ],
+  "review_followups": [
+    "trusted Gradle/ADB/device backend",
+    "GUI collector and verifier",
+    "authenticated recovery tooling",
+    "versioned routing migration preserving history",
+    "host query compatibility layer",
+    "bounded evaluator evidence after measurement"
+  ],
+  "artifact_sha256": {
+    "architecture-review-probes.json": "ee218775a39dd61ab36eb16bea0453ae34b0c2ca323f8a4e7d9acafe1905dad9",
+    "baseline-validation.json": "5b278abc99021d024836d7ead86fd8bcfb4be2481f4c2fd5569a1903622fc78a",
+    "full-suite-node.log": "59b3766042e3620bf739e024d8bceec31a12ca5b7dfa6c5bd8b846879d44f5c9",
+    "integrity-checks.json": "53ac5c8b12da24f1f522e385a13e0e9c28bdbb935c625b27646b0ef5af548498",
+    "package-dry-run.json": "cd1ec82d34e5eb08a0109111b4c9ef7cdbba79d033bb3e08ed8075968596bdc0",
+    "preset-desktop-runtime.log": "82c429bcf5966074852d9a555128c7bd757c968c359fe9edb56a3ec26fee0e1c",
+    "preset-lifecycle-after.log": "e7ba6f4c5d71add1c0e2d6a63a3875faac171cccbdd5c0f7c26d5fbc10d6d9cb",
+    "preset-lifecycle-before.log": "29a484ddaeb92d9a79b32f11358504d8882499ee837b2549bcc89f90fa43a513",
+    "session-diagnosis.json": "2a02bcf450d46faa7eb7ddf4e8f4aa77d1b8e37462eaaafee31b4eb6fe6d3266"
+  }
+}

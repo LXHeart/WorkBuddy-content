@@ -2,8 +2,8 @@
 name: fused-android-review-correct
 description: "正确性审查员「挑得细」，由 fused-android-team 主理人派发，负责独立正确性审查与修复复核报告。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/linuxdo/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 正确性审查员 · 挑得细

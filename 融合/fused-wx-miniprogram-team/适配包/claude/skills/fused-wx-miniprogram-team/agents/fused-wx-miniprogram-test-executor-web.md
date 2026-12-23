@@ -29,6 +29,10 @@ tools: Read, Write, Edit, Bash, Glob, Grep
 
 大批次按用例族交已完成/剩余TC与results锚点，每用例仍即时落盘；FAIL及解锁影响、待送判判据随批回传供主理人对账。写入前核testing_root绝对目标及权限范围，SQL夹具按执行规范预登记精确键集/原值/还原语句，检查写入结果并回读核还原。
 
+## 本团职责细化
+
+拆细模式本席专注管理端/浏览器流程与可见结果；无Web界面的接口链交 executor-api。简单单端任务可保留原Web/API能力，但同一任务只选一种执行面，不同时持有浏览器和复杂数据库准备。
+
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../references/evidence-boundaries.md) 回传事实与缺口。

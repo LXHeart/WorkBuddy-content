@@ -1,0 +1,13 @@
+{
+  "frozenFiles": 97,
+  "changedFrozenFiles": [],
+  "installedTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+  "packageVersion": "0.4.3",
+  "originalSessionUnchanged": false,
+  "originalSessionSha256": "9590c63db8b9a4b2c5ddfac674178527cd2e7f3f52d849e846cceafc0c53faf5",
+  "originalSessionSnapshotSha256": "daf9885468bf62d477dfb188e81633653db25e58ae7617ce47845bba48dab2c0",
+  "originalSessionPrefixPreserved": true,
+  "snapshotEventCount": 4157,
+  "currentEventCount": 4162,
+  "originalSessionObservation": "DSH appended events during review; no assistant command writes session files. Snapshot is the audit input."
+}

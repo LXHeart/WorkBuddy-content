@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "sourceVersion": "0.1.2",
+  "reviewOnly": true,
+  "implementationModified": false,
+  "newArtifacts": "review report and synthetic probes only",
+  "node": "v24.14.1",
+  "fullSuite": {
+    "tests": 289,
+    "pass": 289,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationMs": 108270.676125,
+    "command": "DSH_PACKAGE_ROOT=<installed @deepseek-ai/dsh> node --test test/*.test.mjs"
+  },
+  "staticValidation": {
+    "ok": true,
+    "baselines": [
+      {
+        "version": "v0001",
+        "roleCount": 39,
+        "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+      },
+      {
+        "version": "v0002",
+        "roleCount": 39,
+        "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+      }
+    ],
+    "skillCount": 78,
+    "checkedLocalLinks": 117,
+    "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+  },
+  "reproduced": [
+    "jsonSecretRedaction",
+    "startupFailureEvaluation",
+    "evaluationRevision",
+    "evaluationResultVisibility",
+    "advertisedTaskFields"
+  ],
+  "sourceHashCount": 165,
+  "host": {
+    "packageRoot": "/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "hashes": {
+      "package.json": "2a694f0180a778c1c083fdc0369500d3638fa72457aee882e0aeedf14581f2ff",
+      "node_modules/@deepseek-ai/dsh-subagent/lib/index.js": "47837c0cd3cd8259fbdd14b7a477f3df3f928946c5b9e261f35a883411ba3697",
+      "node_modules/@deepseek-ai/dsh-subagent/lib/types/types.d.ts": "6ca5691a52fa26a4e3b90d2308ae8bc6b17685f6cd2fe2521665a5dcacbf961c",
+      "node_modules/@deepseek-ai/dsh-subagent/lib/types/projection-types.d.ts": "35af39576ad816cefec9ab51d95654de6de891d39189537bc29ada31e916e26c"
+    }
+  },
+  "limits": [
+    "synthetic sessions in new probes",
+    "no real model/provider calls",
+    "no live Android build/device/GUI acceptance",
+    "no active Desktop restart or profile changes"
+  ],
+  "artifactHashes": {
+    "full-suite.log": "28fa994dff2445177024a290ddbf37550adaeb62591cf139ff1c5fcfca6ad165",
+    "probes.mjs": "db140290fb3c82a0f80014300ddea20ba4e2e7bb15d9847abf57d4d370364d0c",
+    "probes.json": "d31ef6e86f6e6f78e85b511df4be37603bfff9c6ebd698ffd848cb3a6f5edfd6",
+    "static-validation.json": "5b278abc99021d024836d7ead86fd8bcfb4be2481f4c2fd5569a1903622fc78a",
+    "source-hashes.json": "d03837ac3c36c508a035bfefe28cf8d488fd26cc05528cd4dfb7c094d2ad3bae"
+  }
+}

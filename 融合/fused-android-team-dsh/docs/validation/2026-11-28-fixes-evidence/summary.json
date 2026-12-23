@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "project": "fused-android-team-dsh",
+  "result": "PASS",
+  "scope": "Plugin engineering tests and package integrity; not Android product acceptance",
+  "concurrency": {
+    "lead": 1,
+    "maxChildExecutions": 2,
+    "total": 3,
+    "sharedAcross": [
+      "business",
+      "activeEvaluatorTurn",
+      "comparison"
+    ]
+  },
+  "runtime": {
+    "testNode": "v22.23.2",
+    "officialHostVersion": "0.2.2-rc.5",
+    "officialHostPath": "/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh"
+  },
+  "tests": {
+    "tests": 245,
+    "suites": 0,
+    "pass": 245,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 102045.90325,
+    "exitCode": 0,
+    "command": "DSH_PACKAGE_ROOT=/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh node --test test/*.test.mjs",
+    "cwd": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "log": "full-tests.log"
+  },
+  "staticCommands": [
+    {
+      "command": [
+        "node",
+        "roles/materialize-v0001.mjs"
+      ],
+      "exitCode": 0,
+      "output": "materialize-v0001.log"
+    },
+    {
+      "command": [
+        "node",
+        "roles/materialize.mjs"
+      ],
+      "exitCode": 0,
+      "output": "materialize-v0002.log"
+    },
+    {
+      "command": [
+        "node",
+        "roles/validate.mjs"
+      ],
+      "exitCode": 0,
+      "output": "static-validation.json"
+    },
+    {
+      "command": [
+        "node",
+        "tooling/build-presets.mjs"
+      ],
+      "exitCode": 0,
+      "output": "build-presets.log"
+    },
+    {
+      "command": [
+        "npm",
+        "pack",
+        "--dry-run",
+        "--json"
+      ],
+      "exitCode": 0,
+      "output": "pack-dry-run.json"
+    }
+  ],
+  "baselineValidation": {
+    "ok": true,
+    "baselines": [
+      {
+        "version": "v0001",
+        "roleCount": 39,
+        "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+      },
+      {
+        "version": "v0002",
+        "roleCount": 39,
+        "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+      }
+    ],
+    "skillCount": 78,
+    "checkedLocalLinks": 117,
+    "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+  },
+  "freezeComparison": {
+    "comparedFiles": 44,
+    "unchangedFiles": 44,
+    "changedFiles": 0,
+    "missingFiles": 0,
+    "evidence": "freeze-comparison.json",
+    "presetHash": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee"
+  },
+  "package": {
+    "fileCount": 148,
+    "unpackedBytes": 1052487,
+    "requiredPathsVerified": [
+      "tooling/build-presets.mjs",
+      "tooling/doctor.mjs",
+      "tooling/freeze-cases.mjs",
+      "tooling/upgrade-setup.mjs",
+      "tooling/upgrade-baseline.mjs",
+      "tooling/.android-team.schema.json",
+      "roles/baselines.json",
+      "runtime/scheduler.mjs",
+      "test/host-contract.test.mjs"
+    ],
+    "evidence": "pack-dry-run.json"
+  },
+  "boundaries": {
+    "livePluginReloaded": false,
+    "currentProfileEndToEndVerified": false,
+    "realModelsInvoked": false,
+    "devicesInvoked": false,
+    "businessWorkspacesMigrated": false,
+    "gradleAdbProcessTreeBackendWired": false,
+    "guiCollectorVerifierWired": false,
+    "automaticTrustedResourceRecoveryWired": false,
+    "bugAggregationContinuationModelToolsWired": false
+  },
+  "hashes": "source-hashes.json",
+  "changes": "source-changes.json",
+  "deliveryDocs": {
+    "evidence": "delivery-links.json",
+    "checkedLocalLinks": 63,
+    "missingLinks": 0
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "version": "v0003",
+  "capabilityPresetVersion": "v0001",
+  "groups": {
+    "lead": [
+      "android_accept",
+      "android_dispatch",
+      "android_evaluate",
+      "android_evidence",
+      "android_init",
+      "android_list",
+      "android_prepare_comparison",
+      "android_publish",
+      "android_reconcile",
+      "android_report",
+      "android_rollback",
+      "android_run_comparison",
+      "android_status",
+      "android_validate",
+      "ask_user",
+      "glob",
+      "grep",
+      "read",
+      "read_image"
+    ],
+    "design": [
+      "android_list",
+      "android_report",
+      "android_status",
+      "edit",
+      "glob",
+      "grep",
+      "read",
+      "read_image",
+      "write"
+    ],
+    "engineering": [
+      "android_check",
+      "android_list",
+      "android_report",
+      "android_status",
+      "edit",
+      "glob",
+      "grep",
+      "read",
+      "read_image",
+      "write"
+    ],
+    "qa": [
+      "android_check",
+      "android_evidence",
+      "android_list",
+      "android_report",
+      "android_status",
+      "edit",
+      "glob",
+      "grep",
+      "read",
+      "read_image",
+      "write"
+    ],
+    "review": [
+      "android_evidence",
+      "android_list",
+      "android_report",
+      "android_status",
+      "glob",
+      "grep",
+      "read",
+      "read_image"
+    ],
+    "evaluator": [
+      "android_evaluation_report",
+      "android_evidence",
+      "android_list",
+      "android_propose",
+      "android_status",
+      "glob",
+      "grep",
+      "read",
+      "read_image"
+    ]
+  },
+  "limitations": {
+    "memberContinuation": "not_exposed; android_reconcile only reconciles persisted execution state",
+    "androidGui": "not_exposed by current presets; installing a GUI provider does not authorize or wire it",
+    "bugBudget": "Host core bookkeeping only until explicitly exposed by a reviewed tool",
+    "parentAggregation": "Host core API only until explicitly exposed by a reviewed tool",
+    "baselineUpgrade": "trusted engineering CLI only; never a model-side tool"
+  },
+  "candidateSurface": [
+    "SKILL.md"
+  ],
+  "executionBudget": {
+    "total": 3,
+    "lead": 1,
+    "childExecutions": 2,
+    "sharedBy": [
+      "business",
+      "evaluator-active-turn",
+      "comparison"
+    ],
+    "idleEvaluatorConsumesSlot": false
+  }
+}

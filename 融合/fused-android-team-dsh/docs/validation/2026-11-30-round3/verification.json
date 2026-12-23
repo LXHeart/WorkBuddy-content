@@ -1,0 +1,176 @@
+{
+  "version": "0.4.3",
+  "verifiedAt": "2026-11-30T14:55:56.493628+08:00",
+  "sessionId": "session-73a914e8-c3bd-4975-bdee-ca7239985e4d",
+  "tests": {
+    "full-suite": {
+      "artifact": "full-suite.tap",
+      "sha256": "386fe5f051c50f2585f460293981330b6cc3b1bf66f7b582ed15ce433c72653d",
+      "exitCode": 0,
+      "tests": 391,
+      "pass": 391,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    },
+    "desktop-host-gate": {
+      "artifact": "desktop-host-gate.tap",
+      "sha256": "8ce03954873563a889fbc32a48cc051ee33d71db771e03f67eca0fca69fb32d2",
+      "exitCode": 0,
+      "tests": 74,
+      "pass": 74,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "missingHostGateExitCode": 1,
+  "skills": {
+    "ok": true,
+    "baselines": [
+      {
+        "version": "v0001",
+        "roleCount": 39,
+        "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+      },
+      {
+        "version": "v0002",
+        "roleCount": 39,
+        "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+      }
+    ],
+    "skillCount": 78,
+    "checkedLocalLinks": 117,
+    "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+  },
+  "integrity": {
+    "frozenFiles": 97,
+    "changedFrozenFiles": [],
+    "installedTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "packageVersion": "0.4.3",
+    "originalSessionUnchanged": false,
+    "originalSessionSha256": "9590c63db8b9a4b2c5ddfac674178527cd2e7f3f52d849e846cceafc0c53faf5",
+    "originalSessionSnapshotSha256": "daf9885468bf62d477dfb188e81633653db25e58ae7617ce47845bba48dab2c0",
+    "originalSessionPrefixPreserved": true,
+    "snapshotEventCount": 4157,
+    "currentEventCount": 4162,
+    "originalSessionObservation": "DSH appended events during review; no assistant command writes session files. Snapshot is the audit input."
+  },
+  "failureReplay": {
+    "artifact": "failure-replay.json",
+    "sha256": "93c12833274ebc2581f577fa7ff49ee9c67b67a27fba7e346e265c4d976489df",
+    "classificationCounts": {
+      "model-unavailable": 9,
+      "transport": 12,
+      "not-provider-outage": 4,
+      "authentication": 3
+    }
+  },
+  "liveFollowup": {
+    "artifact": "live-followup.json",
+    "sha256": "7897b4594974ae56fa694d7688c5fcff00814b0f926bc521b36f145735ed40f5",
+    "childCount": 84
+  },
+  "changedBundleFiles": [
+    {
+      "path": "bundle/README.md",
+      "beforeSha256": "50f0e4f1f74c0bc802759c32b17cde2f516e943ce48fbb3e5fbca209d750d12c",
+      "afterSha256": "9ef6e2ccfcf5e54c14143419139f05f400c3271c16e61eb00a6f90d71cfe28ce"
+    },
+    {
+      "path": "bundle/index.mjs",
+      "beforeSha256": "d15fab89226cf26b1b96ddc283fe96e7efecc2a90c2c40cb4e340f3bc3e3fb8b",
+      "afterSha256": "d37480ee296e5b8214c87d3eb42b1e4bbf510850823119ff12a6956a23156152"
+    },
+    {
+      "path": "bundle/package.json",
+      "beforeSha256": "b83ceb195f1f6926ac2dce72ae103b36fe6e3a973a82aa853d43199d85ec15da",
+      "afterSha256": "f65a28dfa99ddf6ec162e02f88af0dc996048c012e9a372afc1b2e8ddc84fc9a"
+    },
+    {
+      "path": "bundle/runtime/adapter.mjs",
+      "beforeSha256": "cb006ab815d8d99445be4cc0a8d5d351555075b8f6b9d6907afa6e1b232642b2",
+      "afterSha256": "844cdd2a0b235081c5ebc6ce311452ef4507461871f4447c9de045112f631eff"
+    },
+    {
+      "path": "bundle/runtime/context.mjs",
+      "beforeSha256": "0654b1f365fc392606a18ad7c485092d832608bb2b04ec943939f43fabb28390",
+      "afterSha256": "4bcc752993478e54e48d0276c0470f5d44e0c9964b8690a7239fdfd175ab4284"
+    },
+    {
+      "path": "bundle/runtime/input-schemas.mjs",
+      "beforeSha256": "9199f98b3cdee230a1e1e1219c0b4e48df33de5b51f25e932b0fd97970f09f2c",
+      "afterSha256": "887954c6959ba63115889961f374b8eb5c2838eb852688b9a5821f44735ed9be"
+    },
+    {
+      "path": "bundle/runtime/model-health.mjs",
+      "beforeSha256": null,
+      "afterSha256": "1631796f7ebe99c96fea7d448a070452bd5996c6a9d0ab4c0cd801e3a82dc02b"
+    },
+    {
+      "path": "bundle/runtime/parallel-evaluation.mjs",
+      "beforeSha256": "b0ea9f63c98803362e29e58feccdf19dd00566bab07e3ef8e3ea283c69f2507c",
+      "afterSha256": "f3347e28e237dc534aff98823fb90761e377c5f91ae1b4f8136cff96847a9ebf"
+    },
+    {
+      "path": "bundle/runtime/project-tests.mjs",
+      "beforeSha256": "54794c1ffb24cfc53a50396fa884bf51e6f945f94a12b36110ea0cceee897a43",
+      "afterSha256": "e11b1defc65c2cb83091450fafad3f25bed8d1b2155dac334f14622d668da23c"
+    },
+    {
+      "path": "bundle/scope.mjs",
+      "beforeSha256": "cd4c49353afce3c47121ddd114468b086cb26751284b359b5c38f1184eab3333",
+      "afterSha256": "709ff4937424d51d9b31e88b09e206af2b8c7656aba1e2824f41af3b58f01f16"
+    },
+    {
+      "path": "bundle/test/baseline.test.mjs",
+      "beforeSha256": "d157f678a28d3816b3caa2440eb2a92bffb50a54d2db14e5042d717df4e712b1",
+      "afterSha256": "fc772b41fadfeff6be14af097a7b4f00feaa90c78fbb7eb020551685c0e03670"
+    },
+    {
+      "path": "bundle/test/host-contract.test.mjs",
+      "beforeSha256": "60a2ba741a20932d3128f6df136c6f39aef10e54e0ed0fc850b8dcaceec8c262",
+      "afterSha256": "0183254cabc9ef6be5925a00a12930dee388429b31af403ee715d1500993041b"
+    },
+    {
+      "path": "bundle/test/model-config-runtime.test.mjs",
+      "beforeSha256": "c5d2daef181ee0c6f870804cbf90125a6672eef7097dc3c09cdb1155a4bf0015",
+      "afterSha256": "325cb0a0ce281b2b522ff53a7a40123c808ee154032121c7be35f0f595859a8a"
+    },
+    {
+      "path": "bundle/test/model-health.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "3f34d1dcc043521bb5fc5bfbfee5bcce29a77d6339f0b91c6edefcf347cc3396"
+    },
+    {
+      "path": "bundle/test/parallel-evaluation.test.mjs",
+      "beforeSha256": "362f30b17260677c0b8db083e2854716f9871c1c475af90549e51ba8fe17603d",
+      "afterSha256": "b5854279fd34d77086a4c73e5fb37f94bcd8bf10754270110e300f9f54dd2d00"
+    },
+    {
+      "path": "bundle/test/project-tests.test.mjs",
+      "beforeSha256": "c68ca2aa365fe80897df3fe3a6d101ed8014b7da8af51dc02a7324ce99efd00d",
+      "afterSha256": "f91d950579fb9cb8a994adcf654092ff530e60134ed5e47cdebcab51ef304c4d"
+    },
+    {
+      "path": "bundle/test/runtime-quota-review.test.mjs",
+      "beforeSha256": "217de04b6107e72abb49a369fdec2ff98b4b75fd3b03afdabc463bdedbed1d7c",
+      "afterSha256": "0d8c214efa047d5a09c79573f4bb8720f9ba5f5bd2b478b78cc04c9ff9aaf722"
+    },
+    {
+      "path": "bundle/tooling/verify-host.mjs",
+      "beforeSha256": "bf6d5b7ee91aac60f54267b544786c4faef071150e71ff124241876a6fed5f74",
+      "afterSha256": "295ad0d61bb6137b019b9a42b990860a67655a771532183a7c23b83a16869f29"
+    }
+  ],
+  "boundaries": {
+    "realDesktopHostGate": true,
+    "syntheticProviderFailures": true,
+    "realPaidModelRequests": false,
+    "businessProjectModified": false,
+    "userModelConfigurationModified": false,
+    "desktopRestarted": false
+  }
+}

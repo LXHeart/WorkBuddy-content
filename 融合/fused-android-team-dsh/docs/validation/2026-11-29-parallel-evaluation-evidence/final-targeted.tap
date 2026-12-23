@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: readModelPool is read-only and exposes authorized routes and catalog roles
+ok 1 - readModelPool is read-only and exposes authorized routes and catalog roles
+  ---
+  duration_ms: 6.76575
+  type: 'test'
+  ...
+# Subtest: uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+ok 2 - uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+  ---
+  duration_ms: 79.621125
+  type: 'test'
+  ...
+# Subtest: new unauthorized route and unknown role are rejected
+ok 3 - new unauthorized route and unknown role are rejected
+  ---
+  duration_ms: 79.360458
+  type: 'test'
+  ...
+# Subtest: unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+ok 4 - unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+  ---
+  duration_ms: 123.78875
+  type: 'test'
+  ...
+# Subtest: initialized model save preserves engineering setup, runtime record and all ledger bytes
+ok 5 - initialized model save preserves engineering setup, runtime record and all ledger bytes
+  ---
+  duration_ms: 427.799208
+  type: 'test'
+  ...
+# Subtest: model preferences never claim that engineering checks are configured
+ok 6 - model preferences never claim that engineering checks are configured
+  ---
+  duration_ms: 351.037792
+  type: 'test'
+  ...
+# Subtest: business ledger changes and active work do not block a future model preference save
+ok 7 - business ledger changes and active work do not block a future model preference save
+  ---
+  duration_ms: 368.462666
+  type: 'test'
+  ...
+# Subtest: an existing unauthorized route may only be preserved, disabled, or removed
+ok 8 - an existing unauthorized route may only be preserved, disabled, or removed
+  ---
+  duration_ms: 116.43575
+  type: 'test'
+  ...
+# Subtest: completed comparisons and candidates remain immutable and do not block model saves
+ok 9 - completed comparisons and candidates remain immutable and do not block model saves
+  ---
+  duration_ms: 447.150833
+  type: 'test'
+  ...
+# Subtest: source-sync journal recovers a crash between source and frozen renames
+ok 10 - source-sync journal recovers a crash between source and frozen renames
+  ---
+  duration_ms: 550.614917
+  type: 'test'
+  ...
+# Subtest: workspace source symlink is refused without following it
+ok 11 - workspace source symlink is refused without following it
+  ---
+  duration_ms: 16.117
+  type: 'test'
+  ...
+# Subtest: new projects have no machine-specific default models and only save independent preferences
+ok 12 - new projects have no machine-specific default models and only save independent preferences
+  ---
+  duration_ms: 57.704542
+  type: 'test'
+  ...
+# Subtest: model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+ok 13 - model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+  ---
+  duration_ms: 118.151958
+  type: 'test'
+  ...
+# Subtest: registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+ok 14 - registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+  ---
+  duration_ms: 153.623166
+  type: 'test'
+  ...
+# Subtest: legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+ok 15 - legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+  ---
+  duration_ms: 104.073916
+  type: 'test'
+  ...
+# Subtest: blank-session consent follows Host selected model and fences changes before first request
+ok 16 - blank-session consent follows Host selected model and fences changes before first request
+  ---
+  duration_ms: 86.042834
+  type: 'test'
+  ...
+# Subtest: one selected model per independent concurrent actor; identical frozen input and no early synthesis
+ok 17 - one selected model per independent concurrent actor; identical frozen input and no early synthesis
+  ---
+  duration_ms: 5466.369208
+  type: 'test'
+  ...
+# Subtest: cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+ok 18 - cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+  ---
+  duration_ms: 4797.407167
+  type: 'test'
+  ...
+# Subtest: configuration changes affect next batches; current batch keeps all selected identities
+ok 19 - configuration changes affect next batches; current batch keeps all selected identities
+  ---
+  duration_ms: 6203.834708
+  type: 'test'
+  ...
+# Subtest: selected model preflight failure is retained, never substituted, and blocks candidate promotion
+ok 20 - selected model preflight failure is retained, never substituted, and blocks candidate promotion
+  ---
+  duration_ms: 4806.908542
+  type: 'test'
+  ...
+# Subtest: cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+ok 21 - cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+  ---
+  duration_ms: 5903.673375
+  type: 'test'
+  ...
+# Subtest: missing termination retains the actor reservation for reconciliation
+ok 22 - missing termination retains the actor reservation for reconciliation
+  ---
+  duration_ms: 4515.118417
+  type: 'test'
+  ...
+# Subtest: completed members survive a crash before aggregation, including a leftover released slot
+ok 23 - completed members survive a crash before aggregation, including a leftover released slot
+  ---
+  duration_ms: 6338.847667
+  type: 'test'
+  ...
+# Subtest: record-before-ack crash recovers without replay and exposes pending synthesis
+ok 24 - record-before-ack crash recovers without replay and exposes pending synthesis
+  ---
+  duration_ms: 5722.081125
+  type: 'test'
+  ...
+# Subtest: expired active lease reconciles the same actors and wakes a root waiting for results
+ok 25 - expired active lease reconciles the same actors and wakes a root waiting for results
+  ---
+  duration_ms: 5565.18825
+  type: 'test'
+  ...
+# Subtest: ambiguous activation failure never respawns an existing actor and awaits its real stop
+ok 26 - ambiguous activation failure never respawns an existing actor and awaits its real stop
+  ---
+  duration_ms: 3815.213667
+  type: 'test'
+  ...
+# Subtest: wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+ok 27 - wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+  ---
+  duration_ms: 2447.595375
+  type: 'test'
+  ...
+# Subtest: multi-model settings preview, duplicate selection, disabled and unauthorized routes
+ok 28 - multi-model settings preview, duplicate selection, disabled and unauthorized routes
+  ---
+  duration_ms: 1593.15625
+  type: 'test'
+  ...
+# Subtest: only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+ok 29 - only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+  ---
+  duration_ms: 2314.685625
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59663.303458

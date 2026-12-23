@@ -1,0 +1,113 @@
+node:internal/modules/cjs/loader:1571
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '@deepseek-ai/dsh-tools'
+Require stack:
+- /Applications/DeepSeek Harness.app/Contents/Resources/app.asar/package.json
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1571:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1125:27)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1176:12)
+    at require.resolve (node:internal/modules/helpers:175:31)
+    at file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/host-contract.test.mjs:20:18
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/package.json'
+  ]
+}
+
+Node.js v24.21.0
+✖ test/host-contract.test.mjs (192.612083ms)
+node:internal/modules/cjs/loader:1571
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '@deepseek-ai/dsh-tools'
+Require stack:
+- /Applications/DeepSeek Harness.app/Contents/Resources/app.asar/package.json
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1571:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1125:27)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1176:12)
+    at require.resolve (node:internal/modules/helpers:175:31)
+    at file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/preset-lifecycle.test.mjs:16:20
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/package.json'
+  ]
+}
+
+Node.js v24.21.0
+✖ test/preset-lifecycle.test.mjs (188.895333ms)
+✔ structured, escaped JSON and mixed log secrets are redacted idempotently (5.03925ms)
+✔ all observable event payloads and error paths redact secrets before projection hashing (1.161541ms)
+✔ report sanitization preserves assertion names, artifact hashes and control bindings (2.15325ms)
+✔ checker redaction marks changed output without rewriting stop proof or command identity (0.648667ms)
+✔ lead tools reach trusted isolated comparison, real checker logs, validation and publication (5544.699041ms)
+✔ JSON validation reads stdout and preserves stderr diagnostics through publication (5449.883083ms)
+✔ frozen runtime policy and checker configuration survive restart and reject drift or raw forged evidence (5989.556459ms)
+✔ runtime refuses missing structured execution report without certifying or publishing (2486.639708ms)
+✔ runtime refuses wrong real session cwd without certifying or publishing (2564.63225ms)
+✔ runtime refuses wrong observed model route without certifying or publishing (2489.010042ms)
+✔ runtime refuses partial sandbox enforcement without certifying or publishing (2717.759875ms)
+✔ runtime refuses wrong actual environment without certifying or publishing (2517.231917ms)
+✔ runtime refuses provider startup failure without certifying or publishing (2472.035209ms)
+✔ runtime refuses CLI-only Android evidence without certifying or publishing (3066.626834ms)
+✔ validation probe without stop proof keeps its Host check quarantined across cold recovery (3372.589292ms)
+✔ lead tools aggregate two cases and two repetitions with fresh independent judges across restart (24406.397708ms)
+✔ lead validation honors an independent judge failed despite passing checks (8893.197959ms)
+✔ lead validation honors an independent judge missing decision despite passing checks (7365.853875ms)
+✔ lead publication reauthenticates observed artifacts after validation (7737.224458ms)
+✔ only lead scope has preparation, execution, validation and publication controls (0.510042ms)
+✔ comparison cannot launch when business and evaluator reservations fill the shared quota (7479.884708ms)
+✔ route selection checks Session authorization before provider use (0.887208ms)
+✔ status is a paginated read without evidence bodies, release text, fsync or revision changes (2125.249125ms)
+✔ close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks (1481.424792ms)
+✔ Host adapter freezes scope and release, then records missing report without PASS (1577.467333ms)
+✔ start failure stays an attempt without fabricated bound child identity (1970.228083ms)
+✔ R2 startup failure without a child reaches evaluation with a gap and retains unknown leases (2053.352959ms)
+✔ R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart (1905.248834ms)
+✔ R3 old queues expose only archived summary and never invent a historical report or session window (2403.368834ms)
+✔ R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools (2016.401791ms)
+✔ R4 notification failures remain pending and retry without replaying evaluation (1731.848166ms)
+✔ R5 every unsupported task field is absent from schema and rejected before state or provider side effects (1881.275834ms)
+✔ R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections (2407.072333ms)
+✔ a business caller cannot exclude an execution by marking its task meta (1964.356333ms)
+✔ evaluation report accepts stringified counters but never a wrong fence (2399.892416ms)
+✔ authorization revoked while evaluator evidence is loading prevents evaluator launch (2264.124625ms)
+✔ one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A (3462.240584ms)
+✔ session switch resets end sequences and stale activation callbacks cannot settle the new turn (1760.911125ms)
+✔ rejected evaluator activation records a bounded failure and retires its sequence identity (2095.6575ms)
+✔ cold reconcile recovers only actual final JSON: received (2693.914916ms)
+✔ cold reconcile recovers only actual final JSON: missing (2453.123917ms)
+✔ late resolved activation cannot settle a later turn in the same evaluator session (2225.679666ms)
+✔ late rejected activation cannot settle a later turn in the same evaluator session (3455.929459ms)
+✔ turn-end listener reads only assistant output inside that exact event window (3056.961041ms)
+✔ reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary (3812.066459ms)
+✔ business reservations happen before awaits and share exactly two slots with evaluator (4067.139959ms)
+✔ evaluator report does not release its slot before turn end; cold reservations survive (4737.536166ms)
+✔ warm and cold initialization reject the same configuration drift and identify unconfigured state (3436.268583ms)
+✔ runtime QA honors configured Android source sets and report operations preserve explicit mismatches (6285.044959ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 49
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94733.952792
+
+✖ failing tests:
+
+test at test/host-contract.test.mjs:1:1
+✖ test/host-contract.test.mjs (192.612083ms)
+  'test failed'
+
+test at test/preset-lifecycle.test.mjs:1:1
+✖ test/preset-lifecycle.test.mjs (188.895333ms)
+  'test failed'

@@ -1,0 +1,56 @@
+{
+  "frozenCount": 97,
+  "frozenChanges": [],
+  "changedFiles": [
+    {
+      "path": "README.md",
+      "before": "e93c23473289855484b78c3d97caa8b140ebefb122d60799e771d1e0b3f17a85",
+      "after": "51f95e88bf62ccf777f99bc995ff6019725613a363d5cb7313b3f6a28a70ef99"
+    },
+    {
+      "path": "package.json",
+      "before": "40b0a3c8967401d8e70aab4af02ce67d30d5c1d0c3705199835ab061a81c5d0c",
+      "after": "2dd95fa2ccd0dc7d4f10833686264715c728fc6a85bf328522bb719981f1f40d"
+    },
+    {
+      "path": "runtime/context.mjs",
+      "before": "c8105b48cb673b9192041ce9fc549caa8a2c86999d9888c86186de06444b4a1e",
+      "after": "bdb5da6b321207a5d4bbdae0eff8486fdc333fa121ef2c35d3a5dbe537f53b84"
+    },
+    {
+      "path": "runtime/project-tests.mjs",
+      "before": "da73e0d2b7982b4d09f52f0100c4edf40dc5a56c11eacae0fc83d9b6d191d647",
+      "after": "053a256e1ebe36eb801eb147a934417a7809c0c07b753f5f77f733ef950d774d"
+    },
+    {
+      "path": "scope.mjs",
+      "before": "e06adc48a86454cfd648ca3db32ba4ba6b0dec5251f93f39ba1ca614bb06e3ae",
+      "after": "1888a1df34f08e19989ffffa3a0b1aa6456e303d405a06ddad365615eb846f24"
+    },
+    {
+      "path": "test/project-test-recovery.test.mjs",
+      "before": null,
+      "after": "db221eff37d46dfb84047bfbd37744569fe5b328510209c5b6b594ad850d3f13"
+    },
+    {
+      "path": "test/project-tests.test.mjs",
+      "before": "4870b3c76a84d518a792bdc4822ebb00f0e7dc98bb8fb3900270c67762c5d838",
+      "after": "f0d0509c097a3a04d81f98e3d3ba1cd1615f5d4be5f86d48aa3f8d0b776ced15"
+    },
+    {
+      "path": "test/runtime.test.mjs",
+      "before": "85c08664233fb75185ee12bf61a1a2fbc1d7aca6c0e426f971449b1eee83f2f0",
+      "after": "6ef26a9b367d4da09b639891bdaa59f5e21e09ea5018caa1e7ecaaa8af246a12"
+    },
+    {
+      "path": "tooling/recover-project-test.mjs",
+      "before": null,
+      "after": "dbf411f57d7e8060e54d626dac886a1a02d8a543dfc89eb5ff479dc34cc361ec"
+    },
+    {
+      "path": "tooling/verify-host.mjs",
+      "before": "2a6aa253f709fbaeb7bdb9596c4d839fd46b93d6d4f1c9988673fc19a90e5e91",
+      "after": "2dcf3e3c186a3ff04ee975b227299ae311a17d473f6a5ee140b05138f87e0aae"
+    }
+  ]
+}

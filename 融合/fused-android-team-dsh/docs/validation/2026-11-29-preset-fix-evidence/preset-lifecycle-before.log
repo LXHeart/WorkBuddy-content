@@ -1,0 +1,168 @@
+✖ official preset select restores standard tools after Android creation (17.693916ms)
+✖ official preset select restores cordis tools after Android creation (7.804042ms)
+✖ official preset select applies each Android role on entry and repeated round trips (8.521333ms)
+✖ fresh and resumed Android agents expose official question tool only to the lead (9.099875ms)
+✖ late registration of an allowed global tool becomes visible without recreating Android agents (15.345333ms)
+✔ resuming the persisted selected preset does not reuse an Android creation-header mask (8.145875ms)
+✖ late global registrations stay denied only in Android and do not accumulate stale restrictions (13.794292ms)
+✖ nested tools/change registrations cannot escape the preset restriction refresh (5.05525ms)
+✖ shared Android preset agents remain independent when one switches or is disposed (8.679875ms)
+✖ retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent (8.545833ms)
+✔ scope-local unknown tools remain blocked by guards and cannot bypass role restrictions (9.9495ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 2
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 308.186459
+
+✖ failing tests:
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:131:3
+✖ official preset select restores standard tools after Android creation (17.693916ms)
+  AssertionError [ERR_ASSERTION]: write must survive switching to standard
+      at assertNormal (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:110:37)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:134:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:131:3
+✖ official preset select restores cordis tools after Android creation (7.804042ms)
+  AssertionError [ERR_ASSERTION]: write must survive switching to cordis
+      at assertNormal (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:110:37)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:134:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:139:1
+✖ official preset select applies each Android role on entry and repeated round trips (8.521333ms)
+  AssertionError [ERR_ASSERTION]: lead write visibility
+  
+  true !== false
+  
+      at assertAndroid (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:118:10)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:144:7)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:151:1
+✖ fresh and resumed Android agents expose official question tool only to the lead (9.099875ms)
+  AssertionError [ERR_ASSERTION]: lead official question tool visibility
+  
+  false !== true
+  
+      at assertAndroid (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:120:10)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:156:7)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:166:1
+✖ late registration of an allowed global tool becomes visible without recreating Android agents (15.345333ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(f.visible(lead).includes('grep'))
+  
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:171:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:185:1
+✖ late global registrations stay denied only in Android and do not accumulate stale restrictions (13.794292ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(f.visible(lead).includes('late_shell'))
+  
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:191:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:201:1
+✖ nested tools/change registrations cannot escape the preset restriction refresh (5.05525ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(f.visible(agent).includes('outer_shell') && f.visible(agent).includes('nested_shell'))
+  
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:217:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:220:1
+✖ shared Android preset agents remain independent when one switches or is disposed (8.679875ms)
+  AssertionError [ERR_ASSERTION]: write must survive switching to standard
+      at assertNormal (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:110:37)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:223:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../../../../../Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:231:1
+✖ retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent (8.545833ms)
+  AssertionError [ERR_ASSERTION]: write must survive switching to standard
+      at assertNormal (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:110:37)
+      at TestContext.<anonymous> (file:///Users/LXH/Documents/Codex/2026-11-29/session-e737bcdd-4a3f-4605-9677-b9c472c8e556/work/preset-lifecycle-before.test.mjs:240:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

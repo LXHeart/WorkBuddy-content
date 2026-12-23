@@ -1,9 +1,9 @@
 {
-  "version": "2026-11-20-regression-scope-v1",
+  "version": "2026-11-22-fallback-chain-v1",
   "team": "fused-mp-dev-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-dev-team",
   "install_root": "/Users/LXH/.zcode",
-  "config_sha256": "7fd5a2360f783e8f3f3217bed9fdea7cb6319c917ff416ef6565990a642c064f",
+  "config_sha256": "5702fe2b3f1356a5ae0d247ee6cd4fbd7bd2a61ea643f7a481c0b8dc2035698e",
   "generator_sha256": "4bdb02709bb9d50b07e67b8cf6ac5b1bdd55a8606b91f805b7f0725913618a43",
   "source_files": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "path": "references/runtime.md",
-      "sha256": "a4bc3f74a79fd116d2cab8a2933443ee6f8a6f90a614330cf2579875a454e97b"
+      "sha256": "e706d7096592b553450476ec5400dafe4a2b44ec4d546e1e10d51e5652bb0a3b"
     },
     {
       "path": "references/sources.md",
@@ -116,7 +116,7 @@
     },
     {
       "path": "提示词设计稿/mp-dev-lead.md",
-      "sha256": "fac4e6e33e9f50f2facc0b91c11b5521c50239322e08b623bf76292f968eab0e"
+      "sha256": "4c817e3558b381f4176ff8be3527e4927f14d74c0757234b335cd05c334c6cf5"
     },
     {
       "path": "提示词设计稿/mp-dev-mini-frontend.md",
@@ -190,7 +190,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/SKILL.md",
-      "sha256": "271559f5fc175983f19b791830c488ac2b5c8888c1dc62057f2c752d7b44d5cf"
+      "sha256": "01a1837269094192c54e15b4ada1283cc9d4bfaa156390dce5062d80d3b21b6b"
     },
     {
       "path": "skills/fused-mp-dev-team/references/arch-grill.md",
@@ -234,7 +234,7 @@
     },
     {
       "path": "skills/fused-mp-dev-team/references/runtime.md",
-      "sha256": "6a95b25d3803edf62f6ab52777caba1f4f9ba8f7e546e6363c2b903752e49195"
+      "sha256": "acaf1750e2eb143ee081d353fbc5c2e9a62b48bb17d2ba7475a4d18693787f44"
     },
     {
       "path": "skills/fused-mp-dev-team/references/sources.md",

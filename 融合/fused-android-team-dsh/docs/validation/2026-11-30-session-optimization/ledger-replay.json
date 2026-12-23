@@ -1,0 +1,22 @@
+{
+  "source": "read-only replay on an in-memory copy of the real ledger",
+  "compactStatusChars": 5102,
+  "attempts": 37,
+  "slotsBefore": 4,
+  "slotsAfter": 0,
+  "queueUnchanged": true,
+  "packets": [
+    {
+      "oldChars": 33242,
+      "newChars": 6220
+    },
+    {
+      "oldChars": 33153,
+      "newChars": 6131
+    },
+    {
+      "oldChars": 21131,
+      "newChars": 6289
+    }
+  ]
+}

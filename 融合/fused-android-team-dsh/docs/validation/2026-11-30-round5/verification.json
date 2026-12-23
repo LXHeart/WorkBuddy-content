@@ -1,0 +1,66 @@
+{
+  "version": "0.5.1",
+  "date": "2026-11-30",
+  "session": "session-da9eeb0d-07c0-4848-af7f-3d1003fbb1d6",
+  "checks": {
+    "targeted.tap": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "sha256": "c77c2b95661485becdcb7a19f0196f0d0c6cdb3b2205c4f5846cc8baaf43ebc3"
+    },
+    "full-suite.tap": {
+      "tests": 410,
+      "pass": 410,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "sha256": "56727b9013ece0732a5382c72f21f7c2065e610697e45b94839085f81340ea23"
+    },
+    "desktop-host.tap": {
+      "tests": 91,
+      "pass": 91,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "sha256": "5b56e1a8703053c4c979e7974a7e2ae56679fb4c2600b35fc670ec9fe29216e5"
+    }
+  },
+  "frozenFilesUnchanged": 97,
+  "skills": 78,
+  "links": 117,
+  "recovery": {
+    "applied": true,
+    "originalRun": "fb2d3ba0-a569-47f6-a423-4434eb658c1f",
+    "status": "interrupted",
+    "passed": false,
+    "stopProof": false,
+    "evidence": "recovery-applied.json",
+    "remainingActiveProjectTestBlockers": []
+  },
+  "nativeDesktopChecks": [
+    {
+      "check": "flutter analyze --no-pub",
+      "exitCode": 0,
+      "passed": true
+    },
+    {
+      "check": "test/tool/acceptance_expiry_category_delete_verify_test.dart",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "reporterComplete": true
+    }
+  ],
+  "limits": [
+    "Administrative orphan lease release, not reconstruction of a historical process-tree stop proof",
+    "No business source edits, no new QA assertions, no business acceptance decision",
+    "Running DSH not restarted; durable lease recovery immediately visible; new plugin code loads at next reload"
+  ],
+  "installedTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle"
+}

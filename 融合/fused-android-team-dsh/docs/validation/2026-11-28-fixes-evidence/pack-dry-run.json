@@ -1,0 +1,756 @@
+[
+  {
+    "id": "@local/fused-android-team-dsh@0.1.0",
+    "name": "@local/fused-android-team-dsh",
+    "version": "0.1.0",
+    "size": 240056,
+    "unpackedSize": 1052487,
+    "shasum": "c4cf172627caf59e81ae2a61111c9487b0c35423",
+    "integrity": "sha512-700huPumaWG/OC6+eWObYW/0IBlQyD9J4m5wJokfEqlP1sAhTH+fxb8bUxDwUZK+YVQagP5Y7jd71h9VO9VhbA==",
+    "filename": "local-fused-android-team-dsh-0.1.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 3489,
+        "mode": 384
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 7960,
+        "mode": 420
+      },
+      {
+        "path": "icon.svg",
+        "size": 352,
+        "mode": 384
+      },
+      {
+        "path": "index.mjs",
+        "size": 2257,
+        "mode": 384
+      },
+      {
+        "path": "lib/API.md",
+        "size": 26757,
+        "mode": 384
+      },
+      {
+        "path": "lib/controller.mjs",
+        "size": 52533,
+        "mode": 384
+      },
+      {
+        "path": "lib/index.mjs",
+        "size": 226,
+        "mode": 384
+      },
+      {
+        "path": "lib/queue.mjs",
+        "size": 7117,
+        "mode": 384
+      },
+      {
+        "path": "lib/release.mjs",
+        "size": 25197,
+        "mode": 384
+      },
+      {
+        "path": "lib/store.mjs",
+        "size": 9847,
+        "mode": 384
+      },
+      {
+        "path": "locale/en.json",
+        "size": 552,
+        "mode": 384
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 471,
+        "mode": 384
+      },
+      {
+        "path": "package.json",
+        "size": 827,
+        "mode": 384
+      },
+      {
+        "path": "policy/execution-v0001.md",
+        "size": 10810,
+        "mode": 384
+      },
+      {
+        "path": "policy/execution-v0002.md",
+        "size": 7619,
+        "mode": 420
+      },
+      {
+        "path": "policy/model-pool.json",
+        "size": 2875,
+        "mode": 384
+      },
+      {
+        "path": "policy/tool-capabilities-v0002.json",
+        "size": 2347,
+        "mode": 420
+      },
+      {
+        "path": "roles/baseline-v0001.manifest.json",
+        "size": 26721,
+        "mode": 420
+      },
+      {
+        "path": "roles/baseline-v0002.manifest.json",
+        "size": 43858,
+        "mode": 420
+      },
+      {
+        "path": "roles/baseline.mjs",
+        "size": 5027,
+        "mode": 420
+      },
+      {
+        "path": "roles/baselines.json",
+        "size": 422,
+        "mode": 420
+      },
+      {
+        "path": "roles/catalog-v0002.json",
+        "size": 10363,
+        "mode": 420
+      },
+      {
+        "path": "roles/catalog.json",
+        "size": 10363,
+        "mode": 420
+      },
+      {
+        "path": "roles/definitions-v0001.json",
+        "size": 51251,
+        "mode": 384
+      },
+      {
+        "path": "roles/definitions-v0002.json",
+        "size": 56428,
+        "mode": 420
+      },
+      {
+        "path": "roles/materialize-v0001.mjs",
+        "size": 6987,
+        "mode": 384
+      },
+      {
+        "path": "roles/materialize.mjs",
+        "size": 6081,
+        "mode": 420
+      },
+      {
+        "path": "roles/release-metadata-v0002.json",
+        "size": 438,
+        "mode": 420
+      },
+      {
+        "path": "roles/skills-v0001.lock.json",
+        "size": 17378,
+        "mode": 420
+      },
+      {
+        "path": "roles/skills-v0002.lock.json",
+        "size": 30176,
+        "mode": 420
+      },
+      {
+        "path": "roles/validate.mjs",
+        "size": 3531,
+        "mode": 384
+      },
+      {
+        "path": "roles/validation-v0001.json",
+        "size": 845,
+        "mode": 384
+      },
+      {
+        "path": "runtime/adapter.mjs",
+        "size": 48772,
+        "mode": 384
+      },
+      {
+        "path": "runtime/check-supervisor.py",
+        "size": 5002,
+        "mode": 384
+      },
+      {
+        "path": "runtime/commands.mjs",
+        "size": 7441,
+        "mode": 384
+      },
+      {
+        "path": "runtime/evidence.mjs",
+        "size": 5028,
+        "mode": 384
+      },
+      {
+        "path": "runtime/input-schemas.mjs",
+        "size": 4571,
+        "mode": 420
+      },
+      {
+        "path": "runtime/process-containment.mjs",
+        "size": 8399,
+        "mode": 384
+      },
+      {
+        "path": "runtime/routing.mjs",
+        "size": 5412,
+        "mode": 420
+      },
+      {
+        "path": "runtime/scheduler.mjs",
+        "size": 1951,
+        "mode": 420
+      },
+      {
+        "path": "runtime/setup.mjs",
+        "size": 27788,
+        "mode": 420
+      },
+      {
+        "path": "runtime/validation.mjs",
+        "size": 34563,
+        "mode": 384
+      },
+      {
+        "path": "scope.mjs",
+        "size": 13138,
+        "mode": 384
+      },
+      {
+        "path": "skills/fused-android-adjudicator-v0001/SKILL.md",
+        "size": 2851,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-adjudicator-v0002/SKILL.md",
+        "size": 1861,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-api-v0001/SKILL.md",
+        "size": 2674,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-api-v0002/SKILL.md",
+        "size": 1607,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-integration-v0001/SKILL.md",
+        "size": 2765,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-integration-v0002/SKILL.md",
+        "size": 1698,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-page-v0001/SKILL.md",
+        "size": 2704,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-page-v0002/SKILL.md",
+        "size": 1637,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-state-v0001/SKILL.md",
+        "size": 2699,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-admin-state-v0002/SKILL.md",
+        "size": 1632,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-integration-v0001/SKILL.md",
+        "size": 2901,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-integration-v0002/SKILL.md",
+        "size": 1834,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-network-v0001/SKILL.md",
+        "size": 2817,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-network-v0002/SKILL.md",
+        "size": 1750,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-page-v0001/SKILL.md",
+        "size": 2894,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-page-v0002/SKILL.md",
+        "size": 1827,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-persistence-v0001/SKILL.md",
+        "size": 2803,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-persistence-v0002/SKILL.md",
+        "size": 1736,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-platform-v0001/SKILL.md",
+        "size": 2803,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-platform-v0002/SKILL.md",
+        "size": 1736,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-state-v0001/SKILL.md",
+        "size": 2897,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-android-state-v0002/SKILL.md",
+        "size": 1830,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-api-v0001/SKILL.md",
+        "size": 2876,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-api-v0002/SKILL.md",
+        "size": 1809,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-data-v0001/SKILL.md",
+        "size": 2796,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-data-v0002/SKILL.md",
+        "size": 1729,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-integration-v0001/SKILL.md",
+        "size": 2875,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-integration-v0002/SKILL.md",
+        "size": 1808,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-platform-v0001/SKILL.md",
+        "size": 2864,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-architecture-platform-v0002/SKILL.md",
+        "size": 1797,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-endpoint-v0001/SKILL.md",
+        "size": 2775,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-endpoint-v0002/SKILL.md",
+        "size": 1708,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-identity-v0001/SKILL.md",
+        "size": 2827,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-identity-v0002/SKILL.md",
+        "size": 1760,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-integration-v0001/SKILL.md",
+        "size": 2795,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-integration-v0002/SKILL.md",
+        "size": 1728,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-persistence-v0001/SKILL.md",
+        "size": 2760,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-persistence-v0002/SKILL.md",
+        "size": 1693,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-rules-v0001/SKILL.md",
+        "size": 2731,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-backend-rules-v0002/SKILL.md",
+        "size": 1664,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-candidate-verifier-v0001/SKILL.md",
+        "size": 3360,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-candidate-verifier-v0002/SKILL.md",
+        "size": 2324,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-design-interaction-v0001/SKILL.md",
+        "size": 2821,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-design-interaction-v0002/SKILL.md",
+        "size": 1754,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-design-tokens-v0001/SKILL.md",
+        "size": 2905,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-design-tokens-v0002/SKILL.md",
+        "size": 1838,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-evaluator-v0001/SKILL.md",
+        "size": 3816,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-evaluator-v0002/SKILL.md",
+        "size": 2956,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-lead-v0001/SKILL.md",
+        "size": 4597,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-lead-v0002/SKILL.md",
+        "size": 3476,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-prototype-integration-v0001/SKILL.md",
+        "size": 2841,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-prototype-integration-v0002/SKILL.md",
+        "size": 1774,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-prototype-page-v0001/SKILL.md",
+        "size": 2887,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-prototype-page-v0002/SKILL.md",
+        "size": 1820,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-android-v0001/SKILL.md",
+        "size": 2956,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-android-v0002/SKILL.md",
+        "size": 1920,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-api-v0001/SKILL.md",
+        "size": 2800,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-api-v0002/SKILL.md",
+        "size": 1764,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-cases-v0001/SKILL.md",
+        "size": 2733,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-cases-v0002/SKILL.md",
+        "size": 1697,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-evidence-v0001/SKILL.md",
+        "size": 2845,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-evidence-v0002/SKILL.md",
+        "size": 1809,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-fixtures-v0001/SKILL.md",
+        "size": 2802,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-fixtures-v0002/SKILL.md",
+        "size": 1766,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-seams-v0001/SKILL.md",
+        "size": 2855,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-qa-seams-v0002/SKILL.md",
+        "size": 1819,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-acceptance-v0001/SKILL.md",
+        "size": 2943,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-acceptance-v0002/SKILL.md",
+        "size": 1876,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-flows-v0001/SKILL.md",
+        "size": 3025,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-flows-v0002/SKILL.md",
+        "size": 1958,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-rules-v0001/SKILL.md",
+        "size": 2979,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-requirements-rules-v0002/SKILL.md",
+        "size": 1912,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-correctness-v0001/SKILL.md",
+        "size": 2879,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-correctness-v0002/SKILL.md",
+        "size": 1889,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-security-v0001/SKILL.md",
+        "size": 2791,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-security-v0002/SKILL.md",
+        "size": 1801,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-testing-v0001/SKILL.md",
+        "size": 2768,
+        "mode": 420
+      },
+      {
+        "path": "skills/fused-android-review-testing-v0002/SKILL.md",
+        "size": 1778,
+        "mode": 420
+      },
+      {
+        "path": "test/adapter.test.mjs",
+        "size": 5533,
+        "mode": 384
+      },
+      {
+        "path": "test/baseline.test.mjs",
+        "size": 9626,
+        "mode": 420
+      },
+      {
+        "path": "test/check-leases.test.mjs",
+        "size": 25255,
+        "mode": 384
+      },
+      {
+        "path": "test/commands.test.mjs",
+        "size": 12276,
+        "mode": 384
+      },
+      {
+        "path": "test/core.test.mjs",
+        "size": 51913,
+        "mode": 384
+      },
+      {
+        "path": "test/fixtures/containment-probe.c",
+        "size": 3213,
+        "mode": 384
+      },
+      {
+        "path": "test/host-contract.test.mjs",
+        "size": 8224,
+        "mode": 420
+      },
+      {
+        "path": "test/process-containment.test.mjs",
+        "size": 6862,
+        "mode": 384
+      },
+      {
+        "path": "test/routing.test.mjs",
+        "size": 3002,
+        "mode": 420
+      },
+      {
+        "path": "test/runtime-quota-review.test.mjs",
+        "size": 6433,
+        "mode": 420
+      },
+      {
+        "path": "test/runtime-validation.test.mjs",
+        "size": 23531,
+        "mode": 384
+      },
+      {
+        "path": "test/runtime.test.mjs",
+        "size": 23107,
+        "mode": 384
+      },
+      {
+        "path": "test/setup.test.mjs",
+        "size": 17427,
+        "mode": 420
+      },
+      {
+        "path": "test/store-read.test.mjs",
+        "size": 1055,
+        "mode": 420
+      },
+      {
+        "path": "test/supervisor.test.mjs",
+        "size": 13538,
+        "mode": 384
+      },
+      {
+        "path": "test/validation.test.mjs",
+        "size": 32634,
+        "mode": 384
+      },
+      {
+        "path": "tooling/.android-team.schema.json",
+        "size": 9103,
+        "mode": 420
+      },
+      {
+        "path": "tooling/build-presets.mjs",
+        "size": 1648,
+        "mode": 384
+      },
+      {
+        "path": "tooling/doctor.mjs",
+        "size": 908,
+        "mode": 420
+      },
+      {
+        "path": "tooling/fixed-case.draft.example.json",
+        "size": 933,
+        "mode": 420
+      },
+      {
+        "path": "tooling/freeze-cases.mjs",
+        "size": 907,
+        "mode": 420
+      },
+      {
+        "path": "tooling/headless-smoke.patch.yml",
+        "size": 8833,
+        "mode": 420
+      },
+      {
+        "path": "tooling/project-setup.example.json",
+        "size": 521,
+        "mode": 420
+      },
+      {
+        "path": "tooling/setup-cli.mjs",
+        "size": 658,
+        "mode": 420
+      },
+      {
+        "path": "tooling/smoke-select.mjs",
+        "size": 221,
+        "mode": 384
+      },
+      {
+        "path": "tooling/upgrade-baseline.mjs",
+        "size": 4008,
+        "mode": 420
+      },
+      {
+        "path": "tooling/upgrade-setup.mjs",
+        "size": 1463,
+        "mode": 420
+      }
+    ],
+    "entryCount": 148,
+    "bundled": []
+  }
+]

@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: all six Android presets mount their own compaction, pruning and compact command
+ok 1 - all six Android presets mount their own compaction, pruning and compact command
+  ---
+  duration_ms: 0.88225
+  type: 'test'
+  ...
+# Subtest: installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+ok 2 - installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+  ---
+  duration_ms: 6.109875
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 3 - official preset select restores standard tools after Android creation
+  ---
+  duration_ms: 21.829458
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 4 - official preset select restores cordis tools after Android creation
+  ---
+  duration_ms: 11.831417
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 5 - official preset select applies each Android role on entry and repeated round trips
+  ---
+  duration_ms: 13.548834
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 6 - fresh and resumed Android agents expose official question tool only to the lead
+  ---
+  duration_ms: 13.108833
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 7 - late registration of an allowed global tool becomes visible without recreating Android agents
+  ---
+  duration_ms: 9.665417
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 8 - resuming the persisted selected preset does not reuse an Android creation-header mask
+  ---
+  duration_ms: 10.855
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 9 - late global registrations stay denied only in Android and do not accumulate stale restrictions
+  ---
+  duration_ms: 11.272958
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 10 - nested tools/change registrations cannot escape the preset restriction refresh
+  ---
+  duration_ms: 3.438958
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 11 - shared Android preset agents remain independent when one switches or is disposed
+  ---
+  duration_ms: 9.97325
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 12 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+  ---
+  duration_ms: 24.956292
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 13 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+  ---
+  duration_ms: 13.32875
+  type: 'test'
+  ...
+# Subtest: real Host rejects the 0.4.0 flat compaction declaration with the reported error
+ok 14 - real Host rejects the 0.4.0 flat compaction declaration with the reported error
+  ---
+  duration_ms: 56.723416
+  type: 'test'
+  ...
+# Subtest: provided historical session restores and binds the generated preset without changing its log
+ok 15 - provided historical session restores and binds the generated preset without changing its log
+  ---
+  duration_ms: 84.7445
+  type: 'test'
+  ...
+# Subtest: all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+ok 16 - all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+  ---
+  duration_ms: 36.616125
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 424.061292

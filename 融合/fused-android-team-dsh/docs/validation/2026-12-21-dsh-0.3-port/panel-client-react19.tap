@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: real React panel sync and save retain an unselected current model and preserve QA fallback
+ok 1 - real React panel sync and save retain an unselected current model and preserve QA fallback
+  ---
+  duration_ms: 906.976417
+  type: 'test'
+  ...
+# Subtest: enable, role override, ordered backup and explicit disable preview match runtime selection
+ok 2 - enable, role override, ordered backup and explicit disable preview match runtime selection
+  ---
+  duration_ms: 1596.512833
+  type: 'test'
+  ...
+# Subtest: evaluator selects multiple models, saves and reloads all selections, and removes one independently
+ok 3 - evaluator selects multiple models, saves and reloads all selections, and removes one independently
+  ---
+  duration_ms: 2122.126625
+  type: 'test'
+  ...
+# Subtest: evaluator selection excludes unauthorized or role-restricted models and invalid disable preserves draft
+ok 4 - evaluator selection excludes unauthorized or role-restricted models and invalid disable preserves draft
+  ---
+  duration_ms: 967.425541
+  type: 'test'
+  ...
+# Subtest: external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+ok 5 - external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+  ---
+  duration_ms: 350.196
+  type: 'test'
+  ...
+# Subtest: new session can directly select the current model, with Chinese roles and explicit authorization guidance
+ok 6 - new session can directly select the current model, with Chinese roles and explicit authorization guidance
+  ---
+  duration_ms: 378.088542
+  type: 'test'
+  ...
+# Subtest: unselected authorized role models are selectable; disabled models stay disabled
+ok 7 - unselected authorized role models are selectable; disabled models stay disabled
+  ---
+  duration_ms: 771.988
+  type: 'test'
+  ...
+# Subtest: unselected authorized backup models are selectable; disabled models stay disabled
+ok 8 - unselected authorized backup models are selectable; disabled models stay disabled
+  ---
+  duration_ms: 603.348208
+  type: 'test'
+  ...
+# Subtest: model projection updates an already open blank-session panel and retains the draft
+ok 9 - model projection updates an already open blank-session panel and retains the draft
+  ---
+  duration_ms: 812.702291
+  type: 'test'
+  ...
+# Subtest: model quota can be saved or cleared without selecting or authorizing the model
+ok 10 - model quota can be saved or cleared without selecting or authorizing the model
+  ---
+  duration_ms: 309.608291
+  type: 'test'
+  ...
+# Subtest: quota validation and concurrent save conflict retain the human draft
+ok 11 - quota validation and concurrent save conflict retain the human draft
+  ---
+  duration_ms: 307.5435
+  type: 'test'
+  ...
+# Subtest: project and quota saves preserve the other unsaved draft
+ok 12 - project and quota saves preserve the other unsaved draft
+  ---
+  duration_ms: 966.605042
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11069.804541

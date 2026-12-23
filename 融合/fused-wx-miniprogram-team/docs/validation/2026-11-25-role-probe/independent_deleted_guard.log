@@ -1,0 +1,35 @@
+test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows) ... FAIL
+test_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails) ... FAIL
+test_no_foreign_reference_allows_only_owned_row_removal (__main__.RestoreBoundaryTests.test_no_foreign_reference_allows_only_owned_row_removal) ... ok
+
+======================================================================
+FAIL: test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/test_restore_adversarial.py", line 56, in test_foreign_reference_preserves_owned_and_foreign_rows
+    self.assertEqual(executor.rows, {'owned-1': 'fixture', 'foreign-1': 'unrelated'})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'foreign-1': 'unrelated'} != {'owned-1': 'fixture', 'foreign-1': 'unrelated'}
+- {'foreign-1': 'unrelated'}
++ {'foreign-1': 'unrelated', 'owned-1': 'fixture'}
+
+======================================================================
+FAIL: test_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/test_restore_adversarial.py", line 49, in test_guard_is_observed_even_when_executor_fails
+    self.assertEqual(calls, [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']] != [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']]
+
+First differing element 0:
+['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']
+['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']
+
+- [['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']]
++ [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2)

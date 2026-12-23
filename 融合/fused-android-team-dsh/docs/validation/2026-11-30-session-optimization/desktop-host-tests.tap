@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: all six Android presets mount their own compaction, pruning and compact command
+ok 1 - all six Android presets mount their own compaction, pruning and compact command
+  ---
+  duration_ms: 1.172417
+  type: 'test'
+  ...
+# Subtest: installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+ok 2 - installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+  ---
+  duration_ms: 5.317042
+  type: 'test'
+  ...
+# Subtest: official agent scopes keep role tools and deny late global and same-scope capabilities
+ok 3 - official agent scopes keep role tools and deny late global and same-scope capabilities
+  ---
+  duration_ms: 130.428792
+  type: 'test'
+  ...
+# Subtest: official guards and directory tool deny protected traversal and filter forbidden entries
+ok 4 - official guards and directory tool deny protected traversal and filter forbidden entries
+  ---
+  duration_ms: 84.366375
+  type: 'test'
+  ...
+# Subtest: official Cordis disposal closes runtimes and fences late lifecycle callbacks
+ok 5 - official Cordis disposal closes runtimes and fences late lifecycle callbacks
+  ---
+  duration_ms: 1.836584
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 6 - official preset select restores standard tools after Android creation
+  ---
+  duration_ms: 23.804791
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 7 - official preset select restores cordis tools after Android creation
+  ---
+  duration_ms: 12.88
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 8 - official preset select applies each Android role on entry and repeated round trips
+  ---
+  duration_ms: 14.378375
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 9 - fresh and resumed Android agents expose official question tool only to the lead
+  ---
+  duration_ms: 15.243333
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 10 - late registration of an allowed global tool becomes visible without recreating Android agents
+  ---
+  duration_ms: 11.315292
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 11 - resuming the persisted selected preset does not reuse an Android creation-header mask
+  ---
+  duration_ms: 11.978
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 12 - late global registrations stay denied only in Android and do not accumulate stale restrictions
+  ---
+  duration_ms: 13.02625
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 13 - nested tools/change registrations cannot escape the preset restriction refresh
+  ---
+  duration_ms: 3.547417
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 14 - shared Android preset agents remain independent when one switches or is disposed
+  ---
+  duration_ms: 10.697375
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 15 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+  ---
+  duration_ms: 27.372792
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 16 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+  ---
+  duration_ms: 15.966792
+  type: 'test'
+  ...
+# Subtest: Flutter commands execute through native shell with session policy and structured streams
+ok 17 - Flutter commands execute through native shell with session policy and structured streams
+  ---
+  duration_ms: 56.69375
+  type: 'test'
+  ...
+# Subtest: failure, cancellation, scope and overlapping writers never become test PASS
+ok 18 - failure, cancellation, scope and overlapping writers never become test PASS
+  ---
+  duration_ms: 62.249583
+  type: 'test'
+  ...
+# Subtest: installed DSH shell actually runs a project check and records its real exit code
+ok 19 - installed DSH shell actually runs a project check and records its real exit code
+  ---
+  duration_ms: 432.677959
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 758.225167

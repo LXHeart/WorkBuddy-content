@@ -1,0 +1,2556 @@
+TAP version 13
+# Subtest: candidate guard accepts native generated skill frontmatter with name as first field
+ok 1 - candidate guard accepts native generated skill frontmatter with name as first field
+  ---
+  duration_ms: 0.92825
+  type: 'test'
+  ...
+# Subtest: candidate metadata rejects empty, duplicate, structured and malformed scalar fields
+ok 2 - candidate metadata rejects empty, duplicate, structured and malformed scalar fields
+  ---
+  duration_ms: 1.081458
+  type: 'test'
+  ...
+# Subtest: exact file permissions cannot escape through siblings, traversal or symlinks
+ok 3 - exact file permissions cannot escape through siblings, traversal or symlinks
+  ---
+  duration_ms: 1.938334
+  type: 'test'
+  ...
+# Subtest: evidence preserves observable calls but excludes private reasoning and replay payloads
+ok 4 - evidence preserves observable calls but excludes private reasoning and replay payloads
+  ---
+  duration_ms: 1.70225
+  type: 'test'
+  ...
+# Subtest: normal completion without a report does not fabricate structured success
+ok 5 - normal completion without a report does not fabricate structured success
+  ---
+  duration_ms: 1.074584
+  type: 'test'
+  ...
+# Subtest: preset owns role restrictions and guards unknown capabilities without an agent creation hook
+ok 6 - preset owns role restrictions and guards unknown capabilities without an agent creation hook
+  ---
+  duration_ms: 1.0715
+  type: 'test'
+  ...
+# Subtest: restriction refresh tolerates an unselected root registry and never names the PTC program entry
+ok 7 - restriction refresh tolerates an unselected root registry and never names the PTC program entry
+  ---
+  duration_ms: 0.383958
+  type: 'test'
+  ...
+# Subtest: all immutable baselines validate and generator preserves frozen v1/v2 byte for byte
+ok 8 - all immutable baselines validate and generator preserves frozen v1/v2 byte for byte
+  ---
+  duration_ms: 208.160375
+  type: 'test'
+  ...
+# Subtest: frozen assets and candidate policy resources fail closed on changes
+ok 9 - frozen assets and candidate policy resources fail closed on changes
+  ---
+  duration_ms: 99.128791
+  type: 'test'
+  ...
+# Subtest: frozen capability index plus explicit runtime query extensions match Android registrations
+ok 10 - frozen capability index plus explicit runtime query extensions match Android registrations
+  ---
+  duration_ms: 5.561666
+  type: 'test'
+  ...
+# Subtest: baseline preview has no state side effects; loading v3 never changes existing active
+ok 11 - baseline preview has no state side effects; loading v3 never changes existing active
+  ---
+  duration_ms: 1209.82
+  type: 'test'
+  ...
+# Subtest: explicit upgrade atomically moves future choices while preserving old releases and all pins
+ok 12 - explicit upgrade atomically moves future choices while preserving old releases and all pins
+  ---
+  duration_ms: 1370.325
+  type: 'test'
+  ...
+# Subtest: upgrade refuses active work, unknown checks, queued evaluations, setup migrations and unfinished comparisons
+ok 13 - upgrade refuses active work, unknown checks, queued evaluations, setup migrations and unfinished comparisons
+  ---
+  duration_ms: 1334.1295
+  type: 'test'
+  ...
+# Subtest: failed version conflict cannot partially upgrade earlier roles
+ok 14 - failed version conflict cannot partially upgrade earlier roles
+  ---
+  duration_ms: 1207.538625
+  type: 'test'
+  ...
+# Subtest: upgrade blocks unfinished comparison ledgers and configuration drift after preview
+ok 15 - upgrade blocks unfinished comparison ledgers and configuration drift after preview
+  ---
+  duration_ms: 1217.640333
+  type: 'test'
+  ...
+# Subtest: registry rejects ordinary candidates changing shared policy resources or fixed evaluator roles
+ok 16 - registry rejects ordinary candidates changing shared policy resources or fixed evaluator roles
+  ---
+  duration_ms: 1255.34975
+  type: 'test'
+  ...
+# Subtest: unknown check retains ordinary write lease through finish, resourcesSafe and cold recovery
+ok 17 - unknown check retains ordinary write lease through finish, resourcesSafe and cold recovery
+  ---
+  duration_ms: 317.43775
+  type: 'test'
+  ...
+# Subtest: failed cleanup blocks check retry, actor writes, continuation and acceptance
+ok 18 - failed cleanup blocks check retry, actor writes, continuation and acceptance
+  ---
+  duration_ms: 450.204
+  type: 'test'
+  ...
+# Subtest: only Host check stop plus separate terminal handoff releases failed check lease
+ok 19 - only Host check stop plus separate terminal handoff releases failed check lease
+  ---
+  duration_ms: 375.134375
+  type: 'test'
+  ...
+# Subtest: successful check stop before actor finish preserves normal release behavior
+ok 20 - successful check stop before actor finish preserves normal release behavior
+  ---
+  duration_ms: 291.767542
+  type: 'test'
+  ...
+# Subtest: completed task releases source and check domains while named resources remain quarantined
+ok 21 - completed task releases source and check domains while named resources remain quarantined
+  ---
+  duration_ms: 432.9085
+  type: 'test'
+  ...
+# Subtest: late check cleanup retains separate source and cache leases until trusted handoff
+ok 22 - late check cleanup retains separate source and cache leases until trusted handoff
+  ---
+  duration_ms: 479.405708
+  type: 'test'
+  ...
+# Subtest: legacy held terminal domains require explicit handoff during lease migration
+ok 23 - legacy held terminal domains require explicit handoff during lease migration
+  ---
+  duration_ms: 415.110875
+  type: 'test'
+  ...
+# Subtest: check registration validates identity and requires a live resource lease
+ok 24 - check registration validates identity and requires a live resource lease
+  ---
+  duration_ms: 228.565041
+  type: 'test'
+  ...
+# Subtest: check writable cache domains conflict in both directions without granting actor writes
+ok 25 - check writable cache domains conflict in both directions without granting actor writes
+  ---
+  duration_ms: 352.850333
+  type: 'test'
+  ...
+# Subtest: a source write owner also blocks a checker cache root and unknown cache leases survive restart
+ok 26 - a source write owner also blocks a checker cache root and unknown cache leases survive restart
+  ---
+  duration_ms: 433.911125
+  type: 'test'
+  ...
+# Subtest: checker roots cannot include controller state, escape workspace or enlarge source permissions
+ok 27 - checker roots cannot include controller state, escape workspace or enlarge source permissions
+  ---
+  duration_ms: 107.138584
+  type: 'test'
+  ...
+# Subtest: old explicit cleanup failure protects shared check writes even after a historical release
+ok 28 - old explicit cleanup failure protects shared check writes even after a historical release
+  ---
+  duration_ms: 584.954833
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from empty migrated roots
+ok 29 - already migrated legacy lease restores shared domains from empty migrated roots
+  ---
+  duration_ms: 463.178125
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from missing migrated roots
+ok 30 - already migrated legacy lease restores shared domains from missing migrated roots
+  ---
+  duration_ms: 484.832375
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from saved roots
+ok 31 - already migrated legacy lease restores shared domains from saved roots
+  ---
+  duration_ms: 461.921333
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from evidence roots
+ok 32 - already migrated legacy lease restores shared domains from evidence roots
+  ---
+  duration_ms: 562.213833
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from unsafe roots
+ok 33 - already migrated legacy lease restores shared domains from unsafe roots
+  ---
+  duration_ms: 393.161958
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from non-list roots
+ok 34 - already migrated legacy lease restores shared domains from non-list roots
+  ---
+  duration_ms: 517.942458
+  type: 'test'
+  ...
+# Subtest: already migrated legacy lease restores shared domains from invalid root entry
+ok 35 - already migrated legacy lease restores shared domains from invalid root entry
+  ---
+  duration_ms: 496.4945
+  type: 'test'
+  ...
+# Subtest: old PGID success remains unknown despite a historical completed and released attempt
+ok 36 - old PGID success remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 493.769292
+  type: 'test'
+  ...
+# Subtest: old PGID stop claim remains unknown despite a historical completed and released attempt
+ok 37 - old PGID stop claim remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 432.705334
+  type: 'test'
+  ...
+# Subtest: missing stopped observation remains unknown despite a historical completed and released attempt
+ok 38 - missing stopped observation remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 457.979084
+  type: 'test'
+  ...
+# Subtest: waitpid without containment remains unknown despite a historical completed and released attempt
+ok 39 - waitpid without containment remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 422.692709
+  type: 'test'
+  ...
+# Subtest: incomplete containment remains unknown despite a historical completed and released attempt
+ok 40 - incomplete containment remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 481.934875
+  type: 'test'
+  ...
+# Subtest: invalid policy hash remains unknown despite a historical completed and released attempt
+ok 41 - invalid policy hash remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 536.287042
+  type: 'test'
+  ...
+# Subtest: non-string supervisor hash remains unknown despite a historical completed and released attempt
+ok 42 - non-string supervisor hash remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 474.595
+  type: 'test'
+  ...
+# Subtest: unverified stop receipt remains unknown despite a historical completed and released attempt
+ok 43 - unverified stop receipt remains unknown despite a historical completed and released attempt
+  ---
+  duration_ms: 444.913
+  type: 'test'
+  ...
+# Subtest: supervised waitpid proof does not invent a legacy lease
+ok 44 - supervised waitpid proof does not invent a legacy lease
+  ---
+  duration_ms: 293.121375
+  type: 'test'
+  ...
+# Subtest: pre-cancelled not-started proof does not invent a legacy lease
+ok 45 - pre-cancelled not-started proof does not invent a legacy lease
+  ---
+  duration_ms: 291.745542
+  type: 'test'
+  ...
+# Subtest: controlled not-started proof does not invent a legacy lease
+ok 46 - controlled not-started proof does not invent a legacy lease
+  ---
+  duration_ms: 302.686334
+  type: 'test'
+  ...
+# Subtest: checkId binds successful evidence to its confirmed lease even without duplicated runner proof
+ok 47 - checkId binds successful evidence to its confirmed lease even without duplicated runner proof
+  ---
+  duration_ms: 313.292625
+  type: 'test'
+  ...
+# Subtest: checkId binds failed evidence to the actual lease without inventing a second legacy lease
+ok 48 - checkId binds failed evidence to the actual lease without inventing a second legacy lease
+  ---
+  duration_ms: 318.265541
+  type: 'test'
+  ...
+# Subtest: confirmed DSH stopped recovery does not confirm its running native check
+ok 49 - confirmed DSH stopped recovery does not confirm its running native check
+  ---
+  duration_ms: 291.961584
+  type: 'test'
+  ...
+# Subtest: check rejects a terminal attempt before asking for confinement
+ok 50 - check rejects a terminal attempt before asking for confinement
+  ---
+  duration_ms: 3.886125
+  type: 'test'
+  ...
+# Subtest: normal single-process check records output, verified policy and direct-child exit
+ok 51 - normal single-process check records output, verified policy and direct-child exit
+  ---
+  duration_ms: 303.468042
+  type: 'test'
+  ...
+# Subtest: R1 real confined checker redacts stdout, stderr and stop evidence before persistence
+ok 52 - R1 real confined checker redacts stdout, stderr and stop evidence before persistence
+  ---
+  duration_ms: 267.39
+  type: 'test'
+  ...
+# Subtest: missing command is an explicit failed sandbox launch, never a successful check
+ok 53 - missing command is an explicit failed sandbox launch, never a successful check
+  ---
+  duration_ms: 263.913958
+  type: 'test'
+  ...
+# Subtest: pre-cancelled check records failure without confinement or process startup
+ok 54 - pre-cancelled check records failure without confinement or process startup
+  ---
+  duration_ms: 3.865959
+  type: 'test'
+  ...
+# Subtest: cancellation while file confinement resolves prevents startup (returns)
+ok 55 - cancellation while file confinement resolves prevents startup (returns)
+  ---
+  duration_ms: 13.858708
+  type: 'test'
+  ...
+# Subtest: cancellation while file confinement resolves prevents startup (throws)
+ok 56 - cancellation while file confinement resolves prevents startup (throws)
+  ---
+  duration_ms: 14.768958
+  type: 'test'
+  ...
+# Subtest: partial file sandbox cannot use process containment as a substitute
+ok 57 - partial file sandbox cannot use process containment as a substitute
+  ---
+  duration_ms: 2.352334
+  type: 'test'
+  ...
+# Subtest: failed persistent check registration prevents the user command from starting
+ok 58 - failed persistent check registration prevents the user command from starting
+  ---
+  duration_ms: 2.425291
+  type: 'test'
+  ...
+# Subtest: kernel denies ordinary child creation on normal exit
+ok 59 - kernel denies ordinary child creation on normal exit
+  ---
+  duration_ms: 259.879792
+  type: 'test'
+  ...
+# Subtest: kernel denies detached child creation on normal exit
+ok 60 - kernel denies detached child creation on normal exit
+  ---
+  duration_ms: 254.375208
+  type: 'test'
+  ...
+# Subtest: cancelled after detached spawn denial waits for a SIGTERM-resistant leaf exit
+ok 61 - cancelled after detached spawn denial waits for a SIGTERM-resistant leaf exit
+  ---
+  duration_ms: 1351.968583
+  type: 'test'
+  ...
+# Subtest: timeout after detached spawn denial waits for a SIGTERM-resistant leaf exit
+ok 62 - timeout after detached spawn denial waits for a SIGTERM-resistant leaf exit
+  ---
+  duration_ms: 3177.717375
+  type: 'test'
+  ...
+# Subtest: unconfirmed probe persists a failed lease and cannot turn into no-start cancellation
+ok 63 - unconfirmed probe persists a failed lease and cannot turn into no-start cancellation
+  ---
+  duration_ms: 10.177625
+  type: 'test'
+  ...
+# Subtest: unconfirmed probe-aborted persists a failed lease and cannot turn into no-start cancellation
+ok 64 - unconfirmed probe-aborted persists a failed lease and cannot turn into no-start cancellation
+  ---
+  duration_ms: 5.673875
+  type: 'test'
+  ...
+# Subtest: unconfirmed check persists a failed lease and cannot turn into no-start cancellation
+ok 65 - unconfirmed check persists a failed lease and cannot turn into no-start cancellation
+  ---
+  duration_ms: 152.313334
+  type: 'test'
+  ...
+# Subtest: all six Android presets mount their own compaction, pruning and compact command
+ok 66 - all six Android presets mount their own compaction, pruning and compact command
+  ---
+  duration_ms: 1.277708
+  type: 'test'
+  ...
+# Subtest: installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+ok 67 - installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact # SKIP
+  ---
+  duration_ms: 0.072292
+  type: 'test'
+  ...
+# Subtest: granularity gate rejects incomplete or broad work; immutable task registration
+ok 68 - granularity gate rejects incomplete or broad work; immutable task registration
+  ---
+  duration_ms: 110.729459
+  type: 'test'
+  ...
+# Subtest: disjoint writes run concurrently; exact file, parent directory and device conflicts block
+ok 69 - disjoint writes run concurrently; exact file, parent directory and device conflicts block
+  ---
+  duration_ms: 364.195834
+  type: 'test'
+  ...
+# Subtest: public controller defaults to two simultaneous child attempts
+ok 70 - public controller defaults to two simultaneous child attempts
+  ---
+  duration_ms: 241.574875
+  type: 'test'
+  ...
+# Subtest: unconfirmed actor stop retains source and device domains through duplicate completion and cold recovery
+ok 71 - unconfirmed actor stop retains source and device domains through duplicate completion and cold recovery
+  ---
+  duration_ms: 478.884041
+  type: 'test'
+  ...
+# Subtest: late unknown actor result tightens a terminal lease and keeps stopped check roots until handoff
+ok 72 - late unknown actor result tightens a terminal lease and keeps stopped check roots until handoff
+  ---
+  duration_ms: 294.430458
+  type: 'test'
+  ...
+# Subtest: normal stop, missing report and independent acceptance remain separate; revisions and meta exclusion
+ok 73 - normal stop, missing report and independent acceptance remain separate; revisions and meta exclusion
+  ---
+  duration_ms: 452.505792
+  type: 'test'
+  ...
+# Subtest: stale completed attempts cannot pass during or after a retry, and empty changedPaths never skips write-domain validation
+ok 74 - stale completed attempts cannot pass during or after a retry, and empty changedPaths never skips write-domain validation
+  ---
+  duration_ms: 499.572708
+  type: 'test'
+  ...
+# Subtest: launch failure, cancellation and reuse of one child session retain distinct attempts
+ok 75 - launch failure, cancellation and reuse of one child session retain distinct attempts
+  ---
+  duration_ms: 371.666709
+  type: 'test'
+  ...
+# Subtest: parent AC needs mapped child assertions, dependency acceptance and independent seam evidence
+ok 76 - parent AC needs mapped child assertions, dependency acceptance and independent seam evidence
+  ---
+  duration_ms: 349.940458
+  type: 'test'
+  ...
+# Subtest: report hashes verify dirty and untracked file content; out-of-domain reports are rejected
+ok 77 - report hashes verify dirty and untracked file content; out-of-domain reports are rejected
+  ---
+  duration_ms: 162.098833
+  type: 'test'
+  ...
+# Subtest: explicit add, modify and delete changes preserve baseline hashes and acceptance freshness
+ok 78 - explicit add, modify and delete changes preserve baseline hashes and acceptance freshness
+  ---
+  duration_ms: 315.009
+  type: 'test'
+  ...
+# Subtest: all stale acceptance states are fenced and identical decisions do not requeue
+ok 79 - all stale acceptance states are fenced and identical decisions do not requeue
+  ---
+  duration_ms: 494.959667
+  type: 'test'
+  ...
+# Subtest: low-risk fast integration needs Host test evidence, blocks strict dependencies, and remains unaccepted
+ok 80 - low-risk fast integration needs Host test evidence, blocks strict dependencies, and remains unaccepted
+  ---
+  duration_ms: 410.816583
+  type: 'test'
+  ...
+# Subtest: fast delivery rejects self-reported tests, unsafe roles, resources, and sensitive task content
+ok 81 - fast delivery rejects self-reported tests, unsafe roles, resources, and sensitive task content
+  ---
+  duration_ms: 403.058792
+  type: 'test'
+  ...
+# Subtest: fast delivery does not mistake unrelated check names containing the letters test for test evidence
+ok 82 - fast delivery does not mistake unrelated check names containing the letters test for test evidence
+  ---
+  duration_ms: 223.123125
+  type: 'test'
+  ...
+# Subtest: Host test wait holds retry and evaluator until success; test failure falls back to evaluation
+ok 83 - Host test wait holds retry and evaluator until success; test failure falls back to evaluation
+  ---
+  duration_ms: 381.114375
+  type: 'test'
+  ...
+# Subtest: failed independent acceptance cannot later be promoted by successful Host test evidence
+ok 84 - failed independent acceptance cannot later be promoted by successful Host test evidence
+  ---
+  duration_ms: 385.75225
+  type: 'test'
+  ...
+# Subtest: verifier acceptance rejects unfinished work and native checks that have not stopped
+ok 85 - verifier acceptance rejects unfinished work and native checks that have not stopped
+  ---
+  duration_ms: 1248.447125
+  type: 'test'
+  ...
+# Subtest: verifier target evidence and artifact bindings are frozen at dispatch
+ok 86 - verifier target evidence and artifact bindings are frozen at dispatch
+  ---
+  duration_ms: 851.909
+  type: 'test'
+  ...
+# Subtest: verified acceptance is atomic, idempotent, role-bound and rejects stale competing decisions
+ok 87 - verified acceptance is atomic, idempotent, role-bound and rejects stale competing decisions
+  ---
+  duration_ms: 606.694125
+  type: 'test'
+  ...
+# Subtest: traversal and symlink alias/escape paths cannot bypass read/write locks
+ok 88 - traversal and symlink alias/escape paths cannot bypass read/write locks
+  ---
+  duration_ms: 169.140417
+  type: 'test'
+  ...
+# Subtest: BUG fixes retain two regular plus one architecture budget across new instances and slices
+ok 89 - BUG fixes retain two regular plus one architecture budget across new instances and slices
+  ---
+  duration_ms: 713.014916
+  type: 'test'
+  ...
+# Subtest: queue is idempotent, single-consumer, fenced and recoverable after result-before-ack
+ok 90 - queue is idempotent, single-consumer, fenced and recoverable after result-before-ack
+  ---
+  duration_ms: 405.457667
+  type: 'test'
+  ...
+# Subtest: evaluation leases can select one parent session without consuming another root
+ok 91 - evaluation leases can select one parent session without consuming another root
+  ---
+  duration_ms: 251.349167
+  type: 'test'
+  ...
+# Subtest: bounded queue failures retain needs_attention rather than forging no_change
+ok 92 - bounded queue failures retain needs_attention rather than forging no_change
+  ---
+  duration_ms: 196.003667
+  type: 'test'
+  ...
+# Subtest: multiple actual Node processes serialize JSON updates without losing increments
+ok 93 - multiple actual Node processes serialize JSON updates without losing increments
+  ---
+  duration_ms: 3066.167083
+  type: 'test'
+  ...
+# Subtest: SIGKILL inside a transaction recovers dead process lock and retains last atomic commit
+ok 94 - SIGKILL inside a transaction recovers dead process lock and retains last atomic commit
+  ---
+  duration_ms: 192.974083
+  type: 'test'
+  ...
+# Subtest: SIGKILL after durable queue result but before ack never replays evaluation
+ok 95 - SIGKILL after durable queue result but before ack never replays evaluation
+  ---
+  duration_ms: 219.827167
+  type: 'test'
+  ...
+# Subtest: candidate gates reject boolean PASS, self-approval, changed cases, forged logs and regressions
+ok 96 - candidate gates reject boolean PASS, self-approval, changed cases, forged logs and regressions
+  ---
+  duration_ms: 627.022375
+  type: 'test'
+  ...
+# Subtest: one authenticated tool observation cannot be replayed to satisfy fixed repetitions
+ok 97 - one authenticated tool observation cannot be replayed to satisfy fixed repetitions
+  ---
+  duration_ms: 114.917708
+  type: 'test'
+  ...
+# Subtest: release CAS competition, immutable bytes, durable publication and rollback retain in-flight pins
+ok 98 - release CAS competition, immutable bytes, durable publication and rollback retain in-flight pins
+  ---
+  duration_ms: 688.538625
+  type: 'test'
+  ...
+# Subtest: real competing publisher processes permit one parent-CAS winner
+ok 99 - real competing publisher processes permit one parent-CAS winner
+  ---
+  duration_ms: 486.589542
+  type: 'test'
+  ...
+# Subtest: publication authenticates the last complete report rather than an earlier valid report or verified cache
+ok 100 - publication authenticates the last complete report rather than an earlier valid report or verified cache
+  ---
+  duration_ms: 343.386292
+  type: 'test'
+  ...
+# Subtest: publication rejects persisted report content tampering
+ok 101 - publication rejects persisted report content tampering
+  ---
+  duration_ms: 239.7285
+  type: 'test'
+  ...
+# Subtest: publication rejects persisted report hash tampering
+ok 102 - publication rejects persisted report hash tampering
+  ---
+  duration_ms: 249.942542
+  type: 'test'
+  ...
+# Subtest: publication rejects persisted missing report tampering
+ok 103 - publication rejects persisted missing report tampering
+  ---
+  duration_ms: 262.635291
+  type: 'test'
+  ...
+# Subtest: publication rejects persisted rehashed incomplete report tampering
+ok 104 - publication rejects persisted rehashed incomplete report tampering
+  ---
+  duration_ms: 249.108291
+  type: 'test'
+  ...
+# Subtest: publication rejects persisted candidate package tampering
+ok 105 - publication rejects persisted candidate package tampering
+  ---
+  duration_ms: 248.32075
+  type: 'test'
+  ...
+# Subtest: publication verifies outside the lock and CAS rejects a changed latest report before commit
+ok 106 - publication verifies outside the lock and CAS rejects a changed latest report before commit
+  ---
+  duration_ms: 369.362083
+  type: 'test'
+  ...
+# Subtest: authenticated evidence cannot be replayed across different fixed cases with identical input hashes
+ok 107 - authenticated evidence cannot be replayed across different fixed cases with identical input hashes
+  ---
+  duration_ms: 113.115375
+  type: 'test'
+  ...
+# Subtest: candidate execution requires a trusted isolated meta path and never spoofs a verified release
+ok 108 - candidate execution requires a trusted isolated meta path and never spoofs a verified release
+  ---
+  duration_ms: 293.681458
+  type: 'test'
+  ...
+# Subtest: recovery requires externally confirmed stop and never steals live-attempt resources
+ok 109 - recovery requires externally confirmed stop and never steals live-attempt resources
+  ---
+  duration_ms: 446.919833
+  type: 'test'
+  ...
+# Subtest: ADB discovery distinguishes physical, unauthorized, offline and emulator serials
+ok 110 - ADB discovery distinguishes physical, unauthorized, offline and emulator serials
+  ---
+  duration_ms: 0.912667
+  type: 'test'
+  ...
+# Subtest: local devices require matching ADB/MCP identity and an exclusive persistent owner
+ok 111 - local devices require matching ADB/MCP identity and an exclusive persistent owner
+  ---
+  duration_ms: 5.058
+  type: 'test'
+  ...
+# Subtest: screenshot evidence stays out of context, is reader bound and detects tampering
+ok 112 - screenshot evidence stays out of context, is reader bound and detects tampering
+  ---
+  duration_ms: 3.502
+  type: 'test'
+  ...
+# Subtest: in-flight and uncertain commands cannot be repeated or silently released
+ok 113 - in-flight and uncertain commands cannot be repeated or silently released
+  ---
+  duration_ms: 5.025625
+  type: 'test'
+  ...
+# Subtest: offline or mismatched device discovery never claims a phone
+ok 114 - offline or mismatched device discovery never claims a phone
+  ---
+  duration_ms: 0.756542
+  type: 'test'
+  ...
+# Subtest: physical Android follows the same explicit claim and does not fall back to an emulator
+ok 115 - physical Android follows the same explicit claim and does not fall back to an emulator
+  ---
+  duration_ms: 2.408417
+  type: 'test'
+  ...
+# Subtest: delegated device work requires the actual device resource and a live permitted role
+ok 116 - delegated device work requires the actual device resource and a live permitted role
+  ---
+  duration_ms: 1.055917
+  type: 'test'
+  ...
+# Subtest: instrumented Flutter test reserves the same device lease as UI operations
+ok 117 - instrumented Flutter test reserves the same device lease as UI operations
+  ---
+  duration_ms: 7.107625
+  type: 'test'
+  ...
+# Subtest: official agent scopes keep role tools and deny late global and same-scope capabilities
+ok 118 - official agent scopes keep role tools and deny late global and same-scope capabilities # SKIP Set DSH_PACKAGE_ROOT to run official host contract tests
+  ---
+  duration_ms: 0.391959
+  type: 'test'
+  ...
+# Subtest: official guards and directory tool deny protected traversal and filter forbidden entries
+ok 119 - official guards and directory tool deny protected traversal and filter forbidden entries # SKIP Set DSH_PACKAGE_ROOT to run official host contract tests
+  ---
+  duration_ms: 0.047666
+  type: 'test'
+  ...
+# Subtest: official Cordis disposal closes runtimes and fences late lifecycle callbacks
+ok 120 - official Cordis disposal closes runtimes and fences late lifecycle callbacks # SKIP Set DSH_PACKAGE_ROOT to run official host contract tests
+  ---
+  duration_ms: 0.0425
+  type: 'test'
+  ...
+# Subtest: scoped parent searches expose only exact delegated files and no sibling content
+ok 121 - scoped parent searches expose only exact delegated files and no sibling content # SKIP Set DSH_PACKAGE_ROOT to run official host contract tests
+  ---
+  duration_ms: 0.041042
+  type: 'test'
+  ...
+# Subtest: catalog is deduplicated metadata, partial errors expose no provider diagnostic secrets
+ok 122 - catalog is deduplicated metadata, partial errors expose no provider diagnostic secrets
+  ---
+  duration_ms: 0.899417
+  type: 'test'
+  ...
+# Subtest: missing, malformed, failed, cancelled and timed-out catalogs return clear failures
+ok 123 - missing, malformed, failed, cancelled and timed-out catalogs return clear failures
+  ---
+  duration_ms: 12.608166
+  type: 'test'
+  ...
+# Subtest: installed DSH model controller feeds the catalog reader
+ok 124 - installed DSH model controller feeds the catalog reader # SKIP Set DSH_PACKAGE_ROOT to read the installed Host catalog
+  ---
+  duration_ms: 0.083125
+  type: 'test'
+  ...
+# Subtest: official LLM waterfall and durable JSON domain enforce shared exact identity across sessions
+ok 125 - official LLM waterfall and durable JSON domain enforce shared exact identity across sessions # SKIP Set DSH_PACKAGE_ROOT for native LLM and storage integration
+  ---
+  duration_ms: 0.386
+  type: 'test'
+  ...
+# Subtest: actual Host stream cancellation and remount preserve active request accounting and persisted limits
+ok 126 - actual Host stream cancellation and remount preserve active request accounting and persisted limits # SKIP Set DSH_PACKAGE_ROOT for native LLM and storage integration
+  ---
+  duration_ms: 0.04875
+  type: 'test'
+  ...
+# Subtest: Host rejects corrupted durable caps instead of silently removing enforcement
+ok 127 - Host rejects corrupted durable caps instead of silently removing enforcement # SKIP Set DSH_PACKAGE_ROOT for native LLM and storage integration
+  ---
+  duration_ms: 0.038833
+  type: 'test'
+  ...
+# Subtest: prepared agent-loop calls and auxiliary calls share the same queue without mutating frozen requests
+ok 128 - prepared agent-loop calls and auxiliary calls share the same queue without mutating frozen requests # SKIP Set DSH_PACKAGE_ROOT for native LLM and storage integration
+  ---
+  duration_ms: 0.048042
+  type: 'test'
+  ...
+# Subtest: same channel/model FIFO includes lead, members and evaluator; other combinations proceed independently
+ok 129 - same channel/model FIFO includes lead, members and evaluator; other combinations proceed independently
+  ---
+  duration_ms: 3.533042
+  type: 'test'
+  ...
+# Subtest: stream deltas and terminal finish do not release before iterator closure
+ok 130 - stream deltas and terminal finish do not release before iterator closure
+  ---
+  duration_ms: 0.560541
+  type: 'test'
+  ...
+# Subtest: queued abort never starts provider; active abort waits for actual stream cleanup
+ok 131 - queued abort never starts provider; active abort waits for actual stream cleanup
+  ---
+  duration_ms: 0.918041
+  type: 'test'
+  ...
+# Subtest: already aborted and reserve-to-dispatch cancellation never invoke next
+ok 132 - already aborted and reserve-to-dispatch cancellation never invoke next
+  ---
+  duration_ms: 0.273125
+  type: 'test'
+  ...
+# Subtest: provider failures, consumer early return and retries release only their own slot
+ok 133 - provider failures, consumer early return and retries release only their own slot
+  ---
+  duration_ms: 0.363083
+  type: 'test'
+  ...
+# Subtest: failed or incomplete cleanup retains an uncertain slot
+ok 134 - failed or incomplete cleanup retains an uncertain slot
+  ---
+  duration_ms: 0.536583
+  type: 'test'
+  ...
+# Subtest: lowering cap drains active requests, raising or clearing wakes waiters; uncapped calls are already counted
+ok 135 - lowering cap drains active requests, raising or clearing wakes waiters; uncapped calls are already counted
+  ---
+  duration_ms: 1.528166
+  type: 'test'
+  ...
+# Subtest: suspend cancels waiters, retains active counts and blocks dispatch until remount
+ok 136 - suspend cancels waiters, retains active counts and blocks dispatch until remount
+  ---
+  duration_ms: 0.431
+  type: 'test'
+  ...
+# Subtest: limit validation rejects ambiguous keys, invalid caps and corrupt persisted settings
+ok 137 - limit validation rejects ambiguous keys, invalid caps and corrupt persisted settings
+  ---
+  duration_ms: 14.415584
+  type: 'test'
+  ...
+# Subtest: durable settings CAS serializes writers and failed writes retain previous enforcement
+ok 138 - durable settings CAS serializes writers and failed writes retain previous enforcement
+  ---
+  duration_ms: 1.148292
+  type: 'test'
+  ...
+# Subtest: storage quarantine or unload between queueing and dispatch prevents provider invocation
+ok 139 - storage quarantine or unload between queueing and dispatch prevents provider invocation
+  ---
+  duration_ms: 0.111
+  type: 'test'
+  ...
+# Subtest: saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+ok 140 - saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+  ---
+  duration_ms: 2090.957958
+  type: 'test'
+  ...
+# Subtest: editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+ok 141 - editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+  ---
+  duration_ms: 42.249625
+  type: 'test'
+  ...
+# Subtest: configuration edit during provider resolution fences launch with no task side effects
+ok 142 - configuration edit during provider resolution fences launch with no task side effects
+  ---
+  duration_ms: 1608.24775
+  type: 'test'
+  ...
+# Subtest: preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+ok 143 - preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+  ---
+  duration_ms: 3022.7825
+  type: 'test'
+  ...
+# Subtest: authorization changes update the route snapshot without requiring another confirmation
+ok 144 - authorization changes update the route snapshot without requiring another confirmation
+  ---
+  duration_ms: 1364.5165
+  type: 'test'
+  ...
+# Subtest: idle evaluator is replaced when its configured role model changes
+ok 145 - idle evaluator is replaced when its configured role model changes
+  ---
+  duration_ms: 1297.956
+  type: 'test'
+  ...
+# Subtest: role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+ok 146 - role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+  ---
+  duration_ms: 1393.149042
+  type: 'test'
+  ...
+# Subtest: copying model settings does not transfer live session authorization
+ok 147 - copying model settings does not transfer live session authorization
+  ---
+  duration_ms: 2545.271625
+  type: 'test'
+  ...
+# Subtest: real terminal AUTH evidence quarantines the exact model and zero-tool retry retains task/release across reload
+ok 148 - real terminal AUTH evidence quarantines the exact model and zero-tool retry retains task/release across reload
+  ---
+  duration_ms: 2796.867875
+  type: 'test'
+  ...
+# Subtest: partial tool execution cannot replay through model retry; next scoped work uses another model
+ok 149 - partial tool execution cannot replay through model retry; next scoped work uses another model
+  ---
+  duration_ms: 2207.888375
+  type: 'test'
+  ...
+# Subtest: reload imports old provider errors without changing attempts or releasing unknown resources
+ok 150 - reload imports old provider errors without changing attempts or releasing unknown resources
+  ---
+  duration_ms: 1912.941708
+  type: 'test'
+  ...
+# Subtest: business and malformed tool failures do not quarantine a model or enable retry
+ok 151 - business and malformed tool failures do not quarantine a model or enable retry
+  ---
+  duration_ms: 1806.607542
+  type: 'test'
+  ...
+# Subtest: concurrent retry calls cannot race the latest-attempt fence or leave an extra actor
+ok 152 - concurrent retry calls cannot race the latest-attempt fence or leave an extra actor
+  ---
+  duration_ms: 2203.904291
+  type: 'test'
+  ...
+# Subtest: only provider availability errors trip health; malformed tool JSON and context overflow do not
+ok 153 - only provider availability errors trip health; malformed tool JSON and context overflow do not
+  ---
+  duration_ms: 1.494959
+  type: 'test'
+  ...
+# Subtest: healthy alternatives retain pool ordering and cannot bypass role, enabled state, authorization or exact-model quarantine
+ok 154 - healthy alternatives retain pool ordering and cannot bypass role, enabled state, authorization or exact-model quarantine
+  ---
+  duration_ms: 1.871833
+  type: 'test'
+  ...
+# Subtest: preflight tries at most three distinct models and explicit routes never silently switch
+ok 155 - preflight tries at most three distinct models and explicit routes never silently switch
+  ---
+  duration_ms: 2.262667
+  type: 'test'
+  ...
+# Subtest: cancelled or revoked preflight never quarantines a model or starts an alternative
+ok 156 - cancelled or revoked preflight never quarantines a model or starts an alternative
+  ---
+  duration_ms: 0.399666
+  type: 'test'
+  ...
+# Subtest: initialization uses session-authorized models without questions or confirmation ledger writes
+ok 157 - initialization uses session-authorized models without questions or confirmation ledger writes
+  ---
+  duration_ms: 1325.553958
+  type: 'test'
+  ...
+# Subtest: initialization cancellation still aborts and invalid session identity still fails
+ok 158 - initialization cancellation still aborts and invalid session identity still fails
+  ---
+  duration_ms: 1293.169792
+  type: 'test'
+  ...
+# Subtest: authorization revoked while route resolution waits blocks dispatch before attempt or activation
+ok 159 - authorization revoked while route resolution waits blocks dispatch before attempt or activation
+  ---
+  duration_ms: 1329.735417
+  type: 'test'
+  ...
+# Subtest: a child cannot initialize the root
+ok 160 - a child cannot initialize the root
+  ---
+  duration_ms: 1472.7095
+  type: 'test'
+  ...
+# Subtest: refreshing the pool cannot authorize a route selected before authorization changed
+ok 161 - refreshing the pool cannot authorize a route selected before authorization changed
+  ---
+  duration_ms: 1357.6145
+  type: 'test'
+  ...
+# Subtest: panel applies future model preferences without touching active-work leases
+ok 162 - panel applies future model preferences without touching active-work leases
+  ---
+  duration_ms: 95.8975
+  type: 'test'
+  ...
+# Subtest: human save rejects an enabled empty role selection without broadening it to all roles
+ok 163 - human save rejects an enabled empty role selection without broadening it to all roles
+  ---
+  duration_ms: 19.371584
+  type: 'test'
+  ...
+# Subtest: disabled empty roles remain valid while legacy execution configuration stays compatible
+ok 164 - disabled empty roles remain valid while legacy execution configuration stays compatible
+  ---
+  duration_ms: 15.837083
+  type: 'test'
+  ...
+# Subtest: all-role availability summarizes scoped routes without weakening concrete dispatch or frozen routes
+ok 165 - all-role availability summarizes scoped routes without weakening concrete dispatch or frozen routes
+  ---
+  duration_ms: 1.130541
+  type: 'test'
+  ...
+# Subtest: runtime status reports multiple role-scoped models without changing durable state
+ok 166 - runtime status reports multiple role-scoped models without changing durable state
+  ---
+  duration_ms: 1283.380625
+  type: 'test'
+  ...
+# Subtest: readModelPool is read-only and exposes authorized routes and catalog roles
+ok 167 - readModelPool is read-only and exposes authorized routes and catalog roles
+  ---
+  duration_ms: 3.154416
+  type: 'test'
+  ...
+# Subtest: uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+ok 168 - uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+  ---
+  duration_ms: 22.692792
+  type: 'test'
+  ...
+# Subtest: new unauthorized route and unknown role are rejected
+ok 169 - new unauthorized route and unknown role are rejected
+  ---
+  duration_ms: 10.733875
+  type: 'test'
+  ...
+# Subtest: unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+ok 170 - unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+  ---
+  duration_ms: 26.078666
+  type: 'test'
+  ...
+# Subtest: initialized model save preserves engineering setup, runtime record and all ledger bytes
+ok 171 - initialized model save preserves engineering setup, runtime record and all ledger bytes
+  ---
+  duration_ms: 104.103916
+  type: 'test'
+  ...
+# Subtest: model preferences never claim that engineering checks are configured
+ok 172 - model preferences never claim that engineering checks are configured
+  ---
+  duration_ms: 109.279916
+  type: 'test'
+  ...
+# Subtest: business ledger changes and active work do not block a future model preference save
+ok 173 - business ledger changes and active work do not block a future model preference save
+  ---
+  duration_ms: 142.1335
+  type: 'test'
+  ...
+# Subtest: an existing unauthorized route may only be preserved, disabled, or removed
+ok 174 - an existing unauthorized route may only be preserved, disabled, or removed
+  ---
+  duration_ms: 29.021708
+  type: 'test'
+  ...
+# Subtest: completed comparisons and candidates remain immutable and do not block model saves
+ok 175 - completed comparisons and candidates remain immutable and do not block model saves
+  ---
+  duration_ms: 127.008
+  type: 'test'
+  ...
+# Subtest: source-sync journal recovers a crash between source and frozen renames
+ok 176 - source-sync journal recovers a crash between source and frozen renames
+  ---
+  duration_ms: 214.376125
+  type: 'test'
+  ...
+# Subtest: workspace source symlink is refused without following it
+ok 177 - workspace source symlink is refused without following it
+  ---
+  duration_ms: 1.105208
+  type: 'test'
+  ...
+# Subtest: new projects have no machine-specific default models and only save independent preferences
+ok 178 - new projects have no machine-specific default models and only save independent preferences
+  ---
+  duration_ms: 14.995792
+  type: 'test'
+  ...
+# Subtest: model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+ok 179 - model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+  ---
+  duration_ms: 25.73825
+  type: 'test'
+  ...
+# Subtest: registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+ok 180 - registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+  ---
+  duration_ms: 32.855583
+  type: 'test'
+  ...
+# Subtest: legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+ok 181 - legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+  ---
+  duration_ms: 21.572875
+  type: 'test'
+  ...
+# Subtest: blank-session consent follows Host selected model and fences changes before first request
+ok 182 - blank-session consent follows Host selected model and fences changes before first request
+  ---
+  duration_ms: 19.347959
+  type: 'test'
+  ...
+# Subtest: native AgentModel supplies a blank session selection, then recorded requests pin delegation
+ok 183 - native AgentModel supplies a blank session selection, then recorded requests pin delegation # SKIP Set DSH_PACKAGE_ROOT to validate the native Host selection projection
+  ---
+  duration_ms: 0.342125
+  type: 'test'
+  ...
+# Subtest: panel exposes only a human command, with owned disposal and no tools dependency
+ok 184 - panel exposes only a human command, with owned disposal and no tools dependency
+  ---
+  duration_ms: 1.47
+  type: 'test'
+  ...
+# Subtest: mode query is true only for the exact Android lead root preset and fails closed
+ok 185 - mode query is true only for the exact Android lead root preset and fails closed
+  ---
+  duration_ms: 3.057125
+  type: 'test'
+  ...
+# Subtest: mode re-query follows same-session preset changes and recovers from Host lookup errors
+ok 186 - mode re-query follows same-session preset changes and recovers from Host lookup errors
+  ---
+  duration_ms: 1.251375
+  type: 'test'
+  ...
+# Subtest: read and save fail closed outside the exact Android lead root preset
+ok 187 - read and save fail closed outside the exact Android lead root preset
+  ---
+  duration_ms: 2.480416
+  type: 'test'
+  ...
+# Subtest: human read and save return the same model-pool snapshot contract
+ok 188 - human read and save return the same model-pool snapshot contract
+  ---
+  duration_ms: 18.137791
+  type: 'test'
+  ...
+# Subtest: sync discovers the full DSH catalog beyond three project routes without changing authorization or files
+ok 189 - sync discovers the full DSH catalog beyond three project routes without changing authorization or files
+  ---
+  duration_ms: 7.5445
+  type: 'test'
+  ...
+# Subtest: agent-initiated and child-session commands cannot mutate routing
+ok 190 - agent-initiated and child-session commands cannot mutate routing
+  ---
+  duration_ms: 0.954417
+  type: 'test'
+  ...
+# Subtest: invalid, oversized and aborted requests return explicit errors without writes
+ok 191 - invalid, oversized and aborted requests return explicit errors without writes
+  ---
+  duration_ms: 1.127208
+  type: 'test'
+  ...
+# Subtest: stale save reports a CAS error and preserves the committed configuration
+ok 192 - stale save reports a CAS error and preserves the committed configuration
+  ---
+  duration_ms: 18.290041
+  type: 'test'
+  ...
+# Subtest: shared concurrency commands persist independently of routing or model authorization with CAS
+ok 193 - shared concurrency commands persist independently of routing or model authorization with CAS
+  ---
+  duration_ms: 2.048041
+  type: 'test'
+  ...
+# Subtest: one selected model per independent concurrent actor; identical frozen input and no early synthesis
+ok 194 - one selected model per independent concurrent actor; identical frozen input and no early synthesis
+  ---
+  duration_ms: 2241.951
+  type: 'test'
+  ...
+# Subtest: cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+ok 195 - cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+  ---
+  duration_ms: 2348.075291
+  type: 'test'
+  ...
+# Subtest: configuration changes affect next batches; current batch keeps all selected identities
+ok 196 - configuration changes affect next batches; current batch keeps all selected identities
+  ---
+  duration_ms: 3179.703292
+  type: 'test'
+  ...
+# Subtest: selected model preflight failure is retained, never substituted, and blocks candidate promotion
+ok 197 - selected model preflight failure is retained, never substituted, and blocks candidate promotion
+  ---
+  duration_ms: 2260.672834
+  type: 'test'
+  ...
+# Subtest: cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+ok 198 - cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+  ---
+  duration_ms: 2979.472166
+  type: 'test'
+  ...
+# Subtest: missing termination retains the actor reservation for reconciliation
+ok 199 - missing termination retains the actor reservation for reconciliation
+  ---
+  duration_ms: 2317.026292
+  type: 'test'
+  ...
+# Subtest: completed members survive a crash before aggregation, including a leftover released slot
+ok 200 - completed members survive a crash before aggregation, including a leftover released slot
+  ---
+  duration_ms: 2941.597416
+  type: 'test'
+  ...
+# Subtest: record-before-ack crash recovers without replay and exposes pending synthesis
+ok 201 - record-before-ack crash recovers without replay and exposes pending synthesis
+  ---
+  duration_ms: 3411.352875
+  type: 'test'
+  ...
+# Subtest: expired active lease reconciles the same actors and wakes a root waiting for results
+ok 202 - expired active lease reconciles the same actors and wakes a root waiting for results
+  ---
+  duration_ms: 3422.271459
+  type: 'test'
+  ...
+# Subtest: ambiguous activation failure never respawns an existing actor and awaits its real stop
+ok 203 - ambiguous activation failure never respawns an existing actor and awaits its real stop
+  ---
+  duration_ms: 2572.740584
+  type: 'test'
+  ...
+# Subtest: wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+ok 204 - wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+  ---
+  duration_ms: 2840.360042
+  type: 'test'
+  ...
+# Subtest: multi-model settings preview, duplicate selection, disabled and unauthorized routes
+ok 205 - multi-model settings preview, duplicate selection, disabled and unauthorized routes
+  ---
+  duration_ms: 1872.358917
+  type: 'test'
+  ...
+# Subtest: only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+ok 206 - only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+  ---
+  duration_ms: 2583.783167
+  type: 'test'
+  ...
+# Subtest: session review: omitted optional event fields and large observations create bounded digestible packets
+ok 207 - session review: omitted optional event fields and large observations create bounded digestible packets
+  ---
+  duration_ms: 1879.214125
+  type: 'test'
+  ...
+# Subtest: session review: prelaunch failures leave no ghost slots; old ghost reservations recover without releasing unknown actors
+ok 208 - session review: prelaunch failures leave no ghost slots; old ghost reservations recover without releasing unknown actors
+  ---
+  duration_ms: 1824.9635
+  type: 'test'
+  ...
+# Subtest: session review: retry waits keep their own batch and never consume another item retry budget
+ok 209 - session review: retry waits keep their own batch and never consume another item retry budget
+  ---
+  duration_ms: 2350.292459
+  type: 'test'
+  ...
+# Subtest: round two: old-root unstarted slots recover globally, while live leases and unknown actors stay reserved
+ok 210 - round two: old-root unstarted slots recover globally, while live leases and unknown actors stay reserved
+  ---
+  duration_ms: 2141.349
+  type: 'test'
+  ...
+# Subtest: terminal evaluator outages use distinct authorized replacement and retain original error and binding history
+ok 211 - terminal evaluator outages use distinct authorized replacement and retain original error and binding history
+  ---
+  duration_ms: 3260.914542
+  type: 'test'
+  ...
+# Subtest: exhausted evaluator pool keeps partial results and never duplicates a selected model
+ok 212 - exhausted evaluator pool keeps partial results and never duplicates a selected model
+  ---
+  duration_ms: 3271.380334
+  type: 'test'
+  ...
+# Subtest: evaluator replacement is bounded to three total executions even with a larger healthy pool
+ok 213 - evaluator replacement is bounded to three total executions even with a larger healthy pool
+  ---
+  duration_ms: 2679.182417
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 214 - official preset select restores standard tools after Android creation # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.469125
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 215 - official preset select restores cordis tools after Android creation # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.109792
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 216 - official preset select applies each Android role on entry and repeated round trips # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.040625
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 217 - fresh and resumed Android agents expose official question tool only to the lead # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.038042
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 218 - late registration of an allowed global tool becomes visible without recreating Android agents # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.041875
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 219 - resuming the persisted selected preset does not reuse an Android creation-header mask # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.035083
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 220 - late global registrations stay denied only in Android and do not accumulate stale restrictions # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.034375
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 221 - nested tools/change registrations cannot escape the preset restriction refresh # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.0335
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 222 - shared Android preset agents remain independent when one switches or is disposed # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.223375
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 223 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.274125
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 224 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions # SKIP Set DSH_PACKAGE_ROOT to run official preset lifecycle tests
+  ---
+  duration_ms: 0.088958
+  type: 'test'
+  ...
+# Subtest: real Host rejects the 0.4.0 flat compaction declaration with the reported error
+ok 225 - real Host rejects the 0.4.0 flat compaction declaration with the reported error # SKIP Set DSH_PACKAGE_ROOT to validate real preset mounts
+  ---
+  duration_ms: 0.442667
+  type: 'test'
+  ...
+# Subtest: all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+ok 226 - all generated presets mount through real Host with isolated working compaction for fresh and resumed agents # SKIP Set DSH_PACKAGE_ROOT to validate real preset mounts
+  ---
+  duration_ms: 0.050834
+  type: 'test'
+  ...
+# Subtest: real generated lead preset executes android_init twice without undeclared-service access or questions
+ok 227 - real generated lead preset executes android_init twice without undeclared-service access or questions # SKIP Set DSH_PACKAGE_ROOT to validate real preset mounts
+  ---
+  duration_ms: 0.040791
+  type: 'test'
+  ...
+# Subtest: pre-cancelled process capability request starts no probe
+ok 228 - pre-cancelled process capability request starts no probe
+  ---
+  duration_ms: 0.623916
+  type: 'test'
+  ...
+# Subtest: unsupported platform fails closed instead of using an ordinary process group
+ok 229 - unsupported platform fails closed instead of using an ordinary process group
+  ---
+  duration_ms: 0.258458
+  type: 'test'
+  ...
+# Subtest: kernel capability probe is required and a broken runtime cannot launch the target
+ok 230 - kernel capability probe is required and a broken runtime cannot launch the target
+  ---
+  duration_ms: 159.75575
+  type: 'test'
+  ...
+# Subtest: live preflight returns the immutable policy identity and never runs target argv
+ok 231 - live preflight returns the immutable policy identity and never runs target argv
+  ---
+  duration_ms: 137.379792
+  type: 'test'
+  ...
+# Subtest: unknown file sandbox wrappers fail closed before target startup
+ok 232 - unknown file sandbox wrappers fail closed before target startup
+  ---
+  duration_ms: 0.265208
+  type: 'test'
+  ...
+# Subtest: one merged Seatbelt invocation preserves file denials and blocks detached spawn
+ok 233 - one merged Seatbelt invocation preserves file denials and blocks detached spawn
+  ---
+  duration_ms: 270.189709
+  type: 'test'
+  ...
+# Subtest: native fork, posix_spawn and double-fork cannot start; setsid and exec retain denial
+not ok 234 - native fork, posix_spawn and double-fork cannot start; setsid and exec retain denial
+  ---
+  duration_ms: 3387.231583
+  type: 'test'
+  location: '/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle/test/process-containment.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Error: spawnSync /usr/bin/sandbox-exec ETIMEDOUT
+    + actual - expected
+    
+    + Error: spawnSync /usr/bin/sandbox-exec ETIMEDOUT
+    +     at Object.spawnSync (node:internal/child_process:1120:20)
+    +     at spawnSync (node:child_process:902:24)
+    +     at TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/process-containment.test.mjs:95:22)
+    +     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    +     at async Test.run (node:internal/test_runner/test:1054:7)
+    +     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    +   code: 'ETIMEDOUT',
+    +   errno: -60,
+    +   path: '/usr/bin/sandbox-exec',
+    +   spawnargs: [
+    +     '-p',
+    +     '(version 1) (allow default) (deny process-fork) (deny mach-lookup) (deny network*) (deny signal)',
+    +     '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-containment-2DCrPH/native-probe',
+    +     'fork',
+    +     '/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/android-containment-2DCrPH/listener.sock'
+    +   ],
+    +   syscall: 'spawnSync /usr/bin/sandbox-exec'
+    + }
+    - undefined
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  actual:
+  error: 'spawnSync /usr/bin/sandbox-exec ETIMEDOUT'
+  stack: |-
+    Object.spawnSync (node:internal/child_process:1120:20)
+    spawnSync (node:child_process:902:24)
+    TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/process-containment.test.mjs:95:22)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/process-containment.test.mjs:96:14)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: legacy recovery rejects active, device, arbitrary, fresh, or passing executions
+ok 235 - legacy recovery rejects active, device, arbitrary, fresh, or passing executions
+  ---
+  duration_ms: 0.826458
+  type: 'test'
+  ...
+# Subtest: owner validation requires same workspace/lineage, native result, terminal event, and no subsequent work
+ok 236 - owner validation requires same workspace/lineage, native result, terminal event, and no subsequent work
+  ---
+  duration_ms: 0.617167
+  type: 'test'
+  ...
+# Subtest: process inspection catches orphaned Flutter workers and cwd/open-file use without sibling prefix matches
+ok 237 - process inspection catches orphaned Flutter workers and cwd/open-file use without sibling prefix matches
+  ---
+  duration_ms: 0.760542
+  type: 'test'
+  ...
+# Subtest: Flutter commands execute through native shell with session policy and structured streams
+ok 238 - Flutter commands execute through native shell with session policy and structured streams
+  ---
+  duration_ms: 8.873917
+  type: 'test'
+  ...
+# Subtest: failure, cancellation, scope and overlapping writers never become test PASS
+ok 239 - failure, cancellation, scope and overlapping writers never become test PASS
+  ---
+  duration_ms: 8.366041
+  type: 'test'
+  ...
+# Subtest: installed DSH shell actually runs a project check and records its real exit code
+ok 240 - installed DSH shell actually runs a project check and records its real exit code # SKIP
+  ---
+  duration_ms: 0.049792
+  type: 'test'
+  ...
+# Subtest: Dart JSON keeps early and late failures, stack traces and honest incomplete status
+ok 241 - Dart JSON keeps early and late failures, stack traces and honest incomplete status
+  ---
+  duration_ms: 9.988542
+  type: 'test'
+  ...
+# Subtest: full output survives native tail truncation and stays out of controller state; assigned QA can read it
+ok 242 - full output survives native tail truncation and stays out of controller state; assigned QA can read it
+  ---
+  duration_ms: 39.949208
+  type: 'test'
+  ...
+# Subtest: directory and multiple targets are validated before running, including forbidden paths
+ok 243 - directory and multiple targets are validated before running, including forbidden paths
+  ---
+  duration_ms: 5.893833
+  type: 'test'
+  ...
+# Subtest: another project writer yields one durable deferred check instead of mutual waiting
+ok 244 - another project writer yields one durable deferred check instead of mutual waiting
+  ---
+  duration_ms: 3.69375
+  type: 'test'
+  ...
+# Subtest: optional absent Cordis services never fall through to undeclared property access
+ok 245 - optional absent Cordis services never fall through to undeclared property access
+  ---
+  duration_ms: 1.564125
+  type: 'test'
+  ...
+# Subtest: long checks outlive the tool call, retain their lease, and settle exactly once
+ok 246 - long checks outlive the tool call, retain their lease, and settle exactly once
+  ---
+  duration_ms: 8.476
+  type: 'test'
+  ...
+# Subtest: exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+ok 247 - exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+  ---
+  duration_ms: 3.707375
+  type: 'test'
+  ...
+# Subtest: workspace lead can inspect foreign active test locks without reading logs or cancelling
+ok 248 - workspace lead can inspect foreign active test locks without reading logs or cancelling
+  ---
+  duration_ms: 2.197667
+  type: 'test'
+  ...
+# Subtest: structured, escaped JSON and mixed log secrets are redacted idempotently
+ok 249 - structured, escaped JSON and mixed log secrets are redacted idempotently
+  ---
+  duration_ms: 1.706625
+  type: 'test'
+  ...
+# Subtest: all observable event payloads and error paths redact secrets before projection hashing
+ok 250 - all observable event payloads and error paths redact secrets before projection hashing
+  ---
+  duration_ms: 1.101291
+  type: 'test'
+  ...
+# Subtest: report sanitization preserves assertion names, artifact hashes and control bindings
+ok 251 - report sanitization preserves assertion names, artifact hashes and control bindings
+  ---
+  duration_ms: 0.897875
+  type: 'test'
+  ...
+# Subtest: checker redaction marks changed output without rewriting stop proof or command identity
+ok 252 - checker redaction marks changed output without rewriting stop proof or command identity
+  ---
+  duration_ms: 0.269041
+  type: 'test'
+  ...
+# Subtest: portable fallback uses only the current authorized session and records its identity
+ok 253 - portable fallback uses only the current authorized session and records its identity
+  ---
+  duration_ms: 1.462833
+  type: 'test'
+  ...
+# Subtest: fallback never bypasses disabled models or role restrictions; explicit routes are exact
+ok 254 - fallback never bypasses disabled models or role restrictions; explicit routes are exact
+  ---
+  duration_ms: 0.404791
+  type: 'test'
+  ...
+# Subtest: first authorization event matches the Host projection and malformed configuration fails closed
+ok 255 - first authorization event matches the Host projection and malformed configuration fails closed
+  ---
+  duration_ms: 0.34625
+  type: 'test'
+  ...
+# Subtest: project default and role overrides supersede legacy priority; ordered backups stay explicit
+ok 256 - project default and role overrides supersede legacy priority; ordered backups stay explicit
+  ---
+  duration_ms: 0.707875
+  type: 'test'
+  ...
+# Subtest: backup eligibility never bypasses authorization, explicit disable or role restrictions
+ok 257 - backup eligibility never bypasses authorization, explicit disable or role restrictions
+  ---
+  duration_ms: 0.269208
+  type: 'test'
+  ...
+# Subtest: cancellation or authorization revocation during preflight never tries another model
+ok 258 - cancellation or authorization revocation during preflight never tries another model
+  ---
+  duration_ms: 0.27925
+  type: 'test'
+  ...
+# Subtest: blank session uses Host model selection before the first request without granting catalog access
+ok 259 - blank session uses Host model selection before the first request without granting catalog access
+  ---
+  duration_ms: 0.323125
+  type: 'test'
+  ...
+# Subtest: shared child scheduler enforces two slots and keeps unknown reservations after restart
+ok 260 - shared child scheduler enforces two slots and keeps unknown reservations after restart
+  ---
+  duration_ms: 124.696625
+  type: 'test'
+  ...
+# Subtest: configuration migration blocks new evaluator/comparison reservations until recovery
+ok 261 - configuration migration blocks new evaluator/comparison reservations until recovery
+  ---
+  duration_ms: 78.7245
+  type: 'test'
+  ...
+# Subtest: unknown slots are never expired by elapsed time
+ok 262 - unknown slots are never expired by elapsed time
+  ---
+  duration_ms: 63.829834
+  type: 'test'
+  ...
+# Subtest: failed evaluator activation keeps its unknown slot and cannot spawn a replacement
+ok 263 - failed evaluator activation keeps its unknown slot and cannot spawn a replacement
+  ---
+  duration_ms: 127.898209
+  type: 'test'
+  ...
+# Subtest: existing root reuses its pinned evaluator release after future active baseline changes
+ok 264 - existing root reuses its pinned evaluator release after future active baseline changes
+  ---
+  duration_ms: 111.460292
+  type: 'test'
+  ...
+# Subtest: active comparison keeps one reservation across arms; recovered checks require real stop
+ok 265 - active comparison keeps one reservation across arms; recovered checks require real stop
+  ---
+  duration_ms: 45.519417
+  type: 'test'
+  ...
+# Subtest: lead tools reach trusted isolated comparison, real checker logs, validation and publication
+ok 266 - lead tools reach trusted isolated comparison, real checker logs, validation and publication
+  ---
+  duration_ms: 4885.883833
+  type: 'test'
+  ...
+# Subtest: JSON validation reads stdout and preserves stderr diagnostics through publication
+ok 267 - JSON validation reads stdout and preserves stderr diagnostics through publication
+  ---
+  duration_ms: 4035.016667
+  type: 'test'
+  ...
+# Subtest: frozen runtime policy and checker configuration survive restart and reject drift or raw forged evidence
+ok 268 - frozen runtime policy and checker configuration survive restart and reject drift or raw forged evidence
+  ---
+  duration_ms: 4134.556208
+  type: 'test'
+  ...
+# Subtest: runtime refuses missing structured execution report without certifying or publishing
+ok 269 - runtime refuses missing structured execution report without certifying or publishing
+  ---
+  duration_ms: 1644.717
+  type: 'test'
+  ...
+# Subtest: runtime refuses wrong real session cwd without certifying or publishing
+ok 270 - runtime refuses wrong real session cwd without certifying or publishing
+  ---
+  duration_ms: 1853.915166
+  type: 'test'
+  ...
+# Subtest: runtime refuses wrong observed model route without certifying or publishing
+ok 271 - runtime refuses wrong observed model route without certifying or publishing
+  ---
+  duration_ms: 1927.87625
+  type: 'test'
+  ...
+# Subtest: runtime refuses partial sandbox enforcement without certifying or publishing
+ok 272 - runtime refuses partial sandbox enforcement without certifying or publishing
+  ---
+  duration_ms: 1992.342375
+  type: 'test'
+  ...
+# Subtest: runtime refuses wrong actual environment without certifying or publishing
+ok 273 - runtime refuses wrong actual environment without certifying or publishing
+  ---
+  duration_ms: 1919.959709
+  type: 'test'
+  ...
+# Subtest: runtime refuses provider startup failure without certifying or publishing
+ok 274 - runtime refuses provider startup failure without certifying or publishing
+  ---
+  duration_ms: 2114.57675
+  type: 'test'
+  ...
+# Subtest: runtime refuses CLI-only Android evidence without certifying or publishing
+ok 275 - runtime refuses CLI-only Android evidence without certifying or publishing
+  ---
+  duration_ms: 2241.465458
+  type: 'test'
+  ...
+# Subtest: validation probe without stop proof keeps its Host check quarantined across cold recovery
+ok 276 - validation probe without stop proof keeps its Host check quarantined across cold recovery
+  ---
+  duration_ms: 2398.991208
+  type: 'test'
+  ...
+# Subtest: lead tools aggregate two cases and two repetitions with fresh independent judges across restart
+ok 277 - lead tools aggregate two cases and two repetitions with fresh independent judges across restart
+  ---
+  duration_ms: 11982.491625
+  type: 'test'
+  ...
+# Subtest: lead validation honors an independent judge failed despite passing checks
+ok 278 - lead validation honors an independent judge failed despite passing checks
+  ---
+  duration_ms: 3590.880583
+  type: 'test'
+  ...
+# Subtest: lead validation honors an independent judge missing decision despite passing checks
+ok 279 - lead validation honors an independent judge missing decision despite passing checks
+  ---
+  duration_ms: 3690.490167
+  type: 'test'
+  ...
+# Subtest: lead publication reauthenticates observed artifacts after validation
+ok 280 - lead publication reauthenticates observed artifacts after validation
+  ---
+  duration_ms: 3502.949458
+  type: 'test'
+  ...
+# Subtest: only lead scope has preparation, execution, validation and publication controls
+ok 281 - only lead scope has preparation, execution, validation and publication controls
+  ---
+  duration_ms: 0.723542
+  type: 'test'
+  ...
+# Subtest: comparison cannot launch when business and evaluator reservations fill the shared quota
+ok 282 - comparison cannot launch when business and evaluator reservations fill the shared quota
+  ---
+  duration_ms: 3636.106042
+  type: 'test'
+  ...
+# Subtest: model configuration saved during a fixed comparison leaves all arms pinned and history valid
+ok 283 - model configuration saved during a fixed comparison leaves all arms pinned and history valid
+  ---
+  duration_ms: 3671.889542
+  type: 'test'
+  ...
+# Subtest: invalidated model configuration before comparison reservation cannot leak a shared slot
+ok 284 - invalidated model configuration before comparison reservation cannot leak a shared slot
+  ---
+  duration_ms: 1257.575333
+  type: 'test'
+  ...
+# Subtest: route selection checks Session authorization before provider use
+ok 285 - route selection checks Session authorization before provider use
+  ---
+  duration_ms: 0.973083
+  type: 'test'
+  ...
+# Subtest: status is a paginated read without evidence bodies, release text, fsync or revision changes
+ok 286 - status is a paginated read without evidence bodies, release text, fsync or revision changes
+  ---
+  duration_ms: 1502.675625
+  type: 'test'
+  ...
+# Subtest: close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks
+ok 287 - close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks
+  ---
+  duration_ms: 1322.378541
+  type: 'test'
+  ...
+# Subtest: Host adapter freezes scope and release, then records missing report without PASS
+ok 288 - Host adapter freezes scope and release, then records missing report without PASS
+  ---
+  duration_ms: 1522.362041
+  type: 'test'
+  ...
+# Subtest: start failure stays an attempt without fabricated bound child identity
+ok 289 - start failure stays an attempt without fabricated bound child identity
+  ---
+  duration_ms: 1486.734833
+  type: 'test'
+  ...
+# Subtest: R2 startup failure without a child reaches evaluation with a gap and retains unknown leases
+ok 290 - R2 startup failure without a child reaches evaluation with a gap and retains unknown leases
+  ---
+  duration_ms: 1729.082708
+  type: 'test'
+  ...
+# Subtest: R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart
+ok 291 - R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart
+  ---
+  duration_ms: 2060.255375
+  type: 'test'
+  ...
+# Subtest: R3 old queues expose only archived summary and never invent a historical report or session window
+ok 292 - R3 old queues expose only archived summary and never invent a historical report or session window
+  ---
+  duration_ms: 1840.586208
+  type: 'test'
+  ...
+# Subtest: R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools
+ok 293 - R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools
+  ---
+  duration_ms: 2121.973166
+  type: 'test'
+  ...
+# Subtest: R4 notification failures remain pending and retry without replaying evaluation
+ok 294 - R4 notification failures remain pending and retry without replaying evaluation
+  ---
+  duration_ms: 1524.198334
+  type: 'test'
+  ...
+# Subtest: R5 every unsupported task field is absent from schema and rejected before state or provider side effects
+ok 295 - R5 every unsupported task field is absent from schema and rejected before state or provider side effects
+  ---
+  duration_ms: 1415.312542
+  type: 'test'
+  ...
+# Subtest: R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections
+ok 296 - R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections
+  ---
+  duration_ms: 1869.277875
+  type: 'test'
+  ...
+# Subtest: a business caller cannot exclude an execution by marking its task meta
+ok 297 - a business caller cannot exclude an execution by marking its task meta
+  ---
+  duration_ms: 1279.765375
+  type: 'test'
+  ...
+# Subtest: evaluation report accepts stringified counters but never a wrong fence
+ok 298 - evaluation report accepts stringified counters but never a wrong fence
+  ---
+  duration_ms: 1638.632166
+  type: 'test'
+  ...
+# Subtest: authorization revoked while evaluator evidence is loading prevents evaluator launch
+ok 299 - authorization revoked while evaluator evidence is loading prevents evaluator launch
+  ---
+  duration_ms: 1737.761667
+  type: 'test'
+  ...
+# Subtest: one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A
+ok 300 - one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A
+  ---
+  duration_ms: 2716.635292
+  type: 'test'
+  ...
+# Subtest: session switch resets end sequences and stale activation callbacks cannot settle the new turn
+ok 301 - session switch resets end sequences and stale activation callbacks cannot settle the new turn
+  ---
+  duration_ms: 1428.989792
+  type: 'test'
+  ...
+# Subtest: rejected evaluator activation records a bounded failure and retires its sequence identity
+ok 302 - rejected evaluator activation records a bounded failure and retires its sequence identity
+  ---
+  duration_ms: 1623.19425
+  type: 'test'
+  ...
+# Subtest: cold reconcile recovers only actual final JSON: received
+ok 303 - cold reconcile recovers only actual final JSON: received
+  ---
+  duration_ms: 1859.516042
+  type: 'test'
+  ...
+# Subtest: cold reconcile recovers only actual final JSON: missing
+ok 304 - cold reconcile recovers only actual final JSON: missing
+  ---
+  duration_ms: 1874.243958
+  type: 'test'
+  ...
+# Subtest: late resolved activation cannot settle a later turn in the same evaluator session
+ok 305 - late resolved activation cannot settle a later turn in the same evaluator session
+  ---
+  duration_ms: 2193.659542
+  type: 'test'
+  ...
+# Subtest: late rejected activation cannot settle a later turn in the same evaluator session
+ok 306 - late rejected activation cannot settle a later turn in the same evaluator session
+  ---
+  duration_ms: 2282.983709
+  type: 'test'
+  ...
+# Subtest: turn-end listener reads only assistant output inside that exact event window
+ok 307 - turn-end listener reads only assistant output inside that exact event window
+  ---
+  duration_ms: 1327.214
+  type: 'test'
+  ...
+# Subtest: reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary
+ok 308 - reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary
+  ---
+  duration_ms: 1701.863208
+  type: 'test'
+  ...
+# Subtest: business reservations happen before awaits and share exactly two slots with evaluator
+ok 309 - business reservations happen before awaits and share exactly two slots with evaluator
+  ---
+  duration_ms: 2046.889834
+  type: 'test'
+  ...
+# Subtest: evaluator report does not release its slot before turn end; cold reservations survive
+ok 310 - evaluator report does not release its slot before turn end; cold reservations survive
+  ---
+  duration_ms: 2040.257459
+  type: 'test'
+  ...
+# Subtest: warm and cold initialization reject the same configuration drift and identify unconfigured state
+ok 311 - warm and cold initialization reject the same configuration drift and identify unconfigured state
+  ---
+  duration_ms: 1306.958125
+  type: 'test'
+  ...
+# Subtest: runtime QA honors configured Android source sets and report operations preserve explicit mismatches
+ok 312 - runtime QA honors configured Android source sets and report operations preserve explicit mismatches
+  ---
+  duration_ms: 2894.759458
+  type: 'test'
+  ...
+# Subtest: session review: compact control results and evidence cursors avoid repetitive full-state reads
+ok 313 - session review: compact control results and evidence cursors avoid repetitive full-state reads
+  ---
+  duration_ms: 1411.45475
+  type: 'test'
+  ...
+# Subtest: session review: object AC descriptions reach child; bad resource/prose paths fail before provider
+ok 314 - session review: object AC descriptions reach child; bad resource/prose paths fail before provider
+  ---
+  duration_ms: 1491.966583
+  type: 'test'
+  ...
+# Subtest: round two: impossible role/scopes and busy writes fail before provider or contract registration
+ok 315 - round two: impossible role/scopes and busy writes fail before provider or contract registration
+  ---
+  duration_ms: 1305.579958
+  type: 'test'
+  ...
+# Subtest: round two: wait emits small deltas and ignores unrelated ledger churn
+ok 316 - round two: wait emits small deltas and ignores unrelated ledger churn
+  ---
+  duration_ms: 1988.474
+  type: 'test'
+  ...
+# Subtest: session review: repeated reconciliation does not append duplicate evidence or queue revisions
+ok 317 - session review: repeated reconciliation does not append duplicate evidence or queue revisions
+  ---
+  duration_ms: 1510.404
+  type: 'test'
+  ...
+# Subtest: new root status exposes bounded workspace blockers and identifies foreign task ownership
+ok 318 - new root status exposes bounded workspace blockers and identifies foreign task ownership
+  ---
+  duration_ms: 1381.207042
+  type: 'test'
+  ...
+# Subtest: strict setup schema distinguishes empty, dispatch-ready, checks-ready and candidate-ready
+ok 319 - strict setup schema distinguishes empty, dispatch-ready, checks-ready and candidate-ready
+  ---
+  duration_ms: 2.430625
+  type: 'test'
+  ...
+# Subtest: freezeCases requires a runtime environment export and computes all hashes
+ok 320 - freezeCases requires a runtime environment export and computes all hashes
+  ---
+  duration_ms: 0.807292
+  type: 'test'
+  ...
+# Subtest: QA write roots accept registered Android test and fixture trees while rejecting business sources
+ok 321 - QA write roots accept registered Android test and fixture trees while rejecting business sources
+  ---
+  duration_ms: 3.448584
+  type: 'test'
+  ...
+# Subtest: openSetup freezes first config and diagnoses warm/cold drift without erasing history
+ok 322 - openSetup freezes first config and diagnoses warm/cold drift without erasing history
+  ---
+  duration_ms: 81.133542
+  type: 'test'
+  ...
+# Subtest: empty setup upgrade requires a safe checkpoint, uses CAS and preserves journal history
+ok 323 - empty setup upgrade requires a safe checkpoint, uses CAS and preserves journal history
+  ---
+  duration_ms: 152.570541
+  type: 'test'
+  ...
+# Subtest: upgrade doctor lists active leases and pending evaluation blockers
+ok 324 - upgrade doctor lists active leases and pending evaluation blockers
+  ---
+  duration_ms: 94.305084
+  type: 'test'
+  ...
+# Subtest: unconfigured first use can be upgraded explicitly; stale warm runtime cannot keep using old checks
+ok 325 - unconfigured first use can be upgraded explicitly; stale warm runtime cannot keep using old checks
+  ---
+  duration_ms: 210.784792
+  type: 'test'
+  ...
+# Subtest: warm and cold initialization reject changed source configuration with the same drift reason
+ok 326 - warm and cold initialization reject changed source configuration with the same drift reason
+  ---
+  duration_ms: 80.49775
+  type: 'test'
+  ...
+# Subtest: configuration rejects duplicate commands, unsafe roots, tampered environment and reports mismatched runtime
+ok 327 - configuration rejects duplicate commands, unsafe roots, tampered environment and reports mismatched runtime
+  ---
+  duration_ms: 5.563917
+  type: 'test'
+  ...
+# Subtest: any persistent execution slot or active evaluator blocks setup upgrade, including unknown stop
+ok 328 - any persistent execution slot or active evaluator blocks setup upgrade, including unknown stop
+  ---
+  duration_ms: 87.07775
+  type: 'test'
+  ...
+# Subtest: interrupted upgrade recovers all three ledgers without erasing release and attempt history
+ok 329 - interrupted upgrade recovers all three ledgers without erasing release and attempt history
+  ---
+  duration_ms: 479.107334
+  type: 'test'
+  ...
+# Subtest: setup migration marker blocks Controller launches and native checks
+ok 330 - setup migration marker blocks Controller launches and native checks
+  ---
+  duration_ms: 275.487625
+  type: 'test'
+  ...
+# Subtest: doctor and freeze-cases CLIs use exported runtime identity and refuse overwriting output
+ok 331 - doctor and freeze-cases CLIs use exported runtime identity and refuse overwriting output
+  ---
+  duration_ms: 145.219708
+  type: 'test'
+  ...
+# Subtest: nested Flutter test roots are QA assets but application source stays protected
+ok 332 - nested Flutter test roots are QA assets but application source stays protected
+  ---
+  duration_ms: 1.389375
+  type: 'test'
+  ...
+# Subtest: QA report assets are allowed only within the testing report area
+ok 333 - QA report assets are allowed only within the testing report area
+  ---
+  duration_ms: 2.470875
+  type: 'test'
+  ...
+# Subtest: read uses a detached committed snapshot and rejects corrupt or symlink state
+ok 334 - read uses a detached committed snapshot and rejects corrupt or symlink state
+  ---
+  duration_ms: 22.716667
+  type: 'test'
+  ...
+# Subtest: stdout remains machine readable while stderr stays in the complete evidence log
+ok 335 - stdout remains machine readable while stderr stays in the complete evidence log
+  ---
+  duration_ms: 2.5705
+  type: 'test'
+  ...
+# Subtest: stdout and stderr share the bounded combined capture budget
+ok 336 - stdout and stderr share the bounded combined capture budget
+  ---
+  duration_ms: 0.486375
+  type: 'test'
+  ...
+# Subtest: stdout cannot forge the private stop receipt
+ok 337 - stdout cannot forge the private stop receipt
+  ---
+  duration_ms: 0.47975
+  type: 'test'
+  ...
+# Subtest: valid private receipt requires supervisor completion
+ok 338 - valid private receipt requires supervisor completion
+  ---
+  duration_ms: 3.357834
+  type: 'test'
+  ...
+# Subtest: valid receipt followed by failed supervisor exit remains unverified
+ok 339 - valid receipt followed by failed supervisor exit remains unverified
+  ---
+  duration_ms: 0.792459
+  type: 'test'
+  ...
+# Subtest: a supervisor with valid proof but no exit reaches the bounded unknown watchdog
+ok 340 - a supervisor with valid proof but no exit reaches the bounded unknown watchdog
+  ---
+  duration_ms: 5006.878958
+  type: 'test'
+  ...
+# Subtest: missing or malformed fd3 proof cannot release: ""
+ok 341 - missing or malformed fd3 proof cannot release: ""
+  ---
+  duration_ms: 1.768875
+  type: 'test'
+  ...
+# Subtest: missing or malformed fd3 proof cannot release: "{\\"event\\":\\"result\\""
+ok 342 - missing or malformed fd3 proof cannot release: "{\\"event\\":\\"result\\""
+  ---
+  duration_ms: 1.622458
+  type: 'test'
+  ...
+# Subtest: missing or malformed fd3 proof cannot release: "{invalid-json}\\n"
+ok 343 - missing or malformed fd3 proof cannot release: "{invalid-json}\\n"
+  ---
+  duration_ms: 1.363917
+  type: 'test'
+  ...
+# Subtest: missing or malformed fd3 proof cannot release: "null\\n"
+ok 344 - missing or malformed fd3 proof cannot release: "null\\n"
+  ---
+  duration_ms: 1.016292
+  type: 'test'
+  ...
+# Subtest: invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":true,"stopProof":"unverified"}
+ok 345 - invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":true,"stopProof":"unverified"}
+  ---
+  duration_ms: 0.624833
+  type: 'test'
+  ...
+# Subtest: invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":true,"stopProof":"invented-proof"}
+ok 346 - invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":true,"stopProof":"invented-proof"}
+  ---
+  duration_ms: 0.574875
+  type: 'test'
+  ...
+# Subtest: invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":"true","stopProof":"supervisor-waitpid"}
+ok 347 - invalid proof fields fail closed: {"event":"result","code":0,"descendantsStopped":"true","stopProof":"supervisor-waitpid"}
+  ---
+  duration_ms: 0.527333
+  type: 'test'
+  ...
+# Subtest: invalid proof fields fail closed: {"event":"result","code":"0","descendantsStopped":true,"stopProof":"supervisor-waitpid"}
+ok 348 - invalid proof fields fail closed: {"event":"result","code":"0","descendantsStopped":true,"stopProof":"supervisor-waitpid"}
+  ---
+  duration_ms: 0.493375
+  type: 'test'
+  ...
+# Subtest: fd3 stream errors without a complete receipt remain unknown
+ok 349 - fd3 stream errors without a complete receipt remain unknown
+  ---
+  duration_ms: 0.567708
+  type: 'test'
+  ...
+# Subtest: stdout transport error is handled and invalidates even an earlier receipt
+ok 350 - stdout transport error is handled and invalidates even an earlier receipt
+  ---
+  duration_ms: 0.726709
+  type: 'test'
+  ...
+# Subtest: stderr transport error is handled and invalidates even an earlier receipt
+ok 351 - stderr transport error is handled and invalidates even an earlier receipt
+  ---
+  duration_ms: 0.48675
+  type: 'test'
+  ...
+# Subtest: fd3 transport error is handled and invalidates even an earlier receipt
+ok 352 - fd3 transport error is handled and invalidates even an earlier receipt
+  ---
+  duration_ms: 0.441
+  type: 'test'
+  ...
+# Subtest: a supervisor-confirmed failed fork may prove no leaf started but never reports command success
+ok 353 - a supervisor-confirmed failed fork may prove no leaf started but never reports command success
+  ---
+  duration_ms: 1.029583
+  type: 'test'
+  ...
+# Subtest: oversized control data fails closed without trusting a later result
+ok 354 - oversized control data fails closed without trusting a later result
+  ---
+  duration_ms: 0.953458
+  type: 'test'
+  ...
+# Subtest: startup EMFILE without stdio installs an error handler and stays unknown
+ok 355 - startup EMFILE without stdio installs an error handler and stays unknown
+  ---
+  duration_ms: 6.910791
+  type: 'test'
+  ...
+# Subtest: startup ENFILE without stdio installs an error handler and stays unknown
+ok 356 - startup ENFILE without stdio installs an error handler and stays unknown
+  ---
+  duration_ms: 0.596208
+  type: 'test'
+  ...
+# Subtest: startup ENOENT without stdio installs an error handler and stays unknown
+ok 357 - startup ENOENT without stdio installs an error handler and stays unknown
+  ---
+  duration_ms: 0.482375
+  type: 'test'
+  ...
+# Subtest: startup with missing private fd3 never counts as no-start proof
+ok 358 - startup with missing private fd3 never counts as no-start proof
+  ---
+  duration_ms: 0.323875
+  type: 'test'
+  ...
+# Subtest: post-start transport error cannot be hidden by a later successful receipt
+ok 359 - post-start transport error cannot be hidden by a later successful receipt
+  ---
+  duration_ms: 0.303167
+  type: 'test'
+  ...
+# Subtest: cancellation uses only the supervisor control stream and still waits for proof
+ok 360 - cancellation uses only the supervisor control stream and still waits for proof
+  ---
+  duration_ms: 2.124583
+  type: 'test'
+  ...
+# Subtest: pre-cancellation avoids spawning the supervisor entirely
+ok 361 - pre-cancellation avoids spawning the supervisor entirely
+  ---
+  duration_ms: 0.486875
+  type: 'test'
+  ...
+# Subtest: real Python supervisor treats Host stdin EOF as cancellation, closes leaf proof fd and reaps the leaf
+ok 362 - real Python supervisor treats Host stdin EOF as cancellation, closes leaf proof fd and reaps the leaf
+  ---
+  duration_ms: 1240.341292
+  type: 'test'
+  ...
+# Subtest: preparation freezes actual case input and creates independent exact-version directories
+ok 363 - preparation freezes actual case input and creates independent exact-version directories
+  ---
+  duration_ms: 137.365083
+  type: 'test'
+  ...
+# Subtest: only trusted runner receipts can create observations; raw passed and hash uploads fail
+ok 364 - only trusted runner receipts can create observations; raw passed and hash uploads fail
+  ---
+  duration_ms: 97.352792
+  type: 'test'
+  ...
+# Subtest: real fixed command logs bind attempts, sessions and versions, persist, then permit publication
+ok 365 - real fixed command logs bind attempts, sessions and versions, persist, then permit publication
+  ---
+  duration_ms: 1031.313459
+  type: 'test'
+  ...
+# Subtest: redacted checker output never proves json-equals for value
+ok 366 - redacted checker output never proves json-equals for value
+  ---
+  duration_ms: 375.22375
+  type: 'test'
+  ...
+# Subtest: redacted checker output never proves json-equals for password
+ok 367 - redacted checker output never proves json-equals for password
+  ---
+  duration_ms: 353.451542
+  type: 'test'
+  ...
+# Subtest: matching evidence hash cannot authorize changed actor, role, session, conditions, assertions or extra fields
+ok 368 - matching evidence hash cannot authorize changed actor, role, session, conditions, assertions or extra fields
+  ---
+  duration_ms: 917.594791
+  type: 'test'
+  ...
+# Subtest: self-validation report, forged log refs and wrong frozen case are rejected
+ok 369 - self-validation report, forged log refs and wrong frozen case are rejected
+  ---
+  duration_ms: 812.506625
+  type: 'test'
+  ...
+# Subtest: candidate author cannot be the actual baseline actor
+ok 370 - candidate author cannot be the actual baseline actor
+  ---
+  duration_ms: 243.0695
+  type: 'test'
+  ...
+# Subtest: candidate author cannot be the actual candidate actor
+ok 371 - candidate author cannot be the actual candidate actor
+  ---
+  duration_ms: 363.379417
+  type: 'test'
+  ...
+# Subtest: candidate author cannot be the actual judge actor
+ok 372 - candidate author cannot be the actual judge actor
+  ---
+  duration_ms: 638.285834
+  type: 'test'
+  ...
+# Subtest: actual candidate session cannot also execute the baseline comparison
+ok 373 - actual candidate session cannot also execute the baseline comparison
+  ---
+  duration_ms: 571.697542
+  type: 'test'
+  ...
+# Subtest: actual judge session cannot also execute the baseline comparison
+ok 374 - actual judge session cannot also execute the baseline comparison
+  ---
+  duration_ms: 812.28625
+  type: 'test'
+  ...
+# Subtest: actual execution route mismatch is rejected before observations
+ok 375 - actual execution route mismatch is rejected before observations
+  ---
+  duration_ms: 338.513208
+  type: 'test'
+  ...
+# Subtest: real command callback with wrong commandHash is not trusted
+ok 376 - real command callback with wrong commandHash is not trusted
+  ---
+  duration_ms: 413.965041
+  type: 'test'
+  ...
+# Subtest: real command callback with wrong environmentHash is not trusted
+ok 377 - real command callback with wrong environmentHash is not trusted
+  ---
+  duration_ms: 378.95075
+  type: 'test'
+  ...
+# Subtest: real command callback with wrong cwd is not trusted
+ok 378 - real command callback with wrong cwd is not trusted
+  ---
+  duration_ms: 345.143958
+  type: 'test'
+  ...
+# Subtest: real command callback with wrong truncated is not trusted
+ok 379 - real command callback with wrong truncated is not trusted
+  ---
+  duration_ms: 302.949458
+  type: 'test'
+  ...
+# Subtest: real command callback with wrong sourceChanged is not trusted
+ok 380 - real command callback with wrong sourceChanged is not trusted
+  ---
+  duration_ms: 397.832125
+  type: 'test'
+  ...
+# Subtest: checker source mutation is detected even if callback claims sourceChanged false
+ok 381 - checker source mutation is detected even if callback claims sourceChanged false
+  ---
+  duration_ms: 359.760625
+  type: 'test'
+  ...
+# Subtest: candidate regressions cannot publish even with authentic complete command logs
+ok 382 - candidate regressions cannot publish even with authentic complete command logs
+  ---
+  duration_ms: 861.4175
+  type: 'test'
+  ...
+# Subtest: tampered isolated artifact and release bytes invalidate trusted observations
+ok 383 - tampered isolated artifact and release bytes invalidate trusted observations
+  ---
+  duration_ms: 1090.904042
+  type: 'test'
+  ...
+# Subtest: missing attempts and absent or wrong session bindings cannot become observations
+ok 384 - missing attempts and absent or wrong session bindings cannot become observations
+  ---
+  duration_ms: 269.316375
+  type: 'test'
+  ...
+# Subtest: CLI logs cannot be labeled Android GUI acceptance
+ok 385 - CLI logs cannot be labeled Android GUI acceptance
+  ---
+  duration_ms: 471.614291
+  type: 'test'
+  ...
+# Subtest: authentic observations cannot be replayed as another repetition or mixed across comparison manifests
+ok 386 - authentic observations cannot be replayed as another repetition or mixed across comparison manifests
+  ---
+  duration_ms: 1078.389916
+  type: 'test'
+  ...
+# Subtest: frozen case payloads, commands and bridge setup reject drift across restart
+ok 387 - frozen case payloads, commands and bridge setup reject drift across restart
+  ---
+  duration_ms: 100.145792
+  type: 'test'
+  ...
+# Subtest: passing JSON plus a nonzero process exit cannot certify a candidate
+ok 388 - passing JSON plus a nonzero process exit cannot certify a candidate
+  ---
+  duration_ms: 348.209833
+  type: 'test'
+  ...
+# Subtest: missing attempt report or missing actual check journal keeps validation unverified
+ok 389 - missing attempt report or missing actual check journal keeps validation unverified
+  ---
+  duration_ms: 878.260916
+  type: 'test'
+  ...
+# Subtest: trusted observations are immutable and duplicate checks are not silently rerun
+ok 390 - trusted observations are immutable and duplicate checks are not silently rerun
+  ---
+  duration_ms: 491.186208
+  type: 'test'
+  ...
+# Subtest: a symlink in isolated artifacts is refused instead of copied to judge
+ok 391 - a symlink in isolated artifacts is refused instead of copied to judge
+  ---
+  duration_ms: 319.234083
+  type: 'test'
+  ...
+# Subtest: two cases and two repetitions with twelve fresh sessions authenticate independent judges and publish
+ok 392 - two cases and two repetitions with twelve fresh sessions authenticate independent judges and publish
+  ---
+  duration_ms: 3135.633958
+  type: 'test'
+  ...
+# Subtest: shared genuine judge deduplicates in new format and explicit legacy builder remains strict
+ok 393 - shared genuine judge deduplicates in new format and explicit legacy builder remains strict
+  ---
+  duration_ms: 3056.437458
+  type: 'test'
+  ...
+# Subtest: independent reports require every frozen case and repetition and reject replay
+ok 394 - independent reports require every frozen case and repetition and reject replay
+  ---
+  duration_ms: 2966.601292
+  type: 'test'
+  ...
+# Subtest: a genuine judge in one case cannot execute another case in the same report
+ok 395 - a genuine judge in one case cannot execute another case in the same report
+  ---
+  duration_ms: 1477.383084
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: missing
+ok 396 - authentic passing command logs cannot override judge acceptance: missing
+  ---
+  duration_ms: 807.319375
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: veto
+ok 397 - authentic passing command logs cannot override judge acceptance: veto
+  ---
+  duration_ms: 854.761125
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: blocked
+ok 398 - authentic passing command logs cannot override judge acceptance: blocked
+  ---
+  duration_ms: 821.654417
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: missing assertions
+ok 399 - authentic passing command logs cannot override judge acceptance: missing assertions
+  ---
+  duration_ms: 837.4645
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: failed assertion
+ok 400 - authentic passing command logs cannot override judge acceptance: failed assertion
+  ---
+  duration_ms: 825.957833
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: no evidence
+ok 401 - authentic passing command logs cannot override judge acceptance: no evidence
+  ---
+  duration_ms: 838.121209
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: empty evidence
+ok 402 - authentic passing command logs cannot override judge acceptance: empty evidence
+  ---
+  duration_ms: 813.613292
+  type: 'test'
+  ...
+# Subtest: authentic passing command logs cannot override judge acceptance: false actor
+ok 403 - authentic passing command logs cannot override judge acceptance: false actor
+  ---
+  duration_ms: 797.290542
+  type: 'test'
+  ...
+# Subtest: judge acceptance is authenticated against the actual immutable report, not an uploaded decision
+ok 404 - judge acceptance is authenticated against the actual immutable report, not an uploaded decision
+  ---
+  duration_ms: 844.671542
+  type: 'test'
+  ...
+# Subtest: publish reauthenticates after validate when artifact becomes invalid
+ok 405 - publish reauthenticates after validate when artifact becomes invalid
+  ---
+  duration_ms: 862.946084
+  type: 'test'
+  ...
+# Subtest: publish reauthenticates after validate when isolated release becomes invalid
+ok 406 - publish reauthenticates after validate when isolated release becomes invalid
+  ---
+  duration_ms: 837.100125
+  type: 'test'
+  ...
+# Subtest: publish reauthenticates after validate when actual logs becomes invalid
+ok 407 - publish reauthenticates after validate when actual logs becomes invalid
+  ---
+  duration_ms: 851.957542
+  type: 'test'
+  ...
+# Subtest: publish reauthenticates after validate when trusted verifier becomes invalid
+ok 408 - publish reauthenticates after validate when trusted verifier becomes invalid
+  ---
+  duration_ms: 886.00075
+  type: 'test'
+  ...
+# Subtest: Android GUI observations reauthenticate screenshot changed before validation and publication
+ok 409 - Android GUI observations reauthenticate screenshot changed before validation and publication
+  ---
+  duration_ms: 865.542
+  type: 'test'
+  ...
+# Subtest: Android GUI observations reauthenticate screenshot missing before validation and publication
+ok 410 - Android GUI observations reauthenticate screenshot missing before validation and publication
+  ---
+  duration_ms: 854.837125
+  type: 'test'
+  ...
+# Subtest: Android GUI observations reauthenticate event verifier revoked before validation and publication
+ok 411 - Android GUI observations reauthenticate event verifier revoked before validation and publication
+  ---
+  duration_ms: 883.545291
+  type: 'test'
+  ...
+# Subtest: bounded search returns line numbers, pages and no forbidden, generated or symlink content
+ok 412 - bounded search returns line numbers, pages and no forbidden, generated or symlink content
+  ---
+  duration_ms: 4.688708
+  type: 'test'
+  ...
+# Subtest: early context maintenance uses native pruner only after a bounded pressure threshold
+ok 413 - early context maintenance uses native pruner only after a bounded pressure threshold
+  ---
+  duration_ms: 0.563375
+  type: 'test'
+  ...
+# Subtest: Git command recipes do not allow option/refspec injection or delegate pushes to children
+ok 414 - Git command recipes do not allow option/refspec injection or delegate pushes to children
+  ---
+  duration_ms: 2.236084
+  type: 'test'
+  ...
+# Subtest: native Host Git status/diff/push operates on isolated temporary repositories
+ok 415 - native Host Git status/diff/push operates on isolated temporary repositories # SKIP
+  ---
+  duration_ms: 0.044375
+  type: 'test'
+  ...
+# Subtest: ancestor traversal lists only specifically authorized files and supports empty file queries
+ok 416 - ancestor traversal lists only specifically authorized files and supports empty file queries
+  ---
+  duration_ms: 1.130625
+  type: 'test'
+  ...
+# Subtest: absolute context budget invokes safe Host compaction and backs off failures
+ok 417 - absolute context budget invokes safe Host compaction and backs off failures
+  ---
+  duration_ms: 0.267917
+  type: 'test'
+  ...
+1..417
+# tests 417
+# suites 0
+# pass 389
+# fail 1
+# cancelled 0
+# skipped 27
+# todo 0
+# duration_ms 303341.852167

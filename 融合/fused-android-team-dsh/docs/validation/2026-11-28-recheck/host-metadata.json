@@ -1,0 +1,56 @@
+{
+  "dshVersion": "0.2.2-rc.5",
+  "cordisVersion": "4.1.0",
+  "nodeExecutable": "/Users/LXH/.nvm/versions/node/v24.14.1/bin/node",
+  "nodeVersion": "v24.14.1",
+  "desktopAsar": "/Applications/DeepSeek Harness.app/Contents/Resources/app.asar",
+  "extractionDirectory": "/tmp/fused-android-host-review-20261128",
+  "sourceComparisons": [
+    {
+      "file": "dsh-tools/src/index.ts",
+      "appCliSourceSame": true,
+      "appSha256": "5d95d7f47781ba001a0116feb61a87bf436f2ca587c01fb4ce517258710b7537"
+    },
+    {
+      "file": "cordis/src/fiber.ts",
+      "appCliSourceSame": true,
+      "appSha256": "b64c3a97f15f0381479dcf3d25965e56dc4cecfa4a0881fc055a49f65b9945df"
+    },
+    {
+      "file": "cordis/src/events.ts",
+      "appCliSourceSame": true,
+      "appSha256": "a464c843822da4eb31a8d998c5e2216a817b8a7dfeacb6e1aab7f830e7320d6b"
+    },
+    {
+      "file": "dsh-agent-preset-registry/src/index.ts",
+      "appCliSourceSame": true,
+      "appSha256": "feaf6a03efa4b5d755983ff5f64d2b09eeebbed1e93b4b917e16d17d0dddd844"
+    },
+    {
+      "file": "dsh-scope/src/index.ts",
+      "appCliBytesSame": true,
+      "appSha256": "074b8f0c3fa2e240effd0a7e65c54be7c14debc1e53bb712334ce20d15affe4a"
+    },
+    {
+      "file": "dsh-scope/src/store.ts",
+      "appCliBytesSame": true,
+      "appSha256": "e2f6c98e271cbae483393ccd1e5212a255def165a8a591d308efbd827af67278"
+    },
+    {
+      "file": "dsh-tools/lib/index.js",
+      "appCliBytesSame": true,
+      "appSha256": "bf71a6ce1e95c5dfba06be7f69827bab19c5d2d9cf272875d92013ba2a8dadb0"
+    },
+    {
+      "file": "cordis/lib/index.js",
+      "appCliBytesSame": true,
+      "appSha256": "627409afa06a265f7253200d3bc4648e88805c39fd3768568eb9b9518a31fe8f"
+    },
+    {
+      "file": "dsh-scope/lib/index.js",
+      "appCliBytesSame": true,
+      "appSha256": "2829df71d76e08941457d4dd173eac60783e55354921137c8b75e8b5c0d2ecca"
+    }
+  ],
+  "scope": "isolated official services; not desktop loaded-profile or model smoke"
+}

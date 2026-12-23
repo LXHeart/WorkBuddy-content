@@ -1,0 +1,15 @@
+{
+  "bundle/runtime/routing.mjs": "beae45329505fece48126146ad1c9a8e3feb1942578e84ef2a66485fb5756e21",
+  "bundle/runtime/model-config.mjs": "a640aa0632501f1f6e60b188199bc1b0c5adb33cf4642b78608ada0a1c256128",
+  "bundle/runtime/model-pool-settings.mjs": "78f8e7bd13f05cc6e464411ed5e44d6b84573da0a56a2179d9a03925487b1bde",
+  "bundle/runtime/model-pool-confirmation.mjs": "76a292ff06a8073fc99ef09796089772876c93f0fe1dda970915f7a80b79e7d5",
+  "bundle/runtime/role-titles.mjs": "da10cfd65c561d88e108172cfd5e6bf7fa407e31fa2ea8a00d6703916bdee9d6",
+  "bundle/test/routing.test.mjs": "909ceaabb137272f8e65dd8a0bd40f2e1e442f8328a11f8f9541df5e3fc6933f",
+  "bundle/test/model-pool-settings.test.mjs": "03ece5c6558e1bbba61cea5f327c600d32ea524fbdc8f35b46b06d3489ca6d20",
+  "bundle/test/model-selection-host.test.mjs": "ead4d2f7fc556797d511881c5b584cb138472e00c509071cc7299429d81e831f",
+  "model-pool-panel/client.js": "379b607da2cd71301f54d5fc5cce3a4c34c1f4651351017615f375aabbf9b1e6",
+  "model-pool-panel/test/client.test.mjs": "402dabc96038f118a9a111fe1da341e050a866b4db0fcbcac659a53f4f5fe45f",
+  "model-pool-panel/test/preview.mjs": "16fb7214a610cfe26f89d0ae8c634861fdfc3dbfeb5f34c598d871d9a24e3e3e",
+  "bundle/package.json": "ba5b3c9796073f0f5553f7a9f0e019fc0f52d7bb282358a701a15a7553816366",
+  "model-pool-panel/package.json": "25bf4ed8967761a0c09997eafb4a2a506562dc15edbcfe12a12de751e177dacf"
+}

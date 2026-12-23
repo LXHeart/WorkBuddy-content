@@ -1,0 +1,15 @@
+✔ real React panel sync and save retain an unselected current model and preserve QA fallback (704.044875ms)
+✔ enable, role override, ordered backup and explicit disable preview match runtime selection (1092.6735ms)
+✔ external save conflicts preserve draft, sync is read-only and preset changes hide the panel (576.052833ms)
+✔ new session can directly select the current model, with Chinese roles and explicit authorization guidance (556.279167ms)
+✔ unselected authorized role models are selectable; disabled models stay disabled (771.777542ms)
+✔ unselected authorized backup models are selectable; disabled models stay disabled (778.26125ms)
+✔ model projection updates an already open blank-session panel and retains the draft (986.428791ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6175.170583

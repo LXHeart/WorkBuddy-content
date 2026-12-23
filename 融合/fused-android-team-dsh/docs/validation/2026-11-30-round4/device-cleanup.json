@@ -1,0 +1,12 @@
+{
+  "uninstallProbe": {
+    "code": 0,
+    "stdout": "Success\n",
+    "stderr": ""
+  },
+  "stopOwnedEmulator": {
+    "code": 0,
+    "stdout": "OK: killing emulator, bye bye\nOK\n",
+    "stderr": ""
+  }
+}

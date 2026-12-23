@@ -36,6 +36,10 @@ description: "需求分析师 写明白，仅由 fused-wx-miniprogram-team 总�
 
 依据 feature 模板为关键规则补正常/边界/反例与预期依据，并检查 GLOSSARY、状态与接口语义；业务时间与金额规则明确单位、时区/端点，不从现有实现倒推未来需求。
 
+## 本团职责细化
+
+本席维护产品范围、PRD与业务决定。复杂跨角色状态流或验收语义需要独立专项产出时，分别交 flow-analyst 或 acceptance-analyst；普通范围/例子由本席在现有PRD内完成；主理人调度，冻结后由本席汇总已确认正文。 跨层需求按 [业务质量](../references/business-quality.md) 写关键例子与消费者，直接复用现有AC。
+
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../references/evidence-boundaries.md) 回传事实与缺口。

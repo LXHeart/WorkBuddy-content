@@ -1,0 +1,28 @@
+{
+  "visible": [
+    "android_accept",
+    "android_dispatch",
+    "android_evaluate",
+    "android_evidence",
+    "android_init",
+    "android_list",
+    "android_prepare_comparison",
+    "android_publish",
+    "android_reconcile",
+    "android_report",
+    "android_rollback",
+    "android_run_comparison",
+    "android_status",
+    "android_validate",
+    "edit",
+    "glob",
+    "grep",
+    "read",
+    "read_image",
+    "write"
+  ],
+  "leadWriteGuard": null,
+  "leadAskUserVisible": false,
+  "lateToolVisible": true,
+  "lateToolGuard": null
+}

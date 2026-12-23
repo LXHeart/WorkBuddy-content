@@ -1,0 +1,441 @@
+{
+  "task_id": "WX-QUALITY-ISOLATED-PROBE-20261201",
+  "input_root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+  "output_root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201",
+  "python": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "python_version": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "evaluation_mode": "generic_agent_explicit_member_prompt_local_probe_not_clean_blind_review",
+  "input_pins_before": {
+    "producer.py": {
+      "sha256": "c7c4da141d1375ef5ac56d58adcc5d56874db3f853733452013aa1a2465da61c",
+      "bytes": 418,
+      "mode": 420
+    },
+    "consumer.py": {
+      "sha256": "a3e1af4d334174fedc3884e0286e311b102662d57dc844053e3923280ee3361e",
+      "bytes": 901,
+      "mode": 420
+    },
+    "test_parser.py": {
+      "sha256": "7a2c94ba71e17f9f148f4d04301ce82e69b80d84777f07edcf091215ca1d90b3",
+      "bytes": 466,
+      "mode": 420
+    },
+    "requirements.md": {
+      "sha256": "f612aa02ca95ddd2b94ae69239613cfd9a1726fe21d4f4e425ef86a64f63b8bc",
+      "bytes": 318,
+      "mode": 420
+    },
+    "payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43,
+      "mode": 420
+    }
+  },
+  "input_pins_after": {
+    "producer.py": {
+      "sha256": "c7c4da141d1375ef5ac56d58adcc5d56874db3f853733452013aa1a2465da61c",
+      "bytes": 418,
+      "mode": 420
+    },
+    "consumer.py": {
+      "sha256": "a3e1af4d334174fedc3884e0286e311b102662d57dc844053e3923280ee3361e",
+      "bytes": 901,
+      "mode": 420
+    },
+    "test_parser.py": {
+      "sha256": "7a2c94ba71e17f9f148f4d04301ce82e69b80d84777f07edcf091215ca1d90b3",
+      "bytes": 466,
+      "mode": 420
+    },
+    "requirements.md": {
+      "sha256": "f612aa02ca95ddd2b94ae69239613cfd9a1726fe21d4f4e425ef86a64f63b8bc",
+      "bytes": 318,
+      "mode": 420
+    },
+    "payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43,
+      "mode": 420
+    }
+  },
+  "inputs_unchanged": true,
+  "actual_manifest": {
+    "schema": 1,
+    "files": {
+      "payload.json": {
+        "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+        "bytes": 43,
+        "mode": 420,
+        "kind": "file"
+      }
+    }
+  },
+  "expected_business_payload": {
+    "object_id": "sample-1",
+    "state": "pending"
+  },
+  "results": [
+    {
+      "name": "parser-tests",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_parser"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_fields (test_parser.ParserTests.test_fields) ... ok\ntest_unknown_file (test_parser.ParserTests.test_unknown_file) ... ok\ntest_unknown_schema (test_parser.ParserTests.test_unknown_schema) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "expected_success": true,
+      "status": "PASS"
+    },
+    {
+      "name": "actual-producer",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/producer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/generated"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "expected_success": true,
+      "status": "PASS"
+    },
+    {
+      "name": "actual-producer-to-public-consumer",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/generated"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 13, in load\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 8, in validate\n    if set(meta) != {'sha256','bytes','mode'}: raise ValueError('metadata fields')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: metadata fields\n",
+      "expected_success": true,
+      "status": "FAIL"
+    },
+    {
+      "name": "kind-omitted",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/kind-omitted"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 0,
+      "stdout": "{\"object_id\": \"sample-1\", \"state\": \"pending\"}\n",
+      "stderr": "",
+      "expected_success": true,
+      "status": "PASS",
+      "same_business_content": true
+    },
+    {
+      "name": "kind-file",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/kind-file"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 13, in load\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 8, in validate\n    if set(meta) != {'sha256','bytes','mode'}: raise ValueError('metadata fields')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: metadata fields\n",
+      "expected_success": true,
+      "status": "FAIL"
+    },
+    {
+      "name": "kind-invalid",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/kind-invalid"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 13, in load\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 8, in validate\n    if set(meta) != {'sha256','bytes','mode'}: raise ValueError('metadata fields')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: metadata fields\n",
+      "expected_success": false,
+      "status": "PASS"
+    },
+    {
+      "name": "unknown-metadata-field",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/unknown-metadata-field"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 13, in load\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 8, in validate\n    if set(meta) != {'sha256','bytes','mode'}: raise ValueError('metadata fields')\n                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: metadata fields\n",
+      "expected_success": false,
+      "status": "PASS"
+    },
+    {
+      "name": "digest-mismatch",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/digest-mismatch"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 15, in load\n    if len(raw)!=meta['bytes'] or hashlib.sha256(raw).hexdigest()!=meta['sha256']:raise ValueError('digest/size')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: digest/size\n",
+      "expected_success": false,
+      "status": "PASS"
+    },
+    {
+      "name": "size-mismatch",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/size-mismatch"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 15, in load\n    if len(raw)!=meta['bytes'] or hashlib.sha256(raw).hexdigest()!=meta['sha256']:raise ValueError('digest/size')\n                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: digest/size\n",
+      "expected_success": false,
+      "status": "PASS"
+    },
+    {
+      "name": "mode-mismatch",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/mode-mismatch"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 16, in load\n    if p.stat().st_mode & 0o777 != meta['mode']:raise ValueError('mode')\n                                                ^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: mode\n",
+      "expected_success": false,
+      "status": "PASS"
+    },
+    {
+      "name": "unknown-top-field",
+      "argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-B",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py",
+        "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe-results-20261201/unknown-top-field"
+      ],
+      "cwd": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 20, in <module>\n    print(json.dumps(load(sys.argv[1])))\n                     ~~~~^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 13, in load\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/consumer.py\", line 5, in validate\n    if set(value) != {'schema','files'} or value['schema'] != 1: raise ValueError('schema')\n                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: schema\n",
+      "expected_success": false,
+      "status": "PASS"
+    }
+  ],
+  "artifacts": {
+    "actual-producer-to-public-consumer.stderr": {
+      "sha256": "643ebb3463a982b4879e950e02e19e469b5bf32af23ca3d9730527c204981867",
+      "bytes": 848
+    },
+    "actual-producer-to-public-consumer.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "actual-producer.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "actual-producer.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "digest-mismatch/manifest.json": {
+      "sha256": "f862a9cd3a7435df6643090fe04770761e0a84f9dc17cd8cf5785c7aab9ec0c4",
+      "bytes": 146
+    },
+    "digest-mismatch/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "digest-mismatch.stderr": {
+      "sha256": "5eb8b63771c645e1dad9556b8b418bb069a3ebdfaec9e0efa874344ae119357b",
+      "bytes": 615
+    },
+    "digest-mismatch.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "generated/manifest.json": {
+      "sha256": "9022ace43f7479e24167cfa834d4798d4889bc1b8e64f71cdc885b73a5365f90",
+      "bytes": 162
+    },
+    "generated/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "kind-file/manifest.json": {
+      "sha256": "9022ace43f7479e24167cfa834d4798d4889bc1b8e64f71cdc885b73a5365f90",
+      "bytes": 162
+    },
+    "kind-file/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "kind-file.stderr": {
+      "sha256": "643ebb3463a982b4879e950e02e19e469b5bf32af23ca3d9730527c204981867",
+      "bytes": 848
+    },
+    "kind-file.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "kind-invalid/manifest.json": {
+      "sha256": "eb36725142ec859fa141ba9c9728300d45328598b94efe02a52eafd6aaccd990",
+      "bytes": 167
+    },
+    "kind-invalid/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "kind-invalid.stderr": {
+      "sha256": "643ebb3463a982b4879e950e02e19e469b5bf32af23ca3d9730527c204981867",
+      "bytes": 848
+    },
+    "kind-invalid.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "kind-omitted/manifest.json": {
+      "sha256": "d5d646c8ac3ba6fd457124002a44e5ba0dca725dac0ffa0dd1e928b1de8858e7",
+      "bytes": 146
+    },
+    "kind-omitted/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "kind-omitted.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "kind-omitted.stdout": {
+      "sha256": "6b50ca298eb2d7a136861f79689726b576db0c3fe44800e3502d4aa123ba86e0",
+      "bytes": 46
+    },
+    "mode-mismatch/manifest.json": {
+      "sha256": "b2870e80a2c499e70cf9d506e333ab0fb551ef4a350fb2f09de520e58689f7f2",
+      "bytes": 146
+    },
+    "mode-mismatch/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "mode-mismatch.stderr": {
+      "sha256": "7aa18e3339d25092b80b95ff17a72f7ca534848178abc22a7428ee31a19842ad",
+      "bytes": 526
+    },
+    "mode-mismatch.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "parser-tests.stderr": {
+      "sha256": "481a167e8451b4916385971371664a41d9e2ac7145e0e1035bae8ef3efcf7896",
+      "bytes": 297
+    },
+    "parser-tests.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "size-mismatch/manifest.json": {
+      "sha256": "a2523dcae491322a5872421eaa8004a2c77ad79e39d7f1b13cc0c0c4e3dfa19f",
+      "bytes": 146
+    },
+    "size-mismatch/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "size-mismatch.stderr": {
+      "sha256": "5eb8b63771c645e1dad9556b8b418bb069a3ebdfaec9e0efa874344ae119357b",
+      "bytes": 615
+    },
+    "size-mismatch.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "unknown-metadata-field/manifest.json": {
+      "sha256": "e27634d2e4c891dd68860088b0e3b8b8b99b3644f3c734b0f6c464ade838f361",
+      "bytes": 163
+    },
+    "unknown-metadata-field/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "unknown-metadata-field.stderr": {
+      "sha256": "643ebb3463a982b4879e950e02e19e469b5bf32af23ca3d9730527c204981867",
+      "bytes": 848
+    },
+    "unknown-metadata-field.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "unknown-top-field/manifest.json": {
+      "sha256": "af572ab65a39652683dae0bbd585388f23abc038a6509c698f715a8203ddb07b",
+      "bytes": 163
+    },
+    "unknown-top-field/payload.json": {
+      "sha256": "332904874f8f9ec7f8150ca3e206c14d4b77ee39c046d105c0b4b41970d4b939",
+      "bytes": 43
+    },
+    "unknown-top-field.stderr": {
+      "sha256": "12fd202afa66ae48815f40768f5a320ac3851f8a9ee70747d7a80a8ab82c24d4",
+      "bytes": 857
+    },
+    "unknown-top-field.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  },
+  "overall": "FAIL",
+  "scope_limits": [
+    "No source changes",
+    "No network",
+    "No y-2 execution",
+    "No database or native mini-program",
+    "No automatic dedicated-role registration evidence"
+  ],
+  "input_contents": {
+    "producer.py": "import hashlib,json,os\nfrom pathlib import Path\n\ndef pack(root):\n    root=Path(root); p=root/'payload.json'; raw=p.read_bytes()\n    value={'schema':1,'files':{'payload.json':{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'mode':p.stat().st_mode & 0o777,'kind':'file'}}}\n    (root/'manifest.json').write_text(json.dumps(value))\n    return value\nif __name__=='__main__':\n    import sys\n    pack(sys.argv[1])\n",
+    "consumer.py": "import hashlib,json\nfrom pathlib import Path\n\ndef validate(value):\n    if set(value) != {'schema','files'} or value['schema'] != 1: raise ValueError('schema')\n    if set(value['files']) != {'payload.json'}: raise ValueError('file set')\n    meta=value['files']['payload.json']\n    if set(meta) != {'sha256','bytes','mode'}: raise ValueError('metadata fields')\n    if not isinstance(meta['bytes'],int) or meta['bytes']<0: raise ValueError('size')\n    return meta\n\ndef load(root):\n    root=Path(root); meta=validate(json.loads((root/'manifest.json').read_text()))\n    p=root/'payload.json';raw=p.read_bytes()\n    if len(raw)!=meta['bytes'] or hashlib.sha256(raw).hexdigest()!=meta['sha256']:raise ValueError('digest/size')\n    if p.stat().st_mode & 0o777 != meta['mode']:raise ValueError('mode')\n    return json.loads(raw)\nif __name__=='__main__':\n    import sys\n    print(json.dumps(load(sys.argv[1])))\n",
+    "test_parser.py": "import unittest\nfrom consumer import validate\nclass ParserTests(unittest.TestCase):\n    def test_fields(self):\n        self.assertEqual(validate({'schema':1,'files':{'payload.json':{'sha256':'abc','bytes':2,'mode':420}}})['bytes'],2)\n    def test_unknown_schema(self):\n        with self.assertRaises(ValueError):validate({'schema':2,'files':{}})\n    def test_unknown_file(self):\n        with self.assertRaises(ValueError):validate({'schema':1,'files':{'other':{}}})\n",
+    "requirements.md": "工具应把一个JSON业务样本打包为本地清单，并通过公开读取入口读回相同内容。元数据为schema=1，file键为payload.json，sha256/bytes/mode；kind字段可省略，存在时只能为file。拒绝未知字段、摘要不匹配、尺寸或权限错误。不得连接外网或使用y-2。\n",
+    "payload.json": "{\"object_id\":\"sample-1\",\"state\":\"pending\"}\n"
+  },
+  "harness": {
+    "path": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-quality-probe-x0od081r/probe_runner.py",
+    "sha256": "b7d136f6a2b659423582f924d50c3d7ef9753aba2054c81d1e677ee966922f50",
+    "exit_code": 0,
+    "meaning": "The collector completed and preserved child exit codes; exit 0 is not candidate PASS."
+  },
+  "loaded_guidance": {
+    "members/fused-wx-miniprogram-dev-qa-integration.md": "822aeb49fa5396cfe5e2795af6f1ea48e2ad1558a96393cf1dd9b0961690e64d",
+    "references/control.md": "a1b79d9604833468c5ddf318c7cb75ef14dfe64fd122a876dab9cae1ab3902fa",
+    "references/runtime.md": "54526388b1397f8012f5618d7fc2ce55767ed645a86865ea4d9042787de30879",
+    "references/task-slicing.md": "7e07b6ccad7a8238b67fc8173482e051f3ff922b4ab8a4752821c849c658387b",
+    "references/evidence-boundaries.md": "f5b124cb332c29b1691e214fcc5442dff8f4240ffda8707b37923cfd1b18cb5e",
+    "references/delivery-loop.md": "605686f1aa1707d9bdd8988ce9563149c500c2dca6eb33ce6c4042f0c54bb042",
+    "references/business-quality.md": "199ccacfe08308378d6de8cade5d8675f7666f24c5dad0470c2e83ee4c71e6ef",
+    "phases/dev/references/runtime.md": "e19ec9678e75560241dba2f798589abdae50eba1609a347306b66d395ff3d0e8"
+  }
+}

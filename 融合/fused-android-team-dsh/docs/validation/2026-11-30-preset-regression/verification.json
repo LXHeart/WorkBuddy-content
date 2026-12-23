@@ -1,0 +1,44 @@
+{
+  "version": "0.4.1",
+  "fullSuite": {
+    "passed": 366,
+    "failed": 0,
+    "skipped": 0,
+    "node": "v22.22.3"
+  },
+  "desktopHost": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "includesActualHistoricalSession": true
+  },
+  "reproducedPriorIsolationError": true,
+  "generatedPatchReproducible": true,
+  "missingHostGateExitCode": 1,
+  "frozenAssets": {
+    "checked": 97,
+    "changed": 0,
+    "skills": 78,
+    "localLinks": 117
+  },
+  "session": {
+    "id": "session-4ae2a6c4-403a-458c-ace4-909eba58bc1f",
+    "compressedBytes": 2092181,
+    "decodedBytes": 8911003,
+    "events": 2346,
+    "sha256": "3d539a494eb403bac6f76704b0609cd3fcce7f6737c923aeeaaf2eaaeea6ea56",
+    "unchanged": true,
+    "nativeRestore": "passed",
+    "presetBinding": "passed",
+    "archived": false,
+    "workspaceMembership": "CC-Helper-Android",
+    "uiRestore": "not-verified",
+    "uiBlocker": "macOS ScreenCaptureKit -3811"
+  },
+  "installedBundle": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+  "boundaries": [
+    "No live Desktop restart",
+    "No real model compaction request",
+    "No business project tests"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "bundle/README.md": {
+    "sha256": "23ee3c7bcf4abea8b3cfe158ec97202eb9ac0ad9ff51b0ce98ea1c5ffa67bd54",
+    "previousSha256": "d75dc695d2594c83e28ae311bbe6da252dcb5e13b805600a44a7db29e4f5a48a"
+  },
+  "bundle/index.mjs": {
+    "sha256": "d15fab89226cf26b1b96ddc283fe96e7efecc2a90c2c40cb4e340f3bc3e3fb8b",
+    "previousSha256": "f9dc9743bdad2031e007fe7b49024167a136c56ab092534ea5dbd0474eb0ba4a"
+  },
+  "bundle/lib/API.md": {
+    "sha256": "31e90f7be8f45eff5311dee53634784f197a2e36aa279be5912cd299c21e1ced",
+    "previousSha256": "2c05ef20bf848bb5c1a0a7b94a522b7b5e34745107f499e6b25992fcc188e47d"
+  },
+  "bundle/lib/queue.mjs": {
+    "sha256": "c2550c9aa7c480c3c0afe2eec54d5b689d2ed31aac5828303567b1dcf1168f11",
+    "previousSha256": "c472771da7d914216450126284a6fe6af115b6bcd9c010f1c2237e2ab2c39b3a"
+  },
+  "bundle/lib/release.mjs": {
+    "sha256": "b7bbaedd8c2c5203537ab1019972f09cfc87368d753f76ad429d2f163344dc43",
+    "previousSha256": "7fe8255b4f026df5a72b1e081fd0179eae13d2a0ee30dbbce73d8fe1e27119d6"
+  },
+  "bundle/package.json": {
+    "sha256": "47cec190f2301ac3fe983ce2f089267399703ea6f4eb120e5856eb59045c3ea2",
+    "previousSha256": "abc93ad1a6920d9fc1e3ebfd3b4d13e5decf034a135a5094662e540c4d9a7c9c"
+  },
+  "bundle/runtime/adapter.mjs": {
+    "sha256": "f9206fbab46c1bf020fa3db7d9d92a93d6911aa859d1547b720c8895d1fff208",
+    "previousSha256": "386908ef12c9f37f43ccb050257f1df8ce69ae2447d734c35f2af1745eed3759"
+  },
+  "bundle/runtime/model-pool-confirmation.mjs": {
+    "sha256": "a441b6571293efddb929d599d241d27127307414f308bd8216d4e492b698318e",
+    "previousSha256": "76a292ff06a8073fc99ef09796089772876c93f0fe1dda970915f7a80b79e7d5"
+  },
+  "bundle/runtime/model-pool-settings.mjs": {
+    "sha256": "fe9114d2d3a3acfec7058ef832a3ed26c4b18c205d3d813707a8fc35c72383b3",
+    "previousSha256": "78f8e7bd13f05cc6e464411ed5e44d6b84573da0a56a2179d9a03925487b1bde"
+  },
+  "bundle/runtime/parallel-evaluation.mjs": {
+    "sha256": "aac4edc873c91f15f8e25a63f839d6d6128591b4002d5958d5c21fd97d9aaf08",
+    "previousSha256": null
+  },
+  "bundle/runtime/results.mjs": {
+    "sha256": "33f03551b08b9ad21f1cf42f817c727f12aed1ba14503157711cd8f342de8bae",
+    "previousSha256": "588405f206a32dccd6e77f6b22cd8c3ba842290d640de47bd320c2c0ca6e220d"
+  },
+  "bundle/runtime/routing.mjs": {
+    "sha256": "eeee8453f77ad458dded1aaa80985e2ebe82c582e97f50e017bf778ba065a861",
+    "previousSha256": "beae45329505fece48126146ad1c9a8e3feb1942578e84ef2a66485fb5756e21"
+  },
+  "bundle/runtime/scheduler.mjs": {
+    "sha256": "6778250cefcb3d6e7fa146bd77e47956a386d50a4a1e693a95879aa617454b9d",
+    "previousSha256": "b48eb6f49c7fc074810300cf0e883d69ca6db156ae0dd6e77b672499f3884222"
+  },
+  "bundle/scope.mjs": {
+    "sha256": "274bba02ed08666953dacb43cbf421ca8b7e76a0f857a1a206ac3d48bf271b45",
+    "previousSha256": "3ab2e9d86e3b7e3472c290797a41adf8a21720b1293f51dfa0f615c3988e9de7"
+  },
+  "bundle/test/baseline.test.mjs": {
+    "sha256": "12e463d8a5ca99ad63b94ca67df67bb8b4a599b39c2147eaa6ddce5c4954ed4e",
+    "previousSha256": "0b16ef18547ac174c77edc5847d7da386264e8ec80682118da837f7c83602393"
+  },
+  "bundle/test/host-contract.test.mjs": {
+    "sha256": "7dd7dcc1e621fcfcc1317c707b8db542f426a675b03d96037c52cc6bb6b55b54",
+    "previousSha256": "83785876568ddf358a1a5e8d51f523a1b0651987c3e39f926c82c7676eba21d4"
+  },
+  "bundle/test/parallel-evaluation.test.mjs": {
+    "sha256": "df5082fea6304946f673a5ab03a9610b9a7b89f5428b8495760f43d6f76925fd",
+    "previousSha256": null
+  },
+  "model-pool-panel/README.md": {
+    "sha256": "6e7dad0b4ed897c5b7a3b97f0ce81e9c24d61606d384545bdf7a50fb4e6510ce",
+    "previousSha256": "9fc6b1380ce2433de352ec5204dd61fcff84c98fb5f8f6abf6b9b4316e5091e7"
+  },
+  "model-pool-panel/client.js": {
+    "sha256": "b8f8718943f93cd1e44838c411d3a852ca6c8f20eda6a2fe479aec498cd9e4e3",
+    "previousSha256": "1815fece3928f7f339f74e095eed84d9ddf4adad968b5c5382ae3d0e895c30b3"
+  },
+  "model-pool-panel/package.json": {
+    "sha256": "98815381d1239d94466f9ea0ffaa4cd42d962e7bc95a82bc408c735227ec6e6e",
+    "previousSha256": "9156da7e69fa794e230bdabf677a3eab3a1d17849a2cbb05ac7fa7d6e3db2e47"
+  },
+  "model-pool-panel/test/client.test.mjs": {
+    "sha256": "2a6b86556934a2d8df76ec98a50a31fed30e0051e1cfdd9824899f7473bd5fac",
+    "previousSha256": "3dfc73944044a0f4b7b0f5f60469571db56ef766cd027fce5c3e29a0492b1c45"
+  }
+}

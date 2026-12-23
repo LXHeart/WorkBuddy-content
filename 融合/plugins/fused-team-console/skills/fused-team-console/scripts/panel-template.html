@@ -3,7 +3,7 @@
   #ftc-panel .ftc-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;border:1px solid var(--border,rgba(26,28,31,0.08));font-size:12px;background:var(--muted,rgba(26,28,31,0.10));color:var(--muted-foreground,rgba(26,28,31,0.494));max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #ftc-panel .ftc-chip model{font-weight:500;color:var(--card-foreground,rgb(26,28,31))}
   #ftc-panel .ftc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
-  #ftc-panel .ftc-team-1{background:var(--viz-series-1,rgb(51,156,255))}#ftc-panel .ftc-team-2{background:var(--viz-series-2,rgb(243,136,59))}#ftc-panel .ftc-team-3{background:var(--viz-series-3,rgb(93,201,119))}#ftc-panel .ftc-team-4{background:var(--viz-series-4,rgb(170,112,230))}
+  #ftc-panel .ftc-team-1{background:var(--viz-series-1,rgb(51,156,255))}#ftc-panel .ftc-team-2{background:var(--viz-series-2,rgb(243,136,59))}#ftc-panel .ftc-team-3{background:var(--viz-series-3,rgb(93,201,119))}#ftc-panel .ftc-team-4{background:var(--viz-series-4,rgb(170,112,230))}#ftc-panel .ftc-team-5{background:var(--viz-series-5,rgb(155,121,236))}
   #ftc-panel .ftc-drift{background:rgba(255,195,0,0.14);border:1px solid var(--yellow,rgb(255,195,0));color:var(--foreground,rgb(26,28,31))}
   #ftc-panel .ftc-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--muted,rgba(26,28,31,0.10));min-width:120px}
   #ftc-panel .ftc-bar i{display:block;height:100%}
@@ -28,6 +28,14 @@
   /* ③ 逐席还原按钮:新思考档格内 select+按钮同行 */
   #ftc-panel .ftc-thought-cell{display:flex;align-items:center;gap:6px}
   #ftc-panel .ftc-thought-cell select.form-select{flex:1 1 auto;width:auto;min-width:120px}
+  #ftc-panel .ftc-chain{display:flex;flex-direction:column;gap:3px;min-width:150px}
+  #ftc-panel .ftc-chain-chips{display:flex;flex-wrap:wrap;gap:4px}
+  #ftc-panel .ftc-chain .ftc-chip.ftc-chain-active{border-color:rgb(243,136,59);color:var(--card-foreground,rgb(26,28,31));font-weight:600}
+  #ftc-panel .ftc-chain-slots{display:flex;flex-direction:column;gap:3px;margin-top:2px}
+  #ftc-panel .ftc-chain-slots select.form-select{min-width:140px}
+  /* v0.3.2 链槽行:模型+思考档两下拉同排,各占一半伸缩(min-width 沿用链槽规则) */
+  #ftc-panel .ftc-chain-slot-row{display:flex;gap:4px;align-items:center}
+  #ftc-panel .ftc-chain-slot-row select.form-select{flex:1 1 140px}
   #ftc-panel .ftc-revert{flex:none;padding:2px 8px;font-size:12px}
   /* 宿主 .btn,.nav-link{display:inline-flex} 与本模板兜底层同款规则均压过 UA [hidden],
      漂移请求钮/复制钮/还原钮 hidden=true 时在 iframe 与独立打开同样可见可点,!important 保证高于一切 display 声明 */
@@ -210,6 +218,7 @@
         <button type="button" class="nav-link" data-stage="test" aria-pressed="false">③测试</button>
       </div>
       <span class="ftc-note" id="ftc-handoff-filter-note"></span>
+      <span class="ftc-note">本视图仅覆盖 ①→②→③ 小程序三团交接链;安卓团与小程序全流程团(wx)不在该链,不参与扫描。</span>
     </div>
     <div class="viz-row" id="ftc-handoff-projline" style="margin-bottom:8px"></div>
     <div class="viz-row" id="ftc-handoff-pipeline" style="margin-bottom:10px"></div>
@@ -280,7 +289,7 @@
   function providerShort(m){ if(!m) return ''; var i = m.lastIndexOf('/'); return i>=0 ? m.slice(0,i) : ''; }
   function providerAlias(p){ var i = p.lastIndexOf(':'); return i>=0 ? p.slice(i+1) : p; }
   function qualified(m){ return m ? providerAlias(providerShort(m)) + '/' + modelShort(m) : '默认'; }
-  var TEAM_COLOR = {req:'ftc-team-1', dev:'ftc-team-2', test:'ftc-team-3', android:'ftc-team-4'};
+  var TEAM_COLOR = {req:'ftc-team-1', dev:'ftc-team-2', test:'ftc-team-3', android:'ftc-team-4', wx:'ftc-team-5'};
   var TAG_TEXT = {'in-use':'在用', 'used':'历史用过', 'available':'未用过'};
 
   var allSeats = [];
@@ -291,10 +300,21 @@
   // ---------- Tab 1: 席位与模型 ----------
   var driftSeats = allSeats.filter(function(s){ return s.drift_fields.length > 0 || s.format_drift; });
   var editedSeats = allSeats.filter(function(s){ return s.installed_edited === true; });
-  // 口径:drift=值/格式漂移(含待应用);edited=安装件≠package-manifest(手改,SKILL §2 闸门与解锁口径)
-  $('ftc-drift-chip').textContent = driftSeats.length
-    ? '⚠ ' + driftSeats.length + ' 个席位漂移(其中手改 ' + editedSeats.length + ' 个)' : '无漂移,配置与安装件一致';
-  $('ftc-drift-chip').classList.toggle('ftc-drift', driftSeats.length > 0);
+  // 口径:drift=值/格式漂移;edited=安装件sha≠package-manifest(手改,SKILL §2 闸门口径,
+  // 含 body 手改等无 frontmatter 漂移的席位,不与 drift 互为子集);待应用=漂移且安装件==manifest
+  var pendingSeats = driftSeats.filter(function(s){ return s.installed_edited === false; });
+  // 三分态文案:无异常 / 漂移全待应用 / 漂移(或安装件)含手改;手改数按 §2 闸门口径全席统计
+  var chipTxt;
+  if (!driftSeats.length && !editedSeats.length){
+    chipTxt = '无漂移,配置与安装件一致';
+  } else if (editedSeats.length){
+    chipTxt = '⚠ ' + (driftSeats.length ? '漂移 ' + driftSeats.length + ':' : '') +
+      '手改 ' + editedSeats.length + '/待应用 ' + pendingSeats.length;
+  } else {
+    chipTxt = '⚠ 漂移 ' + driftSeats.length + ':待应用 ' + pendingSeats.length;
+  }
+  $('ftc-drift-chip').textContent = chipTxt;
+  $('ftc-drift-chip').classList.toggle('ftc-drift', driftSeats.length > 0 || editedSeats.length > 0);
   $('ftc-drift-request').hidden = driftSeats.length === 0;
 
   var modelOptions = DATA.models || [];
@@ -322,8 +342,12 @@
     });
   }
 
-  // 思考档选项:优先目录 reasoning_levels(标注 default_level),无目录条目回退固定档位
-  // (MiniMax 家族五档回退);options=目录 variants 原样(展示侧等级排序),不注入在用值
+  // 思考档选项:优先目录 reasoning_levels(标注 default_level);options=目录档位原样
+  // (展示侧等级排序),不注入在用值。目录来自两种宿主 schema:内建渠道
+  // reasoning.variants,provider 条目(magpie 下 deepseek/glm 等)reasoning.levels,
+  // 均在 collect.py 加载时归一;MiniMax 家族五档回退也在采集侧完成
+  // (reasoning_face 按家族注入 reasoning_levels);本常量仅为采集产物缺目录条目模型的
+  // 面板侧兜底(high/xhigh),不做家族区分
   var THOUGHT_FALLBACK = ['high', 'xhigh'];
   function catalogOf(modelValue){
     for (var i = 0; i < modelOptions.length; i++){
@@ -333,7 +357,8 @@
     return null;
   }
   // 档位中文标签(展示侧静态映射,对齐宿主 UI 文案;数据契约不变,写入与请求值仍用原始 id)
-  var THOUGHT_LABELS = {low: '低', medium: '中', high: '高', xhigh: '极高', max: '最高'};
+  // disabled=关闭 thinking(DeepSeek/magpie 目录含该档),展示为「关闭」、排序落未知 id 段(最后)
+  var THOUGHT_LABELS = {disabled: '关闭', low: '低', medium: '中', high: '高', xhigh: '极高', max: '最高'};
   var LEVEL_RANK = {low: 0, medium: 1, high: 2, xhigh: 3, max: 4};
   function thoughtLabel(lv, levels){
     if (lv == null || lv === '') return null;
@@ -419,6 +444,109 @@
     refreshPending();
   });
 
+  // 链槽默认档=该模型目录(或回退)档位中等级最高者(与 fillThoughtSelect 的 base 同语义);
+  // v0.3.2 起链槽思考档可选:默认仍落最高档,用户可在档位下拉改选任意档
+  function defaultThoughtFor(modelValue){
+    var cat = catalogOf(modelValue);
+    var levels = (cat ? cat.reasoning_levels : THOUGHT_FALLBACK).slice();
+    var base = '', bestRank = -1;
+    levels.forEach(function(lv){
+      if (lv == null || lv === '') return;
+      if (LEVEL_RANK.hasOwnProperty(lv) && LEVEL_RANK[lv] > bestRank){ bestRank = LEVEL_RANK[lv]; base = lv; }
+    });
+    return base || null;
+  }
+  // 备用槽行(v0.3.2)=模型下拉+思考档下拉(class 含 ftc-chain-thought,结构检查锚点):
+  // 空模型=无备用(档位下拉禁用+清空);选模型→档位 options=该模型目录(与主席位 levelsForModel
+  // 同源)、默认选最高默认档(与主席位 fillThoughtSelect base/defaultThoughtFor 同语义),
+  // 可改选任意档位;初值=配置链该槽的模型与档位(目录外模型补挂选项防静默丢值)。
+  // 槽内选定即入 pending(配链=预授权:额度耗尽将自动 备用1→备用2)。
+  // 冲突校验(两槽重复/备用=主模型)见 chainConflicts,经 refreshPending 标红、applyText 附警示
+  // 槽位档位回填共用:按模型重建 options 后回填指定档位;未指定=落默认最高档;
+  // 档位不在该模型目录=原值补挂选项(thoughtLabel 同源,目录外显示原始 id,不译不改)
+  function applySlotThought(selT, modelValue, want){
+    delete selT.dataset.userPicked;  // 程序化回填路径(建槽/恢复/还原):先清显式改选标,防止
+    // fillThoughtSelect 的 userPicked keep 分支把旧选择顶掉配置/默认档(keep 仅属用户手改场景)
+    fillThoughtSelect(selT, modelValue);
+    if (!want) return;
+    var known = Array.prototype.some.call(selT.options, function(o){ return o.value === want; });
+    if (!known){
+      var extra = document.createElement('option');
+      extra.value = want; extra.textContent = thoughtLabel(want, levelsForModel(modelValue, null)) || want;
+      selT.appendChild(extra);
+    }
+    selT.value = want;
+  }
+  function chainSlotRow(s, ci){
+    var cfg = (s.fallbackChain || [])[ci];
+    var row = document.createElement('div');
+    row.className = 'ftc-chain-slot-row';
+    var sel = document.createElement('select');
+    sel.className = 'form-select form-select-sm';
+    sel.dataset.seatChainSlot = s.agent + ':' + ci;
+    fillModelSelect(sel, false);
+    var none = document.createElement('option');
+    none.value = ''; none.textContent = '无备用';
+    sel.insertBefore(none, sel.firstChild);
+    var selT = document.createElement('select');
+    selT.className = 'form-select form-select-sm ftc-chain-thought';
+    selT.dataset.seatChainThought = s.agent + ':' + ci;
+    selT.disabled = true;  // 无备用=禁用+空,选模型后由 change 处理器启用并填充
+    if (cfg && cfg.model){
+      var known = Array.prototype.some.call(sel.options, function(o){ return o.value === cfg.model; });
+      if (!known){
+        var extra = document.createElement('option');
+        extra.value = cfg.model; extra.textContent = modelShort(cfg.model) + '(目录外)';
+        sel.insertBefore(extra, none.nextSibling);
+      }
+      sel.value = cfg.model;
+      selT.disabled = false;
+      // 配置档位原样回填;未配置档位=落该模型最高默认档(不标 userPicked:换模型取新默认,
+      // 与主席位"自动落档不标"同源,仅用户显式改选才 keep)
+      applySlotThought(selT, cfg.model, cfg.thoughtLevel);
+    } else {
+      sel.value = '';
+    }
+    sel.addEventListener('change', function(){
+      if (sel.value){
+        selT.disabled = false;
+        // 换模型→重建档位 options 并落新模型默认最高档(userPicked keep 语义与主席位同源)
+        fillThoughtSelect(selT, sel.value);
+      } else {
+        selT.innerHTML = '';
+        selT.disabled = true;
+        delete selT.dataset.userPicked;
+      }
+      refreshPending();
+    });
+    selT.addEventListener('change', function(){
+      if (selT.value) selT.dataset.userPicked = '1';  // 显式改选档位,换模型时按主席位语义 keep
+      refreshPending();
+    });
+    row.appendChild(sel);
+    row.appendChild(selT);
+    return row;
+  }
+  // 恢复主模型请求文本:走确认闸门(不属于链内免确认)
+  var RESTORE_PROMPT_HEADER = '【fused-team-console 恢复请求 v1】';
+  function restoreText(s){
+    var st = s.fallbackState || {};
+    var prim = st.primary || {};
+    return RESTORE_PROMPT_HEADER + '\n席位: ' + s.agent +
+      '\n当前: 备用' + ((st.activeIndex != null ? st.activeIndex : -1) + 1) + ' ' + qualified(s.installed.model) +
+      '\n恢复到主模型: ' + (prim.model ? qualified(prim.model) : '(未知)') +
+      '\n请按协议执行:复述确认→fallback_ops --seat ' + s.agent + ' --restore --apply→按团安装管线→新会话生效;此请求走确认闸门,不属于链内免确认。';
+  }
+  function sendRestoreRequest(s){
+    var text = restoreText(s);
+    if (hasZcode){
+      window.zcode.sendFollowUpMessage({ prompt: text, title: '恢复 ' + s.short + ' 主模型' })
+        .catch(function(){ copyWithFallback(text, $('ftc-apply-note'), $('ftc-pending')); });
+    } else {
+      copyWithFallback(text, $('ftc-apply-note'), $('ftc-pending'));
+    }
+  }
+
   // 席位表:四团各占一个 tabpanel(hidden 切换,DOM 常驻——pending select、已填思考档 options、
   // widgetState restore 均不受页签影响;querySelector 对 hidden 子树照常生效)
   var teamsBox = $('ftc-seat-teams');
@@ -440,13 +568,16 @@
     pane.appendChild(el('h3', null, t.team_label + ' · ' + t.skill));
     var wrap = el('div', 'table-responsive');
     var table = el('table', 'table table-sm');
-    table.innerHTML = '<thead><tr><th>席位</th><th>当前模型(安装件)</th><th>思考档</th><th>新模型</th><th>新思考档</th></tr></thead>';
+    table.innerHTML = '<thead><tr><th>席位</th><th>当前模型(安装件)</th><th>思考档</th><th>新模型</th><th>新思考档</th><th>降级链(备用1→备用2)</th></tr></thead>';
     var tb = el('tbody');
     t.seats.forEach(function(s){
       var tr = document.createElement('tr');
       if (s.drift_fields.length || s.format_drift){
         tr.title = '漂移: ' + (s.drift_fields.join(', ') || 'frontmatter格式') +
           (s.installed_edited === true ? ';手改(安装件≠manifest)' : (s.installed_edited === false ? ';待应用(安装件==manifest)' : ''));
+      } else if (s.installed_edited === true){
+        // body 手改等无 frontmatter 漂移的手改席位:行级同样给出说明(SKILL §2 闸门口径)
+        tr.title = '手改(安装件≠manifest,frontmatter 无漂移)';
       }
       var tdName = document.createElement('td');
       var dot = el('span', 'ftc-dot ' + (TEAM_COLOR[s.team] || ''));
@@ -457,13 +588,22 @@
       tr.appendChild(tdName);
 
       var tdCur = document.createElement('td');
-      tdCur.appendChild(el('span', 'ftc-chip', modelShort(s.installed.model)));
-      var pn = el('div', 'ftc-note', providerShort(s.installed.model) || '未配置');
-      tdCur.appendChild(pn);
+      if (!s.installed.exists){
+        tdCur.appendChild(el('span', 'ftc-chip ftc-drift', '未安装'));
+        tdCur.appendChild(el('div', 'ftc-note', '配置已就绪,装后显示安装值'));
+      } else {
+        tdCur.appendChild(el('span', 'ftc-chip', modelShort(s.installed.model)));
+        var pn = el('div', 'ftc-note', providerShort(s.installed.model) || '未配置');
+        tdCur.appendChild(pn);
+      }
       tr.appendChild(tdCur);
 
       var tdTh = document.createElement('td');
-      tdTh.appendChild(el('span', 'ftc-chip', thoughtLabel(s.installed.thoughtLevel, levelsForModel(null, s)) || '默认'));
+      if (!s.installed.exists){
+        tdTh.appendChild(el('span', 'ftc-note', '—'));
+      } else {
+        tdTh.appendChild(el('span', 'ftc-chip', thoughtLabel(s.installed.thoughtLevel, levelsForModel(null, s)) || '默认'));
+      }
       tr.appendChild(tdTh);
 
       var tdNewM = document.createElement('td');
@@ -502,9 +642,57 @@
       tdNewT.appendChild(tCell);
       tr.appendChild(tdNewT);
 
-      if (s.drift_fields.length || s.format_drift){
+      // 降级链格:位置说明+chips(激活备用高亮)+降级中的恢复按钮+两个备用槽(降级中禁改)
+      var tdChain = document.createElement('td');
+      var chainBox = el('div', 'ftc-chain');
+      var pos = s.fallbackPosition;
+      var cfgChain = s.fallbackChain || [];
+      if (cfgChain.length || s.fallbackState){
+        var posTxt = (pos === 0 || pos === 1) ? '▶ 备用' + (pos + 1) + ' 承载中' : '主模型承载';
+        var stNote = s.fallbackState ? ' · 降级于 ' + fmtWhen(s.fallbackState.degradedAt) : ' · 链就绪';
+        chainBox.appendChild(el('div', 'ftc-note', posTxt + stNote));
+        var chips = el('div', 'ftc-chain-chips');
+        cfgChain.forEach(function(c, ci){
+          // v0.3.2 chip 文本同步带档位(thoughtLabel 同源映射;目录外/未知 id 显示原始 id)
+          var tl = c.thoughtLevel ? '·' + (thoughtLabel(c.thoughtLevel, levelsForModel(c.model, null)) || c.thoughtLevel) : '';
+          var chip = el('span', 'ftc-chip' + (pos === ci ? ' ftc-chain-active' : ''), '备' + (ci + 1) + ' ' + modelShort(c.model) + tl);
+          var cat = catalogOf(c.model);
+          chip.title = qualified(c.model) + (c.thoughtLevel ? ' · ' + (thoughtLabel(c.thoughtLevel, cat && cat.reasoning_levels) || c.thoughtLevel) : '');
+          chips.appendChild(chip);
+        });
+        chainBox.appendChild(chips);
+      } else {
+        chainBox.appendChild(el('div', 'ftc-note', '未配链'));
+      }
+      if (s.fallbackState){
+        var rsb = el('button', 'btn btn-ghost ftc-revert', '恢复主模型');
+        rsb.type = 'button';
+        rsb.title = '生成恢复请求:当前备用 → 主模型(走确认闸门,不走链内免确认)';
+        rsb.addEventListener('click', function(ev){ ev.stopPropagation(); sendRestoreRequest(s); });
+        chainBox.appendChild(rsb);
+      }
+      var slotsBox = el('div', 'ftc-chain-slots');
+      if (s.fallbackState){
+        slotsBox.title = '席位降级中:先恢复主模型,再修改降级链(fallback_ops 拒绝降级中重配链)';
+      }
+      [0, 1].forEach(function(ci){
+        var slotRow = chainSlotRow(s, ci);
+        if (s.fallbackState){
+          // 降级中禁改链(fallback_ops 拒绝降级中重配链):槽行两个下拉一并禁用
+          slotRow.querySelectorAll('select').forEach(function(x){ x.disabled = true; });
+        }
+        slotsBox.appendChild(slotRow);
+      });
+      chainBox.appendChild(slotsBox);
+      tdChain.appendChild(chainBox);
+      tr.appendChild(tdChain);
+
+      if (s.drift_fields.length || s.format_drift || s.installed_edited === true){
         var tdBad = document.createElement('td');
-        tdBad.appendChild(el('span', 'ftc-chip ftc-drift', s.installed_edited === true ? '漂移·手改' : '漂移'));
+        // 手改席位(含 body 手改等无漂移信号者)一律显示「手改」chip,与汇总 chip/§2 闸门口径对齐
+        tdBad.appendChild(el('span', 'ftc-chip ftc-drift', s.installed_edited === true
+          ? ((s.drift_fields.length || s.format_drift) ? '漂移·手改' : '手改')
+          : '漂移'));
         tr.appendChild(tdBad);
       }
       tb.appendChild(tr);
@@ -569,25 +757,93 @@
   }
   root.querySelectorAll('.nav[role="tablist"]').forEach(wireTablist);
 
-  // 待应用变更
+  // 待应用变更(v2:model/thoughtLevel 语义同 v1;新增 fallbackChain=降级链编辑,
+  // []=清除链;配链=预授权,额度耗尽时链内自动切换免二次确认)
   function collectChanges(){
     var changes = {};
     allSeats.forEach(function(s){
-      var mv = root.querySelector('select[data-seat-model="'+s.agent+'"]').value;
-      if (!mv) return;
-      var selT = root.querySelector('select[data-seat-thought="'+s.agent+'"]');
-      var ch = { model: mv };
-      if (selT.value) ch.thoughtLevel = selT.value;
-      // no-op 不进清单:选回与安装件相同的模型、且思考档亦同(未选=不改档)时,该席无变化,
-      // 不入 pending、不启用应用钮(协议中 thoughtLevel 键缺省=不改档,null=清除,见 SKILL §2)
-      var tSame = ch.thoughtLevel === undefined || ch.thoughtLevel === s.installed.thoughtLevel;
-      if (mv === s.installed.model && tSame) return;
-      changes[s.agent] = ch;
+      var ch = {};
+      var selM = root.querySelector('select[data-seat-model="'+s.agent+'"]');
+      var mv = selM ? selM.value : '';
+      if (mv){
+        var selT = root.querySelector('select[data-seat-thought="'+s.agent+'"]');
+        var chm = { model: mv };
+        if (selT && selT.value) chm.thoughtLevel = selT.value;
+        // no-op 不进清单:选回与安装件相同的模型、且思考档亦同(未选=不改档)
+        var tSame = chm.thoughtLevel === undefined || chm.thoughtLevel === s.installed.thoughtLevel;
+        if (!(mv === s.installed.model && tSame)){
+          ch.model = chm.model;
+          if (chm.thoughtLevel !== undefined) ch.thoughtLevel = chm.thoughtLevel;
+        }
+      }
+      // 降级链槽:模型序列或档位与配置链不同的才入 pending;降级中槽被禁用(值未变,自然 no-op)。
+      // v0.3.2 链条目带 thoughtLevel(槽位档位下拉所选;空值省略该键,与 fallback_ops 归一一致)
+      var slotVals = [0, 1].map(function(ci){
+        var sel = root.querySelector('select[data-seat-chain-slot="'+s.agent+':'+ci+'"]');
+        return sel ? (sel.value || '') : '';
+      });
+      var slotThoughts = [0, 1].map(function(ci){
+        var selT = root.querySelector('select[data-seat-chain-thought="'+s.agent+':'+ci+'"]');
+        return selT ? (selT.value || '') : '';
+      });
+      var cfgModels = (s.fallbackChain || []).map(function(c){ return c.model; });
+      while (cfgModels.length < 2) cfgModels.push('');
+      var chainChanged = !(slotVals[0] === cfgModels[0] && slotVals[1] === cfgModels[1]);
+      if (!chainChanged){
+        // 模型未动但档位被改选:任一槽档位≠配置档位(未配置档位=该模型最高默认档)同样入 pending;
+        // 空值归一(''≡null/undefined):目录全为未知 id 档位时下拉取值 ''、默认档 null,视为一致
+        [0, 1].forEach(function(ci){
+          var cfgE = (s.fallbackChain || [])[ci];
+          var cfgTl = (cfgE && cfgE.thoughtLevel) || defaultThoughtFor(slotVals[ci]) || null;
+          if (slotVals[ci] && (slotThoughts[ci] || null) !== cfgTl) chainChanged = true;
+        });
+      }
+      if (chainChanged){
+        var newChain = [];
+        slotVals.forEach(function(sv, ci){
+          if (!sv) return;
+          var entry = { model: sv };
+          var tl = slotThoughts[ci] || defaultThoughtFor(sv);
+          if (tl) entry.thoughtLevel = tl;
+          newChain.push(entry);
+        });
+        ch.fallbackChain = newChain;
+      }
+      if (Object.keys(ch).length) changes[s.agent] = ch;
     });
     return changes;
   }
+  // 备用槽冲突校验(fallback_ops.validate_chain 规则的前置镜像):两槽重复、备用=该席
+  // 当前(或新选)主模型。validate_chain 以 zcode_frontmatter.model 为准,请求含新模型时
+  // 先落 config 再 --set-chain,故主模型=请求内新模型,否则配置侧主模型;链槽 select
+  // 实时值即"将写入的链"(未编辑时与配置链一致)。返回 {agent: [警示消息...]},供
+  // 待应用清单标红与变更请求文本附加警示行,不静默组装必被拒绝的请求
+  function chainConflicts(changes){
+    var out = {};
+    allSeats.forEach(function(s){
+      var pend = changes[s.agent] || {};
+      var primary = pend.model || (s.configured && s.configured.model) || '';
+      var slotVals = [0, 1].map(function(ci){
+        var sel = root.querySelector('select[data-seat-chain-slot="'+s.agent+':'+ci+'"]');
+        return sel ? (sel.value || '') : '';
+      });
+      var msgs = [];
+      if (slotVals[0] && slotVals[0] === slotVals[1]){
+        msgs.push('备用1/备用2 重复(' + modelShort(slotVals[0]) + ')');
+      }
+      [0, 1].forEach(function(ci){
+        if (slotVals[ci] && slotVals[ci] === primary){
+          msgs.push('备用' + (ci + 1) + ' ' + modelShort(slotVals[ci]) + '=该席' +
+            (pend.model ? '新选' : '当前') + '主模型');
+        }
+      });
+      if (msgs.length) out[s.agent] = msgs;
+    });
+    return out;
+  }
   function refreshPending(){
     var changes = collectChanges();
+    var conflicts = chainConflicts(changes);
     var ul = $('ftc-pending');
     ul.innerHTML = '';
     Object.keys(changes).forEach(function(agent){
@@ -608,6 +864,20 @@
         var to = thoughtLabel(changes[agent].thoughtLevel, levelsForModel(changes[agent].model, s));
         li.appendChild(document.createTextNode(li.textContent ? '; ' : ''));
         li.appendChild(document.createTextNode('思考档 ' + (thoughtLabel(s.installed.thoughtLevel, levelsForModel(null, s)) || '默认') + ' → ' + to));
+      }
+      if (changes[agent].fallbackChain !== undefined){
+        var fc = changes[agent].fallbackChain;
+        li.appendChild(document.createTextNode(li.textContent ? '; ' : ''));
+        // 链条目带档位展示(v0.3.2):「备1 模型·最高」;无档位条目(未选且无默认)仅显示模型
+        li.appendChild(document.createTextNode('降级链: ' + (fc.length ? fc.map(function(c){
+          return modelShort(c.model) + (c.thoughtLevel ? '·' + (thoughtLabel(c.thoughtLevel, levelsForModel(c.model, null)) || c.thoughtLevel) : '');
+        }).join(' → ') : '清除')));
+        li.appendChild(el('span', 'ftc-note', '(配链=预授权自动降级)'));
+      }
+      // 备用槽冲突:待应用条目内标红警示(fallback_ops validate_chain 将拒绝)
+      if (conflicts[agent]){
+        li.appendChild(el('div', 'ftc-err', '⚠ 备用槽冲突: ' + conflicts[agent].join(';') +
+          '(validate_chain 将拒绝,请先修正备用槽或新模型)'));
       }
       ul.appendChild(li);
     });
@@ -661,6 +931,40 @@
         for (var i = 0; i < allSeats.length; i++){
           if (allSeats[i].agent === agent){ seat = allSeats[i]; break; }
         }
+        // 链槽恢复(v0.3.2 模型+档位):回到保存的槽值(禁用槽跳过,保持配置值)。保存值已不在
+        // 当前选项(目录变更)→回退该槽配置值(与 resetSeatSelection 同语义;配置值在建槽时已补挂
+        // 选项防丢值),不得把旧存态改写成"清除降级链"的待应用变更;档位跟随模型回填
+        if (Array.isArray(pend[agent].fallbackChain)){
+          var cfgChain = (seat && seat.fallbackChain) || [];
+          [0, 1].forEach(function(ci){
+            var selC = root.querySelector('select[data-seat-chain-slot="'+agent+':'+ci+'"]');
+            var selCT = root.querySelector('select[data-seat-chain-thought="'+agent+':'+ci+'"]');
+            if (!selC || !selCT || selC.disabled) return;
+            var entry = pend[agent].fallbackChain[ci];
+            var cfg = cfgChain[ci];
+            var modelOk = function(v){
+              return !!v && Array.prototype.some.call(selC.options, function(o){ return o.value === v; });
+            };
+            if (!entry || !entry.model){
+              selC.value = '';  // 保存态该槽即空,按空恢复(档位随模型清空禁用)
+              selCT.innerHTML = ''; selCT.disabled = true; delete selCT.dataset.userPicked;
+              return;
+            }
+            if (modelOk(entry.model)){
+              selC.value = entry.model;
+            } else {
+              // 存态模型已不在目录:模型与档位都回退该槽配置值(v0.3.1 -1 语义,不改写成清除链)
+              var okCfg = cfg && modelOk(cfg.model);
+              if (!okCfg){ selC.value = ''; selCT.innerHTML = ''; selCT.disabled = true; delete selCT.dataset.userPicked; return; }
+              selC.value = cfg.model;
+              selCT.disabled = false;
+              applySlotThought(selCT, cfg.model, (cfg && cfg.thoughtLevel) || undefined);
+              return;
+            }
+            selCT.disabled = false;
+            applySlotThought(selCT, selC.value, entry.thoughtLevel);
+          });
+        }
         // 模型赋值后校验 selM.value===m:目录变更后旧 pending 模型不在 options 时赋值静默失败,
         // 此时不启用思考档,refreshPending 采集为无变更,persist 覆盖后旧 pending 静默丢弃
         if (m && selM){
@@ -688,7 +992,8 @@
       }
     } catch(e){}
   }
-  // 单席复位=ftc-clear 的逐席内核:模型回「选择模型」占位、思考档禁用+清空、清 userPicked 标
+  // 单席复位=ftc-clear 的逐席内核:模型回「选择模型」占位、思考档禁用+清空、清 userPicked 标、
+  // 链槽回到配置链值(不是清空——还原语义=撤销待应用编辑)
   function resetSeatSelection(agent){
     var selM = root.querySelector('select[data-seat-model="'+agent+'"]');
     var selT = root.querySelector('select[data-seat-thought="'+agent+'"]');
@@ -697,6 +1002,28 @@
     selT.innerHTML = '';
     selT.disabled = true;
     delete selT.dataset.userPicked;
+    var seat = null;
+    for (var i = 0; i < allSeats.length; i++){
+      if (allSeats[i].agent === agent){ seat = allSeats[i]; break; }
+    }
+    [0, 1].forEach(function(ci){
+      var selC = root.querySelector('select[data-seat-chain-slot="'+agent+':'+ci+'"]');
+      var selCT = root.querySelector('select[data-seat-chain-thought="'+agent+':'+ci+'"]');
+      if (!selC) return;
+      var cfg = seat && (seat.fallbackChain || [])[ci];
+      var okc = cfg && Array.prototype.some.call(selC.options, function(o){ return o.value === cfg.model; });
+      selC.value = (cfg && okc) ? cfg.model : '';
+      if (!selCT) return;
+      if (selC.value){
+        selCT.disabled = false;
+        // 档位回配置值;配置无档位=落该模型最高默认档(自动落档不标 userPicked)
+        applySlotThought(selCT, selC.value, cfg.thoughtLevel);
+      } else {
+        selCT.innerHTML = '';
+        selCT.disabled = true;
+        delete selCT.dataset.userPicked;
+      }
+    });
   }
   $('ftc-clear').addEventListener('click', function(){
     allSeats.forEach(function(s){ resetSeatSelection(s.agent); });  // 全清=逐席还原全体;批量区另清
@@ -711,11 +1038,31 @@
   var hasZcode = false;
   try { hasZcode = !!(window.zcode && window.zcode.sendFollowUpMessage); } catch(e){}
   var BARE_MODE_NOTE = '独立导出模式:请复制变更 JSON 交回会话执行';
-  var APPLY_PROMPT_HEADER = '【fused-team-console 变更请求 v1】';
+  var APPLY_PROMPT_HEADER = '【fused-team-console 变更请求 v2】';
   function applyText(){
     var changes = collectChanges();
+    var chainAgents = Object.keys(changes).filter(function(a){ return changes[a].fallbackChain !== undefined; });
+    var hasChain = chainAgents.length > 0;
+    // 冲突警示行:备用槽校验未通过的待应用席位逐条点名,不静默组装必被 validate_chain 拒绝的请求
+    var conflicts = chainConflicts(changes);
+    var cLines = Object.keys(conflicts).filter(function(a){ return changes[a]; }).map(function(a){
+      var s = allSeats.filter(function(x){ return x.agent === a; })[0];
+      return (s ? s.short : a) + ':' + conflicts[a].join(';');
+    });
+    // 链条目人类可读复述(v0.3.2 带档位,thoughtLabel 同源映射;空链=清除):「备1 模型·最高 → 备2 …」
+    var chainLines = chainAgents.map(function(a){
+      var s = allSeats.filter(function(x){ return x.agent === a; })[0];
+      var fc = changes[a].fallbackChain;
+      var txt = fc.length ? fc.map(function(c, i){
+        return '备' + (i + 1) + ' ' + modelShort(c.model) +
+          (c.thoughtLevel ? '·' + (thoughtLabel(c.thoughtLevel, levelsForModel(c.model, null)) || c.thoughtLevel) : '');
+      }).join(' → ') : '清除链';
+      return (s ? s.short : a) + ': ' + txt;
+    });
     return APPLY_PROMPT_HEADER + '\n变更: ' + JSON.stringify(changes) +
-      '\n请按 fused-team-console 应用协议执行:--drift 复核→漂移先合回(需我确认)→改 package-config→打包检查差异(需我确认)→--apply→生效验证与回报。';
+      '\n请按 fused-team-console 应用协议执行:--drift 复核→漂移先合回(需我确认)→改 package-config(model/thoughtLevel 直改;fallbackChain 用 fallback_ops --set-chain --apply)→打包检查差异(需我确认)→--apply→生效验证与回报。' +
+      (hasChain ? '\n本次含降级链变更:请先向我复述各席位链与预授权语义(额度耗尽将自动 备用1→备用2,无需再次确认),我确认后才写入。\n链明细: ' + chainLines.join(';') : '') +
+      (cLines.length ? '\n⚠ 备用槽冲突警示(违反 fallback_ops validate_chain 规则:链内模型互不重复且不得等于主模型;含链变更必被拒绝,请先修正备用槽或新模型后重发): ' + cLines.join(';;') : '');
   }
   if (hasZcode){
     $('ftc-apply').addEventListener('click', function(){
@@ -1133,6 +1480,10 @@
       var tdName = document.createElement('td');
       tdName.appendChild(el('span', 'ftc-dot ' + (TEAM_COLOR[r.seat.team] || ''), ''));
       tdName.appendChild(document.createTextNode(' ' + r.seat.label));
+      // 疑似额度徽标:recent_errors 里有保守正则命中即挂(仅提示,权威判定=主理人读错误原文)
+      if ((r.u.recent_errors || []).some(function(e){ return e.quota; })){
+        tdName.appendChild(el('span', 'ftc-chip ftc-drift', '额度?'));
+      }
       tr.appendChild(tdName);
       function num(v, cls){ var td = document.createElement('td'); td.className = 'text-end tabular-nums ' + (cls||''); td.textContent = v; return td; }
       tr.appendChild(num(r.m.calls));
@@ -1146,18 +1497,34 @@
       tr.appendChild(num(state.days || state.project ? '—' : fmtWhen(r.u.last)));
       var tdBar = document.createElement('td');
       var bar = el('div', 'ftc-bar');
+      var models = r.u.by_model || [];
       var totalModel = 0;
-      (r.u.by_model || []).forEach(function(x){ totalModel += x.c; });
-      var palette = ['var(--viz-series-1, rgb(51,156,255))','var(--viz-series-2, rgb(243,136,59))','var(--viz-series-3, rgb(93,201,119))','var(--viz-series-4, rgb(235,119,177))','var(--viz-series-5, rgb(155,121,236))','var(--viz-series-6, rgb(58,185,177))'];
-      (r.u.by_model || []).slice(0, 6).forEach(function(x, i){
+      models.forEach(function(x){ totalModel += x.c; });
+      // series-4 回退值与 CSS .ftc-team-4、派发甘特同源(rgb(170,112,230)),裸环境三处一致
+      var palette = ['var(--viz-series-1, rgb(51,156,255))','var(--viz-series-2, rgb(243,136,59))','var(--viz-series-3, rgb(93,201,119))','var(--viz-series-4, rgb(170,112,230))','var(--viz-series-5, rgb(155,121,236))','var(--viz-series-6, rgb(58,185,177))'];
+      // 超 6 个模型截断:前 6 彩色段+其余并入"其他 N 模型"中性段,分母含全部次数,条宽归一
+      var shown = models.slice(0, 6), rest = models.slice(6);
+      var shownC = 0, restT = 0;
+      shown.forEach(function(x){ shownC += x.c; });
+      rest.forEach(function(x){ restT += x.t; });
+      shown.forEach(function(x, i){
         var seg = el('i');
         seg.style.width = (100 * x.c / (totalModel||1)) + '%';
         seg.style.background = palette[i];
         seg.setAttribute('data-tooltip', modelShort(x.m) + ' · ' + x.c + ' 次 · ' + fmtTok(x.t));
         bar.appendChild(seg);
       });
+      if (rest.length){
+        var segR = el('i');
+        segR.style.width = (100 * (totalModel - shownC) / (totalModel||1)) + '%';
+        segR.style.background = 'var(--muted-foreground, rgba(26,28,31,0.494))';
+        segR.setAttribute('data-tooltip', '其他 ' + rest.length + ' 模型 · ' + (totalModel - shownC) + ' 次 · ' + fmtTok(restT));
+        bar.appendChild(segR);
+      }
       if (totalModel === 0) bar.classList.add('ftc-dim');
       tdBar.appendChild(bar);
+      // by_model 为全期数据(采集侧无筛选粒度),筛选态标注"全期"防误读为窗内分布
+      if (state.days || state.project) tdBar.appendChild(el('div', 'ftc-note', '全期'));
       tr.appendChild(tdBar);
 
       if ((r.u.recent_errors || []).length){
@@ -1167,7 +1534,7 @@
         tdErr.colSpan = 8;
         (r.u.recent_errors || []).forEach(function(e){
           var line = el('div', 'ftc-note');
-          line.textContent = '⚠ ' + fmtWhen(e.at) + ' · ' + modelShort(e.m) + ' · ' + (e.msg || '(无错误信息)');
+          line.textContent = (e.quota ? '⚠疑似额度 ' : '⚠ ') + fmtWhen(e.at) + ' · ' + modelShort(e.m) + ' · ' + (e.msg || '(无错误信息)');
           tdErr.appendChild(line);
         });
         trErr.appendChild(tdErr);
@@ -1300,7 +1667,7 @@
         rect.setAttribute('width', rw); rect.setAttribute('height', LANE_H - 12);
         rect.setAttribute('rx', 4);
         rect.setAttribute('class', 'ftc-mark');
-        rect.setAttribute('fill', 'var(--viz-series-' + ({req:1, dev:2, test:3, android:4}[teamOf[a]] || 1) + ', ' + ({1:'rgb(51,156,255)',2:'rgb(243,136,59)',3:'rgb(93,201,119)',4:'rgb(170,112,230)'}[{req:1, dev:2, test:3, android:4}[teamOf[a]] || 1] || 'rgb(51,156,255)') + ')');
+        rect.setAttribute('fill', 'var(--viz-series-' + ({req:1, dev:2, test:3, android:4, wx:5}[teamOf[a]] || 1) + ', ' + ({1:'rgb(51,156,255)',2:'rgb(243,136,59)',3:'rgb(93,201,119)',4:'rgb(170,112,230)',5:'rgb(155,121,236)'}[{req:1, dev:2, test:3, android:4, wx:5}[teamOf[a]] || 1] || 'rgb(51,156,255)') + ')');
         rect.setAttribute('fill-opacity', '0.85');
         if (d.errors){
           rect.setAttribute('stroke', 'var(--destructive, rgb(226,85,7))');

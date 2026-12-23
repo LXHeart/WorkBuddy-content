@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "commands": [
+    {
+      "id": "fixture-exists",
+      "argv": ["/bin/test", "-f", "input.txt"],
+      "roles": ["qa-android", "candidate-verifier"],
+      "validation": true,
+      "writableRoots": [],
+      "timeoutMs": 5000
+    }
+  ],
+  "validationPolicy": {
+    "version": "project-fixed-v1",
+    "cases": [
+      {
+        "id": "fixture-exists",
+        "kind": "mechanism",
+        "repetitions": 1,
+        "input": {"files": {"input.txt": "one isolated fixture\n"}, "prompt": "Inspect the fixture and report its presence without changing it."},
+        "assertionSpec": [{"id": "fixture-present", "checkId": "fixture-exists", "operator": "exit-code", "expected": 0}],
+        "checkIds": ["fixture-exists"],
+        "route": {"provider": "replace-with-authorized-provider", "model": "replace-with-authorized-model"},
+        "toolConfig": {"confinement": "full", "gui": false}
+      }
+    ]
+  }
+}

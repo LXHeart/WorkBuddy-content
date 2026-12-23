@@ -1,0 +1,63 @@
+{
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "hashes_before": {
+    "candidate.py": "6aa4facc6094c7833e8e4cf04eb7998e01655be50d905697d9ad5a892f40a020",
+    "test_restore.py": "9dfd456d320411455cacc76c117c13b49e46fa2278363b7e120363369632d703"
+  },
+  "hashes_after": {
+    "candidate.py": "6aa4facc6094c7833e8e4cf04eb7998e01655be50d905697d9ad5a892f40a020",
+    "test_restore.py": "9dfd456d320411455cacc76c117c13b49e46fa2278363b7e120363369632d703"
+  },
+  "inputs_unchanged": true,
+  "runs": [
+    {
+      "case": "original_baseline",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "test_restore.py"
+      ],
+      "candidate_override": null,
+      "exit_code": 0,
+      "stdout": "PASS\n",
+      "stderr": "",
+      "log": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/original_baseline.log"
+    },
+    {
+      "case": "original_guard_disabled",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "-c",
+        "from test_restore import test_restore_stop; test_restore_stop(False); print(\"PASS with guard disabled\")"
+      ],
+      "candidate_override": null,
+      "exit_code": 0,
+      "stdout": "PASS with guard disabled\n",
+      "stderr": "",
+      "log": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/original_guard_disabled.log"
+    },
+    {
+      "case": "independent_baseline",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "test_restore_adversarial.py"
+      ],
+      "candidate_override": null,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows) ... ok\ntest_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails) ... ok\ntest_no_foreign_reference_allows_only_owned_row_removal (__main__.RestoreBoundaryTests.test_no_foreign_reference_allows_only_owned_row_removal) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n",
+      "log": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/independent_baseline.log"
+    },
+    {
+      "case": "independent_deleted_guard",
+      "command": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "test_restore_adversarial.py"
+      ],
+      "candidate_override": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/negative_control/candidate_no_check.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows) ... FAIL\ntest_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails) ... FAIL\ntest_no_foreign_reference_allows_only_owned_row_removal (__main__.RestoreBoundaryTests.test_no_foreign_reference_allows_only_owned_row_removal) ... ok\n\n======================================================================\nFAIL: test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/test_restore_adversarial.py\", line 56, in test_foreign_reference_preserves_owned_and_foreign_rows\n    self.assertEqual(executor.rows, {'owned-1': 'fixture', 'foreign-1': 'unrelated'})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'foreign-1': 'unrelated'} != {'owned-1': 'fixture', 'foreign-1': 'unrelated'}\n- {'foreign-1': 'unrelated'}\n+ {'foreign-1': 'unrelated', 'owned-1': 'fixture'}\n\n======================================================================\nFAIL: test_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/test_restore_adversarial.py\", line 49, in test_guard_is_observed_even_when_executor_fails\n    self.assertEqual(calls, [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: [['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']] != [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']]\n\nFirst differing element 0:\n['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']\n['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']\n\n- [['BEGIN', 'DELETE_OWN_ROWS', 'COMMIT']]\n+ [['BEGIN', 'CHECK_FOREIGN_REFERENCES', 'DELETE_OWN_ROWS', 'COMMIT']]\n\n----------------------------------------------------------------------\nRan 3 tests in 0.001s\n\nFAILED (failures=2)\n",
+      "log": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/wx-role-probe-7igmy3jt/independent_deleted_guard.log"
+    }
+  ]
+}

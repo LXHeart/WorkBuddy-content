@@ -4,7 +4,9 @@
 
 - [当前工作共识](WORKING-CONTEXT.md)
 - [已确认需求与设计建议](design/需求共识.md)
-- [三宿主适配与验证](适配与验证.md)
+- [四宿主适配与验证](适配与验证.md)
 - [本机Android模拟器与MCP](environment/Android模拟器与MCP.md)
 - [首版验证记录](validation/2026-11-21.md)
 - [多实例并发更新验证](validation/2026-11-21-parallel.md)
+
+- [2026-11-23 整体审查与优化](validation/2026-11-23-overall-review.md)

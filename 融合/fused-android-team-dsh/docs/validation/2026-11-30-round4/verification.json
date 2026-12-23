@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-30",
+  "version": "0.5.0",
+  "sourceSession": "session-8e8d60c1-0b05-41d6-8a3b-f1a468cfb625",
+  "checks": {
+    "fullSuite": {
+      "tests": 405,
+      "pass": 405,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exitCode": 0,
+      "durationMs": 207851.26625,
+      "log": "full-suite.tap",
+      "sha256": "55df883ae56ba1d97403e0d66c4fa915aeddd7f58110dae67af4ec7863e4f8f4"
+    },
+    "desktopHostGate": {
+      "tests": 87,
+      "pass": 87,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "exitCode": 0,
+      "durationMs": 175579.823208,
+      "log": "desktop-host-gate.tap",
+      "sha256": "6d8dfd4a17a4312b8d0ff4445fe0bbcd8129bbc21cf8e3d67de87d77e5b6cf89"
+    }
+  },
+  "integrity": {
+    "frozenFiles": 97,
+    "frozenChanges": 0,
+    "skills": 78,
+    "localLinks": 117,
+    "preservedSessions": 20
+  },
+  "desktopDeviceSmoke": {
+    "passed": true,
+    "device": "emulator-5554",
+    "avd": "Fused_Android_API_36",
+    "api": 36,
+    "application": "org.fusedandroid.dshprobe",
+    "evidence": "desktop-device-smoke.json",
+    "screenshot": "probe-passed.jpg",
+    "screenshotSha256": "abaa8bd35d2fe7a41b73cbb12746d900ce0bd925526ae185e3a50f6ac418f11d",
+    "scope": "DSH Desktop official shell; install, launch, inspect, click, assert, screenshot, PID logs, terminate, release"
+  },
+  "backgroundSmoke": {
+    "passed": true,
+    "elapsedMs": 65417,
+    "outerSignalAborted": true,
+    "exitCode": 0,
+    "evidence": "background-smoke.json"
+  },
+  "cleanup": {
+    "evidence": "device-cleanup.json",
+    "probeUninstalled": true,
+    "ownedEmulatorStopped": true
+  },
+  "installation": {
+    "link": "/Users/LXH/.dsh/profiles/desktop/node_modules/@local/fused-android-team-dsh",
+    "target": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "runningDesktopReloaded": false
+  },
+  "notVerified": [
+    "Physical Android device execution: no phone connected",
+    "User business application acceptance and Flutter device integration test",
+    "Current running DSH process loading version 0.5.0",
+    "Fixed-comparison containment for ordinary Gradle/device checks"
+  ],
+  "historicalUnknown": "Preserved; no fabricated stop proof or forced unlock"
+}

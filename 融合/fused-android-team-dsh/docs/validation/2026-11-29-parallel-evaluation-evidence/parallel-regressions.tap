@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: one selected model per independent concurrent actor; identical frozen input and no early synthesis
+ok 1 - one selected model per independent concurrent actor; identical frozen input and no early synthesis
+  ---
+  duration_ms: 1927.188666
+  type: 'test'
+  ...
+# Subtest: cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+ok 2 - cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+  ---
+  duration_ms: 1989.041167
+  type: 'test'
+  ...
+# Subtest: configuration changes affect next batches; current batch keeps all selected identities
+ok 3 - configuration changes affect next batches; current batch keeps all selected identities
+  ---
+  duration_ms: 2970.030625
+  type: 'test'
+  ...
+# Subtest: selected model preflight failure is retained, never substituted, and blocks candidate promotion
+ok 4 - selected model preflight failure is retained, never substituted, and blocks candidate promotion
+  ---
+  duration_ms: 2022.3395
+  type: 'test'
+  ...
+# Subtest: cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+ok 5 - cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+  ---
+  duration_ms: 2650.198083
+  type: 'test'
+  ...
+# Subtest: missing termination retains the actor reservation for reconciliation
+ok 6 - missing termination retains the actor reservation for reconciliation
+  ---
+  duration_ms: 1816.934708
+  type: 'test'
+  ...
+# Subtest: completed members survive a crash before aggregation, including a leftover released slot
+ok 7 - completed members survive a crash before aggregation, including a leftover released slot
+  ---
+  duration_ms: 2890.980458
+  type: 'test'
+  ...
+# Subtest: record-before-ack crash recovers without replay and exposes pending synthesis
+ok 8 - record-before-ack crash recovers without replay and exposes pending synthesis
+  ---
+  duration_ms: 2581.003375
+  type: 'test'
+  ...
+# Subtest: expired active lease reconciles the same actors and wakes a root waiting for results
+ok 9 - expired active lease reconciles the same actors and wakes a root waiting for results
+  ---
+  duration_ms: 2208.987625
+  type: 'test'
+  ...
+# Subtest: ambiguous activation failure never respawns an existing actor and awaits its real stop
+ok 10 - ambiguous activation failure never respawns an existing actor and awaits its real stop
+  ---
+  duration_ms: 2394.691667
+  type: 'test'
+  ...
+# Subtest: wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+ok 11 - wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+  ---
+  duration_ms: 1964.818583
+  type: 'test'
+  ...
+# Subtest: multi-model settings preview, duplicate selection, disabled and unauthorized routes
+ok 12 - multi-model settings preview, duplicate selection, disabled and unauthorized routes
+  ---
+  duration_ms: 1387.859125
+  type: 'test'
+  ...
+# Subtest: only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+ok 13 - only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+  ---
+  duration_ms: 2387.481167
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29279.273

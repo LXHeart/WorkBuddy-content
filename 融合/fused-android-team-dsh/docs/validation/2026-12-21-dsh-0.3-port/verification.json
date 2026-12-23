@@ -1,0 +1,87 @@
+{
+  "version": "0.5.3",
+  "panelVersion": "0.3.2",
+  "date": "2026-12-21",
+  "host": {
+    "name": "@deepseek-ai/dsh",
+    "version": "0.3.0-rc.4",
+    "packageRoot": "/Applications/DeepSeek Harness.app/Contents/Resources/app.asar/dsh/node_modules/@deepseek-ai/dsh",
+    "runtime": "Desktop Electron, ELECTRON_RUN_AS_NODE=1"
+  },
+  "checks": {
+    "desktop-host.tap": {
+      "tests": 94,
+      "pass": 94,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "sha256": "40140eacec1e280884dbb1525f240bf78fe1fb13eea5320760c5d2199c83ca46",
+      "note": "13 gate files from tooling/verify-host.mjs, --test-concurrency=1, run on the final tree"
+    },
+    "full-suite-host.tap": {
+      "tests": 417,
+      "pass": 417,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "sha256": "76ad8eca5839236ff0894ccd32c7e210bfb118e3fb0be5c8f9d5140e107ede3f",
+      "note": "node --test test/*.test.mjs, --test-concurrency=1, run on the final tree"
+    },
+    "full-suite-nohost.tap": {
+      "tests": 417,
+      "pass": 389,
+      "fail": 1,
+      "skipped": 27,
+      "cancelled": 0,
+      "sha256": "f3e860d4a74a69502456382070d0261e3eeb0cbccf2b6cdfb23b2e3612b643e2",
+      "note": "system Node v22.22.3 without DSH_PACKAGE_ROOT; 1 failure is a load-induced sandbox-exec timeout, not a pass"
+    },
+    "panel-client-react19.tap": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "sha256": "9e6653a7eb62a40ee27a7684ae4ff4875afc6746861bf8cf4bf6c78c426e5f51",
+      "note": "project node_modules, react/react-dom 19.3.1"
+    },
+    "panel-client-react18.tap": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "sha256": "75f9600213f4cf40ccbec86dc57985e5f67eda0b4202d5e3b7f72f9330a2a11e",
+      "note": "isolated copy with react/react-dom 18.3.1"
+    }
+  },
+  "skills": 117,
+  "links": 195,
+  "frozenEntries": 143,
+  "frozenChanged": 0,
+  "bundleEntries": 238,
+  "bundleChanged": 18,
+  "admission": {
+    "before": "admission-before.txt",
+    "after": "admission.txt",
+    "acceptedOn": [
+      "0.3.0-rc.4",
+      "0.3.0",
+      "0.3.5"
+    ],
+    "rejectedOn": [
+      "0.4.0-rc.1",
+      "0.2.2-rc.5",
+      "0.3.0-alpha.1"
+    ]
+  },
+  "limits": [
+    "Desktop GUI not exercised: new Android lead session, real dispatch and old-session restore in the desktop list are unverified until DSH is fully quit and reopened",
+    "Optional DSH_SESSION_REPLAY not executed: DSH 0.3 removed Session.fromRestore and stores v4 zstd frames; the test now fails with an explicit precondition",
+    "PTC root registry not evaluated; run_code exclusion is covered by an offline case only",
+    "index.mjs host-service calls were checked statically (providers and method signatures vs 0.2.2-rc.5), no new real-host case",
+    "React 19 panel validation is jsdom, not desktop rendering; preview harness was loaded in jsdom with a fetch bridge, not a browser",
+    "npm-global CLI 0.2.2-rc.5 is outside engines.dsh; only the desktop profile links the two bundles",
+    "No services, containers or business project tests were started; nothing committed"
+  ]
+}

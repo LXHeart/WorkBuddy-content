@@ -7,9 +7,15 @@
   (a) 直装渠道:真源 vs 直装件(~/.zcode/skills/fused-team-console)排除项外逐字节一致;
       插件渠道:直装件必须不存在(留有即遮蔽);
   (b) 真源 scripts vs 插件快照 scripts 同口径逐字节一致;
-  (c) plugin.json 与 marketplace.json 中本插件条目 version 一致;
+  (c) plugin.json ↔ marketplace.json ↔ installed_plugins.json(本插件条目)三方 version 比对:
+      已装落后发行版→报问题(提示用户完成插件市场刷新更新);已装≥发行→通过;
+      installed_plugins.json 读取失败或无条目时按现有渠道逻辑处理、不在本项误报;
   (d) 真源 SKILL.md 渠道登记行不含写死版本号(写死会随版本递增静默过期);
   (e) 插件已装且直装件并存时报双活遮蔽(用户级 skills 第2层永久遮蔽插件第6层)。
+
+路径解析:默认从本文件位置向上定位仓库根(可用环境变量 FTC_REPO_ROOT 覆盖),
+宿主数据根默认 ~/.zcode(可用 ZCODE_HOME 覆盖);不写死固定用户名/绝对路径。
+全新 clone 未安装直装件时 (a) 跳过比对,只校验真源与插件快照。
 
 只读:不写任何文件、不执行 rsync。退出码:0=全绿;2=列出问题(逐条打印,人读)。
 """
@@ -20,13 +26,38 @@ import os
 import re
 import sys
 
+def find_repo_root(start=None):
+    """定位仓库根(含 融合/fused-team-console 与 融合/plugins 的目录)。
+
+    优先读环境变量 FTC_REPO_ROOT;否则从本文件所在目录逐级向上探测,
+    使真源脚本与插件快照脚本都能解析到同一仓库根,不依赖固定用户名/路径。
+    """
+    env = os.environ.get("FTC_REPO_ROOT")
+    if env:
+        return os.path.abspath(os.path.expanduser(env))
+    here = os.path.dirname(os.path.abspath(start or __file__))
+    probe = here
+    for _ in range(8):
+        if os.path.isdir(os.path.join(probe, "融合", "fused-team-console")) and \
+           os.path.isdir(os.path.join(probe, "融合", "plugins")):
+            return probe
+        parent = os.path.dirname(probe)
+        if parent == probe:
+            break
+        probe = parent
+    return os.path.dirname(os.path.dirname(os.path.dirname(here)))
+
+
 HOME = os.path.expanduser("~")
-SRC_ROOT = "/Users/LXH/claude/WorkBuddy-content/融合/fused-team-console"
-INSTALLED_ROOT = os.path.join(HOME, ".zcode/skills/fused-team-console")
-SNAPSHOT_ROOT = "/Users/LXH/claude/WorkBuddy-content/融合/plugins/fused-team-console/skills/fused-team-console"
-PLUGIN_JSON = "/Users/LXH/claude/WorkBuddy-content/融合/plugins/fused-team-console/.zcode-plugin/plugin.json"
-MARKETPLACE_JSON = "/Users/LXH/claude/WorkBuddy-content/融合/plugins/marketplace.json"
-INSTALLED_PLUGINS_JSON = os.path.join(HOME, ".zcode/cli/plugins/installed_plugins.json")
+REPO_ROOT = find_repo_root()
+# ZCODE_HOME 可覆盖宿主数据根(默认 ~/.zcode),便于多环境/测试使用
+ZCODE_HOME = os.path.abspath(os.path.expanduser(os.environ.get("ZCODE_HOME", os.path.join(HOME, ".zcode"))))
+SRC_ROOT = os.path.join(REPO_ROOT, "融合", "fused-team-console")
+INSTALLED_ROOT = os.path.join(ZCODE_HOME, "skills", "fused-team-console")
+SNAPSHOT_ROOT = os.path.join(REPO_ROOT, "融合", "plugins", "fused-team-console", "skills", "fused-team-console")
+PLUGIN_JSON = os.path.join(REPO_ROOT, "融合", "plugins", "fused-team-console", ".zcode-plugin", "plugin.json")
+MARKETPLACE_JSON = os.path.join(REPO_ROOT, "融合", "plugins", "marketplace.json")
+INSTALLED_PLUGINS_JSON = os.path.join(ZCODE_HOME, "cli", "plugins", "installed_plugins.json")
 PLUGIN_NAME = "fused-team-console"
 
 # 与 SKILL 第六节 rsync 排除项同口径(另含验证产物 .tmp-verify),任一层级命中即排除
@@ -79,8 +110,21 @@ def load_json(path):
         return json.load(f)
 
 
-def check_versions(plugin_json, marketplace_json):
-    """(c) plugin.json 与 marketplace.json 本插件条目 version 一致。"""
+def parse_version(v):
+    """版本串→可比较元组(如 "0.3.1"→(0,3,1));非常规版本号返回 None(退回串比较)。"""
+    try:
+        return tuple(int(x) for x in str(v).strip().split("."))
+    except ValueError:
+        return None
+
+
+def check_versions(plugin_json, marketplace_json, installed_plugins_json):
+    """(c) plugin.json ↔ marketplace.json ↔ installed_plugins.json 三方 version 比对。
+
+    plugin/marketplace 必须一致;已装落后发行版→报「市场更新」问题;已装≥发行→通过;
+    installed_plugins.json 文件不存在、读取失败或无条目时不误报(读取失败由 (e) 报告,
+    未装=直装渠道按现有渠道逻辑处理),本项退回两方比对。
+    """
     try:
         pv = load_json(plugin_json).get("version")
     except (OSError, ValueError, AttributeError) as e:
@@ -95,7 +139,20 @@ def check_versions(plugin_json, marketplace_json):
         return None, ["(c) marketplace.json 无 %s 条目(或缺 version)" % PLUGIN_NAME]
     if pv != mv:
         return None, ["(c) version 不一致:plugin.json=%s,marketplace.json=%s" % (pv, mv)]
-    return "version=%s 一致" % pv, []
+
+    # 第三方:installed_plugins.json 本插件条目(缺失/无条目/读取失败不在本项报)
+    installed, installed_problems = installed_plugin_entries(installed_plugins_json)
+    if installed_problems or not installed:
+        return "version=%s 一致(已装件按渠道逻辑另判)" % pv, []
+    iv = installed[0].get("version")
+    if iv is None:
+        return "version=%s 一致(已装条目缺 version)" % pv, []
+    pk, ik = parse_version(pv), parse_version(iv)
+    outdated = (str(iv) != str(pv)) if (pk is None or ik is None) else (ik < pk)
+    if outdated:
+        return None, ["(c) 已装 %s 落后发行版 %s:生效件仍是旧版,须用户在插件市场完成"
+                      "市场更新(市场源刷新→个人→更新本插件)后再触发控制台协议" % (iv, pv)]
+    return "version=%s 三方一致(plugin/marketplace/已装)" % pv, []
 
 
 def check_registration(skill_md):
@@ -118,21 +175,30 @@ def check_registration(skill_md):
     return "登记行无写死版本号", []
 
 
-def plugin_entry(installed_plugins_json):
-    """读 installed_plugins.json 的本插件条目;返回 (条目描述 or None, 问题列表)。"""
+def installed_plugin_entries(installed_plugins_json):
+    """读 installed_plugins.json 的本插件条目列表(保留 dict 原件,供 (c)/(e) 共用)。
+
+    返回 (条目列表, 问题列表):文件不存在或无本插件条目→([], [])(未装,不误报);
+    读取/解析失败→([], ["(e) …"])(渠道判定由 (a)/(e) 兜底报告,不在 (c) 重复报)。
+    """
     if not os.path.exists(installed_plugins_json):
-        return None, []
+        return [], []
     try:
         installed = load_json(installed_plugins_json).get("plugins", [])
     except (OSError, ValueError, AttributeError) as e:
-        return None, ["(e) installed_plugins.json 读取/解析失败(%s):%s"
-                      % (installed_plugins_json, e)]
-    entries = [p for p in installed if isinstance(p, dict)
-               and (p.get("name") == PLUGIN_NAME
-                    or str(p.get("id", "")).startswith(PLUGIN_NAME + "@"))]
+        return [], ["(e) installed_plugins.json 读取/解析失败(%s):%s"
+                    % (installed_plugins_json, e)]
+    return [p for p in installed if isinstance(p, dict)
+            and (p.get("name") == PLUGIN_NAME
+                 or str(p.get("id", "")).startswith(PLUGIN_NAME + "@"))], []
+
+
+def plugin_entry(installed_plugins_json):
+    """读 installed_plugins.json 的本插件条目;返回 (条目描述 or None, 问题列表)。"""
+    entries, problems = installed_plugin_entries(installed_plugins_json)
     if not entries:
-        return None, []
-    return ", ".join(str(e.get("id") or e.get("name")) for e in entries), []
+        return None, problems
+    return ", ".join(str(e.get("id") or e.get("name")) for e in entries), problems
 
 
 def check_dual_active(installed_plugins_json, installed_root):
@@ -173,6 +239,10 @@ def main():
             print("(a) 直装件比对:插件渠道但直装件仍存在(见 (e))")
         else:
             print("(a) 直装件比对:插件渠道,直装件已正确移除")
+    elif not os.path.isdir(args.installed_root):
+        # 未安装(全新 clone/未启用直装)时没有可比对的生效件:跳过而非报错,
+        # 真源与插件快照的一致性仍由 (b)(c)(d)(e) 校验。
+        print("(a) 直装件比对:未检测到直装安装(仅校验真源与插件快照)")
     else:
         diff_a, count_a = diff_trees("(a)", args.src_root, args.installed_root, "真源", "直装件")
         if diff_a:
@@ -190,8 +260,9 @@ def main():
     else:
         print("(b) 真源 scripts vs 插件快照 scripts:一致(排除项外 %d 文件)" % count_b)
 
-    ok_c, bad_c = check_versions(args.plugin_json, args.marketplace_json)
-    print("(c) plugin.json vs marketplace.json:%s" % (ok_c or "不一致"))
+    ok_c, bad_c = check_versions(args.plugin_json, args.marketplace_json,
+                                 args.installed_plugins_json)
+    print("(c) 三方版本(plugin.json/marketplace.json/已装件):%s" % (ok_c or "有问题"))
     problems.extend(bad_c)
 
     ok_d, bad_d = check_registration(args.skill_md)

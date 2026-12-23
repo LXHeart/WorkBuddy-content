@@ -2,8 +2,8 @@
 name: fused-android-web
 description: "Web管理后台工程师「摆得齐」，由 fused-android-team 主理人派发，负责后台源码、必要工程测试与交接。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/minimax-cn/MiniMax-M3.1-Flash"
+thoughtLevel: "max"
 ---
 
 # Web管理后台工程师 · 摆得齐

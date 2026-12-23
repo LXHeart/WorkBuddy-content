@@ -1,6 +1,6 @@
 {
   "name": "fused-android-team",
-  "version": "2026-11-21-first-run-review-v1",
+  "version": "2026-11-28-overall-review-v1",
   "status": "ready-for-use",
   "roles": [
     {
@@ -9,9 +9,15 @@
       "title": "需求分析师",
       "description": "需求分析师「写得清」，由 fused-android-team 主理人派发，负责需求总览、模块需求、业务规则与AC。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/linuxdo/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+          "thoughtLevel": "high"
+        }
+      ]
     },
     {
       "id": "android-designer",
@@ -19,9 +25,15 @@
       "title": "视觉与交互设计师",
       "description": "视觉与交互设计师「看得舒」，由 fused-android-team 主理人派发，负责交互说明、视觉规范、设计对照意见。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/gpt-6-astra",
+        "model": "magpie/linuxdo/deepseek-v4.1-flash-1017",
         "thoughtLevel": "max"
-      }
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-prototyper",
@@ -29,9 +41,15 @@
       "title": "交互原型师",
       "description": "交互原型师「点得通」，由 fused-android-team 主理人派发，负责docs/design/prototypes下的可点击高保真原型。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
+        "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
         "thoughtLevel": "max"
-      }
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-architect",
@@ -39,9 +57,15 @@
       "title": "系统架构师",
       "description": "系统架构师「立得稳」，由 fused-android-team 主理人派发，负责架构选型、接口、数据模型、技术任务分解与升级方案。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/linuxdo/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+          "thoughtLevel": "high"
+        }
+      ]
     },
     {
       "id": "android-client",
@@ -49,9 +73,15 @@
       "title": "客户端工程师",
       "description": "客户端工程师「跑得顺」，由 fused-android-team 主理人派发，负责客户端源码、必要工程测试与实现交接。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
+        "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
         "thoughtLevel": "max"
-      }
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-web",
@@ -59,9 +89,15 @@
       "title": "Web管理后台工程师",
       "description": "Web管理后台工程师「摆得齐」，由 fused-android-team 主理人派发，负责后台源码、必要工程测试与交接。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-backend",
@@ -69,9 +105,15 @@
       "title": "后端工程师",
       "description": "后端工程师「撑得起」，由 fused-android-team 主理人派发，负责服务端源码、数据迁移、必要工程测试及环境说明。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/linuxdo/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+          "thoughtLevel": "high"
+        }
+      ]
     },
     {
       "id": "android-qa",
@@ -79,8 +121,8 @@
       "title": "测试设计与执行工程师",
       "description": "测试设计与执行工程师「测得实」，由 fused-android-team 主理人派发，负责计划、用例覆盖、测试资产、执行证据、缺陷与回归。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
+        "model": "magpie/auto/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
       }
     },
     {
@@ -89,9 +131,15 @@
       "title": "正确性审查员",
       "description": "正确性审查员「挑得细」，由 fused-android-team 主理人派发，负责独立正确性审查与修复复核报告。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/linuxdo/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-review-security",
@@ -99,9 +147,15 @@
       "title": "安全审查员",
       "description": "安全审查员「守得严」，由 fused-android-team 主理人派发，负责安全审查与定向复核报告。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/auto/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-review-testing",
@@ -109,9 +163,15 @@
       "title": "测试有效性审查员",
       "description": "测试有效性审查员「疑得深」，由 fused-android-team 主理人派发，负责测试覆盖、断言和证据有效性审查。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/auto/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     },
     {
       "id": "android-adjudicator",
@@ -119,9 +179,15 @@
       "title": "独立评审与验收裁决官",
       "description": "独立评审与验收裁决官「判得明」，由 fused-android-team 主理人派发，负责审查裁定、修复关闭与阶段验收报告。",
       "zcode_frontmatter": {
-        "model": "magpie/auto/glm-5.3",
-        "thoughtLevel": "xhigh"
-      }
+        "model": "magpie/auto/deepseek-v4.1-flash-1017",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "account:bigmodel-individual-coding-plan/GLM-5.3-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
     }
   ]
 }

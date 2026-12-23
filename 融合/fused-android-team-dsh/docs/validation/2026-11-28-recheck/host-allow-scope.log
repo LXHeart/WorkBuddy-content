@@ -1,0 +1,23 @@
+{
+  "presetMask": {
+    "presetVisible": [
+      "android_status",
+      "read"
+    ],
+    "agentVisible": [
+      "read"
+    ],
+    "cannotNameOwnTool": "tools.restrict() names unknown global tool \"android_status\"; known global tools: read, write"
+  },
+  "agentMask": {
+    "agentVisible": [
+      "android_status",
+      "read"
+    ],
+    "afterOwnRegistration": [
+      "agent_own_unmasked",
+      "android_status",
+      "read"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Local runtime ledgers, session traces and provider diagnostics are not review artifacts.
+**/.dsh/
+docs/validation/*smoke*.jsonl
+docs/validation/*smoke*.stderr.log
+node_modules/
+*.tgz
+.DS_Store

@@ -1,0 +1,20 @@
+✔ real React panel sync and save retain an unselected current model and preserve QA fallback (649.9015ms)
+✔ enable, role override, ordered backup and explicit disable preview match runtime selection (1105.072583ms)
+✔ evaluator selects multiple models, saves and reloads all selections, and removes one independently (2432.11775ms)
+✔ evaluator selection excludes unauthorized or role-restricted models and invalid disable preserves draft (1014.705333ms)
+✔ external save conflicts preserve draft, sync is read-only and preset changes hide the panel (577.932959ms)
+✔ new session can directly select the current model, with Chinese roles and explicit authorization guidance (719.124375ms)
+✔ unselected authorized role models are selectable; disabled models stay disabled (787.078833ms)
+✔ unselected authorized backup models are selectable; disabled models stay disabled (808.938875ms)
+✔ model projection updates an already open blank-session panel and retains the draft (995.252333ms)
+✔ model quota can be saved or cleared without selecting or authorizing the model (295.737166ms)
+✔ quota validation and concurrent save conflict retain the human draft (279.195709ms)
+✔ project and quota saves preserve the other unsaved draft (846.512166ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10964.187541

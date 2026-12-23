@@ -1,0 +1,124 @@
+{
+  "sessionId": "session-4ae2a6c4-403a-458c-ace4-909eba58bc1f",
+  "sessionRows": 2346,
+  "sessionBytes": 8910933,
+  "timeZone": "Asia/Shanghai",
+  "startedAt": "2026-11-30T06:43:48.060000+08:00",
+  "toolResults": {
+    "read": {
+      "calls": 43,
+      "totalChars": 200495,
+      "maxChars": 15876,
+      "medianChars": 3760
+    },
+    "android_init": {
+      "calls": 3,
+      "totalChars": 130794,
+      "maxChars": 49931,
+      "medianChars": 49931
+    },
+    "android_list": {
+      "calls": 17,
+      "totalChars": 7334,
+      "maxChars": 1095,
+      "medianChars": 390
+    },
+    "android_status": {
+      "calls": 35,
+      "totalChars": 1053664,
+      "maxChars": 46571,
+      "medianChars": 28825
+    },
+    "ask_user_question": {
+      "calls": 7,
+      "totalChars": 543,
+      "maxChars": 105,
+      "medianChars": 70
+    },
+    "android_dispatch": {
+      "calls": 67,
+      "totalChars": 16629,
+      "maxChars": 688,
+      "medianChars": 48
+    },
+    "android_reconcile": {
+      "calls": 5,
+      "totalChars": 30853,
+      "maxChars": 30667,
+      "medianChars": 63
+    },
+    "android_evaluate": {
+      "calls": 93,
+      "totalChars": 4599,
+      "maxChars": 63,
+      "medianChars": 63
+    },
+    "android_evaluations": {
+      "calls": 14,
+      "totalChars": 898,
+      "maxChars": 78,
+      "medianChars": 77.0
+    },
+    "android_evidence": {
+      "calls": 152,
+      "totalChars": 699419,
+      "maxChars": 49932,
+      "medianChars": 786.5
+    },
+    "android_rollback": {
+      "calls": 4,
+      "totalChars": 134,
+      "maxChars": 45,
+      "medianChars": 33.5
+    },
+    "android_accept": {
+      "calls": 1,
+      "totalChars": 67,
+      "maxChars": 67,
+      "medianChars": 67
+    },
+    "send_message": {
+      "calls": 1,
+      "totalChars": 56,
+      "maxChars": 56,
+      "medianChars": 56
+    }
+  },
+  "knownToolErrors": {
+    "Invalid ac": 7,
+    "Invalid resources": 20,
+    "Value must be JSON data": 2,
+    "previous evaluation batch": 67,
+    "exceeds the frozen attempt boundary": 61
+  },
+  "lastMessageUsage": {
+    "inputTokens": 9,
+    "outputTokens": 1,
+    "totalTokens": 1045726,
+    "cacheReadTokens": 1045716
+  },
+  "lastFiveEndReasons": [
+    "max-tokens",
+    "max-tokens",
+    "max-tokens",
+    "max-tokens",
+    "max-tokens"
+  ],
+  "compactionEvents": 0,
+  "children": {
+    "count": 23,
+    "endReasons": {
+      "completed": 22,
+      "error": 1
+    },
+    "maxEditCalls": 61,
+    "editNotFoundErrors": 14,
+    "qaScopeErrors": 2,
+    "readScopeErrors": 52
+  },
+  "overflowTurnEndSequences": [
+    1793,
+    2255,
+    2264
+  ]
+}

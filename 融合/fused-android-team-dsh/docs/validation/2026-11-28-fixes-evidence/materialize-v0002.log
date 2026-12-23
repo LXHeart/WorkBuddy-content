@@ -1,0 +1,8 @@
+{
+  "versions": [
+    "v0001",
+    "v0002"
+  ],
+  "rolesPerVersion": 39,
+  "immutable": true
+}

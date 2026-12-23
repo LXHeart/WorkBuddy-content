@@ -1,0 +1,97 @@
+[
+  {
+    "file": "bundle/panel.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/scope.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/model-pool-review.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/runtime-quota-review.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/panel-command.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/runtime-validation.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/model-config-runtime.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/routing.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/model-pool-settings.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/test/model-catalog.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/routing.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/setup.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/adapter.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/model-pool-settings.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/model-config.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "bundle/runtime/model-pool-confirmation.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "model-pool-panel/client.js",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "model-pool-panel/test/client.test.mjs",
+    "exitCode": 0,
+    "error": ""
+  },
+  {
+    "file": "model-pool-panel/test/preview.mjs",
+    "exitCode": 0,
+    "error": ""
+  }
+]

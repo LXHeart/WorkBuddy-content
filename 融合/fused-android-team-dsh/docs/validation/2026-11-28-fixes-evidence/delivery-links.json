@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checkedFiles": [
+    "README.md",
+    "bundle/README.md",
+    "bundle/lib/API.md",
+    "docs/WORKING-CONTEXT.md",
+    "docs/implementation/decisions.md",
+    "docs/implementation/method-baselines.md",
+    "docs/implementation/project-setup.md",
+    "docs/validation/2026-11-28-fixes.md"
+  ],
+  "checkedLocalLinks": 63,
+  "missing": [],
+  "packagedSourceHashesVerified": 148
+}

@@ -1,0 +1,36 @@
+{
+  "environment": "isolated localhost preview, real panel and human command handler; synthetic 32 authorized models and 38 roles; no provider calls",
+  "savedLimits": [
+    {
+      "provider": "demo-provider",
+      "model": "Engineering model",
+      "limit": 1
+    },
+    {
+      "provider": "demo-provider",
+      "model": "Review model",
+      "limit": 3
+    }
+  ],
+  "lastModelTest": "Extra model 30 saved as 2 then cleared; refreshed readback kept only Engineering=1 and Review=3",
+  "invalidZero": {
+    "saveEnabled": false,
+    "message": "并发上限须为 1–1000 的整数，留空表示不限制。"
+  },
+  "regions": [
+    {
+      "name": "本会话可用模型",
+      "height": 240,
+      "scrollHeight": 5934,
+      "scrollTop": 5696.5
+    },
+    {
+      "name": "角色覆盖与实际选模",
+      "height": 240,
+      "scrollHeight": 4013,
+      "scrollTop": 0
+    }
+  ],
+  "consoleErrorsAndWarnings": [],
+  "previewCleaned": true
+}

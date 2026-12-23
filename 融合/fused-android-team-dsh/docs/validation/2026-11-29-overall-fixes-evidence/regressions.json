@@ -1,0 +1,50 @@
+{
+  "R1": {
+    "status": "PASS",
+    "coverage": [
+      "JSON and nested/escaped/truncated logs",
+      "error and fallback event payloads",
+      "real confined stdout/stderr/stop receipts",
+      "new durable reports/evidence and historical redacted views",
+      "JSON-equals fail closed including REDACTED expected value",
+      "control/manifest hashes and assertion names preserved"
+    ]
+  },
+  "R2": {
+    "status": "PASS",
+    "coverage": [
+      "provider startup failure with no session still starts evaluator",
+      "environment-failure result persists without retry exhaustion",
+      "unknown actor slot and source lease retained"
+    ]
+  },
+  "R3": {
+    "status": "PASS",
+    "coverage": [
+      "late report/evidence/acceptance excluded from old queue input",
+      "later session event excluded at frozen cutoff",
+      "same input across runtime restart",
+      "tampered snapshot rejected",
+      "legacy summary never invents report/cutoff"
+    ]
+  },
+  "R4": {
+    "status": "PASS",
+    "coverage": [
+      "lead tool query and status discovery",
+      "record-before-ack result remains visible",
+      "source-root authorization and child rejection",
+      "pagination, restart and foreign candidate publication rejection",
+      "outbox failure retry and pending-inbox ID deduplication",
+      "identical candidate cross-source rejection"
+    ]
+  },
+  "R5": {
+    "status": "PASS",
+    "coverage": [
+      "six unsupported fields absent from schema",
+      "each field rejected before provider, task or slot effects",
+      "core aggregate and BUG lifecycle remains covered by core tests"
+    ]
+  }
+}

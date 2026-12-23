@@ -1,0 +1,27 @@
+{
+  "preset_before": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee",
+  "preset_after": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee",
+  "preset_unchanged": true,
+  "baseline_files": 164,
+  "frozen_files": 97,
+  "frozen_changed": [],
+  "changed_files": [
+    "bundle/panel.mjs",
+    "bundle/README.md",
+    "bundle/package.json",
+    "bundle/scope.mjs",
+    "bundle/test/model-pool-confirmation.test.mjs",
+    "bundle/test/adapter.test.mjs",
+    "bundle/test/host-contract.test.mjs",
+    "bundle/test/baseline.test.mjs",
+    "bundle/test/preset-lifecycle.test.mjs",
+    "bundle/runtime/routing.mjs",
+    "bundle/runtime/adapter.mjs",
+    "bundle/runtime/model-pool-settings.mjs"
+  ],
+  "added_files": [
+    "bundle/test/model-pool-review.test.mjs"
+  ],
+  "installed_link_target": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+  "bundle_version": "0.1.2"
+}

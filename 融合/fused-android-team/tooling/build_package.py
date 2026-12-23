@@ -10,12 +10,46 @@ import tempfile
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = ('codex', 'zcode', 'claude')
+HOSTS = ('codex', 'zcode', 'claude', 'pi')
 LINK = re.compile(r'\[[^\]\n]*\]\(([^)\n]+)\)')
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON key: %s' % key)
+        result[key] = value
+    return result
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique_object)
+
+
+def validate_review_manifest(manifest, name, host):
+    if (not isinstance(manifest, dict) or manifest.get('schema') != 1
+            or manifest.get('name') != name or manifest.get('host') != host
+            or manifest.get('status') != 'review-bundle-not-installed'
+            or not isinstance(manifest.get('sources'), dict)
+            or not isinstance(manifest.get('files'), dict)):
+        raise ValueError('Invalid generated bundle manifest identity or structure')
+    for rel, digest in manifest['files'].items():
+        path = Path(rel) if isinstance(rel, str) else Path('.')
+        if (not isinstance(rel, str) or not rel or path.is_absolute()
+                or '..' in path.parts or path.as_posix() != rel
+                or rel == 'package-manifest.json' or not isinstance(digest, str)
+                or not re.fullmatch(r'[0-9a-f]{64}', digest)):
+            raise ValueError('Invalid generated manifest entry: %s' % rel)
+    for source, digest in manifest['sources'].items():
+        if (not isinstance(source, str) or not source or not isinstance(digest, str)
+                or not re.fullmatch(r'[0-9a-f]{64}', digest)):
+            raise ValueError('Invalid generated source hash: %s' % source)
+    return manifest['files']
 
 
 def split_prompt(text):
@@ -33,10 +67,10 @@ def destination(raw, source):
 
 
 def check_source(root):
-    config = json.loads((root / 'package-config.json').read_text())
+    config = json.loads((root / 'package-config.json').read_text(encoding='utf-8'))
     if config['name'] != 'fused-android-team':
         raise ValueError('Unexpected package name')
-    front, _ = split_prompt((root / 'SKILL.md').read_text())
+    front, _ = split_prompt((root / 'SKILL.md').read_text(encoding='utf-8'))
     if not re.search(r'^name: fused-android-team$', front, re.M):
         raise ValueError('Wrong skill name')
     if not re.search(r'^description: .+', front, re.M):
@@ -48,7 +82,7 @@ def check_source(root):
     if prompts != set(ids) | {'android-lead'}:
         raise ValueError('Role manifest does not match prompts')
     for role in config['roles']:
-        front, _ = split_prompt((root / '提示词设计稿' / (role['id'] + '.md')).read_text())
+        front, _ = split_prompt((root / '提示词设计稿' / (role['id'] + '.md')).read_text(encoding='utf-8'))
         if f"name: {role['id']}\n" not in front:
             raise ValueError(f"Role identity mismatch: {role['id']}")
         extras = role.get('zcode_frontmatter', {})
@@ -63,7 +97,7 @@ def check_source(root):
     for folder in ['references', 'templates', '提示词设计稿']:
         files.extend((root / folder).glob('*.md'))
     for p in files:
-        for raw in LINK.findall(p.read_text()):
+        for raw in LINK.findall(p.read_text(encoding='utf-8')):
             target = destination(raw, p)
             if target is not None and not target.exists():
                 raise ValueError(f'Broken source link: {p.relative_to(root)} -> {raw}')
@@ -99,7 +133,7 @@ def render(root, host):
 
     out = {}
     for source, dest in mapping.items():
-        text = source.read_text()
+        text = source.read_text(encoding='utf-8')
         if source.parent.name == '提示词设计稿':
             role = next(r for r in config['roles'] if r['id'] == source.stem)
             _, body = split_prompt(text)
@@ -110,14 +144,20 @@ def render(root, host):
                     'name': name, 'description': role['description'], 'developer_instructions': body
                 }.items()) + '\n'
                 tomllib.loads(text)
+            elif host in ('claude', 'pi'):
+                # pi 与 claude 同构:成员 .md frontmatter 仅 name/description。pi 按用户决定不写
+                # model/thinking 等模型字段(模型交 pi 宿主默认,后续可经 pi-subagents 的
+                # subagents.agentOverrides 配置),也不得携带 zcode 的 tools/zcode_frontmatter 字段
+                text = (f'---\nname: {name}\n'
+                        f'description: {json.dumps(role["description"], ensure_ascii=False)}\n'
+                        f'---\n\n{body}')
             else:
                 header = f'---\nname: {name}\ndescription: {json.dumps(role["description"], ensure_ascii=False)}\n'
-                if host == 'zcode':
-                    # Sorted json.dumps extras keep byte parity with the mp-team
-                    # generator, so fused-team-console format-drift checks work.
-                    header += 'tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch\n'
-                    header += ''.join(key + ': ' + json.dumps(value, ensure_ascii=False) + '\n'
-                                      for key, value in sorted(role.get('zcode_frontmatter', {}).items()))
+                # Sorted json.dumps extras keep byte parity with the mp-team
+                # generator, so fused-team-console format-drift checks work.
+                header += 'tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch\n'
+                header += ''.join(key + ': ' + json.dumps(value, ensure_ascii=False) + '\n'
+                                  for key, value in sorted(role.get('zcode_frontmatter', {}).items()))
                 text = header + f'---\n\n{body}'
         else:
             text = rewrite(text, source, dest)
@@ -127,7 +167,8 @@ def render(root, host):
     host_docs = {
         'codex': '成员配置为用户级 agents/*.toml。使用本会话真实派发工具；若提供 agent_type 则传下表ID，task_name用于任务名。独立发现需要新上下文；若接口支持 fork_turns="none" 则显式使用，并提供完整最小简报。工具/schema变化以现场为准。模型和工具沿宿主配置，不写入ZCode字段。',
         'claude': '本包采用用户级 ~/.claude/skills 与 ~/.claude/agents 布局，不是插件命名空间。按实际 Agent 工具把下表ID传给角色参数；不得擅自加插件前缀。成员未限制tools字段以继承宿主可用工具，但仍受角色职责与授权约束。是否能访问MCP及上下文独立性必须实测。',
-        'zcode': '本包采用 ~/.zcode/skills 与 ~/.zcode/agents 布局，通过实际Agent工具派发下表ID。工具白名单只声明已知基础工具，不猜MCP工具前缀；MCP对子席的实际可见性在任务启动时核实。仅主理人能访问时按runtime移交操作并署明，不改用ADB界面输入。模型与thoughtLevel由本包 package-config.json 逐席配置并随安装写入（经 fused-team-console 协议变更），账号不写入、不从参考团复制。'
+        'zcode': '本包采用 ~/.zcode/skills 与 ~/.zcode/agents 布局，通过实际Agent工具派发下表ID。工具白名单只声明已知基础工具，不猜MCP工具前缀；MCP对子席的实际可见性在任务启动时核实。仅主理人能访问时按runtime移交操作并署明，不改用ADB界面输入。模型与thoughtLevel由本包 package-config.json 逐席配置并随安装写入（经可用的 fused-team-console 协议变更）；账户别名仅用于本机承载选择，不包含密钥，不从参考团复制配置。席位可另配降级链（fused-team-console 第七节）：额度耗尽时链内自动切换并开新会话按工作共识续跑；主理人自身模型不降级。席位降级链唯一真源是档案 package-config.json 的 roles[].fallbackChain（席位键为 id），链按设计不渲染进安装件 frontmatter，不得以安装件 frontmatter 判链。',
+        'pi': '本包采用用户级 ~/.pi/agent/skills/fused-android-team 与 ~/.pi/agent/agents 布局:技能为整目录(SKILL.md、references、templates 同部署),成员为 agents/fused-android-*.md 共12个。pi 与 pi-subagents 在新进程启动时自动发现,无需注册或 /reload;改动这些文件后新开会话即生效。主会话承担主理人:先按 pi-subagents 流程授权委派(新会话先出现 subagents_enable,授权后换全量 subagent 工具),再把下表宿主角色ID(fused-android-*)填入 agent 参数按名派发;成员 frontmatter 仅 name/description、未 advertise,不进父提示目录,按名派发不受影响(advertise 只是目录展示),首次真实派发仍须新会话实测。成员不写 model/thinking 等模型字段:模型走 pi 宿主默认(settings.json 的 defaultModel)或 subagents.defaultModel / subagents.agentOverrides.<成员名>.model;pi-model-tiers 扩展只管理 task-implementer 一个文件,不接管本团成员,后续调模型经 agentOverrides 或直接编辑成员文件,不指望 /tiers 顺带同步。工具沿宿主默认集,不猜 MCP 工具:pi 前台子代理不加载环境扩展、吃不到 MCP 工具(pi-usage §8,设计如此),获授权的真实 Android 设备 GUI 操作仅由主理人通过 MCP 代为执行并在结果中署明，禁止使用本机模拟器/AVD和远程云设备,或实测确认可用通道后另行约定,不照搬 ZCode 的 MCP 假设。权限按 pi-permission-system 门禁:bash 与外部目录默认 ask,弹窗由用户应答;确需放行时在 config.json 增白名单,新增条目须同时写原命令与 rtk 改写前缀两份。同一角色可同名并行多实例(默认并发4、maxTasks 8),不复制成员文件、不改宿主并发配置;不新建与内置角色或 task-implementer 同名的成员;项目 .pi/agents 同名会遮蔽用户级定义,项目信任被拒时项目级 agents/技能/设置全部失效,派发前确认运行目录无同名遮蔽。'
     }
     text = f'# {host} 适配说明\n\n包版本：{config["version"]}。主会话承担主理人。\n\n{host_docs[host]}\n\n'
     text += '同一角色可重复创建多个真实实例，角色ID不变，任务名与宿主agent-id分别唯一；按并发规范分工和整合。仅发多条消息不等于多个并行实例，不通过复制角色配置增加并发。\n\n'
@@ -172,17 +213,21 @@ def write_bundle(dest, artifacts):
         p = dest / name
         if any(x.is_symlink() for x in [p, *p.parents] if x.is_relative_to(dest)):
             raise ValueError(f'Refuse symlink output: {p}')
+    current_manifest = json.loads(artifacts['package-manifest.json'].decode(), object_pairs_hook=unique_object)
+    bundle_name, host = current_manifest.get('name'), current_manifest.get('host')
     old = {}
     manifest_path = dest / 'package-manifest.json'
     if dest.exists() and any(dest.iterdir()):
-        if not manifest_path.exists():
+        if not manifest_path.is_file():
             raise ValueError(f'Existing nonempty output has no manifest: {dest}')
-        old = json.loads(manifest_path.read_text())['files']
+        old = validate_review_manifest(read_json(manifest_path), bundle_name, host)
         for name, expected in old.items():
             path = Path(name)
             if path.is_absolute() or '..' in path.parts:
                 raise ValueError('Unsafe manifest path')
             p = dest / path
+            if any(x.is_symlink() for x in [p, *p.parents] if x.is_relative_to(dest)):
+                raise ValueError(f'Refuse symlink output: {p}')
             if not p.is_file() or sha(p.read_bytes()) != expected:
                 raise ValueError(f'Edited or missing generated file; preserve it: {p}')
     for name, data in artifacts.items():
@@ -201,26 +246,79 @@ def write_bundle(dest, artifacts):
         temp.replace(p)
 
 
+def check_bundle(dest, artifacts):
+    """Check a generated bundle without writing or deleting any files."""
+    if dest.is_symlink():
+        raise ValueError(f'Refuse symlink bundle: {dest}')
+    dest = dest.resolve()
+    if not dest.is_dir():
+        raise ValueError(f'Missing generated bundle: {dest}')
+    expected_manifest = json.loads(
+        artifacts['package-manifest.json'].decode(), object_pairs_hook=unique_object)
+    name, host = expected_manifest.get('name'), expected_manifest.get('host')
+    expected_files = validate_review_manifest(expected_manifest, name, host)
+    manifest_path = dest / 'package-manifest.json'
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        raise ValueError(f'Missing or invalid generated manifest: {manifest_path}')
+    actual_manifest = read_json(manifest_path)
+    actual_files = validate_review_manifest(actual_manifest, name, host)
+    if actual_manifest != expected_manifest:
+        raise ValueError(f'Stale generated manifest: {manifest_path}')
+    if actual_files != expected_files:
+        raise ValueError(f'Stale manifest file hashes: {manifest_path}')
+
+    expected_paths = set(artifacts)
+    actual_paths = set()
+    for path in dest.rglob('*'):
+        if path.is_symlink():
+            raise ValueError(f'Refuse symlink in generated bundle: {path}')
+        if path.is_file():
+            actual_paths.add(path.relative_to(dest).as_posix())
+    extra = sorted(actual_paths - expected_paths)
+    missing = sorted(expected_paths - actual_paths)
+    if extra or missing:
+        raise ValueError('Generated bundle file set differs; extra=%s missing=%s' % (extra, missing))
+    for rel, expected in artifacts.items():
+        path = dest / rel
+        if path.read_bytes() != expected:
+            raise ValueError(f'Stale generated file: {path}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--host', choices=(*HOSTS, 'all'), default='all')
     parser.add_argument('--build', action='store_true', help='Write review bundles, never live installs')
+    parser.add_argument('--check', action='store_true', help='Read-only compare existing review bundles with current sources')
     parser.add_argument('--output', type=Path, default=ROOT / '适配包')
     args = parser.parse_args()
+    if args.build and args.check:
+        parser.error('--build and --check are mutually exclusive')
     hosts = HOSTS if args.host == 'all' else (args.host,)
     rendered = {host: render(ROOT, host) for host in hosts}
+    failures = []
     for host, artifacts in rendered.items():
-        if args.build:
+        dest = args.output.absolute() / host
+        if args.check:
+            try:
+                check_bundle(dest, artifacts)
+            except (OSError, ValueError) as exc:
+                failures.append(host)
+                print(f'{host}: DRIFT: {exc}')
+            else:
+                print(f'{host}: checked {len(artifacts)} files; bundle matches current sources')
+        elif args.build:
             if args.output.is_symlink():
                 raise ValueError('Refuse symlink output directory')
-            dest = args.output.absolute() / host
             # Prevent accidentally using an actual host install root as output.
-            for home in [Path.home()/'.codex', Path.home()/'.zcode', Path.home()/'.claude']:
+            for home in [Path.home()/'.codex', Path.home()/'.zcode', Path.home()/'.claude', Path.home()/'.pi']:
                 if dest.resolve().is_relative_to(home.resolve()):
                     raise ValueError('This builder only writes review bundles, not host installations')
             write_bundle(dest, artifacts)
-        print(f'{host}: validated {len(artifacts)} files; ' + ('review bundle written' if args.build else 'no files changed'))
+            print(f'{host}: validated {len(artifacts)} files; review bundle written')
+        else:
+            print(f'{host}: validated {len(artifacts)} files; no files changed')
+    return 1 if failures else 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

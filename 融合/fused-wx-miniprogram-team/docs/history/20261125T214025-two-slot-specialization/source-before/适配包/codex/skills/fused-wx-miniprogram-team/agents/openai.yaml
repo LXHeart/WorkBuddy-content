@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信小程序全流程专家团"
+  short_description: "统一需求、原型、开发与独立验收，在关键阶段与你沟通决定并支持断点续跑"
+  default_prompt: "使用 $fused-wx-miniprogram-team 接续我的小程序项目，在关键节点与我确认范围和下一阶段。"

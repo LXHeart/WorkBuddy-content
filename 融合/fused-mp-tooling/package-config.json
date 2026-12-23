@@ -61,11 +61,11 @@
         }
       },
       "cc_runtime_appendix": "cc-runtime-appendix.md",
-      "version": "2026-11-17-audit-v1"
+      "version": "2026-11-22-fallback-chain-v1"
     },
     "dev": {
       "description": "小程序开发专家团。用于需求就绪后的开发、变更、缺陷修复及工程验证，交接独立验收；生产上线由用户执行。入口 /fused-mp-dev-team。",
-      "version": "2026-11-20-regression-scope-v1",
+      "version": "2026-11-22-fallback-chain-v1",
       "agents": {
         "mp-dev-adjudicator": {
           "description": "评审官「裁得准」，仅由 fused-mp-dev-team 主理人派发，执行本席专业任务并回传证据。",
@@ -228,7 +228,7 @@
       },
       "self_contained_runtime": true,
       "cc_runtime_appendix": "cc-runtime-appendix.md",
-      "version": "2026-11-20-session-efficiency-v1"
+      "version": "2026-11-22-fallback-chain-v1"
     }
   },
   "shared_references": [

@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-29",
+  "sourceVersion": "0.1.2",
+  "runtime": "v24.14.1",
+  "boundary": "Real package modules; synthetic host sessions and temporary ledgers; no real model, device or profile changes.",
+  "results": {
+    "jsonSecretRedaction": {
+      "reproduced": true,
+      "leakedFields": [
+        "password",
+        "api_key",
+        "access_token",
+        "secret"
+      ],
+      "syntheticDataOnly": true
+    },
+    "startupFailureEvaluation": {
+      "reproduced": true,
+      "status": "needs_attention",
+      "attempts": 3,
+      "evaluatorStarts": 0,
+      "errors": [
+        "synthetic child session does not exist",
+        "synthetic child session does not exist",
+        "synthetic child session does not exist"
+      ]
+    },
+    "evaluationRevision": {
+      "reproduced": true,
+      "queueRevision": 0,
+      "actualAttemptRevision": 1,
+      "includesLaterEvidence": true
+    },
+    "evaluationResultVisibility": {
+      "reproduced": true,
+      "delivery": "caller",
+      "candidateInStatus": false,
+      "resultInStatus": false,
+      "leadTools": [
+        "android_status",
+        "android_list",
+        "android_init",
+        "android_dispatch",
+        "android_reconcile",
+        "android_evaluate",
+        "android_accept",
+        "android_prepare_comparison",
+        "android_run_comparison",
+        "android_validate",
+        "android_publish",
+        "android_rollback",
+        "android_report",
+        "android_evidence"
+      ],
+      "evidence": "No tool exposes evaluation result or undispatched candidate listing; current host caller delivery does not notify parent."
+    },
+    "advertisedTaskFields": {
+      "reproduced": true,
+      "requestedKind": "aggregate",
+      "actualKind": "leaf",
+      "taskBugId": "nonexistent-bug",
+      "attemptBugId": null,
+      "attemptFixId": null,
+      "spawned": 1
+    }
+  }
+}

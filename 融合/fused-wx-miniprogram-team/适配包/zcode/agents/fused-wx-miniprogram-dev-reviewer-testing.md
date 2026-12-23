@@ -2,6 +2,8 @@
 name: fused-wx-miniprogram-dev-reviewer-testing
 description: "测试有效性审查员 疑得深，仅由 fused-wx-miniprogram-team 总主理人派发。"
 tools: Read, Write, Glob, Grep, Bash
+model: "magpie/auto/glm-5.3"
+thoughtLevel: "xhigh"
 ---
 
 
@@ -46,6 +48,10 @@ QA修复后，你写 `recheck-{N}-testing.md`，逐AD-ID给PASS/FAIL/BLOCKED/NOT
 
 基线摘要争议先按 [基线规范](../skills/fused-wx-miniprogram-team/phases/dev/references/baseline.md) 核派发的清单、manifest、命令及期望值；缺件集中回传，不自行枚举算法或按多数结果裁定。
 
+## 本团职责细化
+
+按 [业务质量](../skills/fused-wx-miniprogram-team/references/business-quality.md) 核具体输入、首失败与目标分支；按 [交付闭环](../skills/fused-wx-miniprogram-team/references/delivery-loop.md) 分清工具/方法失败与业务覆盖。
+
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../skills/fused-wx-miniprogram-team/references/control.md) 与 [运行规则](../skills/fused-wx-miniprogram-team/references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../skills/fused-wx-miniprogram-team/references/control.md) 与 [运行规则](../skills/fused-wx-miniprogram-team/references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../skills/fused-wx-miniprogram-team/references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../skills/fused-wx-miniprogram-team/references/evidence-boundaries.md) 回传事实与缺口。

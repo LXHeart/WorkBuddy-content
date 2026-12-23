@@ -1,0 +1,57 @@
+{
+  "baseline": "hash lists taken before any edit on 2026-12-21 (bundle-hashes-before.txt, panel-hashes-before.txt); backup copy kept outside the repository during the session",
+  "bundle": {
+    "entriesBefore": 238,
+    "entriesAfter": 238,
+    "changed": [
+      "./README.md",
+      "./package.json",
+      "./panel.mjs",
+      "./runtime/model-pool-catalog.mjs",
+      "./scope.mjs",
+      "./test/adapter.test.mjs",
+      "./test/baseline.test.mjs",
+      "./test/context-host.test.mjs",
+      "./test/host-contract.test.mjs",
+      "./test/model-catalog.test.mjs",
+      "./test/model-pool-confirmation.test.mjs",
+      "./test/panel-command.test.mjs",
+      "./test/parallel-evaluation.test.mjs",
+      "./test/preset-lifecycle.test.mjs",
+      "./test/preset-mount-host.test.mjs",
+      "./test/runtime-validation.test.mjs",
+      "./test/runtime.test.mjs",
+      "./tooling/verify-host.mjs"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "panel": {
+    "entriesBefore": 10,
+    "entriesAfter": 10,
+    "changed": [
+      "./README.md",
+      "./package.json",
+      "./test/client.test.mjs",
+      "./test/preview.mjs"
+    ],
+    "added": [],
+    "removed": []
+  },
+  "frozen": {
+    "directories": [
+      "roles",
+      "skills",
+      "policy"
+    ],
+    "entries": 143,
+    "changed": 0
+  },
+  "cordisPatchYml": {
+    "sha256": "6ec422c6129b0f342fc8c2027349f03907184525b82e1bfa1de20a9f852c08d0",
+    "unchangedFromBackup": true,
+    "regeneratedByBuildPresets": true
+  },
+  "presetsGenerated": 7,
+  "presetRowsInPatch": 6
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "commands": [
+    {
+      "id": "fixture-exists",
+      "argv": ["/bin/test", "-f", "input.txt"],
+      "roles": ["qa-android", "candidate-verifier"],
+      "validation": true,
+      "writableRoots": [],
+      "timeoutMs": 5000
+    }
+  ],
+  "validationPolicy": {
+    "version": "project-v1",
+    "cases": []
+  },
+  "qaWriteRoots": ["tests/", ".android-test-output/", "app/src/test/", "app/src/androidTest/", "app/src/testFixtures/"],
+  "routing": {
+    "allowCurrentSessionFallback": true
+  }
+}

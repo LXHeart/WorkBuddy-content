@@ -1,6 +1,6 @@
 # fused-mp-dev-team 技能优化清单（基于会话 sess_e9f05755 实战复盘）
 
-- 复盘对象：会话 `sess_e9f05755-fec2-4893-aab4-e947100d2466`（周期 DEV-SAAS-20261108-01，项目 `/Users/LXH/claude/y-2`）
+- 复盘对象：会话 `sess_e9f05755-fec2-4893-aab4-e947100d2466`（周期 DEV-SAAS-20261108-01，项目 `~/claude/y-2`）
 - 数据来源：`~/.zcode/cli/rollout/model-io-sess_e9f05755-...jsonl`（35 请求尾段 + line0 内嵌 64 条历史）、`~/.zcode/cli/agents/sess_e9f05755-.../`（108 份子 agent metadata）、技能包与源档案对照
 - 整理日期：2026-11-13
 - 状态：已评审并择优实施（`2026-11-13-handoff-runtime-v2`）；重复项沿用前次修复，部分方案经调整后采纳。具体取舍、证据边界及同步验证见 [落实记录](history/2026-11-13-zcode-suggestions/report.md)。下文保留原建议，不代表所有原方案与统计解释均获采纳。

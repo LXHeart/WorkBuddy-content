@@ -4,6 +4,10 @@
 # ZCode 本地工作流草稿与运行产物(见 .zcode/workflow-*/.gitignore)
 .zcode/
 
+# 宿主运行时账本/会话追踪(本地状态,不入库)
+.dsh/
+**/.dsh/
+
 # Python 缓存
 __pycache__/
 *.pyc

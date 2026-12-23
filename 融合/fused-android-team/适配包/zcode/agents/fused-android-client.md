@@ -2,7 +2,7 @@
 name: fused-android-client
 description: "客户端工程师「跑得顺」，由 fused-android-team 主理人派发，负责客户端源码、必要工程测试与实现交接。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
+model: "magpie/minimax-cn/MiniMax-M3.1-Flash"
 thoughtLevel: "max"
 ---
 

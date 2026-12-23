@@ -1,0 +1,41 @@
+{
+  "id": "fb2d3ba0-a569-47f6-a423-4434eb658c1f",
+  "eligible": true,
+  "expectedHash": "131cc489ac48f2a9897376fb5b8963738a774f4c49cc5be1e01385c52244c6ab",
+  "inspection": {
+    "kind": "operator-reviewed-legacy-release",
+    "originalHash": "131cc489ac48f2a9897376fb5b8963738a774f4c49cc5be1e01385c52244c6ab",
+    "originalStatus": "unknown",
+    "originalPassed": false,
+    "at": 1796045479681,
+    "reason": "用户要求修复 session-da9eeb0d 的跨会话测试阻塞；保留旧测试失败与不完整证据，仅有据解除遗留工程占用。",
+    "ownerSession": {
+      "id": "551f8ca9-3462-4e00-bbcb-9fc1a6f32925",
+      "parentId": "session-8e8d60c1-0b05-41d6-8a3b-f1a468cfb625",
+      "endSeq": 212,
+      "endTime": 1796034887301,
+      "hash": "1d2f45a3feafb3947dfd0d85088c3c33f6be5ec173c34c651e9e767dd58131d7"
+    },
+    "snapshots": [
+      {
+        "at": 1796045478327,
+        "psHash": "33643f9e402842e0c60f52c9c5561c176329dd46699af3b5e61b49f43bbc88fa",
+        "lsofHash": "b41f535e4255f251908056c7a88fab210e2029aeb0ac9c145fb0a86cd0bb1c4d",
+        "workloads": [],
+        "openFiles": [],
+        "boundary": "Visible host process and open-file snapshot; not a process-tree stop proof"
+      },
+      {
+        "at": 1796045479678,
+        "psHash": "54e481dd6af30687adc456b1c9d3c35a0ae899f877986900c39a70954132e89f",
+        "lsofHash": "618d49d063af1126c990897b41a31202c6ada6e970f2843d29f47efc87d57e8d",
+        "workloads": [],
+        "openFiles": [],
+        "boundary": "Visible host process and open-file snapshot; not a process-tree stop proof"
+      }
+    ],
+    "stopProof": false,
+    "boundary": "Administrative release of a settled legacy engineering lease after session/output/process inspection. Unknown process ancestry cannot be reconstructed. Original test remains incomplete and non-passing; rerun required."
+  },
+  "applied": false
+}

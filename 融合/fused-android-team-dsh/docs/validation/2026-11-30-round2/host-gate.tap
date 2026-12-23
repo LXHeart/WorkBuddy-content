@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: all six Android presets mount their own compaction, pruning and compact command
+ok 1 - all six Android presets mount their own compaction, pruning and compact command
+  ---
+  duration_ms: 12.553667
+  type: 'test'
+  ...
+# Subtest: installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+ok 2 - installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+  ---
+  duration_ms: 10.89275
+  type: 'test'
+  ...
+# Subtest: official agent scopes keep role tools and deny late global and same-scope capabilities
+ok 3 - official agent scopes keep role tools and deny late global and same-scope capabilities
+  ---
+  duration_ms: 78.660208
+  type: 'test'
+  ...
+# Subtest: official guards and directory tool deny protected traversal and filter forbidden entries
+ok 4 - official guards and directory tool deny protected traversal and filter forbidden entries
+  ---
+  duration_ms: 112.581375
+  type: 'test'
+  ...
+# Subtest: official Cordis disposal closes runtimes and fences late lifecycle callbacks
+ok 5 - official Cordis disposal closes runtimes and fences late lifecycle callbacks
+  ---
+  duration_ms: 2.128917
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 6 - official preset select restores standard tools after Android creation
+  ---
+  duration_ms: 33.526584
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 7 - official preset select restores cordis tools after Android creation
+  ---
+  duration_ms: 12.511125
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 8 - official preset select applies each Android role on entry and repeated round trips
+  ---
+  duration_ms: 20.545
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 9 - fresh and resumed Android agents expose official question tool only to the lead
+  ---
+  duration_ms: 13.417958
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 10 - late registration of an allowed global tool becomes visible without recreating Android agents
+  ---
+  duration_ms: 12.080416
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 11 - resuming the persisted selected preset does not reuse an Android creation-header mask
+  ---
+  duration_ms: 9.084084
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 12 - late global registrations stay denied only in Android and do not accumulate stale restrictions
+  ---
+  duration_ms: 12.787583
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 13 - nested tools/change registrations cannot escape the preset restriction refresh
+  ---
+  duration_ms: 5.063291
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 14 - shared Android preset agents remain independent when one switches or is disposed
+  ---
+  duration_ms: 14.132209
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 15 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+  ---
+  duration_ms: 30.568958
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 16 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+  ---
+  duration_ms: 9.171833
+  type: 'test'
+  ...
+# Subtest: real Host rejects the 0.4.0 flat compaction declaration with the reported error
+ok 17 - real Host rejects the 0.4.0 flat compaction declaration with the reported error
+  ---
+  duration_ms: 211.352584
+  type: 'test'
+  ...
+# Subtest: provided historical session restores and binds the generated preset without changing its log
+ok 18 - provided historical session restores and binds the generated preset without changing its log
+  ---
+  duration_ms: 63.579042
+  type: 'test'
+  ...
+# Subtest: all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+ok 19 - all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+  ---
+  duration_ms: 36.837416
+  type: 'test'
+  ...
+# Subtest: real generated lead preset executes android_init twice without undeclared-service access or questions
+ok 20 - real generated lead preset executes android_init twice without undeclared-service access or questions
+  ---
+  duration_ms: 4563.020375
+  type: 'test'
+  ...
+# Subtest: Flutter commands execute through native shell with session policy and structured streams
+ok 21 - Flutter commands execute through native shell with session policy and structured streams
+  ---
+  duration_ms: 98.659625
+  type: 'test'
+  ...
+# Subtest: failure, cancellation, scope and overlapping writers never become test PASS
+ok 22 - failure, cancellation, scope and overlapping writers never become test PASS
+  ---
+  duration_ms: 160.927375
+  type: 'test'
+  ...
+# Subtest: installed DSH shell actually runs a project check and records its real exit code
+ok 23 - installed DSH shell actually runs a project check and records its real exit code
+  ---
+  duration_ms: 459.399584
+  type: 'test'
+  ...
+# Subtest: Dart JSON keeps early and late failures, stack traces and honest incomplete status
+ok 24 - Dart JSON keeps early and late failures, stack traces and honest incomplete status
+  ---
+  duration_ms: 9.664
+  type: 'test'
+  ...
+# Subtest: full output survives native tail truncation and stays out of controller state; assigned QA can read it
+ok 25 - full output survives native tail truncation and stays out of controller state; assigned QA can read it
+  ---
+  duration_ms: 178.408083
+  type: 'test'
+  ...
+# Subtest: directory and multiple targets are validated before running, including forbidden paths
+ok 26 - directory and multiple targets are validated before running, including forbidden paths
+  ---
+  duration_ms: 150.852625
+  type: 'test'
+  ...
+# Subtest: another project writer yields one durable deferred check instead of mutual waiting
+ok 27 - another project writer yields one durable deferred check instead of mutual waiting
+  ---
+  duration_ms: 90.875917
+  type: 'test'
+  ...
+# Subtest: optional absent Cordis services never fall through to undeclared property access
+ok 28 - optional absent Cordis services never fall through to undeclared property access
+  ---
+  duration_ms: 64.448959
+  type: 'test'
+  ...
+# Subtest: bounded search returns line numbers, pages and no forbidden, generated or symlink content
+ok 29 - bounded search returns line numbers, pages and no forbidden, generated or symlink content
+  ---
+  duration_ms: 70.271375
+  type: 'test'
+  ...
+# Subtest: early context maintenance uses native pruner only after a bounded pressure threshold
+ok 30 - early context maintenance uses native pruner only after a bounded pressure threshold
+  ---
+  duration_ms: 0.243125
+  type: 'test'
+  ...
+# Subtest: Git command recipes do not allow option/refspec injection or delegate pushes to children
+ok 31 - Git command recipes do not allow option/refspec injection or delegate pushes to children
+  ---
+  duration_ms: 10.5625
+  type: 'test'
+  ...
+# Subtest: native Host Git status/diff/push operates on isolated temporary repositories
+ok 32 - native Host Git status/diff/push operates on isolated temporary repositories
+  ---
+  duration_ms: 1922.838709
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5387.367125

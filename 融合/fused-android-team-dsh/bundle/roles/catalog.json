@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "roles": [
+    {
+      "id": "lead",
+      "group": "lead",
+      "skill": "fused-android-lead-v0001",
+      "description": "仅处理 Android 首版任务，拆分细工作包、按质量选择授权模型、组织独立 QA、三审和裁决，并维护单交付门。"
+    },
+    {
+      "id": "requirements-rules",
+      "group": "design",
+      "skill": "fused-android-requirements-rules-v0001",
+      "description": "将一个冻结业务主题拆成可追溯规则、权限矩阵和决策表，识别冲突及必要确认。"
+    },
+    {
+      "id": "requirements-flows",
+      "group": "design",
+      "skill": "fused-android-requirements-flows-v0001",
+      "description": "为单一用户旅程定义入口、状态迁移、异常恢复和权限分支，形成设计与状态实现的冻结输入。"
+    },
+    {
+      "id": "requirements-acceptance",
+      "group": "design",
+      "skill": "fused-android-requirements-acceptance-v0001",
+      "description": "把限定需求转成可单独核验的 AC 子断言、边界样例和证据要求，形成 QA 的稳定依据。"
+    },
+    {
+      "id": "design-tokens",
+      "group": "design",
+      "skill": "fused-android-design-tokens-v0001",
+      "description": "为限定 Android 界面范围冻结颜色、字阶、间距、形状和状态令牌，保持视觉一致与可读性。"
+    },
+    {
+      "id": "design-interaction",
+      "group": "design",
+      "skill": "fused-android-design-interaction-v0001",
+      "description": "定义一条 Android 用户流程的反馈、导航、输入校验和异常交互，连接需求状态与页面表现。"
+    },
+    {
+      "id": "prototype-page",
+      "group": "design",
+      "skill": "fused-android-prototype-page-v0001",
+      "description": "实现一个页面或紧密状态组的可点击高保真原型，以最小模拟交互支持开发前确认。"
+    },
+    {
+      "id": "prototype-integration",
+      "group": "design",
+      "skill": "fused-android-prototype-integration-v0001",
+      "description": "作为唯一原型接入者连接已完成页面切片，核对导航、状态和整体走查路径。"
+    },
+    {
+      "id": "architecture-api",
+      "group": "engineering",
+      "skill": "fused-android-architecture-api-v0001",
+      "description": "冻结一个接口族的请求、响应、错误、身份与兼容语义，为客户端与必要服务提供共同基线。"
+    },
+    {
+      "id": "architecture-data",
+      "group": "engineering",
+      "skill": "fused-android-architecture-data-v0001",
+      "description": "定义限定实体及其约束、来源、生命周期和迁移边界，衔接接口与本地/服务持久化。"
+    },
+    {
+      "id": "architecture-platform",
+      "group": "engineering",
+      "skill": "fused-android-architecture-platform-v0001",
+      "description": "核验限定 Android 能力的版本、权限、生命周期和工程可行性，提供有证据的技术选择。"
+    },
+    {
+      "id": "architecture-integration",
+      "group": "engineering",
+      "skill": "fused-android-architecture-integration-v0001",
+      "description": "为一个跨模块切片明确依赖方向、稳定边界、专业整合者和接缝断言，处理升级后的根因簇。"
+    },
+    {
+      "id": "android-page",
+      "group": "engineering",
+      "skill": "fused-android-android-page-v0001",
+      "description": "在现有技术栈实现一个页面或紧密 UI 状态组的呈现与事件发出，保持业务状态和数据访问边界。"
+    },
+    {
+      "id": "android-state",
+      "group": "engineering",
+      "skill": "fused-android-android-state-v0001",
+      "description": "实现一个冻结状态机或紧密交互切片，处理并发、取消、失败和恢复，并提供确定性工程测试。"
+    },
+    {
+      "id": "android-network",
+      "group": "engineering",
+      "skill": "fused-android-android-network-v0001",
+      "description": "实现限定接口族的传输与领域映射、错误和重试边界，交付契约对齐的适配器测试。"
+    },
+    {
+      "id": "android-persistence",
+      "group": "engineering",
+      "skill": "fused-android-android-persistence-v0001",
+      "description": "实现限定仓储或本地存储行为，核验事务、迁移、缓存失效和敏感数据生命周期。"
+    },
+    {
+      "id": "android-platform",
+      "group": "engineering",
+      "skill": "fused-android-android-platform-v0001",
+      "description": "实现一个权限、生命周期或系统能力适配切片，并核验拒绝、重建和系统版本分支。"
+    },
+    {
+      "id": "android-integration",
+      "group": "engineering",
+      "skill": "fused-android-android-integration-v0001",
+      "description": "作为唯一 Android 接入者连接已完成页面、状态、网络、存储和平台切片，验证限定业务接缝。"
+    },
+    {
+      "id": "backend-endpoint",
+      "group": "engineering",
+      "skill": "fused-android-backend-endpoint-v0001",
+      "description": "仅在 Android 业务确需后端时实现一个端点或紧密接口切片，保持冻结契约和授权边界。"
+    },
+    {
+      "id": "backend-rules",
+      "group": "engineering",
+      "skill": "fused-android-backend-rules-v0001",
+      "description": "实现一个冻结业务规则簇及其不变量、事务和幂等处理，提供可复核领域测试。"
+    },
+    {
+      "id": "backend-persistence",
+      "group": "engineering",
+      "skill": "fused-android-backend-persistence-v0001",
+      "description": "实现限定实体的查询、约束、事务和安全迁移，验证数据完整性及失败恢复。"
+    },
+    {
+      "id": "backend-identity",
+      "group": "engineering",
+      "skill": "fused-android-backend-identity-v0001",
+      "description": "实现限定认证或授权切片，核验会话失效、对象归属和权限绕过，不扩展未确认身份能力。"
+    },
+    {
+      "id": "backend-integration",
+      "group": "engineering",
+      "skill": "fused-android-backend-integration-v0001",
+      "description": "连接必要后端切片并维护唯一共享服务入口、配置与迁移接缝，交付可验证联调环境。"
+    },
+    {
+      "id": "admin-page",
+      "group": "engineering",
+      "skill": "fused-android-admin-page-v0001",
+      "description": "仅实现 Android 业务必需后台的一页或紧密组件组，遵守既定设计和事件接口。"
+    },
+    {
+      "id": "admin-state",
+      "group": "engineering",
+      "skill": "fused-android-admin-state-v0001",
+      "description": "实现一个后台表单或列表状态切片，处理校验、提交、取消和陈旧响应。"
+    },
+    {
+      "id": "admin-api",
+      "group": "engineering",
+      "skill": "fused-android-admin-api-v0001",
+      "description": "实现一个后台接口族的请求/响应映射、错误和身份接入，保持与 Android 共用服务契约一致。"
+    },
+    {
+      "id": "admin-integration",
+      "group": "engineering",
+      "skill": "fused-android-admin-integration-v0001",
+      "description": "作为唯一后台接入者连接已完成页面、状态和 API，维护限定路由/权限入口并核对跨端接缝。"
+    },
+    {
+      "id": "qa-cases",
+      "group": "qa",
+      "skill": "fused-android-qa-cases-v0001",
+      "description": "依据冻结 AC 为一个限定用例族设计正向、负向、边界、状态迁移和接缝断言。"
+    },
+    {
+      "id": "qa-fixtures",
+      "group": "qa",
+      "skill": "fused-android-qa-fixtures-v0001",
+      "description": "为限定用例族准备确定、隔离、可重置的数据与模拟依赖，核对真实/模拟边界。"
+    },
+    {
+      "id": "qa-api",
+      "group": "qa",
+      "skill": "fused-android-qa-api-v0001",
+      "description": "独立执行一个冻结 API 用例族，核验状态、语义、权限与可观察数据后果并留原始证据。"
+    },
+    {
+      "id": "qa-android",
+      "group": "qa",
+      "skill": "fused-android-qa-android-v0001",
+      "description": "在唯一 AVD 操作权下独立执行一组 Android UI 用例，保留构建、步骤、实际截图与结果证据。"
+    },
+    {
+      "id": "qa-seams",
+      "group": "qa",
+      "skill": "fused-android-qa-seams-v0001",
+      "description": "独立核验限定跨页面、状态、网络、存储或必要后台/服务的接缝，闭合父 AC 的真实业务证据。"
+    },
+    {
+      "id": "qa-evidence",
+      "group": "qa",
+      "skill": "fused-android-qa-evidence-v0001",
+      "description": "核对限定验收包的来源、版本、步骤、截图和断言覆盖，识别缺证与自述替代问题。"
+    },
+    {
+      "id": "review-correctness",
+      "group": "review",
+      "skill": "fused-android-review-correctness-v0001",
+      "description": "在独立上下文只读核查限定冻结范围的需求符合、状态不变量、并发和错误路径，提交可定位发现。"
+    },
+    {
+      "id": "review-security",
+      "group": "review",
+      "skill": "fused-android-review-security-v0001",
+      "description": "只读审查限定 Android/服务/后台信任边界、权限、凭据、数据暴露和输入风险，提交有路径的发现。"
+    },
+    {
+      "id": "review-testing",
+      "group": "review",
+      "skill": "fused-android-review-testing-v0001",
+      "description": "只读核对测试断言、替身、覆盖与原始证据能否证明冻结 AC，寻找假阳性和接缝遗漏。"
+    },
+    {
+      "id": "adjudicator",
+      "group": "review",
+      "skill": "fused-android-adjudicator-v0001",
+      "description": "基于冻结验收和完整独立证据逐条裁定三审/QA争议，作为每周期唯一最终业务结论收口。"
+    },
+    {
+      "id": "evaluator",
+      "group": "evaluator",
+      "skill": "fused-android-evaluator-v0001",
+      "description": "长期单实例顺序评估每个业务 attempt 的子执行与父派发证据，形成归因、no_change或隔离技能候选。"
+    },
+    {
+      "id": "candidate-verifier",
+      "group": "qa",
+      "skill": "fused-android-candidate-verifier-v0001",
+      "description": "仅在有技能候选时，以冻结案例和等价隔离条件对照旧版/候选，验证行为改进、回归与发布证据。"
+    }
+  ]
+}

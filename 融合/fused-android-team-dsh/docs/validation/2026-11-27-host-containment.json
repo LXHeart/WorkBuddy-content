@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-26T21:09:34.402Z",
+  "dshVersion": "0.2.2-rc.5",
+  "providerVersion": "0.2.2-rc.5",
+  "runtime": "v24.21.0",
+  "libuv": "1.52.1",
+  "electron": "44.7.0",
+  "enforcement": "full",
+  "assertions": {
+    "protectedWriteDenied": true,
+    "scratchWriteAllowed": true,
+    "ordinarySpawnDenied": true,
+    "detachedSpawnDenied": true,
+    "singleMergedProfile": true,
+    "waitpidStopConfirmed": true
+  },
+  "result": {
+    "code": 0,
+    "descendantsStopped": true,
+    "stopProof": "supervisor-waitpid",
+    "output": "[1127/050934.352510:ERROR:electron/shell/common/mac/codesign_util.cc:149] SecCodeCheckValidity: Error Domain=NSOSStatusErrorDomain Code=-2147409622 \"(null)\" (-2147409622)\nreal-file-and-process-confinement-passed\n",
+    "truncated": false
+  },
+  "containment": {
+    "backend": "darwin-seatbelt-single-process-v1",
+    "policyHash": "191cdfd8cb1e9bbf29211022350f00a98e6ec4ea1e2e3e8a060e6b6354f13aff",
+    "supervisorHash": "2dd6f579273baebf1c6d474e17a70c184ed5de6d1ed3ae9246449d681f4b2de7",
+    "supervisor": "python3-isolated-waitpid-v1",
+    "composition": "dsh-seatbelt-profile-append-v1",
+    "descendants": "creation-denied",
+    "externalServices": "mach-lookup-and-network-denied",
+    "runtime": "v24.21.0",
+    "libuv": "1.52.1",
+    "filePolicyHash": "6ed48ba2a9d85f2dccefdf797a835b42533ab03c5a942e57c16eef42ba2fa7aa",
+    "combinedPolicyHash": "314dddda8a5fc921f304fdd7d21d4d9d3eec8c2a3ef6cd7d2b50d06f7560251f"
+  },
+  "boundary": "Fresh local provider instance from installed package; no profile mutation, live plugin reload, model call or Android product validation."
+}

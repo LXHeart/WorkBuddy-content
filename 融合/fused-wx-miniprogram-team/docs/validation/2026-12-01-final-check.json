@@ -1,0 +1,33 @@
+{
+  "changed_existing_source_files": [
+    "README.md",
+    "package-config.json",
+    "tooling/build_package.py",
+    "tooling/test_build_package.py",
+    "提示词设计稿/fused-wx-miniprogram-dev-qa-integration.md",
+    "提示词设计稿/fused-wx-miniprogram-dev-runtime.md",
+    "提示词设计稿/fused-wx-miniprogram-req-acceptance-analyst.md",
+    "提示词设计稿/fused-wx-miniprogram-dev-contract.md",
+    "提示词设计稿/wx-lead.md",
+    "提示词设计稿/fused-wx-miniprogram-dev-qa-adversarial.md",
+    "提示词设计稿/fused-wx-miniprogram-dev-mini-state.md",
+    "提示词设计稿/fused-wx-miniprogram-dev-integrator.md",
+    "references/workflow.md",
+    "references/task-slicing.md",
+    "references/runtime.md",
+    "references/control.md",
+    "docs/WORKING-CONTEXT.md",
+    "templates/dispatch-brief.md",
+    "templates/phase-checkpoint.md"
+  ],
+  "new_runtime_sources": [
+    "references/business-quality.md",
+    "references/delivery-loop.md"
+  ],
+  "maintenance_documents_checked": 7,
+  "maintenance_links_checked": 73,
+  "broken_links": [],
+  "package_difference_count": 0,
+  "install_planned_changes": 0,
+  "install_record_changed": false
+}

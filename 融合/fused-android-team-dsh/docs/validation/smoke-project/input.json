@@ -1,0 +1,1 @@
+{"scope":"DSH机制冒烟，不是Android产品验收","requirement":"编写一个固定登录响应接口契约文档","fields":["sessionId","expiresAt"],"acceptance":"输出限定字段、明确错误响应；报告实际改动与证据。"}

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "scope": "review only; no live profile reload or real model / Android GUI run",
+  "sourceFiles": 80,
+  "bundleUnchanged": true,
+  "baseline": {
+    "node": "v22.23.2",
+    "command": "node --test --test-concurrency=2 test/*.test.mjs",
+    "tests": 191,
+    "passed": 191,
+    "failed": 0,
+    "skipped": 0,
+    "exitCode": 0,
+    "durationMs": 187739.129834
+  },
+  "static": {
+    "roles": 39,
+    "skills": 39,
+    "localLinks": 86,
+    "hashesMatch": true
+  },
+  "presetSha256": "c6090d621b6ae059b765fd8e4082452ae9a269e54fd204472915378eb4a5e8ee",
+  "rebuiltPresetSame": true,
+  "archivedProbeReplay": {
+    "scripts": 5,
+    "exitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sameBehavior": true,
+    "runtimeStatusBytes": 311257
+  }
+}

@@ -1,0 +1,532 @@
+TAP version 13
+# Subtest: all six Android presets mount their own compaction, pruning and compact command
+ok 1 - all six Android presets mount their own compaction, pruning and compact command
+  ---
+  duration_ms: 1.154
+  type: 'test'
+  ...
+# Subtest: installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+ok 2 - installed DSH compaction mounts, receives pre-step pressure, prunes output and serves /compact
+  ---
+  duration_ms: 41.620292
+  type: 'test'
+  ...
+# Subtest: ADB discovery distinguishes physical, unauthorized, offline and emulator serials
+ok 3 - ADB discovery distinguishes physical, unauthorized, offline and emulator serials
+  ---
+  duration_ms: 1.997042
+  type: 'test'
+  ...
+# Subtest: local devices require matching ADB/MCP identity and an exclusive persistent owner
+ok 4 - local devices require matching ADB/MCP identity and an exclusive persistent owner
+  ---
+  duration_ms: 81.423208
+  type: 'test'
+  ...
+# Subtest: screenshot evidence stays out of context, is reader bound and detects tampering
+ok 5 - screenshot evidence stays out of context, is reader bound and detects tampering
+  ---
+  duration_ms: 137.294083
+  type: 'test'
+  ...
+# Subtest: in-flight and uncertain commands cannot be repeated or silently released
+ok 6 - in-flight and uncertain commands cannot be repeated or silently released
+  ---
+  duration_ms: 140.88625
+  type: 'test'
+  ...
+# Subtest: offline or mismatched device discovery never claims a phone
+ok 7 - offline or mismatched device discovery never claims a phone
+  ---
+  duration_ms: 46.662666
+  type: 'test'
+  ...
+# Subtest: physical Android follows the same explicit claim and does not fall back to an emulator
+ok 8 - physical Android follows the same explicit claim and does not fall back to an emulator
+  ---
+  duration_ms: 125.970417
+  type: 'test'
+  ...
+# Subtest: delegated device work requires the actual device resource and a live permitted role
+ok 9 - delegated device work requires the actual device resource and a live permitted role
+  ---
+  duration_ms: 47.199833
+  type: 'test'
+  ...
+# Subtest: instrumented Flutter test reserves the same device lease as UI operations
+ok 10 - instrumented Flutter test reserves the same device lease as UI operations
+  ---
+  duration_ms: 341.755875
+  type: 'test'
+  ...
+# Subtest: official agent scopes keep role tools and deny late global and same-scope capabilities
+ok 11 - official agent scopes keep role tools and deny late global and same-scope capabilities
+  ---
+  duration_ms: 182.821375
+  type: 'test'
+  ...
+# Subtest: official guards and directory tool deny protected traversal and filter forbidden entries
+ok 12 - official guards and directory tool deny protected traversal and filter forbidden entries
+  ---
+  duration_ms: 143.720917
+  type: 'test'
+  ...
+# Subtest: official Cordis disposal closes runtimes and fences late lifecycle callbacks
+ok 13 - official Cordis disposal closes runtimes and fences late lifecycle callbacks
+  ---
+  duration_ms: 1.504833
+  type: 'test'
+  ...
+# Subtest: scoped parent searches expose only exact delegated files and no sibling content
+ok 14 - scoped parent searches expose only exact delegated files and no sibling content
+  ---
+  duration_ms: 122.119583
+  type: 'test'
+  ...
+# Subtest: saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+ok 15 - saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+  ---
+  duration_ms: 10583.167583
+  type: 'test'
+  ...
+# Subtest: editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+ok 16 - editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+  ---
+  duration_ms: 402.90725
+  type: 'test'
+  ...
+# Subtest: configuration edit during provider resolution fences launch with no task side effects
+ok 17 - configuration edit during provider resolution fences launch with no task side effects
+  ---
+  duration_ms: 6819.983208
+  type: 'test'
+  ...
+# Subtest: preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+ok 18 - preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+  ---
+  duration_ms: 9230.936875
+  type: 'test'
+  ...
+# Subtest: authorization changes update the route snapshot without requiring another confirmation
+ok 19 - authorization changes update the route snapshot without requiring another confirmation
+  ---
+  duration_ms: 6449.804375
+  type: 'test'
+  ...
+# Subtest: idle evaluator is replaced when its configured role model changes
+ok 20 - idle evaluator is replaced when its configured role model changes
+  ---
+  duration_ms: 6777.702708
+  type: 'test'
+  ...
+# Subtest: role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+ok 21 - role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+  ---
+  duration_ms: 6585.474084
+  type: 'test'
+  ...
+# Subtest: copying model settings does not transfer live session authorization
+ok 22 - copying model settings does not transfer live session authorization
+  ---
+  duration_ms: 11929.487958
+  type: 'test'
+  ...
+# Subtest: real terminal AUTH evidence quarantines the exact model and zero-tool retry retains task/release across reload
+ok 23 - real terminal AUTH evidence quarantines the exact model and zero-tool retry retains task/release across reload
+  ---
+  duration_ms: 12031.126708
+  type: 'test'
+  ...
+# Subtest: partial tool execution cannot replay through model retry; next scoped work uses another model
+ok 24 - partial tool execution cannot replay through model retry; next scoped work uses another model
+  ---
+  duration_ms: 7640.672875
+  type: 'test'
+  ...
+# Subtest: reload imports old provider errors without changing attempts or releasing unknown resources
+ok 25 - reload imports old provider errors without changing attempts or releasing unknown resources
+  ---
+  duration_ms: 6848.915042
+  type: 'test'
+  ...
+# Subtest: business and malformed tool failures do not quarantine a model or enable retry
+ok 26 - business and malformed tool failures do not quarantine a model or enable retry
+  ---
+  duration_ms: 6440.789125
+  type: 'test'
+  ...
+# Subtest: concurrent retry calls cannot race the latest-attempt fence or leave an extra actor
+ok 27 - concurrent retry calls cannot race the latest-attempt fence or leave an extra actor
+  ---
+  duration_ms: 7897.484667
+  type: 'test'
+  ...
+# Subtest: only provider availability errors trip health; malformed tool JSON and context overflow do not
+ok 28 - only provider availability errors trip health; malformed tool JSON and context overflow do not
+  ---
+  duration_ms: 1.429125
+  type: 'test'
+  ...
+# Subtest: healthy alternatives retain pool ordering and cannot bypass role, enabled state, authorization or exact-model quarantine
+ok 29 - healthy alternatives retain pool ordering and cannot bypass role, enabled state, authorization or exact-model quarantine
+  ---
+  duration_ms: 1.422625
+  type: 'test'
+  ...
+# Subtest: preflight tries at most three distinct models and explicit routes never silently switch
+ok 30 - preflight tries at most three distinct models and explicit routes never silently switch
+  ---
+  duration_ms: 0.809208
+  type: 'test'
+  ...
+# Subtest: cancelled or revoked preflight never quarantines a model or starts an alternative
+ok 31 - cancelled or revoked preflight never quarantines a model or starts an alternative
+  ---
+  duration_ms: 0.351958
+  type: 'test'
+  ...
+# Subtest: one selected model per independent concurrent actor; identical frozen input and no early synthesis
+ok 32 - one selected model per independent concurrent actor; identical frozen input and no early synthesis
+  ---
+  duration_ms: 13411.379709
+  type: 'test'
+  ...
+# Subtest: cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+ok 33 - cross-model reports, overwrite, wrong root and stale synthesis hashes are rejected
+  ---
+  duration_ms: 11430.708791
+  type: 'test'
+  ...
+# Subtest: configuration changes affect next batches; current batch keeps all selected identities
+ok 34 - configuration changes affect next batches; current batch keeps all selected identities
+  ---
+  duration_ms: 14043.806958
+  type: 'test'
+  ...
+# Subtest: selected model preflight failure is retained, never substituted, and blocks candidate promotion
+ok 35 - selected model preflight failure is retained, never substituted, and blocks candidate promotion
+  ---
+  duration_ms: 10290.403
+  type: 'test'
+  ...
+# Subtest: cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+ok 36 - cold recovery keeps finished reports, reconciles running actors and does not duplicate models
+  ---
+  duration_ms: 11748.749208
+  type: 'test'
+  ...
+# Subtest: missing termination retains the actor reservation for reconciliation
+ok 37 - missing termination retains the actor reservation for reconciliation
+  ---
+  duration_ms: 9580.633709
+  type: 'test'
+  ...
+# Subtest: completed members survive a crash before aggregation, including a leftover released slot
+ok 38 - completed members survive a crash before aggregation, including a leftover released slot
+  ---
+  duration_ms: 10216.08225
+  type: 'test'
+  ...
+# Subtest: record-before-ack crash recovers without replay and exposes pending synthesis
+ok 39 - record-before-ack crash recovers without replay and exposes pending synthesis
+  ---
+  duration_ms: 9856.432708
+  type: 'test'
+  ...
+# Subtest: expired active lease reconciles the same actors and wakes a root waiting for results
+ok 40 - expired active lease reconciles the same actors and wakes a root waiting for results
+  ---
+  duration_ms: 9108.943458
+  type: 'test'
+  ...
+# Subtest: ambiguous activation failure never respawns an existing actor and awaits its real stop
+ok 41 - ambiguous activation failure never respawns an existing actor and awaits its real stop
+  ---
+  duration_ms: 7043.2905
+  type: 'test'
+  ...
+# Subtest: wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+ok 42 - wrong-model or missing report fails evaluation but a real terminal boundary releases the slot
+  ---
+  duration_ms: 6789.438541
+  type: 'test'
+  ...
+# Subtest: multi-model settings preview, duplicate selection, disabled and unauthorized routes
+ok 43 - multi-model settings preview, duplicate selection, disabled and unauthorized routes
+  ---
+  duration_ms: 4227.793416
+  type: 'test'
+  ...
+# Subtest: only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+ok 44 - only root can synthesize and propose, evaluator cannot bypass consolidation or publication
+  ---
+  duration_ms: 7677.786375
+  type: 'test'
+  ...
+# Subtest: session review: omitted optional event fields and large observations create bounded digestible packets
+ok 45 - session review: omitted optional event fields and large observations create bounded digestible packets
+  ---
+  duration_ms: 8074.63525
+  type: 'test'
+  ...
+# Subtest: session review: prelaunch failures leave no ghost slots; old ghost reservations recover without releasing unknown actors
+ok 46 - session review: prelaunch failures leave no ghost slots; old ghost reservations recover without releasing unknown actors
+  ---
+  duration_ms: 5431.062708
+  type: 'test'
+  ...
+# Subtest: session review: retry waits keep their own batch and never consume another item retry budget
+ok 47 - session review: retry waits keep their own batch and never consume another item retry budget
+  ---
+  duration_ms: 5987.744167
+  type: 'test'
+  ...
+# Subtest: round two: old-root unstarted slots recover globally, while live leases and unknown actors stay reserved
+ok 48 - round two: old-root unstarted slots recover globally, while live leases and unknown actors stay reserved
+  ---
+  duration_ms: 4988.904167
+  type: 'test'
+  ...
+# Subtest: terminal evaluator outages use distinct authorized replacement and retain original error and binding history
+ok 49 - terminal evaluator outages use distinct authorized replacement and retain original error and binding history
+  ---
+  duration_ms: 8816.572583
+  type: 'test'
+  ...
+# Subtest: exhausted evaluator pool keeps partial results and never duplicates a selected model
+ok 50 - exhausted evaluator pool keeps partial results and never duplicates a selected model
+  ---
+  duration_ms: 8491.733666
+  type: 'test'
+  ...
+# Subtest: evaluator replacement is bounded to three total executions even with a larger healthy pool
+ok 51 - evaluator replacement is bounded to three total executions even with a larger healthy pool
+  ---
+  duration_ms: 8086.858084
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 52 - official preset select restores standard tools after Android creation
+  ---
+  duration_ms: 30.840958
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 53 - official preset select restores cordis tools after Android creation
+  ---
+  duration_ms: 15.000125
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 54 - official preset select applies each Android role on entry and repeated round trips
+  ---
+  duration_ms: 12.838792
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 55 - fresh and resumed Android agents expose official question tool only to the lead
+  ---
+  duration_ms: 13.345959
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 56 - late registration of an allowed global tool becomes visible without recreating Android agents
+  ---
+  duration_ms: 11.967709
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 57 - resuming the persisted selected preset does not reuse an Android creation-header mask
+  ---
+  duration_ms: 11.624333
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 58 - late global registrations stay denied only in Android and do not accumulate stale restrictions
+  ---
+  duration_ms: 13.624542
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 59 - nested tools/change registrations cannot escape the preset restriction refresh
+  ---
+  duration_ms: 3.171208
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 60 - shared Android preset agents remain independent when one switches or is disposed
+  ---
+  duration_ms: 11.199125
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 61 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+  ---
+  duration_ms: 25.893125
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 62 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+  ---
+  duration_ms: 13.114875
+  type: 'test'
+  ...
+# Subtest: real Host rejects the 0.4.0 flat compaction declaration with the reported error
+ok 63 - real Host rejects the 0.4.0 flat compaction declaration with the reported error
+  ---
+  duration_ms: 200.83275
+  type: 'test'
+  ...
+# Subtest: all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+ok 64 - all generated presets mount through real Host with isolated working compaction for fresh and resumed agents
+  ---
+  duration_ms: 39.881125
+  type: 'test'
+  ...
+# Subtest: real generated lead preset executes android_init twice without undeclared-service access or questions
+ok 65 - real generated lead preset executes android_init twice without undeclared-service access or questions
+  ---
+  duration_ms: 7431.671291
+  type: 'test'
+  ...
+# Subtest: Flutter commands execute through native shell with session policy and structured streams
+ok 66 - Flutter commands execute through native shell with session policy and structured streams
+  ---
+  duration_ms: 223.590417
+  type: 'test'
+  ...
+# Subtest: failure, cancellation, scope and overlapping writers never become test PASS
+ok 67 - failure, cancellation, scope and overlapping writers never become test PASS
+  ---
+  duration_ms: 280.083375
+  type: 'test'
+  ...
+# Subtest: installed DSH shell actually runs a project check and records its real exit code
+ok 68 - installed DSH shell actually runs a project check and records its real exit code
+  ---
+  duration_ms: 654.163583
+  type: 'test'
+  ...
+# Subtest: Dart JSON keeps early and late failures, stack traces and honest incomplete status
+ok 69 - Dart JSON keeps early and late failures, stack traces and honest incomplete status
+  ---
+  duration_ms: 9.504042
+  type: 'test'
+  ...
+# Subtest: full output survives native tail truncation and stays out of controller state; assigned QA can read it
+ok 70 - full output survives native tail truncation and stays out of controller state; assigned QA can read it
+  ---
+  duration_ms: 270.116709
+  type: 'test'
+  ...
+# Subtest: directory and multiple targets are validated before running, including forbidden paths
+ok 71 - directory and multiple targets are validated before running, including forbidden paths
+  ---
+  duration_ms: 255.031208
+  type: 'test'
+  ...
+# Subtest: another project writer yields one durable deferred check instead of mutual waiting
+ok 72 - another project writer yields one durable deferred check instead of mutual waiting
+  ---
+  duration_ms: 245.083792
+  type: 'test'
+  ...
+# Subtest: optional absent Cordis services never fall through to undeclared property access
+ok 73 - optional absent Cordis services never fall through to undeclared property access
+  ---
+  duration_ms: 71.992375
+  type: 'test'
+  ...
+# Subtest: long checks outlive the tool call, retain their lease, and settle exactly once
+ok 74 - long checks outlive the tool call, retain their lease, and settle exactly once
+  ---
+  duration_ms: 269.349542
+  type: 'test'
+  ...
+# Subtest: exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+ok 75 - exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+  ---
+  duration_ms: 189.296875
+  type: 'test'
+  ...
+# Subtest: shared child scheduler enforces two slots and keeps unknown reservations after restart
+ok 76 - shared child scheduler enforces two slots and keeps unknown reservations after restart
+  ---
+  duration_ms: 897.434375
+  type: 'test'
+  ...
+# Subtest: configuration migration blocks new evaluator/comparison reservations until recovery
+ok 77 - configuration migration blocks new evaluator/comparison reservations until recovery
+  ---
+  duration_ms: 526.433417
+  type: 'test'
+  ...
+# Subtest: unknown slots are never expired by elapsed time
+ok 78 - unknown slots are never expired by elapsed time
+  ---
+  duration_ms: 521.975584
+  type: 'test'
+  ...
+# Subtest: failed evaluator activation keeps its unknown slot and cannot spawn a replacement
+ok 79 - failed evaluator activation keeps its unknown slot and cannot spawn a replacement
+  ---
+  duration_ms: 686.432
+  type: 'test'
+  ...
+# Subtest: existing root reuses its pinned evaluator release after future active baseline changes
+ok 80 - existing root reuses its pinned evaluator release after future active baseline changes
+  ---
+  duration_ms: 577.639709
+  type: 'test'
+  ...
+# Subtest: active comparison keeps one reservation across arms; recovered checks require real stop
+ok 81 - active comparison keeps one reservation across arms; recovered checks require real stop
+  ---
+  duration_ms: 301.599458
+  type: 'test'
+  ...
+# Subtest: bounded search returns line numbers, pages and no forbidden, generated or symlink content
+ok 82 - bounded search returns line numbers, pages and no forbidden, generated or symlink content
+  ---
+  duration_ms: 225.439
+  type: 'test'
+  ...
+# Subtest: early context maintenance uses native pruner only after a bounded pressure threshold
+ok 83 - early context maintenance uses native pruner only after a bounded pressure threshold
+  ---
+  duration_ms: 0.431375
+  type: 'test'
+  ...
+# Subtest: Git command recipes do not allow option/refspec injection or delegate pushes to children
+ok 84 - Git command recipes do not allow option/refspec injection or delegate pushes to children
+  ---
+  duration_ms: 36.43275
+  type: 'test'
+  ...
+# Subtest: native Host Git status/diff/push operates on isolated temporary repositories
+ok 85 - native Host Git status/diff/push operates on isolated temporary repositories
+  ---
+  duration_ms: 3048.365541
+  type: 'test'
+  ...
+# Subtest: ancestor traversal lists only specifically authorized files and supports empty file queries
+ok 86 - ancestor traversal lists only specifically authorized files and supports empty file queries
+  ---
+  duration_ms: 34.734583
+  type: 'test'
+  ...
+# Subtest: absolute context budget invokes safe Host compaction and backs off failures
+ok 87 - absolute context budget invokes safe Host compaction and backs off failures
+  ---
+  duration_ms: 0.217
+  type: 'test'
+  ...
+1..87
+# tests 87
+# suites 0
+# pass 87
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 175579.823208

@@ -1,0 +1,42 @@
+{
+  "mode": "write",
+  "packages": {
+    "portable": {
+      "file_count": 89,
+      "local_links": 353,
+      "codex_agents": 0,
+      "runtime_closed": true
+    },
+    "codex": {
+      "file_count": 108,
+      "local_links": 499,
+      "codex_agents": 19,
+      "runtime_closed": true
+    },
+    "zcode": {
+      "file_count": 108,
+      "local_links": 499,
+      "codex_agents": 0,
+      "runtime_closed": true
+    },
+    "claude": {
+      "file_count": 109,
+      "local_links": 499,
+      "codex_agents": 0,
+      "runtime_closed": true
+    }
+  },
+  "changed_or_different_count": 8,
+  "paths": [
+    "phases/test/references/orchestration.md",
+    "package-manifest.json",
+    "适配包/codex/skills/fused-wx-miniprogram-team/phases/test/references/orchestration.md",
+    "适配包/codex/package-manifest.json",
+    "适配包/zcode/skills/fused-wx-miniprogram-team/phases/test/references/orchestration.md",
+    "适配包/zcode/package-manifest.json",
+    "适配包/claude/skills/fused-wx-miniprogram-team/phases/test/references/orchestration.md",
+    "适配包/claude/package-manifest.json"
+  ],
+  "user_installation_written": false,
+  "runtime_verified": false
+}

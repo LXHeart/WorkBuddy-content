@@ -1,0 +1,271 @@
+[
+  {
+    "insert": [
+      {
+        "id": "android-smoke-registry",
+        "name": "@deepseek-ai/dsh-agent-preset-registry",
+        "config": {
+          "default": "fused-android-lead-v0001"
+        }
+      },
+      {
+        "id": "fused-android-runtime",
+        "name": "<repo>/融合/fused-android-team-dsh/bundle/index.mjs"
+      },
+      {
+        "id": "preset-fused-android-lead-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-lead-v0001",
+          "name": "Android 主控",
+          "description": "细分任务、受控模型派发、独立验收与技能演进。",
+          "order": 20,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "lead"
+              }
+            },
+            {
+              "id": "ask-user",
+              "name": "@deepseek-ai/dsh-tool-ask-user"
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-design-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-design-v0001",
+          "name": "Android 需求与设计",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "design"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-engineering-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-engineering-v0001",
+          "name": "Android 工程专责",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "engineering"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-qa-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-qa-v0001",
+          "name": "Android 独立 QA",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "qa"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-review-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-review-v0001",
+          "name": "Android 审查与裁决",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "review"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-evaluator-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-evaluator-v0001",
+          "name": "Android 长期评估",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "android-scope",
+              "name": "<repo>/融合/fused-android-team-dsh/bundle/scope.mjs",
+              "config": {
+                "group": "evaluator"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "android-smoke-select",
+        "name": "<repo>/融合/fused-android-team-dsh/bundle/tooling/smoke-select.mjs"
+      }
+    ]
+  },
+  {
+    "id": "credentials",
+    "disabled": false
+  },
+  {
+    "id": "authorization",
+    "disabled": false
+  },
+  {
+    "id": "deepseek-account",
+    "disabled": false
+  }
+]

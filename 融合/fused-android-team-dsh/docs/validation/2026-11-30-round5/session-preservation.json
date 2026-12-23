@@ -1,0 +1,16 @@
+[
+  {
+    "id": "session-da9eeb0d-07c0-4848-af7f-3d1003fbb1d6",
+    "events": 213,
+    "originalPrefixPreserved": true,
+    "decodedSnapshotSha256": "350279833ed7a8723b4f1aaa8a8548c607d2f328cfa458e54617163974704241",
+    "compressedCurrentSha256": "776b594375066c0d00d0b9011706eee674f215838747619160011801e96a3ef0"
+  },
+  {
+    "id": "551f8ca9-3462-4e00-bbcb-9fc1a6f32925",
+    "events": 214,
+    "originalPrefixPreserved": true,
+    "decodedSnapshotSha256": "708538dfece61ed12cc6d829b6cb80f710d0a82e4ea43af2b974c0d9b2ec3c7a",
+    "compressedCurrentSha256": "1d2f45a3feafb3947dfd0d85088c3c33f6be5ec173c34c651e9e767dd58131d7"
+  }
+]

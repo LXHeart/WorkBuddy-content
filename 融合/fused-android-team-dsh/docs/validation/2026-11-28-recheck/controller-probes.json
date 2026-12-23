@@ -1,0 +1,54 @@
+{
+  "verification": "local-real-core-runtime-entrypoint-with-minimal-host-shell",
+  "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/dsh-controller-review-evidence-WBG5yV",
+  "observations": [
+    {
+      "case": "resource_write_lock",
+      "held": true,
+      "status": "quarantined",
+      "create": "WRITE_CONFLICT"
+    },
+    {
+      "case": "late_check_stop_needs_handoff",
+      "pending": 0,
+      "status": "error",
+      "held": true,
+      "currentCreate": "WRITE_CONFLICT",
+      "proposedActive": false
+    },
+    {
+      "case": "three_read_snapshots",
+      "beforeRevision": 14,
+      "afterRevision": 17,
+      "fsyncCalls": 12
+    },
+    {
+      "case": "delete_file_report",
+      "hash": "ARTIFACT_MISMATCH",
+      "nullHash": "INVALID_REPORT"
+    },
+    {
+      "case": "delete_omitted_from_report",
+      "acceptance": "ARTIFACT_MISMATCH"
+    },
+    {
+      "case": "incomplete_verifier_acceptance",
+      "targetAcceptance": "passed",
+      "verifierPendingChecks": 1,
+      "verifierUnfinished": [
+        "GUI was not observed"
+      ]
+    },
+    {
+      "case": "identical_acceptance_replay",
+      "queueBefore": 6,
+      "queueAfter": 8
+    },
+    {
+      "case": "stale_failure_overwrites_task",
+      "beforeStatus": "passed",
+      "afterStatus": "failed",
+      "latestAttemptAcceptance": "passed"
+    }
+  ]
+}

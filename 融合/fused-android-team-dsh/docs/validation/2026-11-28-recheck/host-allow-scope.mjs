@@ -1,0 +1,21 @@
+import {createRequire} from 'node:module';
+const require=createRequire(process.env.DSH_REVIEW_PACKAGE_JSON ?? '/Users/LXH/.nvm/versions/node/v24.14.1/lib/node_modules/@deepseek-ai/dsh/package.json');
+const {Context}=await import(require.resolve('@deepseek-ai/cordis'));
+const {ToolsService}=await import(require.resolve('@deepseek-ai/dsh-tools'));
+const {createScope}=await import(require.resolve('@deepseek-ai/dsh-scope'));
+const ctx=new Context();ctx.provide('systemPrompt',{tools(){return ()=>{}},section(){return ()=>{}}});new ToolsService(ctx);
+const def=name=>({name,parameters:{type:'object'},output:{schema:{type:'object'},render:()=>[]},execute:async()=>({})});
+ctx.tools.register(def('read'));ctx.tools.register(def('write'));
+const presetKey={},agentKey={};const preset=createScope(ctx,presetKey);const agent=createScope(ctx,agentKey,{parent:presetKey});
+preset.ctx.tools.register(def('android_status'));
+let ownNameError;try{preset.ctx.tools.restrict({allow:['read','android_status']})}catch(e){ownNameError=e.message;}
+const releasePresetMask=preset.ctx.tools.restrict({allow:['read']});ctx.tools.register(def('late_shell'));
+const names=key=>ctx.tools.definitions(key).map(x=>x.name).sort();
+const presetMask={presetVisible:names(presetKey),agentVisible:names(agentKey),cannotNameOwnTool:ownNameError};
+await releasePresetMask();
+agent.ctx.tools.restrict({allow:['read','android_status']});ctx.tools.register(def('later_shell'));
+const agentMask={agentVisible:names(agentKey)};
+agent.ctx.tools.register(def('agent_own_unmasked'));
+agentMask.afterOwnRegistration=names(agentKey);
+console.log(JSON.stringify({presetMask,agentMask},null,2));
+await agent.dispose();await preset.dispose();await ctx.fiber.dispose();

@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-29",
+  "browser": "Codex in-app browser",
+  "environment": "isolated localhost preview using synthetic authorized model catalog",
+  "checks": [
+    {
+      "action": "search evaluator",
+      "observed": "Multi-model selector, root synthesis explanation, and legacy single-model migration note visible"
+    },
+    {
+      "action": "add Engineering model alongside Review model and save",
+      "observed": "Revision 1; preview lists both parallel evaluators"
+    },
+    {
+      "action": "remove Engineering model, save, reload and search evaluator",
+      "observed": "Revision 2; only Review model retained"
+    },
+    {
+      "action": "add Engineering model again and save",
+      "observed": "Revision 3; both model labels and independent remove buttons visible"
+    },
+    {
+      "action": "remove both evaluator models and save",
+      "observed": "Revision 4; default single evaluator notice and default/backup preview visible"
+    },
+    {
+      "action": "inspect narrow viewport and keyboard-scroll role region",
+      "observed": "Controls remain operable within the independent scroll region; footer save controls available"
+    }
+  ],
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "finalTab": "closed",
+  "temporaryPreview": "stopped",
+  "realModelRequests": false,
+  "userProjectChanged": false
+}

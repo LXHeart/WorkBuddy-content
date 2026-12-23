@@ -170,6 +170,24 @@ class PackageChecks(unittest.TestCase):
         self.assertEqual(json.loads(revised['req'][Path(
             'skills/fused-mp-req-team/package-manifest.json')])['version'], 'fixture-revised')
 
+    def test_seat_level_fallback_keys_pass_through_without_drift(self):
+        agent = self.config['teams']['req']['agents']['mp-req-analyst']
+        agent['zcode_frontmatter'] = {'model': 'fixture/provider', 'thoughtLevel': 'high'}
+        output = self.render()
+        self.assertEqual(package.synchronize(self.repo, self.zcode, output, True,
+                                             require_existing=False)[0], [])
+        # 席位级非渲染键(fused-team-console 降级链/状态)不进安装件、不触发守卫:
+        # 重渲染仅 config_sha256 变化(manifest 自身列为待刷新),apply 顺利
+        agent['fallbackChain'] = [{'model': 'fixture/backup', 'thoughtLevel': 'max'}]
+        agent['fallbackState'] = {'primary': {'model': 'fixture/provider', 'thoughtLevel': 'high'},
+                                  'activeIndex': 0, 'degradedAt': '2026-11-22T00:00:00',
+                                  'reason': 'fixture'}
+        revised = self.render()
+        member = self.zcode / 'agents/fused-mp-req-analyst.md'
+        self.assertNotIn('fallbackChain', member.read_text())
+        self.assertNotIn('fallbackState', member.read_text())
+        self.assertEqual(package.synchronize(self.repo, self.zcode, revised, True)[0], [])
+
     def test_zcode_metadata_cannot_override_identity_or_tools(self):
         agent = self.config['teams']['req']['agents']['mp-req-analyst']
         for extras in [{'name': 'other'}, {'tools': 'Bash'}, {'injectAgentsMd': 'true'}, []]:
@@ -193,6 +211,7 @@ class PackageChecks(unittest.TestCase):
         path.write_text('[Missing](missing.md)')
         errors, count = package.check_links([path])
         self.assertEqual(count, 1); self.assertEqual(len(errors), 1)
+
 
     def test_source_change_reports_expected_install_difference(self):
         first = self.render()

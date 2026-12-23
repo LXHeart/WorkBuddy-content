@@ -1,0 +1,224 @@
+{
+  "source": "Read-only copies of the 80 child sessions",
+  "totalErrorSessions": 28,
+  "classificationCounts": {
+    "model-unavailable": 9,
+    "transport": 12,
+    "not-provider-outage": 4,
+    "authentication": 3
+  },
+  "results": [
+    {
+      "childId": "11fc9931-daaf-4563-b054-9efb10b5353e",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "1f98c079-ae51-460f-810e-eacf0c0e131a",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "247a5fe9-34e0-4ea2-818d-311fd75dd7cd",
+      "hostCode": "MALFORMED_RESPONSE",
+      "availabilityFailure": null
+    },
+    {
+      "childId": "2ebf0f78-f37f-4a0c-ab19-3a013bfbf9ca",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "42ef7a1b-4b4d-40ca-94d4-54abeff2ff38",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "486078b5-4d81-4f35-b422-96c1a1e153eb",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "51c3b223-4053-49c6-bf5a-258e57d97c8d",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "5b5d36de-66a7-44da-a1b2-c4163ec2f1ce",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "67654ffb-4c2e-49ae-9c35-18785c9c3d87",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "6809d9f9-0a02-4da5-9bc3-d52edcb5ca54",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "6d7d09f1-559d-48f0-b112-364eadc0b263",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "6e099b5c-a891-4ab6-93da-150dbd59ea2a",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "74345191-3d50-4731-b79a-947f410d2fd7",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "75227481-ad46-4dce-8dee-1d77a2871c17",
+      "hostCode": "AUTH",
+      "availabilityFailure": {
+        "kind": "authentication",
+        "code": "AUTH"
+      }
+    },
+    {
+      "childId": "762799d1-0566-4673-ab7f-8c825c8970a0",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "8aba5c3e-fef4-45c9-a756-7bcf37aa3f33",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "9ac8fa30-150f-4f94-9fed-bc4cc8a24f72",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "a3f74795-a383-4b03-b13d-24f578bb0f84",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "aca203ab-b796-45b8-8f94-eecf98b6c33d",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "b0ce4ea2-9274-423c-86d6-9bc7c4541210",
+      "hostCode": "MALFORMED_RESPONSE",
+      "availabilityFailure": null
+    },
+    {
+      "childId": "b21be692-564a-45ef-9a16-77563a031380",
+      "hostCode": "INVALID_REQUEST",
+      "availabilityFailure": {
+        "kind": "model-unavailable",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "childId": "b2d2cad8-1138-4d9c-b7ec-72fa51f3e682",
+      "hostCode": "AUTH",
+      "availabilityFailure": {
+        "kind": "authentication",
+        "code": "AUTH"
+      }
+    },
+    {
+      "childId": "d1f5e4f1-7920-4a9e-89c0-6ff0dd52888c",
+      "hostCode": "MALFORMED_RESPONSE",
+      "availabilityFailure": null
+    },
+    {
+      "childId": "db566e41-023f-4375-85a0-054c74171165",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "dc3e940b-1559-4732-ae81-95f612f7defe",
+      "hostCode": "SERVER",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "SERVER"
+      }
+    },
+    {
+      "childId": "e5a562aa-9db3-43f2-a09a-8f7ca85c686b",
+      "hostCode": "MALFORMED_RESPONSE",
+      "availabilityFailure": null
+    },
+    {
+      "childId": "ea195ce7-44ad-4a00-8765-69fea5c83032",
+      "hostCode": "PI_AI_ERROR",
+      "availabilityFailure": {
+        "kind": "transport",
+        "code": "PI_AI_ERROR"
+      }
+    },
+    {
+      "childId": "f9fa00e3-4abc-4c58-9e7c-1cb397b7c774",
+      "hostCode": "AUTH",
+      "availabilityFailure": {
+        "kind": "authentication",
+        "code": "AUTH"
+      }
+    }
+  ]
+}

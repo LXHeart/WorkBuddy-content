@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """fused-team-console 只读采集器。
 
-采集四个融合团(fused-mp-req/dev/test-team 与 fused-android-team)席位配置、漂移、
-使用量、派发流转与跨团交接,输出一份 JSON。
+采集五个融合团(fused-mp-req/dev/test-team、fused-android-team 与
+fused-wx-miniprogram-team)席位配置、漂移、使用量、派发流转与跨团交接,输出一份 JSON。
 - 只读:sqlite 以 mode=ro 打开;不写任何文件(除 --out);无网络;无服务。
+- 降级链:席位对象透传 fallbackChain/fallbackState(fallback_ops.py 写入的席位级
+  非渲染键),并推导 fallbackPosition(null=未配链;-1=主模型;0..n-1=激活备用下标);
+  recent_errors/--last-call 的错误摘要带保守正则的 quota 提示布尔(仅提示,权威判定
+  永远是主理人读错误原文)。
 - 凭据隔离:绝不读取/输出 provider_config.json 中 providerRules[].config 的任何内容
   (那里有 apiKey);只取 providerId / providerName 与 providerModelRules 的 modelId。
-  思考档目录同样只取 v2/config.json 中 provider.*.models.*.reasoning 的
-  variants/defaultVariant,不输出该文件其余任何键。
+  思考档目录同样只取 v2/config.json 中 provider.*.models.*.reasoning 的档位键
+  (variants/defaultVariant 或 levels/defaultLevel,两种 schema 归一到前者),
+  不输出该文件其余任何键。
 
 用法:
   python3 collect.py [--out PATH] [--drift] [--sessions N] [--errors N]
@@ -27,12 +32,22 @@
   android-package-config 同链:环境变量 FUSED_ANDROID_PACKAGE_CONFIG → ../../fused-android-team/
                  → ~/claude/WorkBuddy-content/融合/fused-android-team/package-config.json;
                  缺失则安卓团缺席(config.android_config=null),不致命
+  wx-package-config 同链:环境变量 FUSED_WX_PACKAGE_CONFIG → ../../fused-wx-miniprogram-team/
+                 → ~/claude/WorkBuddy-content/融合/fused-wx-miniprogram-team/package-config.json;
+                 缺失或适配包未构建则小程序全流程团缺席(config.wx_config=null),不致命
 
 跨团交接(handoff 节,仅非 --drift 模式):按 usage.projects 调用次数降序取前 8 个项目根,
 有界扫描各根 docs/ 下①需求(handoff.md/WORKING-CONTEXT.md)②开发(handoff-dev.md)
 ③测试(cycles/*/state.md|report.md、acceptance-report.md、三件套、E2E-BUG 计数)交接工件,
 按文档头部约定行提取状态与日期;提取不到如实标「未识别(见原文)」,不猜状态。
 安卓团不在①②③交接链内,handoff 节不涉及其工件。
+
+席位名归一与诊断:--last-call 接受 zcode- 完整名或 fused-mp-/fused-android-/android-/mp-/
+fused-wx-miniprogram- 团前缀名(wx → "zcode-"+原名);裸短名(不带任何团前缀)不再默认
+并入 mp 团,stderr 列出五团候选完整名后以退出码 2 拒绝。config 面诊断键:
+android_config_error/wx_config_error(两团配置文件存在但解析失败的明确原因,含异常文本;
+该团缺席不致命)、wx_bundle_missing(个别席位适配包 md 缺失清单,席位保留并带
+bundle_missing 标记)。
 """
 
 import argparse
@@ -44,17 +59,20 @@ import os
 import re
 import sqlite3
 import sys
+import urllib.parse
 
-AGENT_PREFIXES = ("zcode-fused-mp-", "zcode-fused-android-")
+AGENT_PREFIXES = ("zcode-fused-mp-", "zcode-fused-android-", "zcode-fused-wx-miniprogram-")
 AGENT_LIKE = "(" + " OR ".join("agent LIKE ?" for _ in AGENT_PREFIXES) + ")"
 MU_AGENT_LIKE = "(" + " OR ".join("mu.agent LIKE ?" for _ in AGENT_PREFIXES) + ")"
 AGENT_PARAMS = tuple(p + "%" for p in AGENT_PREFIXES)
 # 漂移追踪的 frontmatter 字段(与 team_package.py 保留集合一致)
 DRIFT_FIELDS = ("model", "thoughtLevel", "color", "injectAgentsMd")
-TEAM_ORDER = ("req", "dev", "test", "android")
-TEAM_LABELS = {"req": "需求团", "dev": "开发团", "test": "测试团", "android": "安卓团"}
+TEAM_ORDER = ("req", "dev", "test", "android", "wx")
+TEAM_LABELS = {"req": "需求团", "dev": "开发团", "test": "测试团",
+               "android": "安卓团", "wx": "小程序全流程团"}
 TEAM_SKILLS = {"req": "fused-mp-req-team", "dev": "fused-mp-dev-team",
-               "test": "fused-mp-test-team", "android": "fused-android-team"}
+               "test": "fused-mp-test-team", "android": "fused-android-team",
+               "wx": "fused-wx-miniprogram-team"}
 ANDROID_TOOLS = "Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch"
 ANDROID_DESCRIPTION = ("安卓优先的跨平台应用专家团。用于团队模式下的需求澄清、高保真可点击原型、"
                        "客户端及业务需要的后端与Web管理后台开发、代码审查、测试和缺陷闭环;"
@@ -74,6 +92,27 @@ THOUGHT_FALLBACK_LEVELS = ("high", "xhigh")
 # MiniMax 家族(provider 或 model 名含 minimax)对齐宿主五档(低/中/高/极高/最高),
 # 其余无目录模型维持保守回退
 MINIMAX_FALLBACK_LEVELS = ("low", "medium", "high", "xhigh", "max")
+# 额度类错误保守正则:仅作面板提示徽标,权威判定永远是主理人读错误原文。
+# 刻意不含裸 429/rate/exceeded(并发与速率限流不是额度耗尽,不触发降级;
+# "exceeded your quota" 类由 quota 命中,"limit exceeded" 类不应命中)
+QUOTA_ERROR_RE = re.compile(
+    r"quota|arrear|insufficient|balance|额度|欠费|余额|配额|用量上限", re.I)
+
+
+def quota_flag(message):
+    return bool(message and QUOTA_ERROR_RE.search(message))
+
+
+def fallback_position(chain, state):
+    """席位在降级链上的位置:null=未配链;-1=主模型(链外);0..n-1=激活的备用下标。"""
+    if not chain:
+        return None
+    if not isinstance(state, dict):
+        return -1
+    idx = state.get("activeIndex")
+    if isinstance(idx, int) and 0 <= idx < len(chain):
+        return idx
+    return None
 
 
 def norm_scalar(v):
@@ -86,7 +125,7 @@ def norm_scalar(v):
 
 
 def project_root(directory):
-    """把会话工作目录归并到项目根:家目录下一级视为项目(/Users/LXH/claude/temp/docs/x → /Users/LXH/claude/temp)。"""
+    """把会话工作目录归并到项目根:家目录下一级视为项目(~/claude/temp/docs/x → ~/claude/temp)。"""
     if not directory:
         return directory
     home = os.path.expanduser("~")
@@ -161,8 +200,113 @@ def android_spec(acfg):
             "tools": ANDROID_TOOLS,
             "label": "%s %s" % (role.get("title", rid), role.get("nickname", "")),
             "zcode_frontmatter": role.get("zcode_frontmatter") or {},
+            "fallbackChain": role.get("fallbackChain") or [],
+            "fallbackState": role.get("fallbackState"),
         }
     return {"description": ANDROID_DESCRIPTION, "agents": agents}
+
+
+def find_wx_package_config(explicit):
+    """小程序全流程团配置发现链(缺失则该团缺席,不致命)。"""
+    if explicit:
+        return explicit
+    env = os.environ.get("FUSED_WX_PACKAGE_CONFIG")
+    if env and os.path.exists(env):
+        return env
+    here = os.path.dirname(os.path.abspath(__file__))
+    cand = os.path.normpath(
+        os.path.join(here, "..", "..", "fused-wx-miniprogram-team", "package-config.json"))
+    if os.path.exists(cand):
+        return cand
+    home = os.path.expanduser(
+        "~/claude/WorkBuddy-content/融合/fused-wx-miniprogram-team/package-config.json")
+    if os.path.exists(home):
+        return home
+    return None
+
+
+WX_SEAT_PREFIX = "fused-wx-miniprogram-"
+
+
+def wx_spec(wcfg, wx_root):
+    """把小程序全流程团 package-config(members[])转成与 mp 团同构的内部 spec。
+
+    席位 id 已含 fused-wx-miniprogram- 前缀(agent 名即 id,不再拼 fused-);
+    description/tools 取自 适配包/zcode/agents/<id>.md 的渲染 frontmatter
+    (build_package 生成,含逐席 tools 白名单)。适配包目录缺失或无可渲染席位时
+    返回 (None, []);个别席位 md 缺失不再静默跳过——席位仍入 agents
+    (description/tools 空串、bundle_missing=true),并随第二返回值给出缺失 id 清单。"""
+    bundle = os.path.join(wx_root, "适配包", "zcode", "agents")
+    if not os.path.isdir(bundle):
+        return None, []
+    agents = {}
+    missing = []
+    for member in wcfg.get("members", []):
+        mid = member.get("id") or ""
+        if not mid.startswith(WX_SEAT_PREFIX):
+            continue
+        fm, _region = parse_frontmatter_region(os.path.join(bundle, mid + ".md"))
+        seat = {
+            "description": "",
+            "tools": "",
+            "label": member.get("label", mid),
+            "zcode_frontmatter": member.get("zcode_frontmatter") or {},
+            "fallbackChain": member.get("fallbackChain") or [],
+            "fallbackState": member.get("fallbackState"),
+        }
+        if fm is None:
+            missing.append(mid)
+            seat["bundle_missing"] = True
+        else:
+            seat["description"] = fm.get("description", "")
+            seat["tools"] = fm.get("tools", "")
+        agents[mid] = seat
+    if not agents:
+        return None, missing
+    return {"description": wcfg.get("description", ""), "agents": agents}, missing
+
+
+def load_android_spec(android_path):
+    """读并校验安卓团 package-config;返回 (spec, 错误)。
+
+    文件存在但读取失败/JSON 损坏/名称校验失败时 spec=None、错误含异常文本;
+    由调用方打 stderr 与诊断键(该团缺席,不致命)。"""
+    try:
+        with open(android_path, encoding="utf-8") as f:
+            acfg = json.load(f)
+        if acfg.get("name") != "fused-android-team":
+            raise ValueError("unexpected package name: %r" % acfg.get("name"))
+        return android_spec(acfg), None
+    except (OSError, ValueError) as e:
+        return None, "安卓团 package-config 解析失败(%s):%s" % (android_path, e)
+
+
+def load_wx_spec(wx_path):
+    """读并校验小程序全流程团 package-config;返回 (spec, 错误, 适配包缺失席位 id 清单)。"""
+    try:
+        with open(wx_path, encoding="utf-8") as f:
+            wcfg = json.load(f)
+        if wcfg.get("slug") != "fused-wx-miniprogram-team":
+            raise ValueError("unexpected team slug: %r" % wcfg.get("slug"))
+        spec, missing = wx_spec(wcfg, os.path.dirname(os.path.abspath(wx_path)))
+        if spec is None:
+            raise ValueError("zcode 适配包缺失(未构建?)")
+        return spec, None, missing
+    except (OSError, ValueError) as e:
+        return None, "小程序全流程团 package-config 解析失败(%s):%s" % (wx_path, e), []
+
+
+def seat_names(key):
+    """席位键 → (库侧 agent 名, 展示 short):mp 三团键带 mp- 前缀、安卓团键 android-*,
+    统一拼 fused-;wx 团键已含 fused-wx-miniprogram- 前缀,agent 名即键、short 去整段团前缀。"""
+    if key.startswith("fused-"):
+        short = key[len(WX_SEAT_PREFIX):] if key.startswith(WX_SEAT_PREFIX) else key
+        return key, short
+    short = key[3:] if key.startswith("mp-") else key
+    return "fused-" + key, short
+
+
+
 
 
 def parse_frontmatter_region(path):
@@ -242,7 +386,8 @@ def load_manifest_hashes(skills_dir, team):
     return hashes, mpath
 
 
-def collect_config(package_config_path, android_config_path, agents_dir, skills_dir):
+def collect_config(package_config_path, android_config_path, agents_dir, skills_dir,
+                   wx_config_path=None):
     """席位配置面 + 漂移信号(统一口径,与 team_package/unlock_drift/install_zcode 对齐):
 
     - 席位命名统一 agent="fused-"+键:mp 团键带 mp- 前缀,安卓团键即 android-*;
@@ -255,21 +400,35 @@ def collect_config(package_config_path, android_config_path, agents_dir, skills_
       null=manifest 缺失/损坏/无该席条目,无法判定);
     - drift_seats=值或格式漂移席位数;edited_seats=确有手改席位数(§2 闸门口径);
       manifest_unknown_seats=无法判定 manifest 状态的已安装席位数。
-    安卓团配置缺失时该团缺席,android_config 置 null,不致命。"""
+    安卓团/wx 团配置缺失时该团缺席,android_config/wx_config 置 null,不致命;
+    文件存在但读取/校验/适配包解析失败时同样缺席不致命,但 stderr 打印明确原因
+    (含异常文本)并记入 android_config_error/wx_config_error 诊断键;
+    wx 个别席位适配包 md 缺失时席位保留(bundle_missing=true)并记入 wx_bundle_missing。"""
     with open(package_config_path, encoding="utf-8") as f:
         pkg = json.load(f)
     teams = dict(pkg.get("teams", {}))
     android_path_used = None
+    android_error = None
     if android_config_path:
-        try:
-            with open(android_config_path, encoding="utf-8") as f:
-                acfg = json.load(f)
-            if acfg.get("name") != "fused-android-team":
-                raise ValueError("unexpected package name: %r" % acfg.get("name"))
-            teams["android"] = android_spec(acfg)
+        aspec, android_error = load_android_spec(android_config_path)
+        if aspec is not None:
+            teams["android"] = aspec
             android_path_used = android_config_path
-        except (OSError, ValueError):
+        else:
             teams.pop("android", None)
+            print("警告:" + android_error, file=sys.stderr)
+    wx_path_used = None
+    wx_error = None
+    wx_missing = None
+    if wx_config_path:
+        wspec, wx_error, wx_missing = load_wx_spec(wx_config_path)
+        if wspec is not None:
+            teams["wx"] = wspec
+            wx_path_used = wx_config_path
+        else:
+            teams.pop("wx", None)
+            wx_missing = None
+            print("警告:" + wx_error, file=sys.stderr)
     result = []
     drift_seats = 0
     edited_seats = 0
@@ -281,8 +440,7 @@ def collect_config(package_config_path, android_config_path, agents_dir, skills_
         manifest_hashes, _mpath = load_manifest_hashes(skills_dir, team)
         seats = []
         for key, agent_cfg in spec.get("agents", {}).items():
-            short = key[3:] if key.startswith("mp-") else key
-            agent_name = "fused-" + key
+            agent_name, short = seat_names(key)
             fm, region = parse_frontmatter_region(
                 os.path.join(agents_dir, agent_name + ".md"))
             installed = {
@@ -336,22 +494,30 @@ def collect_config(package_config_path, android_config_path, agents_dir, skills_
                 edited_seats += 1
             elif installed_edited is None and installed["exists"]:
                 manifest_unknown_seats += 1
-            seats.append(
-                {
-                    "key": key,
-                    "agent": agent_name,
-                    "short": short,
-                    "team": team,
-                    "label": agent_cfg.get("label", key),
-                    "tools": agent_cfg.get("tools", ""),
-                    "installed": installed,
-                    "configured": configured,
-                    "drift_fields": drift,
-                    "value_drift": bool(drift),
-                    "format_drift": format_drift,
-                    "installed_edited": installed_edited,
-                }
-            )
+            seat_out = {
+                "key": key,
+                "agent": agent_name,
+                "short": short,
+                "team": team,
+                "label": agent_cfg.get("label", key),
+                "tools": agent_cfg.get("tools", ""),
+                "fallbackChain": agent_cfg.get("fallbackChain") or [],
+                "fallbackState": agent_cfg.get("fallbackState"),
+                "fallbackPosition": fallback_position(
+                    agent_cfg.get("fallbackChain") or [],
+                    agent_cfg.get("fallbackState"),
+                ),
+                "installed": installed,
+                "configured": configured,
+                "drift_fields": drift,
+                "value_drift": bool(drift),
+                "format_drift": format_drift,
+                "installed_edited": installed_edited,
+            }
+            # wx 席位适配包 md 缺失:席位保留并带标记(诊断详情在 config.wx_bundle_missing)
+            if agent_cfg.get("bundle_missing"):
+                seat_out["bundle_missing"] = True
+            seats.append(seat_out)
         result.append(
             {
                 "team": team,
@@ -364,6 +530,10 @@ def collect_config(package_config_path, android_config_path, agents_dir, skills_
     return {
         "teams": result,
         "android_config": android_path_used,
+        "wx_config": wx_path_used,
+        "android_config_error": android_error,
+        "wx_config_error": wx_error,
+        "wx_bundle_missing": wx_missing,
         "drift_seats": drift_seats,
         "edited_seats": edited_seats,
         "manifest_unknown_seats": manifest_unknown_seats,
@@ -374,14 +544,20 @@ def collect_config(package_config_path, android_config_path, agents_dir, skills_
 def open_db_ro(path):
     if not os.path.exists(path):
         return None
-    return sqlite3.connect("file:%s?mode=ro" % path, uri=True)
+    # file: URI 拼接前先对路径做百分号转义:'?' '#' 在 URI 里是 query/fragment 语义,
+    # 不转义会把路径截断(静默连错库或连不上);'%'/'空格'/中文等同样安全转出
+    return sqlite3.connect(
+        "file:%s?mode=ro" % urllib.parse.quote(path, safe="/"), uri=True)
 
 
 def load_reasoning_catalog(path):
     """读 v2/config.json 的 provider.<pid>.models.<mid>.reasoning,建 (pid, mid) 索引。
 
-    只取 variants/defaultVariant 两个键;不读取也不输出该文件其余任何内容
-    (凭据隔离口径同样适用)。文件缺失/损坏时返回空目录(全部走回退档位)。
+    宿主档位有两种 schema,统一归一到 variants/default:①内建渠道条目(如
+    builtin:bigmodel/*)用 variants/defaultVariant;②provider 条目(magpie 下的
+    deepseek/glm/minimax/gpt 等)用 levels/defaultLevel——两者都只取档位键,
+    不读取也不输出该文件其余任何内容(凭据隔离口径同样适用)。文件缺失/损坏时
+    返回空目录(全部走回退档位)。
     """
     catalog = {}
     try:
@@ -399,9 +575,16 @@ def load_reasoning_catalog(path):
         for mid, mconf in models.items():
             r = mconf.get("reasoning") if isinstance(mconf, dict) else None
             if isinstance(r, dict):
+                # 双 schema:variants/defaultVariant(内建渠道)优先,缺失或空则
+                # 用 levels/defaultLevel(magpie 等 provider 条目)
+                variants, default = r.get("variants"), r.get("defaultVariant")
+                if not (isinstance(variants, list) and variants):
+                    levels = r.get("levels")
+                    if isinstance(levels, list) and levels:
+                        variants, default = levels, r.get("defaultLevel")
                 catalog[(pid, mid)] = {
-                    "variants": [v for v in (r.get("variants") or []) if isinstance(v, str)],
-                    "default": r.get("defaultVariant"),
+                    "variants": [v for v in (variants or []) if isinstance(v, str)],
+                    "default": default if isinstance(default, str) else None,
                 }
     return catalog
 
@@ -410,10 +593,11 @@ def reasoning_face(prov, model, catalog):
     """逐模型思考档位:①provider 段与目录键精确匹配(uuid 类直接命中);
     ②account:bigmodel-*-coding-plan→builtin:bigmodel-coding-plan、
     account:bigmodel-start-plan→builtin:bigmodel-start-plan 属启发式,仅当 modelId
-    在该 builtin 条目下同时存在才采用,否则回退;③无目录条目或目录 variants 为空→回退清单。
-    目录内模型 levels=目录 variants 原样;目录外安装值(如 GLM 目录模型上的 xhigh、
-    minimax 回退模型上的 max)不进 levels,由面板按原始 id 展示。回退按家族区分:
-    provider/model 名含 minimax 走 MINIMAX_FALLBACK_LEVELS 五档(对齐宿主 UI),
+    在该 builtin 条目下同时存在才采用,否则回退;③无目录条目或目录档位为空→回退清单。
+    目录内模型 levels=目录档位原样(内建 variants 或 provider levels,两种 schema 已在
+    加载时归一;含 disabled 这类非思考档位值,面板按原始 id/中文标签展示);目录外安装值
+    (如旧配置把 xhigh 写到 GLM 目录模型上)不进 levels,由面板按原始 id 展示。回退按
+    家族区分:provider/model 名含 minimax 走 MINIMAX_FALLBACK_LEVELS 五档(对齐宿主 UI),
     其余维持 THOUGHT_FALLBACK_LEVELS 保守回退。"""
     hit = catalog.get((prov, model))
     if hit is None and prov.startswith("account:"):
@@ -441,13 +625,31 @@ def reasoning_face(prov, model, catalog):
     }
 
 
+def seat_display_names(config_face):
+    """席位显示名映射(agent → 展示串):五团内 short 撞名时带团限定前缀(如 wx:dev-qa),
+    不撞名保持 short。models.in_use_by 与 flow 派发点直接消费该字符串。"""
+    counts = {}
+    for team in config_face["teams"]:
+        for seat in team["seats"]:
+            counts[seat["short"]] = counts.get(seat["short"], 0) + 1
+    out = {}
+    for team in config_face["teams"]:
+        for seat in team["seats"]:
+            out[seat["agent"]] = (
+                "%s:%s" % (seat["team"], seat["short"])
+                if counts[seat["short"]] > 1 else seat["short"]
+            )
+    return out
+
+
 def collect_models(db, provider_config_path, config_face, catalog):
-    in_use = {}  # "prov/model" -> [agent, ...]
+    display = seat_display_names(config_face)
+    in_use = {}  # "prov/model" -> [席位显示名, ...]
     for team in config_face["teams"]:
         for seat in team["seats"]:
             m = seat["installed"]["model"]
             if m:
-                in_use.setdefault(m, []).append(seat["short"])
+                in_use.setdefault(m, []).append(display[seat["agent"]])
 
     used = set()
     if db is not None:
@@ -585,6 +787,7 @@ def collect_usage(db, config_face, errors_n):
                 "at": ms_to_iso(started),
                 "m": "%s/%s" % (prov, model),
                 "msg": (msg or "")[:200],
+                "quota": quota_flag(msg),
             }
         )
 
@@ -652,11 +855,9 @@ def collect_usage(db, config_face, errors_n):
 def collect_flow(db, sessions_n, config_face=None, max_points=500):
     if db is None:
         return {"sessions": []}
-    short_of = {}
-    if config_face:
-        for team in config_face["teams"]:
-            for seat in team["seats"]:
-                short_of[seat["agent"]] = seat["short"]
+    # 派发点显示名:五团内 short 撞名带团限定前缀(wx:dev-qa),不撞名保持 short;
+    # config 缺席席位回退为去 fused-mp- 前缀的裸名
+    short_of = seat_display_names(config_face) if config_face else {}
     parents = db.execute(
         "SELECT sa.parent_id, p.title, p.directory, p.project_id, "
         "count(DISTINCT sa.id), min(mu.started_at), max(mu.completed_at) "
@@ -1089,17 +1290,78 @@ def collect_handoff(usage):
     }
 
 
-def last_call(db, agent):
+def normalize_agent_name(agent):
+    """--last-call 席位名归一为库侧完整名(zcode- 前缀)。
+
+    mp-/fused-mp-/fused-android-/android-/fused-wx-miniprogram- 团前缀照旧归一
+    (wx → "zcode-"+原名);裸短名(不带任何团前缀)返回 None,由调用方消歧拒绝——
+    五团下同名短名分属不同席位,不再默认并入 mp 团。"""
     name = agent
+    if name.startswith("zcode-"):
+        return name
     if name.startswith("mp-"):
-        name = name[3:]
-    if not name.startswith("zcode-"):
-        if name.startswith("fused-mp-") or name.startswith("fused-android-"):
-            name = "zcode-" + name
-        elif name.startswith("android-"):
-            name = "zcode-fused-" + name
-        else:
-            name = "zcode-fused-mp-" + name
+        return "zcode-fused-mp-" + name[3:]
+    if name.startswith(("fused-mp-", "fused-android-", "fused-wx-miniprogram-")):
+        return "zcode-" + name
+    if name.startswith("android-"):
+        return "zcode-fused-" + name
+    return None
+
+
+def load_seat_index(package_config_path=None, android_config_path=None,
+                    wx_config_path=None):
+    """--last-call 裸短名消歧索引:short → 排序后的库侧完整名列表(尽力而为)。
+
+    mp 主配置缺失/损坏返回 None(算不出候选,调用方提示传完整名);
+    android/wx 团缺失或解析失败仅该团缺席,不影响其余团候选。"""
+    pkg_path = find_package_config(package_config_path)
+    if not pkg_path or not os.path.exists(pkg_path):
+        return None
+    try:
+        with open(pkg_path, encoding="utf-8") as f:
+            pkg = json.load(f)
+    except (OSError, ValueError):
+        return None
+    teams = dict(pkg.get("teams", {}))
+    android_path = find_android_package_config(android_config_path)
+    if android_path and os.path.exists(android_path):
+        aspec, _err = load_android_spec(android_path)
+        if aspec is not None:
+            teams["android"] = aspec
+    wx_path = find_wx_package_config(wx_config_path)
+    if wx_path and os.path.exists(wx_path):
+        wspec, _err, _missing = load_wx_spec(wx_path)
+        if wspec is not None:
+            teams["wx"] = wspec
+    index = {}
+    for team in TEAM_ORDER:
+        spec = teams.get(team)
+        if not spec:
+            continue
+        for key in spec.get("agents", {}):
+            agent_name, short = seat_names(key)
+            index.setdefault(short, []).append("zcode-" + agent_name)
+    for names in index.values():
+        names.sort()
+    return index
+
+
+def last_call(db, agent, seat_index=None):
+    """--last-call:席位名归一后查该席位最近一次调用。
+
+    裸短名(不带团前缀)不猜团:seat_index(尽力加载的五团席位索引)算得出候选
+    则随错误列出完整名,算不出则提示传完整名;两种情况均 raise ValueError,
+    由调用方以退出码 2 结束。"""
+    name = normalize_agent_name(agent)
+    if name is None:
+        cands = (seat_index or {}).get(agent) or []
+        if cands:
+            raise ValueError(
+                "--last-call 裸短名 %r 不带团前缀,五团候选:%s;请传完整席位名"
+                % (agent, ", ".join(cands)))
+        raise ValueError(
+            "--last-call 裸短名 %r 不带团前缀,且无法从 package-config 算出候选;"
+            "请传完整席位名(如 zcode-fused-mp-dev-qa)" % agent)
     if db is None:
         return {"found": False, "agent": name, "error": "db 不可用(文件不存在或无法打开)"}
     row = db.execute(
@@ -1117,6 +1379,7 @@ def last_call(db, agent):
         "at": ms_to_iso(row[3]),
         "duration_ms": row[4],
         "error": (row[5] or "")[:200],
+        "quota": quota_flag(row[5]),
     }
 
 
@@ -1137,19 +1400,29 @@ def main():
     )
     ap.add_argument(
         "--catalog-config", default=os.path.join(home, ".zcode/v2/config.json"),
-        help="逐模型思考档目录(只读;仅取 reasoning.variants/defaultVariant)",
+        help="逐模型思考档目录(只读;仅取 reasoning 的 variants/defaultVariant 与 levels/defaultLevel)",
     )
     ap.add_argument("--package-config", default=None)
     ap.add_argument("--android-package-config", default=None,
                     help="安卓团 package-config.json(默认按脚本位置/家目录探测;缺失则该团缺席)")
+    ap.add_argument("--wx-package-config", default=None,
+                    help="小程序全流程团 package-config.json(默认按脚本位置/家目录探测;缺失则该团缺席)")
     args = ap.parse_args()
 
     # --last-call 只查 sqlite(供应用后自证生效,应随时可跑),不依赖 package-config,
-    # 故先于 package-config 存在性检查处理
+    # 故先于 package-config 存在性检查处理;裸短名消歧候选尽力加载三份 config,
+    # 加载失败只是少了候选提示,不影响查询本身
     if args.last_call:
         db = open_db_ro(args.db)
         try:
-            print(json.dumps(last_call(db, args.last_call), ensure_ascii=False, indent=2))
+            seat_index = load_seat_index(args.package_config,
+                                         args.android_package_config,
+                                         args.wx_package_config)
+            print(json.dumps(last_call(db, args.last_call, seat_index),
+                             ensure_ascii=False, indent=2))
+        except ValueError as e:
+            print("错误:%s" % e, file=sys.stderr)
+            return 2
         except sqlite3.DatabaseError as e:
             print("错误:db 读取失败(%s):%s" % (args.db, e), file=sys.stderr)
             return 2
@@ -1168,6 +1441,11 @@ def main():
         print("错误:--android-package-config 指定的文件不存在:%s" % args.android_package_config,
               file=sys.stderr)
         return 2
+    wx_pkg_path = find_wx_package_config(args.wx_package_config)
+    if args.wx_package_config and not os.path.exists(args.wx_package_config):
+        print("错误:--wx-package-config 指定的文件不存在:%s" % args.wx_package_config,
+              file=sys.stderr)
+        return 2
     if args.skills_dir is None:
         parent = os.path.dirname(os.path.abspath(args.agents_dir.rstrip("/")))
         args.skills_dir = os.path.join(parent, "skills")
@@ -1177,7 +1455,8 @@ def main():
     try:
         try:
             config_face = collect_config(pkg_path, android_pkg_path,
-                                         args.agents_dir, args.skills_dir)
+                                         args.agents_dir, args.skills_dir,
+                                         wx_pkg_path)
         except (OSError, ValueError) as e:
             print("错误:package-config.json 读取/解析失败:%s" % e, file=sys.stderr)
             return 2
@@ -1188,6 +1467,7 @@ def main():
             "paths": {
                 "package_config": pkg_path,
                 "android_package_config": android_pkg_path,
+                "wx_package_config": wx_pkg_path,
                 "agents_dir": args.agents_dir,
                 "skills_dir": args.skills_dir,
                 "db": None if db is None else args.db,

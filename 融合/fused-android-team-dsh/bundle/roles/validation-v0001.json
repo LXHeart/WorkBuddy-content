@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "roleCount": 39,
+  "skillCount": 39,
+  "groups": {
+    "lead": 1,
+    "design": 7,
+    "engineering": 19,
+    "qa": 7,
+    "review": 4,
+    "evaluator": 1
+  },
+  "checkedLocalLinks": 86,
+  "frontmatter": "39 valid native DSH frontmatter blocks; names unique; one-level skill layout",
+  "hashes": "catalog, execution policy, 39 skill bodies and referenced resources match lock",
+  "modelDiscovery": "2026-11-26 requesting-session snapshot only; one provider/model; no benchmark claim",
+  "limitation": "Static content/package validation does not prove installed preset isolation, Android GUI execution, business acceptance, or candidate release pilot.",
+  "catalogSha256": "50a8f0d33506f8b9be5d8b5f8d6c0d6524c07f89a8eaee3b240717f3299a4278",
+  "policySha256": "400d712fd50027e3c2649d2a0b82aff304d67c8ef7d3b7c024b9af0e51a2c78b"
+}

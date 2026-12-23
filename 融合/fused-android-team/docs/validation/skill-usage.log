@@ -1,0 +1,37 @@
+# fused-android-team skill usage log (one JSON line per Skill load, UTC).
+# Written by tooling/skill_usage_callback.py; retro records live beside this file.
+{"ts": "2026-11-21T17:09:28+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_6563d36a-5c57-469a-8449-2d91c93f90ce"}
+{"ts": "2026-11-22T07:39:29+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_5d791790-4d66-4f8d-afba-d117f7555bd9"}
+{"ts": "2026-11-22T11:28:41+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/WorkBuddy-content", "session_id": "sess_3e5f4531-afb5-486f-91ff-c193873423a0"}
+{"ts": "2026-11-22T11:29:04+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team", "session_id": "sess_3e5f4531-afb5-486f-91ff-c193873423a0"}
+{"ts": "2026-11-22T11:46:41+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_4357de59-d048-486b-b279-600500129915"}
+{"ts": "2026-11-22T16:39:27+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_4357de59-d048-486b-b279-600500129915"}
+{"ts": "2026-11-23T02:54:48+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_a50170c2-1324-49d8-b6c2-24202d279055"}
+{"ts": "2026-11-23T14:41:12+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_3c823b94-df08-43fc-8bde-a3ebb437fce9"}
+{"ts": "2026-11-24T20:10:54+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_853dae85-bee6-4e00-bddc-0422b3caf820"}
+{"ts": "2026-11-25T17:08:34+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_853dae85-bee6-4e00-bddc-0422b3caf820"}
+{"ts": "2026-11-25T18:01:22+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_f7916a59-5dbc-4532-b3c7-02a4d0b386e9"}
+{"ts": "2026-11-26T00:26:58+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_f7916a59-5dbc-4532-b3c7-02a4d0b386e9"}
+{"ts": "2026-11-26T02:45:50+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_f7916a59-5dbc-4532-b3c7-02a4d0b386e9"}
+{"ts": "2026-11-26T06:58:28+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_f7916a59-5dbc-4532-b3c7-02a4d0b386e9"}
+{"ts": "2026-11-26T08:52:29+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_f7916a59-5dbc-4532-b3c7-02a4d0b386e9"}
+{"ts": "2026-11-27T21:44:53+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_fba40a81-e9a9-4693-9783-2f0a77be7fb8"}
+{"ts": "2026-11-29T08:55:10+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_a377e9bc-2533-4c07-a837-d272fcce339f"}
+{"ts": "2026-12-01T12:11:54+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-5d5dde36-63d5-43cd-b10a-1d9417a80592-actor_7_1"}
+{"ts": "2026-12-14T05:01:42+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-a9693a65-e02f-4a50-adc9-23573a6a2417-actor_1_15"}
+{"ts": "2026-12-14T09:20:00+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-c90c50cf-ae9e-49a9-9562-f6a1da38a532-actor_1_18"}
+{"ts": "2026-12-14T20:40:00+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_17"}
+{"ts": "2026-12-14T20:40:00+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_18"}
+{"ts": "2026-12-14T21:43:01+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_20"}
+{"ts": "2026-12-14T22:59:37+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_22"}
+{"ts": "2026-12-15T00:38:27+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_23"}
+{"ts": "2026-12-15T01:13:23+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_24"}
+{"ts": "2026-12-15T04:14:04+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_25"}
+{"ts": "2026-12-15T04:39:21+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_27"}
+{"ts": "2026-12-15T05:20:12+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-9a456ead-f9cd-4b93-b9e9-3d76991caa82-actor_1_28"}
+{"ts": "2026-12-15T07:45:20+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-faa414a6-d5d4-412a-94dd-b985e4cf4511-actor_1_28"}
+{"ts": "2026-12-15T08:53:24+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-fc5d5ada-4d6c-427d-8c2e-4606e5938701-actor_1_28"}
+{"ts": "2026-12-15T09:16:22+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_dwf-dwfrun-045c5827-cc16-4ac1-80fc-ce1ce97eb55e-actor_1_28"}
+{"ts": "2026-12-15T19:31:32+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_706b438c-003b-49e4-a170-287c17a0bd3a"}
+{"ts": "2026-12-15T23:18:33+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_98187d1e-bdab-4d0b-9ec9-8dcfa74e72d8"}
+{"ts": "2026-12-16T00:09:25+00:00", "skill": "fused-android-team", "project_dir": "/Users/LXH/claude/CC-Helper-Android", "session_id": "sess_98187d1e-bdab-4d0b-9ec9-8dcfa74e72d8"}

@@ -2,8 +2,8 @@
 name: fused-android-review-testing
 description: "测试有效性审查员「疑得深」，由 fused-android-team 主理人派发，负责测试覆盖、断言和证据有效性审查。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/auto/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 测试有效性审查员 · 疑得深

@@ -1,0 +1,48 @@
+{
+  "name": "@local/fused-android-team-dsh",
+  "version": "0.5.3",
+  "private": true,
+  "type": "module",
+  "description": "Android 专责派发、过程评估与不可变技能版本管理。",
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./scope": "./scope.mjs",
+    "./panel": "./panel.mjs",
+    "./model-pool-settings": "./runtime/model-pool-settings.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./scope/locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./scope/icon": "./icon.svg",
+    "./package.json": "./package.json",
+    "./context-maintenance": "./runtime/context-maintenance.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "scope.mjs",
+    "panel.mjs",
+    "runtime",
+    "lib",
+    "roles",
+    "skills",
+    "policy",
+    "tooling",
+    "test",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:host": "node tooling/verify-host.mjs",
+    "build": "node tooling/build-presets.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

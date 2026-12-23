@@ -1,0 +1,25 @@
+{
+  "checked": 19,
+  "files": [
+    "bundle/scope.mjs",
+    "bundle/test/runtime-quota-review.test.mjs",
+    "bundle/test/runtime.test.mjs",
+    "bundle/test/host-contract.test.mjs",
+    "bundle/test/baseline.test.mjs",
+    "bundle/test/validation.test.mjs",
+    "bundle/test/commands.test.mjs",
+    "bundle/runtime/commands.mjs",
+    "bundle/runtime/adapter.mjs",
+    "bundle/runtime/validation.mjs",
+    "bundle/runtime/input-schemas.mjs",
+    "bundle/runtime/evidence.mjs",
+    "bundle/lib/release.mjs",
+    "bundle/lib/controller.mjs",
+    "bundle/lib/queue.mjs",
+    "bundle/test/redaction.test.mjs",
+    "bundle/runtime/results.mjs",
+    "bundle/lib/redaction.mjs",
+    "bundle/lib/evaluation-input.mjs"
+  ],
+  "passed": true
+}

@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: legacy recovery rejects active, device, arbitrary, fresh, or passing executions
+ok 1 - legacy recovery rejects active, device, arbitrary, fresh, or passing executions
+  ---
+  duration_ms: 1.109916
+  type: 'test'
+  ...
+# Subtest: owner validation requires same workspace/lineage, native result, terminal event, and no subsequent work
+ok 2 - owner validation requires same workspace/lineage, native result, terminal event, and no subsequent work
+  ---
+  duration_ms: 1.100625
+  type: 'test'
+  ...
+# Subtest: process inspection catches orphaned Flutter workers and cwd/open-file use without sibling prefix matches
+ok 3 - process inspection catches orphaned Flutter workers and cwd/open-file use without sibling prefix matches
+  ---
+  duration_ms: 1.010917
+  type: 'test'
+  ...
+# Subtest: Flutter commands execute through native shell with session policy and structured streams
+ok 4 - Flutter commands execute through native shell with session policy and structured streams
+  ---
+  duration_ms: 28.640292
+  type: 'test'
+  ...
+# Subtest: failure, cancellation, scope and overlapping writers never become test PASS
+ok 5 - failure, cancellation, scope and overlapping writers never become test PASS
+  ---
+  duration_ms: 22.832042
+  type: 'test'
+  ...
+# Subtest: installed DSH shell actually runs a project check and records its real exit code
+ok 6 - installed DSH shell actually runs a project check and records its real exit code
+  ---
+  duration_ms: 346.248041
+  type: 'test'
+  ...
+# Subtest: Dart JSON keeps early and late failures, stack traces and honest incomplete status
+ok 7 - Dart JSON keeps early and late failures, stack traces and honest incomplete status
+  ---
+  duration_ms: 10.536792
+  type: 'test'
+  ...
+# Subtest: full output survives native tail truncation and stays out of controller state; assigned QA can read it
+ok 8 - full output survives native tail truncation and stays out of controller state; assigned QA can read it
+  ---
+  duration_ms: 64.675209
+  type: 'test'
+  ...
+# Subtest: directory and multiple targets are validated before running, including forbidden paths
+ok 9 - directory and multiple targets are validated before running, including forbidden paths
+  ---
+  duration_ms: 12.237584
+  type: 'test'
+  ...
+# Subtest: another project writer yields one durable deferred check instead of mutual waiting
+ok 10 - another project writer yields one durable deferred check instead of mutual waiting
+  ---
+  duration_ms: 10.892834
+  type: 'test'
+  ...
+# Subtest: optional absent Cordis services never fall through to undeclared property access
+ok 11 - optional absent Cordis services never fall through to undeclared property access
+  ---
+  duration_ms: 6.457916
+  type: 'test'
+  ...
+# Subtest: long checks outlive the tool call, retain their lease, and settle exactly once
+ok 12 - long checks outlive the tool call, retain their lease, and settle exactly once
+  ---
+  duration_ms: 15.588209
+  type: 'test'
+  ...
+# Subtest: exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+ok 13 - exit zero without a completed Dart reporter cannot pass; control cannot release legacy unknown
+  ---
+  duration_ms: 10.950709
+  type: 'test'
+  ...
+# Subtest: workspace lead can inspect foreign active test locks without reading logs or cancelling
+ok 14 - workspace lead can inspect foreign active test locks without reading logs or cancelling
+  ---
+  duration_ms: 6.709209
+  type: 'test'
+  ...
+# Subtest: route selection checks Session authorization before provider use
+ok 15 - route selection checks Session authorization before provider use
+  ---
+  duration_ms: 1.288958
+  type: 'test'
+  ...
+# Subtest: status is a paginated read without evidence bodies, release text, fsync or revision changes
+ok 16 - status is a paginated read without evidence bodies, release text, fsync or revision changes
+  ---
+  duration_ms: 1322.451708
+  type: 'test'
+  ...
+# Subtest: close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks
+ok 17 - close aborts active host work, clears retry/heartbeat and fences late evaluator callbacks
+  ---
+  duration_ms: 1197.669667
+  type: 'test'
+  ...
+# Subtest: Host adapter freezes scope and release, then records missing report without PASS
+ok 18 - Host adapter freezes scope and release, then records missing report without PASS
+  ---
+  duration_ms: 1584.532917
+  type: 'test'
+  ...
+# Subtest: start failure stays an attempt without fabricated bound child identity
+ok 19 - start failure stays an attempt without fabricated bound child identity
+  ---
+  duration_ms: 1446.017417
+  type: 'test'
+  ...
+# Subtest: R2 startup failure without a child reaches evaluation with a gap and retains unknown leases
+ok 20 - R2 startup failure without a child reaches evaluation with a gap and retains unknown leases
+  ---
+  duration_ms: 1876.536917
+  type: 'test'
+  ...
+# Subtest: R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart
+ok 21 - R3 each queue revision freezes report, acceptance, evidence and event cutoff across restart
+  ---
+  duration_ms: 1909.181125
+  type: 'test'
+  ...
+# Subtest: R3 old queues expose only archived summary and never invent a historical report or session window
+ok 22 - R3 old queues expose only archived summary and never invent a historical report or session window
+  ---
+  duration_ms: 1788.829875
+  type: 'test'
+  ...
+# Subtest: R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools
+ok 23 - R4 persisted evaluations and candidate IDs are root-scoped, paginated and exposed as lead tools
+  ---
+  duration_ms: 1913.639542
+  type: 'test'
+  ...
+# Subtest: R4 notification failures remain pending and retry without replaying evaluation
+ok 24 - R4 notification failures remain pending and retry without replaying evaluation
+  ---
+  duration_ms: 1339.18175
+  type: 'test'
+  ...
+# Subtest: R5 every unsupported task field is absent from schema and rejected before state or provider side effects
+ok 25 - R5 every unsupported task field is absent from schema and rejected before state or provider side effects
+  ---
+  duration_ms: 1066.466167
+  type: 'test'
+  ...
+# Subtest: R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections
+ok 26 - R1 durable report/evidence redaction preserves artifact identity and historical hashes in model projections
+  ---
+  duration_ms: 1606.99975
+  type: 'test'
+  ...
+# Subtest: a business caller cannot exclude an execution by marking its task meta
+ok 27 - a business caller cannot exclude an execution by marking its task meta
+  ---
+  duration_ms: 1268.226291
+  type: 'test'
+  ...
+# Subtest: evaluation report accepts stringified counters but never a wrong fence
+ok 28 - evaluation report accepts stringified counters but never a wrong fence
+  ---
+  duration_ms: 1672.205
+  type: 'test'
+  ...
+# Subtest: authorization revoked while evaluator evidence is loading prevents evaluator launch
+ok 29 - authorization revoked while evaluator evidence is loading prevents evaluator launch
+  ---
+  duration_ms: 1624.897792
+  type: 'test'
+  ...
+# Subtest: one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A
+ok 30 - one workspace keeps evaluator identity per root and reuses A after A-to-B-to-A
+  ---
+  duration_ms: 3348.200166
+  type: 'test'
+  ...
+# Subtest: session switch resets end sequences and stale activation callbacks cannot settle the new turn
+ok 31 - session switch resets end sequences and stale activation callbacks cannot settle the new turn
+  ---
+  duration_ms: 1347.035084
+  type: 'test'
+  ...
+# Subtest: rejected evaluator activation records a bounded failure and retires its sequence identity
+ok 32 - rejected evaluator activation records a bounded failure and retires its sequence identity
+  ---
+  duration_ms: 1804.714459
+  type: 'test'
+  ...
+# Subtest: cold reconcile recovers only actual final JSON: received
+ok 33 - cold reconcile recovers only actual final JSON: received
+  ---
+  duration_ms: 1603.625041
+  type: 'test'
+  ...
+# Subtest: cold reconcile recovers only actual final JSON: missing
+ok 34 - cold reconcile recovers only actual final JSON: missing
+  ---
+  duration_ms: 1460.338667
+  type: 'test'
+  ...
+# Subtest: late resolved activation cannot settle a later turn in the same evaluator session
+ok 35 - late resolved activation cannot settle a later turn in the same evaluator session
+  ---
+  duration_ms: 1730.101125
+  type: 'test'
+  ...
+# Subtest: late rejected activation cannot settle a later turn in the same evaluator session
+ok 36 - late rejected activation cannot settle a later turn in the same evaluator session
+  ---
+  duration_ms: 1773.927334
+  type: 'test'
+  ...
+# Subtest: turn-end listener reads only assistant output inside that exact event window
+ok 37 - turn-end listener reads only assistant output inside that exact event window
+  ---
+  duration_ms: 1320.643208
+  type: 'test'
+  ...
+# Subtest: reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary
+ok 38 - reconcile rejects foreign lineage and never imports messages beyond the frozen end boundary
+  ---
+  duration_ms: 1547.942958
+  type: 'test'
+  ...
+# Subtest: business reservations happen before awaits and share exactly two slots with evaluator
+ok 39 - business reservations happen before awaits and share exactly two slots with evaluator
+  ---
+  duration_ms: 1464.58275
+  type: 'test'
+  ...
+# Subtest: evaluator report does not release its slot before turn end; cold reservations survive
+ok 40 - evaluator report does not release its slot before turn end; cold reservations survive
+  ---
+  duration_ms: 1829.108042
+  type: 'test'
+  ...
+# Subtest: warm and cold initialization reject the same configuration drift and identify unconfigured state
+ok 41 - warm and cold initialization reject the same configuration drift and identify unconfigured state
+  ---
+  duration_ms: 1081.103458
+  type: 'test'
+  ...
+# Subtest: runtime QA honors configured Android source sets and report operations preserve explicit mismatches
+ok 42 - runtime QA honors configured Android source sets and report operations preserve explicit mismatches
+  ---
+  duration_ms: 2242.306542
+  type: 'test'
+  ...
+# Subtest: session review: compact control results and evidence cursors avoid repetitive full-state reads
+ok 43 - session review: compact control results and evidence cursors avoid repetitive full-state reads
+  ---
+  duration_ms: 1169.239625
+  type: 'test'
+  ...
+# Subtest: session review: object AC descriptions reach child; bad resource/prose paths fail before provider
+ok 44 - session review: object AC descriptions reach child; bad resource/prose paths fail before provider
+  ---
+  duration_ms: 1281.1835
+  type: 'test'
+  ...
+# Subtest: round two: impossible role/scopes and busy writes fail before provider or contract registration
+ok 45 - round two: impossible role/scopes and busy writes fail before provider or contract registration
+  ---
+  duration_ms: 1263.540458
+  type: 'test'
+  ...
+# Subtest: round two: wait emits small deltas and ignores unrelated ledger churn
+ok 46 - round two: wait emits small deltas and ignores unrelated ledger churn
+  ---
+  duration_ms: 1544.662833
+  type: 'test'
+  ...
+# Subtest: session review: repeated reconciliation does not append duplicate evidence or queue revisions
+ok 47 - session review: repeated reconciliation does not append duplicate evidence or queue revisions
+  ---
+  duration_ms: 1377.535166
+  type: 'test'
+  ...
+# Subtest: new root status exposes bounded workspace blockers and identifies foreign task ownership
+ok 48 - new root status exposes bounded workspace blockers and identifies foreign task ownership
+  ---
+  duration_ms: 1240.330959
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52243.017625

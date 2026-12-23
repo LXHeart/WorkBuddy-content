@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "v0003",
+  "policyFile": "execution-v0003.md",
+  "capabilityFile": "tool-capabilities-v0003.json",
+  "presetByGroup": {
+    "lead": "fused-android-lead-v0001",
+    "design": "fused-android-design-v0001",
+    "engineering": "fused-android-engineering-v0001",
+    "qa": "fused-android-qa-v0001",
+    "review": "fused-android-review-v0001",
+    "evaluator": "fused-android-evaluator-v0001"
+  }
+}

@@ -31,4 +31,4 @@ description: "视觉与交互设计专家 有格调，仅由 fused-wx-miniprogra
 
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../references/evidence-boundaries.md) 回传事实与缺口。

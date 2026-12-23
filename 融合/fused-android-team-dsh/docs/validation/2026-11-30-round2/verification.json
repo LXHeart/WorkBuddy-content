@@ -1,0 +1,187 @@
+{
+  "verifiedAt": "2026-11-30T10:50:39.721718+08:00",
+  "sessionId": "session-660c79b6-7593-4b30-9f49-5a69cd89f031",
+  "packageVersion": "0.4.2",
+  "tests": {
+    "full-suite": {
+      "artifact": "full-suite.tap",
+      "sha256": "d7bf54e38e29262d5a5abf10093f59ef2830c0d70ee3d4b302597778a283b76f",
+      "exitCode": 0,
+      "tests": 379,
+      "pass": 379,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "desktop-host": {
+      "artifact": "desktop-host.tap",
+      "sha256": "73b3f7dabbf95be1f02acdf1d60cf275e8fa4eea16c4923b6f3d4e57eaa19a19",
+      "exitCode": 0,
+      "tests": 30,
+      "pass": 30,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "host-gate": {
+      "artifact": "host-gate.tap",
+      "sha256": "38403c2cb1687599633140e9805b83901fcd8f97e7dbcfe366bf7768286ca504",
+      "exitCode": 0,
+      "tests": 32,
+      "pass": 32,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "integrity": {
+    "frozenFiles": 97,
+    "changedFrozenFiles": [],
+    "installedTarget": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+    "originalSessionUnchanged": true,
+    "originalSessionSha256": "43c5186890836120a165a552e89efbb41bd2deb2384b9276cacca71eec06ee29"
+  },
+  "changedBundleFiles": [
+    {
+      "path": "bundle/README.md",
+      "beforeSha256": "71b72db4c2dc7efdc57a13a7e4148a0d98830d13eb288f3f550746e825d9a062",
+      "afterSha256": "50f0e4f1f74c0bc802759c32b17cde2f516e943ce48fbb3e5fbca209d750d12c"
+    },
+    {
+      "path": "bundle/cordis.patch.yml",
+      "beforeSha256": "5b96c800464484fe2b024edb20c53684f03b20fc7ddb0711f8c101d6695afa31",
+      "afterSha256": "e032eb5b5b1ff60ed0e70910dfaf9cc00d90fe16e2849d2587a4091242ed8b7f"
+    },
+    {
+      "path": "bundle/lib/controller.mjs",
+      "beforeSha256": "4007654645da42ad466c56374f8d68ca2a933cf3684e13a24d4ddf1b58b1e562",
+      "afterSha256": "333beeab3d79bbf27e197f299dedf0b0fd0ca1cfae9cb7721a800030f84e5c66"
+    },
+    {
+      "path": "bundle/package.json",
+      "beforeSha256": "a4673bc82db6ce508930c254ecdfa33ed54dd26dcc3ab6cfe603a1f6da73aea0",
+      "afterSha256": "b83ceb195f1f6926ac2dce72ae103b36fe6e3a973a82aa853d43199d85ec15da"
+    },
+    {
+      "path": "bundle/runtime/adapter.mjs",
+      "beforeSha256": "5896624cb7ba2c0c6c6a398cdd8efe720b01699907afaf83c2cbabae9328a906",
+      "afterSha256": "cb006ab815d8d99445be4cc0a8d5d351555075b8f6b9d6907afa6e1b232642b2"
+    },
+    {
+      "path": "bundle/runtime/context-maintenance.mjs",
+      "beforeSha256": null,
+      "afterSha256": "a50a9b32f0babba5ae64f260b25215d6991fd594ff8b0bdd373eef078bf81acb"
+    },
+    {
+      "path": "bundle/runtime/context.mjs",
+      "beforeSha256": "cb1b4ca78df6ba925f6d8a1c431490ab3b3e1bb3f3a57c58663b84353b28d5c6",
+      "afterSha256": "0654b1f365fc392606a18ad7c485092d832608bb2b04ec943939f43fabb28390"
+    },
+    {
+      "path": "bundle/runtime/git.mjs",
+      "beforeSha256": null,
+      "afterSha256": "414c483dd4860683e75ec2ba58c4ea995a5e786b895f0cc4bb5229e783bc35e4"
+    },
+    {
+      "path": "bundle/runtime/host-services.mjs",
+      "beforeSha256": null,
+      "afterSha256": "cbb326c24aff2e4eeba7e390aea4f2b8e5d3e96af6bb076ed21b365938ced562"
+    },
+    {
+      "path": "bundle/runtime/input-schemas.mjs",
+      "beforeSha256": "40598b6a31a25573d2fb6d409a27d116249bbb1b3336f865520a90d25a73ae93",
+      "afterSha256": "9199f98b3cdee230a1e1e1219c0b4e48df33de5b51f25e932b0fd97970f09f2c"
+    },
+    {
+      "path": "bundle/runtime/parallel-evaluation.mjs",
+      "beforeSha256": "65678e496303ff08298ccfb7ca8bc4197a0129a211cb2c0785bbe49b53a9e635",
+      "afterSha256": "b0ea9f63c98803362e29e58feccdf19dd00566bab07e3ef8e3ea283c69f2507c"
+    },
+    {
+      "path": "bundle/runtime/project-tests.mjs",
+      "beforeSha256": "e97a20b7f5fb65a598a8a4997aafb2858fcf902697ab76816a9d23ca4df8d90e",
+      "afterSha256": "54794c1ffb24cfc53a50396fa884bf51e6f945f94a12b36110ea0cceee897a43"
+    },
+    {
+      "path": "bundle/runtime/test-output.mjs",
+      "beforeSha256": null,
+      "afterSha256": "868c43e32a8a61eb12ca052073f7e013f9cd19cd0459e6495236a84e8d30ad3e"
+    },
+    {
+      "path": "bundle/runtime/workspace-search.mjs",
+      "beforeSha256": null,
+      "afterSha256": "3febe5fbc21cc80a35ce587d24ab29e2ff0ceb3ec96ecdf3b61274a7bd8ff8f7"
+    },
+    {
+      "path": "bundle/scope.mjs",
+      "beforeSha256": "07cee77f61f57b226f3e0122d34c6c8a3ce2a007d163f126d748bb8d25224eec",
+      "afterSha256": "cd4c49353afce3c47121ddd114468b086cb26751284b359b5c38f1184eab3333"
+    },
+    {
+      "path": "bundle/test/baseline.test.mjs",
+      "beforeSha256": "ec19726c5da24d849b63b686c13b004dfd30a79fb52e3a1aeaa63b9f4aae7cdf",
+      "afterSha256": "d157f678a28d3816b3caa2440eb2a92bffb50a54d2db14e5042d717df4e712b1"
+    },
+    {
+      "path": "bundle/test/context-host.test.mjs",
+      "beforeSha256": "2b4cbd2c214f40e120dfe50d3f2f11aacd6a4d1df27f87d3eda096f7f8589871",
+      "afterSha256": "e544c74a6d162d3b41bff505c6010d36495e83681247adb4e997bd8d45ed4e58"
+    },
+    {
+      "path": "bundle/test/host-contract.test.mjs",
+      "beforeSha256": "b7cb8e46a6b2b6859024e6cfc62fa9e6bebbad331381b7c28c9041364552d5d4",
+      "afterSha256": "60a2ba741a20932d3128f6df136c6f39aef10e54e0ed0fc850b8dcaceec8c262"
+    },
+    {
+      "path": "bundle/test/native-shell-fixture.mjs",
+      "beforeSha256": null,
+      "afterSha256": "7cd42e39f3e6a592ae70e6f5f78fc04d5a812dc54c30f89f7cbc2076392ef955"
+    },
+    {
+      "path": "bundle/test/parallel-evaluation.test.mjs",
+      "beforeSha256": "5ecf826ba226c06737ac27969481df4fc04b6af46a6cff59476c2f87a5d2def5",
+      "afterSha256": "362f30b17260677c0b8db083e2854716f9871c1c475af90549e51ba8fe17603d"
+    },
+    {
+      "path": "bundle/test/preset-mount-host.test.mjs",
+      "beforeSha256": "8f80e28bae72b6c88ba2b35bd98771a09dc38bc3ad42fac49b7fbe81bba41c55",
+      "afterSha256": "525590a0bb0b674e128379981994aad0c64af74333fe6debb5c970bbbc66e6f0"
+    },
+    {
+      "path": "bundle/test/project-tests.test.mjs",
+      "beforeSha256": "a9969dca315ce44754bcf97599b40e408b201b95733a76b4f2ce3332c88ef554",
+      "afterSha256": "c68ca2aa365fe80897df3fe3a6d101ed8014b7da8af51dc02a7324ce99efd00d"
+    },
+    {
+      "path": "bundle/test/runtime.test.mjs",
+      "beforeSha256": "ad377ad208cbef32a21db25ebb2c5c1f045e3075c61e88906380480818168855",
+      "afterSha256": "85c08664233fb75185ee12bf61a1a2fbc1d7aca6c0e426f971449b1eee83f2f0"
+    },
+    {
+      "path": "bundle/test/workspace-tools.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "f4aaf58417ce766bc2aa698153bb01cf0b7297d6b4f9d3eebb3e6e1398087674"
+    },
+    {
+      "path": "bundle/tooling/build-presets.mjs",
+      "beforeSha256": "d2361b211a4f718362e6798caaf17d73a876400e9724584d54c9b7bf9cef32f6",
+      "afterSha256": "1e27bf5d97647cd48a6bc802c00eb97a7c864f0f4d735356d193bbaa5b34fb35"
+    },
+    {
+      "path": "bundle/tooling/verify-host.mjs",
+      "beforeSha256": "2538ea3590d17b33cab4319601061f6a9091b598c7960b6df695843c1489f73b",
+      "afterSha256": "bf6d5b7ee91aac60f54267b544786c4faef071150e71ff124241876a6fed5f74"
+    }
+  ],
+  "runtimeScope": {
+    "desktopNativeHost": true,
+    "realFlutterTemporaryProject": true,
+    "realGitTemporaryLocalRemote": true,
+    "realPaidModelSession": false,
+    "userAndroidProductAcceptance": false,
+    "runningDesktopReloaded": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "mode": "write",
+  "packages": {
+    "portable": {
+      "file_count": 109,
+      "local_links": 549,
+      "codex_agents": 0,
+      "runtime_closed": true
+    },
+    "codex": {
+      "file_count": 144,
+      "local_links": 848,
+      "codex_agents": 35,
+      "runtime_closed": true
+    },
+    "zcode": {
+      "file_count": 144,
+      "local_links": 848,
+      "codex_agents": 0,
+      "runtime_closed": true
+    },
+    "claude": {
+      "file_count": 145,
+      "local_links": 848,
+      "codex_agents": 0,
+      "runtime_closed": true
+    }
+  },
+  "changed_or_different_count": 50,
+  "paths": [
+    "phases/req/references/runtime.md",
+    "phases/req/templates/working-context.md",
+    "phases/dev/references/runtime.md",
+    "phases/test/references/discussion.md",
+    "phases/test/references/runtime.md",
+    "phases/test/templates/state.md",
+    "SKILL.md",
+    "package-manifest.json",
+    "适配包/codex/skills/fused-wx-miniprogram-team/phases/req/references/runtime.md",
+    "适配包/codex/skills/fused-wx-miniprogram-team/phases/req/templates/working-context.md",
+    "适配包/codex/skills/fused-wx-miniprogram-team/phases/dev/references/runtime.md",
+    "适配包/codex/skills/fused-wx-miniprogram-team/phases/test/references/discussion.md"
+  ],
+  "user_installation_written": false,
+  "runtime_verified": false
+}

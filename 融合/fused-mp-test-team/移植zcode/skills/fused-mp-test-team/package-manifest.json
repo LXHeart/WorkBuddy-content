@@ -1,9 +1,9 @@
 {
-  "version": "2026-11-20-session-efficiency-v1",
+  "version": "2026-11-22-fallback-chain-v1",
   "team": "fused-mp-test-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-test-team",
   "install_root": "/Users/LXH/.zcode",
-  "config_sha256": "666d9dfe37f7bf18381d216c835d35914736e78d93abcedb6e52fc4aadcf0ecd",
+  "config_sha256": "079e5d7a7b53052979473cabd790d99aa74faaae31cc8e6ebf25c6d592996577",
   "generator_sha256": "4bdb02709bb9d50b07e67b8cf6ac5b1bdd55a8606b91f805b7f0725913618a43",
   "source_files": [
     {
@@ -36,7 +36,7 @@
     },
     {
       "path": "references/runtime.md",
-      "sha256": "05565f19eb07583d9bc6ed1efce43ad004b15beeee3b276ece2f8461e8a6444b"
+      "sha256": "59f61c2b8d4613d5c78662b70f3097ea36db660cad721d4dbe29efa97bc3c99a"
     },
     {
       "path": "references/self-check.md",
@@ -112,7 +112,7 @@
     },
     {
       "path": "提示词设计稿/mp-test-lead.md",
-      "sha256": "c1682526d77b184647fb77ece09fac6aa4c40f6bea0bb2757f78112b811a9f1b"
+      "sha256": "e319d332b9b1672bf13d419500284684bcc9fc948d284351ed9086b05b368256"
     },
     {
       "path": "提示词设计稿/mp-test-visual-judge.md",
@@ -158,7 +158,7 @@
     },
     {
       "path": "skills/fused-mp-test-team/SKILL.md",
-      "sha256": "9d4a46f555ba02dd1c8798cb1674cda1485e02622e4502cb4d1c2fe9e6e69d6d"
+      "sha256": "734c4cb9ca929b540481a1a407730a53bd99e887fecba31fde9a4ac0785f5dc9"
     },
     {
       "path": "skills/fused-mp-test-team/references/concurrency.md",
@@ -202,7 +202,7 @@
     },
     {
       "path": "skills/fused-mp-test-team/references/runtime.md",
-      "sha256": "78838c89ceea33d53ffab63334413501da13b78f7c4601cb216e5be056d2e606"
+      "sha256": "b1eed63ecfe10f955e4052b4e9ab58bc8d13148f8eda7b4299f24fcda1bc515b"
     },
     {
       "path": "skills/fused-mp-test-team/references/self-check.md",

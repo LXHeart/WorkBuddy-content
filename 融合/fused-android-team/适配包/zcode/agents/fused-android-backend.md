@@ -2,8 +2,8 @@
 name: fused-android-backend
 description: "后端工程师「撑得起」，由 fused-android-team 主理人派发，负责服务端源码、数据迁移、必要工程测试及环境说明。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/linuxdo/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 后端工程师 · 撑得起

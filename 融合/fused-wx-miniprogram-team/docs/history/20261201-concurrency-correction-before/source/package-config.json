@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "slug": "fused-wx-miniprogram-team",
+  "version": "2026-12-01-quality-efficiency-v3",
+  "description": "微信小程序全流程专家团。统一需求澄清、PRD、交互原型、开发、独立验收及缺陷回归；关键阶段与用户确认，支持局部任务和续跑。入口 /fused-wx-miniprogram-team。",
+  "upstream_config": "../fused-mp-tooling/package-config.json",
+  "shared_sources": [
+    "handoff-contract.md",
+    "runtime-evidence.md"
+  ],
+  "members": [
+    {
+      "phase": "req",
+      "source_id": "mp-req-analyst",
+      "id": "fused-wx-miniprogram-req-analyst",
+      "label": "需求分析师 写明白",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "本席维护产品范围、PRD与业务决定。复杂跨角色状态流或验收语义需要独立专项产出时，分别交 flow-analyst 或 acceptance-analyst；普通范围/例子由本席在现有PRD内完成；主理人调度，冻结后由本席汇总已确认正文。 跨层需求按 [业务质量](../references/business-quality.md) 写关键例子与消费者，直接复用现有AC。"
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-designer",
+      "id": "fused-wx-miniprogram-req-designer",
+      "label": "视觉与交互设计专家 有格调",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-platform",
+      "id": "fused-wx-miniprogram-req-platform",
+      "label": "小程序平台把关 守得住",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-prototyper",
+      "id": "fused-wx-miniprogram-req-prototyper",
+      "label": "原型师 造得出",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "一个任务只实现一条可走查业务切片或一组共享契约的页面；多页面按依赖排队，交付当前入口和实际可走查步骤。不把界面搭建、流程定义、独立走查合并自签。"
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-reviewer",
+      "id": "fused-wx-miniprogram-req-reviewer",
+      "label": "评审官 挑得准",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "独立检查已冻结需求/原型。复杂流程与验收定义已有专席产物时按影响复核，但不能以作者自检替代本席判断；给同一轮集中问题，避免逐条返修耗尽轮次。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-adjudicator",
+      "id": "fused-wx-miniprogram-dev-adjudicator",
+      "label": "评审官 裁得准",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      },
+      "responsibility_scope": "按 [交付闭环](../references/delivery-loop.md) 归因失败对象、保留原修复计数与STOP；方法/补证问题不冒充同数量生产故障，复用未受影响结论。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-admin-frontend",
+      "id": "fused-wx-miniprogram-dev-admin-frontend",
+      "label": "后台前端工程师 摆得平",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "按一条业务切片与明确页面/组件写入范围派发；公共类型、状态模型、共享路由先确定唯一owner。业务契约/身份权限存在独立缺口时交对应专席，不能靠前端隐藏代替后端校验。 按 [业务质量](../references/business-quality.md) 使可见操作对应真实对象、请求和可核反馈；首屏或直接handler测试不替代消费者接线。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-architect",
+      "id": "fused-wx-miniprogram-dev-architect",
+      "label": "系统架构师 立得住",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "本席负责技术方案、职责接口和跨模块争议；按需把接口契约与数据模型交专席。轻量契约核对不消耗一次正式 ARCHITECT 升级；正式升级需对应已登记的修复链和有效失败。 按 [交付闭环](../references/delivery-loop.md) 指定首条可运行链，区分正式装配与替身边界；简单集成不另造设施。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-backend",
+      "id": "fused-wx-miniprogram-dev-backend",
+      "label": "后端工程师 撑得起",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "一条后端业务切片及相容的相邻接线由本席完成；身份、夹具、恢复或装配涉及复杂风险、独立判断或可并行产出时，再按任务拆分表交总主理人分派专席。明确文件与验证责任，本席不兼任自己的独立验证。 实现前消费本批 [业务质量](../references/business-quality.md) 例子，明确可信状态/金额/时间/身份来源及新读后置。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-mini-frontend",
+      "id": "fused-wx-miniprogram-dev-mini-frontend",
+      "label": "小程序前端工程师 跑得顺",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "本席聚焦页面、组件、交互与接口展示。复杂持久化、冷启动、身份切换、幂等重入交 mini-state 专席；共享页面由单一作者按契约集成，不并写同文件。 按 [业务质量](../references/business-quality.md) 核实际入口、后页候选、对象身份与迟到响应，仅选本批触及的风险。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-qa",
+      "id": "fused-wx-miniprogram-dev-qa",
+      "label": "QA 工程师 测得全",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "本席承担工程验证计划、普通模块/构建检查及验证缺口。普通切片可由本席完成计划和独立工程验证；复杂反例/方法争议或跨组件/数据库专项验证需要单独产出时，分别交 qa-adversarial 或 qa-integration，由主理人按资源派发，不按检查类别强制换席。不得把替身结果升格为真实事务通过。 按 [交付闭环](../references/delivery-loop.md) 提前对齐例子、目标分支与必需运行差距；先核实际生成/消费链再扩回归，不以测试数签业务可用。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-correct",
+      "id": "fused-wx-miniprogram-dev-reviewer-correct",
+      "label": "正确性审查员 挑得细",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "high"
+      },
+      "responsibility_scope": "按 [业务质量](../references/business-quality.md) 审本批跨层不变量和真实消费者；定向复核只扩到变化与同因影响。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-security",
+      "id": "fused-wx-miniprogram-dev-reviewer-security",
+      "label": "安全合规审查员 守得牢",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "按 [业务质量](../references/business-quality.md) 核有效主体、可信来源与权限后置；正常合法路径不可达时不把全面拒绝签为可用。"
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-testing",
+      "id": "fused-wx-miniprogram-dev-reviewer-testing",
+      "label": "测试有效性审查员 疑得深",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      },
+      "responsibility_scope": "按 [业务质量](../references/business-quality.md) 核具体输入、首失败与目标分支；按 [交付闭环](../references/delivery-loop.md) 分清工具/方法失败与业务覆盖。"
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-designer",
+      "id": "fused-wx-miniprogram-test-designer",
+      "label": "测试设计师 虑得周",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "本席只设计选集、前置与断言；复杂数据后置核对需要专项执行时交 data-observer；证据对账确有独立工作量时交 evidence-auditor，不自行修候选或冒充独立执行。 按 [业务质量](../references/business-quality.md) 从已有规则选择真实消费者和关键边界例子；开发证据复用与本席必测差距明确分列。"
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-executor-web",
+      "id": "fused-wx-miniprogram-test-executor-web",
+      "label": "执行工程师(Web·API) 跑得遍",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "responsibility_scope": "拆细模式本席专注管理端/浏览器流程与可见结果；无Web界面的接口链交 executor-api。简单单端任务可保留原Web/API能力，但同一任务只选一种执行面，不同时持有浏览器和复杂数据库准备。"
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-executor-mini",
+      "id": "fused-wx-miniprogram-test-executor-mini",
+      "label": "执行工程师(小程序端) 摸得着",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
+          "thoughtLevel": "max"
+        }
+      ],
+      "responsibility_scope": "本席持有小程序GUI并执行业务步骤。夹具编写、恢复算法、运行证明分别交开发专席；执行现场的正常清理由本席依既定方案完成并留证；恢复存在高风险或证据争议时再由 recovery-verifier 独立只读复核。不要把资源交出后的观察判成自己实测。"
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-adjudicator",
+      "id": "fused-wx-miniprogram-test-adjudicator",
+      "label": "裁决官 判得明",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      }
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-visual-judge",
+      "id": "fused-wx-miniprogram-test-visual-judge",
+      "label": "视觉判定员 看得清",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
+    },
+    {
+      "phase": "req",
+      "id": "fused-wx-miniprogram-req-flow-analyst",
+      "label": "业务流程分析师 理得清",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-req-flow-analyst.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "req",
+      "id": "fused-wx-miniprogram-req-acceptance-analyst",
+      "label": "验收定义分析师 定得明",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-req-acceptance-analyst.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-contract",
+      "label": "接口契约工程师 对得齐",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-contract.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-data-model",
+      "label": "数据关系工程师 理得全",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-data-model.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-identity",
+      "label": "身份权限工程师 核得准",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-identity.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-fixture",
+      "label": "测试数据工程师 造得真",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-fixture.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-recovery",
+      "label": "数据恢复工程师 收得净",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-recovery.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-runtime",
+      "label": "运行配置工程师 接得实",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-runtime.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-mini-state",
+      "label": "小程序状态工程师 续得上",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-mini-state.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-integrator",
+      "label": "集成工程师 合得拢",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-integrator.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-qa-adversarial",
+      "label": "反例测试工程师 戳得破",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-qa-adversarial.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "dev",
+      "id": "fused-wx-miniprogram-dev-qa-integration",
+      "label": "集成验证工程师 验得实",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-dev-qa-integration.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "test",
+      "id": "fused-wx-miniprogram-test-executor-api",
+      "label": "接口验收工程师 跑得通",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-test-executor-api.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "test",
+      "id": "fused-wx-miniprogram-test-data-observer",
+      "label": "数据核验工程师 查得明",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-test-data-observer.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "test",
+      "id": "fused-wx-miniprogram-test-recovery-verifier",
+      "label": "恢复核验工程师 对得回",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-test-recovery-verifier.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    },
+    {
+      "phase": "test",
+      "id": "fused-wx-miniprogram-test-evidence-auditor",
+      "label": "证据对账工程师 对得全",
+      "local_source": "提示词设计稿/fused-wx-miniprogram-test-evidence-auditor.md",
+      "tools": "Read, Write, Edit, Bash, Glob, Grep"
+    }
+  ],
+  "owned_runtime": [
+    "references/control.md",
+    "references/workflow.md",
+    "references/runtime.md",
+    "references/record-check.md",
+    "templates/phase-checkpoint.md",
+    "templates/dispatch-brief.md",
+    "agents/openai.yaml",
+    "references/concurrency.md",
+    "references/task-slicing.md",
+    "references/evidence-boundaries.md",
+    "references/delivery-loop.md",
+    "references/business-quality.md"
+  ],
+  "install_policy": "artifacts_plus_guarded_zcode_installer",
+  "models": "per_seat_members_zcode_frontmatter",
+  "concurrency": {
+    "default_total": 3,
+    "max_active_children": 2,
+    "includes_root": true
+  }
+}

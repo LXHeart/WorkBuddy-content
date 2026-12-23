@@ -1,0 +1,121 @@
+{
+  "frozenCount": 97,
+  "frozenChanges": [],
+  "changedFiles": [
+    {
+      "path": "README.md",
+      "before": "9ef6e2ccfcf5e54c14143419139f05f400c3271c16e61eb00a6f90d71cfe28ce",
+      "after": "e93c23473289855484b78c3d97caa8b140ebefb122d60799e771d1e0b3f17a85"
+    },
+    {
+      "path": "cordis.patch.yml",
+      "before": "e032eb5b5b1ff60ed0e70910dfaf9cc00d90fe16e2849d2587a4091242ed8b7f",
+      "after": "6ec422c6129b0f342fc8c2027349f03907184525b82e1bfa1de20a9f852c08d0"
+    },
+    {
+      "path": "package.json",
+      "before": "f65a28dfa99ddf6ec162e02f88af0dc996048c012e9a372afc1b2e8ddc84fc9a",
+      "after": "40b0a3c8967401d8e70aab4af02ce67d30d5c1d0c3705199835ab061a81c5d0c"
+    },
+    {
+      "path": "runtime/adapter.mjs",
+      "before": "844cdd2a0b235081c5ebc6ce311452ef4507461871f4447c9de045112f631eff",
+      "after": "ac7df2a39704e6f99ebb2ee78e04ba8388d3dad4ebe7334073d922733a56a2c5"
+    },
+    {
+      "path": "runtime/android-device-host.mjs",
+      "before": null,
+      "after": "6d345d109324c00ff79cf607af0cc9d557a993a878901892f90b27f265beabaf"
+    },
+    {
+      "path": "runtime/context-maintenance.mjs",
+      "before": "a50a9b32f0babba5ae64f260b25215d6991fd594ff8b0bdd373eef078bf81acb",
+      "after": "6bbf93c032acab44fcb6d90aae9c2628dec069f33dd899aa169924084bfd358a"
+    },
+    {
+      "path": "runtime/context.mjs",
+      "before": "4bcc752993478e54e48d0276c0470f5d44e0c9964b8690a7239fdfd175ab4284",
+      "after": "c8105b48cb673b9192041ce9fc549caa8a2c86999d9888c86186de06444b4a1e"
+    },
+    {
+      "path": "runtime/devices.mjs",
+      "before": null,
+      "after": "0957fd78ad6612a5042a683a65b164ed5cda7edeb96ee2c103487e931d9d0e78"
+    },
+    {
+      "path": "runtime/input-schemas.mjs",
+      "before": "887954c6959ba63115889961f374b8eb5c2838eb852688b9a5821f44735ed9be",
+      "after": "fe7e55dffb3bd12921d0b10028a258383d01228057b1bcb162c71d3c7a38cb02"
+    },
+    {
+      "path": "runtime/project-tests.mjs",
+      "before": "e11b1defc65c2cb83091450fafad3f25bed8d1b2155dac334f14622d668da23c",
+      "after": "da73e0d2b7982b4d09f52f0100c4edf40dc5a56c11eacae0fc83d9b6d191d647"
+    },
+    {
+      "path": "runtime/setup.mjs",
+      "before": "33738755c7bccffc378ee7b5bbba87da1dc775399bbed1e67d60b569a5ecf443",
+      "after": "49cdfeeb3a9881dd13a5b10ea71c4b8f0381217fa5271c019aa32de9d97e701f"
+    },
+    {
+      "path": "runtime/test-output.mjs",
+      "before": "868c43e32a8a61eb12ca052073f7e013f9cd19cd0459e6495236a84e8d30ad3e",
+      "after": "63f573e0a4d3a095096e4bbfe3b90dda0fff375b46dca6055b0a38ba77ac2685"
+    },
+    {
+      "path": "runtime/workspace-search.mjs",
+      "before": "3febe5fbc21cc80a35ce587d24ab29e2ff0ceb3ec96ecdf3b61274a7bd8ff8f7",
+      "after": "44d7f90bacbe37456a6331cb3a416c8dc790eefa65eb075a1467a079fe0ec020"
+    },
+    {
+      "path": "scope.mjs",
+      "before": "709ff4937424d51d9b31e88b09e206af2b8c7656aba1e2824f41af3b58f01f16",
+      "after": "e06adc48a86454cfd648ca3db32ba4ba6b0dec5251f93f39ba1ca614bb06e3ae"
+    },
+    {
+      "path": "test/baseline.test.mjs",
+      "before": "fc772b41fadfeff6be14af097a7b4f00feaa90c78fbb7eb020551685c0e03670",
+      "after": "9a8038540a64b5c26000e31b5023e4ebb02619c8092d77345ef4f8839eb4a9d0"
+    },
+    {
+      "path": "test/devices.test.mjs",
+      "before": null,
+      "after": "cc5c5361599d9b454ed52cf220d7ea3bad503596713838d6e4858500db6ac5f0"
+    },
+    {
+      "path": "test/host-contract.test.mjs",
+      "before": "0183254cabc9ef6be5925a00a12930dee388429b31af403ee715d1500993041b",
+      "after": "e09b9aec0b994a1a5fe7cc480f093cdeb0bf3497792ce5c34a342ccb273c459d"
+    },
+    {
+      "path": "test/preset-lifecycle.test.mjs",
+      "before": "873f4b7faf2994e7533cbb25b5e457c0ac1d5890c3a229f323bd0df5cdd0779f",
+      "after": "604c940f75d2611c96f4f6f4c26497bf5c4f65f234c22cef6cdd3ea795dee3f8"
+    },
+    {
+      "path": "test/project-tests.test.mjs",
+      "before": "f91d950579fb9cb8a994adcf654092ff530e60134ed5e47cdebcab51ef304c4d",
+      "after": "4870b3c76a84d518a792bdc4822ebb00f0e7dc98bb8fb3900270c67762c5d838"
+    },
+    {
+      "path": "test/setup.test.mjs",
+      "before": "c94f50ba0f3983c9c0252bb19087576beb1bf8bad86e89f08662fab56c38f2e5",
+      "after": "a4353e002f6f3275e582258e40cd96bbaf212061f78a6282408e537652cf95dd"
+    },
+    {
+      "path": "test/workspace-tools.test.mjs",
+      "before": "f4aaf58417ce766bc2aa698153bb01cf0b7297d6b4f9d3eebb3e6e1398087674",
+      "after": "8cd2b7a30caebd307551d519a04ca2315fedd448550b109b1f5c94d80f5f2801"
+    },
+    {
+      "path": "tooling/build-presets.mjs",
+      "before": "1e27bf5d97647cd48a6bc802c00eb97a7c864f0f4d735356d193bbaa5b34fb35",
+      "after": "d74a811f6731c200be03c36e0b6179b8388ca1d3ad556f1c6a39e9d40b2c3778"
+    },
+    {
+      "path": "tooling/verify-host.mjs",
+      "before": "295ad0d61bb6137b019b9a42b990860a67655a771532183a7c23b83a16869f29",
+      "after": "2a6aa253f709fbaeb7bdb9596c4d839fd46b93d6d4f1c9988673fc19a90e5e91"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 name: fused-android-qa
 description: "测试设计与执行工程师「测得实」，由 fused-android-team 主理人派发，负责计划、用例覆盖、测试资产、执行证据、缺陷与回归。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/auto/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 测试设计与执行工程师 · 测得实

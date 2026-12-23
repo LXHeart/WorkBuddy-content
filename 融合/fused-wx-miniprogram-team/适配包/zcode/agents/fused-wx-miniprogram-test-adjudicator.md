@@ -2,6 +2,8 @@
 name: fused-wx-miniprogram-test-adjudicator
 description: "裁决官 判得明，仅由 fused-wx-miniprogram-team 总主理人派发。"
 tools: Read, Write, Glob, Grep
+model: "magpie/auto/glm-5.3"
+thoughtLevel: "xhigh"
 ---
 
 
@@ -32,4 +34,4 @@ tools: Read, Write, Glob, Grep
 
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../skills/fused-wx-miniprogram-team/references/control.md) 与 [运行规则](../skills/fused-wx-miniprogram-team/references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../skills/fused-wx-miniprogram-team/references/control.md) 与 [运行规则](../skills/fused-wx-miniprogram-team/references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../skills/fused-wx-miniprogram-team/references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../skills/fused-wx-miniprogram-team/references/evidence-boundaries.md) 回传事实与缺口。

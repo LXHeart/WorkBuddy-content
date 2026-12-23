@@ -1,0 +1,22 @@
+✔ official agent scopes keep role tools and deny late global and same-scope capabilities (105.347917ms)
+✔ official guards and directory tool deny protected traversal and filter forbidden entries (105.537167ms)
+✔ official Cordis disposal closes runtimes and fences late lifecycle callbacks (0.525542ms)
+✔ official preset select restores standard tools after Android creation (16.984292ms)
+✔ official preset select restores cordis tools after Android creation (9.958083ms)
+✔ official preset select applies each Android role on entry and repeated round trips (9.56625ms)
+✔ fresh and resumed Android agents expose official question tool only to the lead (11.742ms)
+✔ late registration of an allowed global tool becomes visible without recreating Android agents (6.762167ms)
+✔ resuming the persisted selected preset does not reuse an Android creation-header mask (6.478125ms)
+✔ late global registrations stay denied only in Android and do not accumulate stale restrictions (8.329ms)
+✔ nested tools/change registrations cannot escape the preset restriction refresh (2.439667ms)
+✔ shared Android preset agents remain independent when one switches or is disposed (7.297458ms)
+✔ retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent (17.38825ms)
+✔ scope-local unknown tools remain blocked by guards and cannot bypass role restrictions (6.312ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 473.564

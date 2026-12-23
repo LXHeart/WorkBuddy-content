@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "discovery": {
+    "date": "2026-11-26",
+    "scope": "requesting-session",
+    "tool": "list_subagent_models + headless/desktop 档案组合配置",
+    "authorizationSnapshotOnly": true,
+    "performanceBenchmarked": false,
+    "observedProviderCount": 1,
+    "observedRouteCount": 3,
+    "note": "2026-11-26 快照：magpie-responses/xingchiapi/gpt-6.1-sol 与 magpie-anthropic/zcode/GLM-5.3-Flash 为会话级发现；magpie-anthropic/minimax-code/MiniMax-M3.1-Flash 为 headless 档案当前默认路由（上次真实冒烟被拒的根因是路由池缺该会话授权路由）。qualityRank 是配置意图排序，不是性能基准；派发前仍按当前会话实际授权过滤，未授权路由不可达。"
+  },
+  "selection": {
+    "primary": "expected-quality",
+    "secondary": ["cost", "latency"],
+    "requireCurrentSessionAuthorization": true,
+    "requireAvailableTools": true,
+    "requireFrozenAttemptRoute": true,
+    "onNoQualifiedRoute": "report-capability-gap",
+    "unlistedRoute": "deny",
+    "note": "质量优先在已授权路由内按 qualityRank 排序；rank 为初始策略意图，不声称跨模型优化或质量基准。能力标签为派发意图。后续派发必须重新核对当前会话可用模型。"
+  },
+  "routes": [
+    {
+      "id": "quality-primary-gpt61-sol",
+      "provider": "magpie-responses",
+      "model": "xingchiapi/gpt-6.1-sol",
+      "status": "enabled",
+      "qualityRank": 30,
+      "capabilities": ["android-development", "requirements", "design", "architecture", "code-review", "qa", "evaluation"],
+      "capabilityEvidence": "initial-routing-policy-not-benchmarked",
+      "roles": ["*"],
+      "reasoningEfforts": ["low", "medium", "high", "xhigh", "max"],
+      "defaultReasoningEffort": "xhigh",
+      "reasoningPolicy": "xhigh 为质量优先的初始选择，不声称经基准证明最优；主控可按当前授权和任务风险选择已发现 effort 并冻结实际值。",
+      "fallbacks": []
+    },
+    {
+      "id": "session-glm-5.3-flash-zcode",
+      "provider": "magpie-anthropic",
+      "model": "zcode/GLM-5.3-Flash",
+      "status": "enabled",
+      "qualityRank": 20,
+      "capabilities": ["android-development", "requirements", "design", "architecture", "code-review", "qa", "evaluation"],
+      "capabilityEvidence": "session-authorization-snapshot-unbenchmarked",
+      "roles": ["*"],
+      "fallbacks": []
+    },
+    {
+      "id": "headless-minimax-m3.1-flash",
+      "provider": "magpie-anthropic",
+      "model": "minimax-code/MiniMax-M3.1-Flash",
+      "status": "enabled",
+      "qualityRank": 10,
+      "capabilities": ["android-development", "requirements", "design", "architecture", "code-review", "qa", "evaluation"],
+      "capabilityEvidence": "headless-default-route-unbenchmarked",
+      "roles": ["*"],
+      "fallbacks": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('installer', Path(__file__).with_name('install_zcode.py'))
 inst = importlib.util.module_from_spec(spec)
@@ -98,6 +99,117 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(len(rel), 1)
             self.assertTrue(rel[0].endswith('fused-android-qa.md'))
 
+    def test_snapshot_local_edit_rejected_without_planned_writes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            install, snapshot = Path(directory) / 'zcode', Path(directory) / 'snapshot'
+            artifacts = self.install(install, snapshot)
+            target = snapshot / 'agents/fused-android-qa.md'
+            target.write_bytes(target.read_bytes() + b'\nsnapshot edit\n')
+            errors, changes = inst.plan(install, snapshot, artifacts)
+            self.assertTrue(any('Local snapshot edited' in e for e in errors))
+            self.assertEqual(changes, [])
+            self.assertTrue(target.read_bytes().endswith(b'snapshot edit\n'))
+
+    def test_symlink_file_parent_and_root_rejected(self):
+        for tree in ('zcode', 'snapshot'):
+            for kind in ('file', 'parent', 'root'):
+                with self.subTest(tree=tree, kind=kind), tempfile.TemporaryDirectory() as directory:
+                    base = Path(directory)
+                    install, snapshot = base / 'zcode', base / 'snapshot'
+                    artifacts = inst.render_installed(install)
+                    root = base / tree
+                    outside = base / 'outside'
+                    outside.mkdir()
+                    if kind == 'file':
+                        (root / 'agents').mkdir(parents=True)
+                        victim = outside / 'agent.md'
+                        victim.write_bytes(artifacts['agents/fused-android-qa.md'])
+                        (root / 'agents/fused-android-qa.md').symlink_to(victim)
+                    elif kind == 'parent':
+                        root.mkdir()
+                        (root / 'agents').symlink_to(outside, target_is_directory=True)
+                    else:
+                        root.symlink_to(outside, target_is_directory=True)
+                    before = {p.name: p.read_bytes() for p in outside.iterdir()}
+                    errors, changes = inst.plan(install, snapshot, artifacts)
+                    self.assertTrue(any('symlink' in e for e in errors), errors)
+                    self.assertEqual(changes, [])
+                    self.assertEqual({p.name: p.read_bytes() for p in outside.iterdir()}, before)
+
+    def test_bad_manifest_paths_and_identity_rejected(self):
+        for rel in ('../outside', '/tmp/outside', 'agents/other-team.md', None):
+            with self.subTest(rel=rel), tempfile.TemporaryDirectory() as directory:
+                install, snapshot = Path(directory) / 'zcode', Path(directory) / 'snapshot'
+                artifacts = self.install(install, snapshot)
+                target = snapshot / inst.INSTALL_MANIFEST_KEY
+                manifest = json.loads(target.read_text())
+                if rel is None:
+                    manifest['name'] = 'other-team'
+                else:
+                    manifest['files'][rel] = '0' * 64
+                target.write_text(json.dumps(manifest))
+                errors, changes = inst.plan(install, snapshot, artifacts)
+                self.assertTrue(errors)
+                self.assertEqual(changes, [])
+
+    def test_overlapping_roots_and_directory_collision_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            install, snapshot = Path(directory) / 'zcode', Path(directory) / 'snapshot'
+            artifacts = inst.render_installed(install)
+            self.assertTrue(inst.plan(install, install / 'snapshot', artifacts)[0])
+            (snapshot / 'agents/fused-android-qa.md').mkdir(parents=True)
+            errors, changes = inst.plan(install, snapshot, artifacts)
+            self.assertTrue(any('regular file' in e for e in errors))
+            self.assertEqual(changes, [])
+
+    def test_backup_failure_occurs_before_any_replacement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            install, snapshot = Path(directory) / 'zcode', Path(directory) / 'snapshot'
+            artifacts = self.install(install, snapshot)
+            updated = restamp(artifacts, 'agents/fused-android-qa.md', b'new version')
+            errors, changes = inst.plan(install, snapshot, updated)
+            self.assertEqual(errors, [])
+            real_copy = inst.shutil.copy2
+            count = 0
+            def fail_second_copy(*args, **kwargs):
+                nonlocal count
+                count += 1
+                if count == 2:
+                    raise OSError('simulated backup failure')
+                return real_copy(*args, **kwargs)
+            with patch.object(inst.shutil, 'copy2', side_effect=fail_second_copy):
+                with self.assertRaises(OSError):
+                    inst.apply_writes(install, snapshot, Path(directory) / 'fail-backup', changes)
+            for rel, data in artifacts.items():
+                self.assertEqual((install / rel).read_bytes(), data)
+                self.assertEqual((snapshot / rel).read_bytes(), data)
+
+    def test_interrupted_apply_keeps_manifest_and_resumes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            install, snapshot = Path(directory) / 'zcode', Path(directory) / 'snapshot'
+            artifacts = self.install(install, snapshot)
+            updated = restamp(artifacts, 'agents/fused-android-qa.md', b'new version')
+            _, changes = inst.plan(install, snapshot, updated)
+            real_replace = Path.replace
+            count = 0
+            def fail_second_replace(source, target):
+                nonlocal count
+                count += 1
+                if count == 2:
+                    raise OSError('simulated interrupted apply')
+                return real_replace(source, target)
+            with patch.object(Path, 'replace', fail_second_replace):
+                with self.assertRaises(OSError):
+                    inst.apply_writes(install, snapshot, Path(directory) / 'partial-backup', changes)
+            for root in (install, snapshot):
+                self.assertEqual((root / inst.INSTALL_MANIFEST_KEY).read_bytes(),
+                                 artifacts[inst.INSTALL_MANIFEST_KEY])
+            errors, remaining = inst.plan(install, snapshot, updated)
+            self.assertEqual(errors, [])
+            self.assertEqual(len(remaining), len(changes) - 1)
+            inst.apply_writes(install, snapshot, Path(directory) / 'resume-backup', remaining)
+            self.assertEqual(inst.plan(install, snapshot, updated), ([], []))
+
     def test_config_change_updates_install_snapshot_and_backs_up(self):
         with tempfile.TemporaryDirectory() as directory:
             install = Path(directory) / 'zcode'
@@ -140,6 +252,23 @@ class InstallTests(unittest.TestCase):
             artifacts = inst.render_installed(install)
             errors, _ = inst.plan(install, snapshot, artifacts)
             self.assertTrue(any('Unmanaged destination exists' in e for e in errors))
+
+    def test_orphan_member_or_skill_file_rejected_without_planned_writes(self):
+        for where, rel in (
+                ('installation', 'agents/fused-android-retired.md'),
+                ('snapshot', 'skills/fused-android-team/references/retired.md')):
+            with self.subTest(where=where), tempfile.TemporaryDirectory() as directory:
+                install = Path(directory) / 'zcode'
+                snapshot = Path(directory) / 'snapshot'
+                artifacts = self.install(install, snapshot)
+                root = install if where == 'installation' else snapshot
+                orphan = root / rel
+                orphan.parent.mkdir(parents=True, exist_ok=True)
+                orphan.write_text('preserve this unmanaged file')
+                errors, changes = inst.plan(install, snapshot, artifacts)
+                self.assertTrue(any('Unmanaged' in e for e in errors), errors)
+                self.assertEqual(changes, [])
+                self.assertEqual(orphan.read_text(), 'preserve this unmanaged file')
 
 
 if __name__ == '__main__':

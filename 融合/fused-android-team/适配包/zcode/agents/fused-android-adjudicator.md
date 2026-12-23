@@ -2,8 +2,8 @@
 name: fused-android-adjudicator
 description: "独立评审与验收裁决官「判得明」，由 fused-android-team 主理人派发，负责审查裁定、修复关闭与阶段验收报告。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/auto/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 独立评审与验收裁决官 · 判得明

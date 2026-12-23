@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "bundleVersion": "0.2.0",
+  "panelVersion": "0.2.0",
+  "fullSuite": {
+    "log": "final-full-suite.log",
+    "exitCode": 0,
+    "tests": 322,
+    "pass": 322,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 133155.28125
+  },
+  "desktop": {
+    "log": "final-desktop.log",
+    "exitCode": 0,
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 52401.486584
+  },
+  "reactDOM": {
+    "log": "panel-dom.log",
+    "exitCode": 0,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 3078.192459
+  },
+  "baselines": {
+    "ok": true,
+    "baselines": [
+      {
+        "version": "v0001",
+        "roleCount": 39,
+        "manifestHash": "0220baeeed795f697054f31e30641ddff948779d72c21f7c429d7bda6316d523"
+      },
+      {
+        "version": "v0002",
+        "roleCount": 39,
+        "manifestHash": "cd61001217a5ab5f6abb19139ee01bdf1f44f6de9d9ff551bf1218711fb1deba"
+      }
+    ],
+    "skillCount": 78,
+    "checkedLocalLinks": 117,
+    "limitation": "Static package integrity only; no Android GUI or behavior acceptance claim."
+  },
+  "syntax": {
+    "checks": 19,
+    "failed": 0
+  },
+  "liveDesktopReloaded": false,
+  "realModelCalls": false,
+  "androidDeviceAcceptance": false,
+  "browser": {
+    "source": "model-pool-panel/test/preview.mjs",
+    "scope": "localhost temporary project with synthetic authorized models and actual panel/Host command code",
+    "verified": [
+      "sync catalog",
+      "role effective model preview",
+      "save revision increment and applied notification",
+      "role search",
+      "light and dark render",
+      "footer outside scroll list"
+    ],
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "temporaryProjectRemoved": true,
+    "screenshotFiles": false
+  },
+  "installedLinks": {
+    "fused-android-team-dsh": {
+      "path": "/Users/LXH/.dsh/profiles/desktop/node_modules/@local/fused-android-team-dsh",
+      "target": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/bundle",
+      "version": "0.2.0"
+    },
+    "fused-android-model-pool-panel": {
+      "path": "/Users/LXH/.dsh/profiles/desktop/node_modules/@local/fused-android-model-pool-panel",
+      "target": "/Users/LXH/claude/WorkBuddy-content/融合/fused-android-team-dsh/model-pool-panel",
+      "version": "0.2.0"
+    }
+  }
+}

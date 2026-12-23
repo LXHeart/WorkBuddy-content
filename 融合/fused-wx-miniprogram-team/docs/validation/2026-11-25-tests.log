@@ -1,0 +1,33 @@
+test_all_runtime_links_closed_after_relocation (test_build_package.PackageTests.test_all_runtime_links_closed_after_relocation) ... ok
+test_changed_generated_file_blocks_all_writes (test_build_package.PackageTests.test_changed_generated_file_blocks_all_writes) ... ok
+test_host_root_symlink_cannot_write_outside_team (test_build_package.PackageTests.test_host_root_symlink_cannot_write_outside_team) ... ok
+test_idempotence_and_hashes (test_build_package.PackageTests.test_idempotence_and_hashes) ... ok
+test_invalid_concurrency_budgets_rejected (test_build_package.PackageTests.test_invalid_concurrency_budgets_rejected) ... ok
+test_invalid_member_definitions_rejected (test_build_package.PackageTests.test_invalid_member_definitions_rejected) ... ok
+test_local_source_and_tools_generate_all_hosts_without_lock_refresh (test_build_package.PackageTests.test_local_source_and_tools_generate_all_hosts_without_lock_refresh) ... ok
+test_local_source_paths_and_duplicate_sources_rejected (test_build_package.PackageTests.test_local_source_paths_and_duplicate_sources_rejected) ... ok
+test_owned_concurrency_keeps_upstream_links_closed (test_build_package.PackageTests.test_owned_concurrency_keeps_upstream_links_closed) ... ok
+test_path_traversal_and_symlink_escape_rejected (test_build_package.PackageTests.test_path_traversal_and_symlink_escape_rejected) ... ok
+test_roles_and_host_schemas (test_build_package.PackageTests.test_roles_and_host_schemas) ... ok
+test_unmapped_dependency_rejected (test_build_package.PackageTests.test_unmapped_dependency_rejected) ... ok
+test_untracked_output_not_overwritten (test_build_package.PackageTests.test_untracked_output_not_overwritten) ... ok
+test_upstream_change_stops_before_any_generation_write (test_build_package.PackageTests.test_upstream_change_stops_before_any_generation_write) ... ok
+test_bundle_must_match_current_render_before_install (test_install_codex.CodexInstallTests.test_bundle_must_match_current_render_before_install) ... ok
+test_existing_legacy_record_upgrade_backs_up_changed_bytes (test_install_codex.CodexInstallTests.test_existing_legacy_record_upgrade_backs_up_changed_bytes) ... ok
+test_fresh_install_and_idempotent_record (test_install_codex.CodexInstallTests.test_fresh_install_and_idempotent_record) ... ok
+test_local_edit_missing_file_and_unknown_destination_are_rejected (test_install_codex.CodexInstallTests.test_local_edit_missing_file_and_unknown_destination_are_rejected) ... ok
+test_mismatched_record_is_rejected (test_install_codex.CodexInstallTests.test_mismatched_record_is_rejected) ... ok
+test_old_hash_is_not_bypassed_by_matching_new_render (test_install_codex.CodexInstallTests.test_old_hash_is_not_bypassed_by_matching_new_render) ... ok
+test_removed_paths_need_explicit_reconciliation (test_install_codex.CodexInstallTests.test_removed_paths_need_explicit_reconciliation) ... ok
+test_unrelated_paths_and_symlink_destinations_rejected (test_install_codex.CodexInstallTests.test_unrelated_paths_and_symlink_destinations_rejected) ... ok
+test_updated_at_changes_only_when_installation_identity_changes (test_install_codex.CodexInstallTests.test_updated_at_changes_only_when_installation_identity_changes) ... ok
+test_fresh_install_idempotent_and_consistent (test_install_zcode.InstallTests.test_fresh_install_idempotent_and_consistent) ... ok
+test_local_edit_rejected (test_install_zcode.InstallTests.test_local_edit_rejected) ... ok
+test_manifest_reuse_keeps_installed_at (test_install_zcode.InstallTests.test_manifest_reuse_keeps_installed_at) ... ok
+test_model_injection_zcode_only (test_install_zcode.InstallTests.test_model_injection_zcode_only) ... ok
+test_unmanaged_destination_rejected (test_install_zcode.InstallTests.test_unmanaged_destination_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 5.457s
+
+OK

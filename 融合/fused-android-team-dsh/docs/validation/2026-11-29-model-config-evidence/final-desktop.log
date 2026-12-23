@@ -1,0 +1,328 @@
+TAP version 13
+# Subtest: official agent scopes keep role tools and deny late global and same-scope capabilities
+ok 1 - official agent scopes keep role tools and deny late global and same-scope capabilities
+  ---
+  duration_ms: 96.217416
+  type: 'test'
+  ...
+# Subtest: official guards and directory tool deny protected traversal and filter forbidden entries
+ok 2 - official guards and directory tool deny protected traversal and filter forbidden entries
+  ---
+  duration_ms: 109.415333
+  type: 'test'
+  ...
+# Subtest: official Cordis disposal closes runtimes and fences late lifecycle callbacks
+ok 3 - official Cordis disposal closes runtimes and fences late lifecycle callbacks
+  ---
+  duration_ms: 0.634791
+  type: 'test'
+  ...
+# Subtest: saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+ok 4 - saving during a running attempt changes only future tasks; same and new sessions initialize without restart
+  ---
+  duration_ms: 8390.777
+  type: 'test'
+  ...
+# Subtest: editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+ok 5 - editing priority and synchronizing candidate display never persists an unselected fallback as disabled
+  ---
+  duration_ms: 160.423334
+  type: 'test'
+  ...
+# Subtest: configuration edit during provider resolution fences launch with no task side effects
+ok 6 - configuration edit during provider resolution fences launch with no task side effects
+  ---
+  duration_ms: 6160.082583
+  type: 'test'
+  ...
+# Subtest: preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+ok 7 - preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor
+  ---
+  duration_ms: 8202.399875
+  type: 'test'
+  ...
+# Subtest: saved human consent is exact, stable under authorization ordering and requires confirmation after real authorization changes
+ok 8 - saved human consent is exact, stable under authorization ordering and requires confirmation after real authorization changes
+  ---
+  duration_ms: 6356.344125
+  type: 'test'
+  ...
+# Subtest: idle evaluator is replaced when its configured role model changes
+ok 9 - idle evaluator is replaced when its configured role model changes
+  ---
+  duration_ms: 6216.453375
+  type: 'test'
+  ...
+# Subtest: role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+ok 10 - role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail
+  ---
+  duration_ms: 6234.926166
+  type: 'test'
+  ...
+# Subtest: copying a model settings file to another workspace cannot transfer user consent
+ok 11 - copying a model settings file to another workspace cannot transfer user consent
+  ---
+  duration_ms: 10216.94975
+  type: 'test'
+  ...
+# Subtest: init waits for the actual human answer; unconfirmed execution has no task or slot side effects
+ok 12 - init waits for the actual human answer; unconfirmed execution has no task or slot side effects
+  ---
+  duration_ms: 6505.348
+  type: 'test'
+  ...
+# Subtest: skip, refusal, custom text, malformed and pending answers never authorize execution
+ok 13 - skip, refusal, custom text, malformed and pending answers never authorize execution
+  ---
+  duration_ms: 5833.982542
+  type: 'test'
+  ...
+# Subtest: concurrent initialization asks once; pool, authorization and current model changes invalidate receipt
+ok 14 - concurrent initialization asks once; pool, authorization and current model changes invalidate receipt
+  ---
+  duration_ms: 6377.4025
+  type: 'test'
+  ...
+# Subtest: missing answerer, cancellation and stale answers fail closed
+ok 15 - missing answerer, cancellation and stale answers fail closed
+  ---
+  duration_ms: 5949.709291
+  type: 'test'
+  ...
+# Subtest: authorization revoked while route resolution waits blocks dispatch before attempt or activation
+ok 16 - authorization revoked while route resolution waits blocks dispatch before attempt or activation
+  ---
+  duration_ms: 6477.629209
+  type: 'test'
+  ...
+# Subtest: a child cannot request a root confirmation
+ok 17 - a child cannot request a root confirmation
+  ---
+  duration_ms: 5960.73075
+  type: 'test'
+  ...
+# Subtest: a refreshed confirmation cannot authorize a route selected before authorization changed
+ok 18 - a refreshed confirmation cannot authorize a route selected before authorization changed
+  ---
+  duration_ms: 6456.352208
+  type: 'test'
+  ...
+# Subtest: readModelPool is read-only and exposes authorized routes and catalog roles
+ok 19 - readModelPool is read-only and exposes authorized routes and catalog roles
+  ---
+  duration_ms: 7.045542
+  type: 'test'
+  ...
+# Subtest: uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+ok 20 - uninitialized save uses independent CAS and preserves engineering source and reasoning fields
+  ---
+  duration_ms: 141.38325
+  type: 'test'
+  ...
+# Subtest: new unauthorized route and unknown role are rejected
+ok 21 - new unauthorized route and unknown role are rejected
+  ---
+  duration_ms: 163.051041
+  type: 'test'
+  ...
+# Subtest: unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+ok 22 - unchanged unauthorized disabled route can be retained, but re-enabling requires authorization
+  ---
+  duration_ms: 164.380667
+  type: 'test'
+  ...
+# Subtest: initialized model save preserves engineering setup, runtime record and all ledger bytes
+ok 23 - initialized model save preserves engineering setup, runtime record and all ledger bytes
+  ---
+  duration_ms: 684.72
+  type: 'test'
+  ...
+# Subtest: model preferences never claim that engineering checks are configured
+ok 24 - model preferences never claim that engineering checks are configured
+  ---
+  duration_ms: 585.882833
+  type: 'test'
+  ...
+# Subtest: business ledger changes and active work do not block a future model preference save
+ok 25 - business ledger changes and active work do not block a future model preference save
+  ---
+  duration_ms: 632.05925
+  type: 'test'
+  ...
+# Subtest: an existing unauthorized route may only be preserved, disabled, or removed
+ok 26 - an existing unauthorized route may only be preserved, disabled, or removed
+  ---
+  duration_ms: 188.191458
+  type: 'test'
+  ...
+# Subtest: completed comparisons and candidates remain immutable and do not block model saves
+ok 27 - completed comparisons and candidates remain immutable and do not block model saves
+  ---
+  duration_ms: 664.003458
+  type: 'test'
+  ...
+# Subtest: source-sync journal recovers a crash between source and frozen renames
+ok 28 - source-sync journal recovers a crash between source and frozen renames
+  ---
+  duration_ms: 957.474542
+  type: 'test'
+  ...
+# Subtest: workspace source symlink is refused without following it
+ok 29 - workspace source symlink is refused without following it
+  ---
+  duration_ms: 34.25975
+  type: 'test'
+  ...
+# Subtest: new projects have no machine-specific default models and only save independent preferences
+ok 30 - new projects have no machine-specific default models and only save independent preferences
+  ---
+  duration_ms: 87.175042
+  type: 'test'
+  ...
+# Subtest: model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+ok 31 - model file symlinks and corrupt hash fail closed; a failed atomic replacement preserves old configuration
+  ---
+  duration_ms: 191.930792
+  type: 'test'
+  ...
+# Subtest: registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+ok 32 - registered reasoning effort can be changed or cleared without accepting arbitrary capability claims
+  ---
+  duration_ms: 287.702875
+  type: 'test'
+  ...
+# Subtest: legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+ok 33 - legacy reasoning defaults without a declared capability list are retained but cannot be arbitrarily changed
+  ---
+  duration_ms: 178.702708
+  type: 'test'
+  ...
+# Subtest: panel exposes only a human command, with owned disposal and no tools dependency
+ok 34 - panel exposes only a human command, with owned disposal and no tools dependency
+  ---
+  duration_ms: 2.352209
+  type: 'test'
+  ...
+# Subtest: mode query is true only for the exact Android lead root preset and fails closed
+ok 35 - mode query is true only for the exact Android lead root preset and fails closed
+  ---
+  duration_ms: 6.430916
+  type: 'test'
+  ...
+# Subtest: mode re-query follows same-session preset changes and recovers from Host lookup errors
+ok 36 - mode re-query follows same-session preset changes and recovers from Host lookup errors
+  ---
+  duration_ms: 0.8005
+  type: 'test'
+  ...
+# Subtest: read and save fail closed outside the exact Android lead root preset
+ok 37 - read and save fail closed outside the exact Android lead root preset
+  ---
+  duration_ms: 4.646042
+  type: 'test'
+  ...
+# Subtest: human read and save return the same model-pool snapshot contract
+ok 38 - human read and save return the same model-pool snapshot contract
+  ---
+  duration_ms: 88.88825
+  type: 'test'
+  ...
+# Subtest: sync discovers the full DSH catalog beyond three project routes without changing authorization or files
+ok 39 - sync discovers the full DSH catalog beyond three project routes without changing authorization or files
+  ---
+  duration_ms: 45.892916
+  type: 'test'
+  ...
+# Subtest: agent-initiated and child-session commands cannot mutate routing
+ok 40 - agent-initiated and child-session commands cannot mutate routing
+  ---
+  duration_ms: 28.843916
+  type: 'test'
+  ...
+# Subtest: invalid, oversized and aborted requests return explicit errors without writes
+ok 41 - invalid, oversized and aborted requests return explicit errors without writes
+  ---
+  duration_ms: 2.746125
+  type: 'test'
+  ...
+# Subtest: stale save reports a CAS error and preserves the committed configuration
+ok 42 - stale save reports a CAS error and preserves the committed configuration
+  ---
+  duration_ms: 97.3615
+  type: 'test'
+  ...
+# Subtest: official preset select restores standard tools after Android creation
+ok 43 - official preset select restores standard tools after Android creation
+  ---
+  duration_ms: 20.342459
+  type: 'test'
+  ...
+# Subtest: official preset select restores cordis tools after Android creation
+ok 44 - official preset select restores cordis tools after Android creation
+  ---
+  duration_ms: 9.964584
+  type: 'test'
+  ...
+# Subtest: official preset select applies each Android role on entry and repeated round trips
+ok 45 - official preset select applies each Android role on entry and repeated round trips
+  ---
+  duration_ms: 11.1245
+  type: 'test'
+  ...
+# Subtest: fresh and resumed Android agents expose official question tool only to the lead
+ok 46 - fresh and resumed Android agents expose official question tool only to the lead
+  ---
+  duration_ms: 16.003875
+  type: 'test'
+  ...
+# Subtest: late registration of an allowed global tool becomes visible without recreating Android agents
+ok 47 - late registration of an allowed global tool becomes visible without recreating Android agents
+  ---
+  duration_ms: 8.659667
+  type: 'test'
+  ...
+# Subtest: resuming the persisted selected preset does not reuse an Android creation-header mask
+ok 48 - resuming the persisted selected preset does not reuse an Android creation-header mask
+  ---
+  duration_ms: 7.961666
+  type: 'test'
+  ...
+# Subtest: late global registrations stay denied only in Android and do not accumulate stale restrictions
+ok 49 - late global registrations stay denied only in Android and do not accumulate stale restrictions
+  ---
+  duration_ms: 9.959041
+  type: 'test'
+  ...
+# Subtest: nested tools/change registrations cannot escape the preset restriction refresh
+ok 50 - nested tools/change registrations cannot escape the preset restriction refresh
+  ---
+  duration_ms: 5.53075
+  type: 'test'
+  ...
+# Subtest: shared Android preset agents remain independent when one switches or is disposed
+ok 51 - shared Android preset agents remain independent when one switches or is disposed
+  ---
+  duration_ms: 9.135917
+  type: 'test'
+  ...
+# Subtest: retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+ok 52 - retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent
+  ---
+  duration_ms: 19.516
+  type: 'test'
+  ...
+# Subtest: scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+ok 53 - scope-local unknown tools remain blocked by guards and cannot bypass role restrictions
+  ---
+  duration_ms: 8.456875
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52401.486584

@@ -1,0 +1,27 @@
+✔ official agent scopes keep role tools and deny late global and same-scope capabilities (23.079583ms)
+✔ official guards and directory tool deny protected traversal and filter forbidden entries (11.291084ms)
+✔ official Cordis disposal closes runtimes and fences late lifecycle callbacks (1.681083ms)
+✔ official LLM waterfall and durable JSON domain enforce shared exact identity across sessions (21.173208ms)
+✔ actual Host stream cancellation and remount preserve active request accounting and persisted limits (12.357375ms)
+✔ Host rejects corrupted durable caps instead of silently removing enforcement (12.594834ms)
+✔ prepared agent-loop calls and auxiliary calls share the same queue without mutating frozen requests (9.667167ms)
+✔ native AgentModel supplies a blank session selection, then recorded requests pin delegation (0.532667ms)
+✔ official preset select restores standard tools after Android creation (10.49375ms)
+✔ official preset select restores cordis tools after Android creation (8.464959ms)
+✔ official preset select applies each Android role on entry and repeated round trips (9.599958ms)
+✔ fresh and resumed Android agents expose official question tool only to the lead (10.839791ms)
+✔ late registration of an allowed global tool becomes visible without recreating Android agents (6.6855ms)
+✔ resuming the persisted selected preset does not reuse an Android creation-header mask (7.942041ms)
+✔ late global registrations stay denied only in Android and do not accumulate stale restrictions (8.189083ms)
+✔ nested tools/change registrations cannot escape the preset restriction refresh (2.784875ms)
+✔ shared Android preset agents remain independent when one switches or is disposed (6.5695ms)
+✔ retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent (15.333291ms)
+✔ scope-local unknown tools remain blocked by guards and cannot bypass role restrictions (7.748709ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.116541

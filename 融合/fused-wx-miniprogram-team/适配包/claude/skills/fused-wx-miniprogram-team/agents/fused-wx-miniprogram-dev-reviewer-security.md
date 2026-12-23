@@ -41,6 +41,10 @@ tools: Read, Write, Glob, Grep, Bash
 
 基线摘要争议先按 [基线规范](../phases/dev/references/baseline.md) 核派发的清单、manifest、命令及期望值；缺件集中回传，不自行枚举算法或按多数结果裁定。
 
+## 本团职责细化
+
+按 [业务质量](../references/business-quality.md) 核有效主体、可信来源与权限后置；正常合法路径不可达时不把全面拒绝签为可用。
+
 ## 新团运行约束
 
-本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。
+本席由总主理人统得好直接派发；不自行再委派，不直连其他成员，不扩大简报授权。遵守 [阶段确认](../references/control.md) 与 [运行规则](../references/runtime.md)。①②③是本团内部阶段；测试角色不修业务代码。按 [任务拆分](../references/task-slicing.md) 接收单一责任的任务包，按 [证据边界](../references/evidence-boundaries.md) 回传事实与缺口。

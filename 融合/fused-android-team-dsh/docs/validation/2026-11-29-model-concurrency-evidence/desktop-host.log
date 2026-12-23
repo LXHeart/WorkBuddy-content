@@ -1,0 +1,36 @@
+✔ official agent scopes keep role tools and deny late global and same-scope capabilities (27.869667ms)
+✔ official guards and directory tool deny protected traversal and filter forbidden entries (10.990917ms)
+✔ official Cordis disposal closes runtimes and fences late lifecycle callbacks (0.998584ms)
+✔ official LLM waterfall and durable JSON domain enforce shared exact identity across sessions (27.179041ms)
+✔ actual Host stream cancellation and remount preserve active request accounting and persisted limits (10.162208ms)
+✔ Host rejects corrupted durable caps instead of silently removing enforcement (12.5395ms)
+✔ prepared agent-loop calls and auxiliary calls share the same queue without mutating frozen requests (9.478ms)
+✔ same channel/model FIFO includes lead, members and evaluator; other combinations proceed independently (6.515917ms)
+✔ stream deltas and terminal finish do not release before iterator closure (0.567625ms)
+✔ queued abort never starts provider; active abort waits for actual stream cleanup (0.701ms)
+✔ already aborted and reserve-to-dispatch cancellation never invoke next (1.027209ms)
+✔ provider failures, consumer early return and retries release only their own slot (0.894584ms)
+✔ failed or incomplete cleanup retains an uncertain slot (0.41175ms)
+✔ lowering cap drains active requests, raising or clearing wakes waiters; uncapped calls are already counted (0.950083ms)
+✔ suspend cancels waiters, retains active counts and blocks dispatch until remount (2.725958ms)
+✔ limit validation rejects ambiguous keys, invalid caps and corrupt persisted settings (16.0935ms)
+✔ durable settings CAS serializes writers and failed writes retain previous enforcement (0.755917ms)
+✔ storage quarantine or unload between queueing and dispatch prevents provider invocation (0.138459ms)
+✔ panel exposes only a human command, with owned disposal and no tools dependency (4.854041ms)
+✔ mode query is true only for the exact Android lead root preset and fails closed (3.667167ms)
+✔ mode re-query follows same-session preset changes and recovers from Host lookup errors (0.710542ms)
+✔ read and save fail closed outside the exact Android lead root preset (2.170542ms)
+✔ human read and save return the same model-pool snapshot contract (24.225583ms)
+✔ sync discovers the full DSH catalog beyond three project routes without changing authorization or files (7.4695ms)
+✔ agent-initiated and child-session commands cannot mutate routing (1.443334ms)
+✔ invalid, oversized and aborted requests return explicit errors without writes (1.0255ms)
+✔ stale save reports a CAS error and preserves the committed configuration (28.3825ms)
+✔ shared concurrency commands persist independently of routing or model authorization with CAS (4.216084ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.924625

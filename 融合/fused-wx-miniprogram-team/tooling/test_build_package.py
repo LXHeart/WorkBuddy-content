@@ -28,7 +28,8 @@ class PackageTests(unittest.TestCase):
             root = parent / self.root.name
             root.mkdir(parents=True)
             for rel in ['package-config.json', 'sources.lock.json', '提示词设计稿/wx-lead.md',
-                        'tooling/build_package.py', *self.config['owned_runtime']]:
+                        'tooling/build_package.py', *self.config['owned_runtime'],
+                        *(m['local_source'] for m in self.config['members'] if 'local_source' in m)]:
                 dest = root / rel
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(self.root / rel, dest)
@@ -41,7 +42,7 @@ class PackageTests(unittest.TestCase):
 
     def test_roles_and_host_schemas(self):
         expected = {m['id'] for m in self.config['members']}
-        self.assertEqual(len(expected), 19)
+        self.assertEqual(len(expected), len(self.config['members']))
         names = set()
         for rel, data in self.packages['codex'].items():
             if rel.suffix == '.toml':
@@ -51,14 +52,140 @@ class PackageTests(unittest.TestCase):
                 self.assertTrue(parsed['developer_instructions'].strip())
         self.assertEqual(expected, names)
         for target in ('zcode', 'claude'):
-            agents = [data.decode() for rel, data in self.packages[target].items()
+            agents = [(rel, data.decode()) for rel, data in self.packages[target].items()
                       if rel.parent.name == 'agents' and rel.suffix == '.md']
-            self.assertEqual(len(agents), 19)
-            for text in agents:
+            self.assertEqual(len(agents), len(expected))
+            for rel, text in agents:
                 front, _ = builder.split_prompt(text)
                 self.assertIn('\ntools: ', front)
-                self.assertNotIn('\nmodel:', front)
                 self.assertNotIn('Agent,', front)
+                if target == 'zcode':
+                    member = next(m for m in self.config['members'] if m['id'] == rel.stem)
+                    extras = member.get('zcode_frontmatter', {})
+                    for key in builder.ZCODE_FM_FIELDS:
+                        if key in extras:
+                            self.assertIn('\n' + key + ': ' + json.dumps(extras[key], ensure_ascii=False), front)
+                        else:
+                            self.assertNotIn('\n' + key + ':', front)
+                else:
+                    self.assertNotIn('\nmodel:', front)
+
+    def test_invalid_member_definitions_rejected(self):
+        changes = [
+            lambda c: c.update(slug='another-team'),
+            lambda c: c['members'].append(copy.deepcopy(c['members'][0])),
+            lambda c: c['members'][0].update(phase='unknown'),
+            lambda c: c['members'][0].update(id='outside-team-role'),
+            lambda c: c['members'][0].update(local_source='提示词设计稿/local.md'),
+            lambda c: c['members'][0].update(tools='Read, Agent'),
+            lambda c: c['members'][0].update(tools='Read, Task'),
+            lambda c: c['members'][0].update(tools='Read, *'),
+            lambda c: c['members'][0].update(responsibility_scope=['invalid']),
+        ]
+        for change in changes:
+            config = copy.deepcopy(self.config)
+            change(config)
+            with self.subTest(config=config['members'][0]), self.assertRaises(ValueError):
+                builder.validate_config(self.root, config)
+
+    def test_owned_slice_rules_propagate_to_all_hosts_and_phase_links(self):
+        with self.fixture() as root:
+            config = json.loads((root / 'package-config.json').read_text())
+            before, _ = builder.render_all(root, config)
+            upstream_lock = builder.current_lock(root, config)
+            reference = Path('references/business-quality.md')
+            (root / reference).write_text((root / reference).read_text() + '\nLocal validation revision.\n')
+            after, _ = builder.render_all(root, config)
+            self.assertEqual(upstream_lock, builder.current_lock(root, config))
+            for host in builder.TARGETS:
+                prefix = Path() if host == 'portable' else Path('skills') / config['slug']
+                self.assertNotEqual(before[host][prefix / reference], after[host][prefix / reference])
+                for key, (target, _) in builder.PHASE_GUIDANCE.items():
+                    phase_file = prefix / 'phases' / key
+                    targets = [m[2] for m in builder.LINK.finditer(after[host][phase_file].decode())]
+                    route = '../../../references/' + target
+                    self.assertIn(route, targets)
+                    resolved = (root / phase_file.parent / route).resolve().relative_to(root.resolve())
+                    self.assertIn(resolved, after[host])
+                manifest = json.loads(after[host][Path('package-manifest.json')])
+                self.assertEqual(manifest['files'][str(prefix / reference)], builder.sha(after[host][prefix / reference]))
+
+    def test_concurrency_policy_requires_user_input_without_package_default_or_cap(self):
+        builder.validate_config(self.root, self.config)
+        invalid = [None, {}, {'default_total': 3, 'max_active_children': 2, 'includes_root': True}]
+        for key, value in [('source', 'last_execution'), ('ask_if_unspecified', False),
+                           ('ask_if_unspecified', 1), ('includes_root', False),
+                           ('includes_root', 1), ('default_total', 3), ('max_active_children', 2)]:
+            policy = copy.deepcopy(self.config['concurrency'])
+            policy[key] = value
+            invalid.append(policy)
+        for policy in invalid:
+            config = copy.deepcopy(self.config)
+            config['concurrency'] = policy
+            with self.subTest(policy=policy), self.assertRaisesRegex(ValueError, 'concurrency'):
+                builder.validate_config(self.root, config)
+
+    def test_local_source_and_tools_generate_all_hosts_without_lock_refresh(self):
+        with self.fixture() as root:
+            config = copy.deepcopy(self.config)
+            member = {'phase': 'dev', 'id': 'fused-wx-miniprogram-dev-fixture-specialist',
+                      'label': 'Fixture specialist', 'local_source': '提示词设计稿/fixture-specialist.md',
+                      'tools': 'Read, Write', 'responsibility_scope': 'Own exactly the requested fixture task.'}
+            config['members'].append(member)
+            source = root / member['local_source']
+            source.write_text('---\nname: fixture\n---\n\nUnique local wording. [Rules](../references/runtime.md)\n')
+            before_lock = builder.current_lock(root, config)
+            packages, _ = builder.render_all(root, config)
+            member_path = Path('members') / (member['id'] + '.md')
+            self.assertIn(b'Unique local wording.', packages['portable'][member_path])
+            self.assertIn(b'Own exactly', packages['portable'][member_path])
+            manifest = json.loads(packages['portable'][Path('package-manifest.json')])
+            self.assertIn(member['local_source'], manifest['source_files'])
+            self.assertNotIn(member['local_source'], before_lock['files'])
+            self.assertIn(Path('agents') / (member['id'] + '.toml'), packages['codex'])
+            self.assertIn(b'tools: Read, Write', packages['zcode'][Path('agents') / (member['id'] + '.md')])
+            source.write_text(source.read_text() + '\nA revised local responsibility.\n')
+            after, _ = builder.render_all(root, config)
+            self.assertEqual(before_lock, builder.current_lock(root, config))
+            self.assertNotEqual(packages['portable'][member_path], after['portable'][member_path])
+            next_manifest = json.loads(after['portable'][Path('package-manifest.json')])
+            self.assertNotEqual(manifest['source_files'][member['local_source']],
+                                next_manifest['source_files'][member['local_source']])
+
+    def test_local_source_paths_and_duplicate_sources_rejected(self):
+        with self.fixture() as root:
+            for path in ('../outside.md', '/tmp/outside.md', 'references/runtime.md'):
+                config = copy.deepcopy(self.config)
+                member = config['members'][0]
+                member.pop('source_id', None)
+                member.update(local_source=path, tools='Read')
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    builder.validate_config(root, config)
+            outside = root.parent / 'outside.md'
+            outside.write_text('outside')
+            alias = root / '提示词设计稿/escape.md'
+            alias.symlink_to(outside)
+            config['members'][0]['local_source'] = str(alias.relative_to(root))
+            with self.assertRaisesRegex(ValueError, 'escapes team'):
+                builder.validate_config(root, config)
+            config = copy.deepcopy(self.config)
+            duplicate = copy.deepcopy(config['members'][0])
+            duplicate['id'] += '-duplicate'
+            config['members'].append(duplicate)
+            with self.assertRaisesRegex(ValueError, 'Duplicate member source'):
+                builder.validate_config(root, config)
+
+    def test_owned_concurrency_keeps_upstream_links_closed(self):
+        self.assertIn('references/concurrency.md', self.config['owned_runtime'])
+        self.assertNotIn('../fused-mp-tooling/concurrency.md',
+                         builder.current_lock(self.root, self.config)['files'])
+        for phase in builder.PHASES:
+            text = self.packages['portable'][Path('phases') / phase / 'references/runtime.md'].decode()
+            self.assertIn('../../../references/concurrency.md', text)
+        for member in self.config['members']:
+            text = self.packages['portable'][Path('members') / (member['id'] + '.md')].decode()
+            self.assertIn('../references/task-slicing.md', text)
+            self.assertIn('../references/evidence-boundaries.md', text)
 
     def test_all_runtime_links_closed_after_relocation(self):
         with self.fixture() as root:

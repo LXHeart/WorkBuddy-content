@@ -1,0 +1,19 @@
+✔ official preset select restores standard tools after Android creation (22.802375ms)
+✔ official preset select restores cordis tools after Android creation (15.27725ms)
+✔ official preset select applies each Android role on entry and repeated round trips (14.881208ms)
+✔ fresh and resumed Android agents expose official question tool only to the lead (15.7325ms)
+✔ late registration of an allowed global tool becomes visible without recreating Android agents (17.352542ms)
+✔ resuming the persisted selected preset does not reuse an Android creation-header mask (13.034833ms)
+✔ late global registrations stay denied only in Android and do not accumulate stale restrictions (16.309917ms)
+✔ nested tools/change registrations cannot escape the preset restriction refresh (5.909542ms)
+✔ shared Android preset agents remain independent when one switches or is disposed (13.815042ms)
+✔ retired preset disposal cleans tools and guards without leaving restrictions on a surviving agent (27.4875ms)
+✔ scope-local unknown tools remain blocked by guards and cannot bypass role restrictions (12.989167ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.699541

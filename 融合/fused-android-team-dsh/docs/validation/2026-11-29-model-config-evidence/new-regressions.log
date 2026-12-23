@@ -1,0 +1,21 @@
+✔ saving during a running attempt changes only future tasks; same and new sessions initialize without restart (1763.644333ms)
+✔ editing priority and synchronizing candidate display never persists an unselected fallback as disabled (35.606833ms)
+✔ configuration edit during provider resolution fences launch with no task side effects (1403.126333ms)
+✔ preflight fallback is recorded, but an ambiguous activation failure never starts a backup actor (1759.2205ms)
+✔ saved human consent is exact, stable under authorization ordering and requires confirmation after real authorization changes (1340.037541ms)
+✔ idle evaluator is replaced when its configured role model changes (1380.148292ms)
+✔ role preview excludes lead and uses exactly dispatch selection; invalid references and unauthorized saves fail (1309.783708ms)
+✔ portable fallback uses only the current authorized session and records its identity (3.066666ms)
+✔ fallback never bypasses disabled models or role restrictions; explicit routes are exact (0.697834ms)
+✔ latest authorization event wins and malformed configuration fails closed (0.626417ms)
+✔ project default and role overrides supersede legacy priority; ordered backups stay explicit (0.758417ms)
+✔ backup eligibility never bypasses authorization, explicit disable or role restrictions (0.32825ms)
+✔ cancellation or authorization revocation during preflight never tries another model (0.265458ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9093.2435

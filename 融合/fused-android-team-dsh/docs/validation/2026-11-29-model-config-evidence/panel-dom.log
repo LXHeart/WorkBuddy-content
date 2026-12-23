@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: real React panel sync and save retain an unselected current model and preserve QA fallback
+ok 1 - real React panel sync and save retain an unselected current model and preserve QA fallback
+  ---
+  duration_ms: 681.41075
+  type: 'test'
+  ...
+# Subtest: enable, role override, ordered backup and explicit disable preview match runtime selection
+ok 2 - enable, role override, ordered backup and explicit disable preview match runtime selection
+  ---
+  duration_ms: 1225.115459
+  type: 'test'
+  ...
+# Subtest: external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+ok 3 - external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+  ---
+  duration_ms: 613.029625
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3078.192459

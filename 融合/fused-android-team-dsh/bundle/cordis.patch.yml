@@ -1,0 +1,494 @@
+[
+  {
+    "insert": [
+      {
+        "id": "fused-android-runtime",
+        "name": "@local/fused-android-team-dsh"
+      },
+      {
+        "id": "preset-fused-android-lead-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-lead-v0001",
+          "name": "Android 主控",
+          "description": "细分任务、受控模型派发、独立验收与技能演进。",
+          "order": 20,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "lead"
+              }
+            },
+            {
+              "id": "ask-user",
+              "name": "@deepseek-ai/dsh-tool-ask-user"
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-design-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-design-v0001",
+          "name": "Android 需求与设计",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "design"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-engineering-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-engineering-v0001",
+          "name": "Android 工程专责",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "engineering"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-qa-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-qa-v0001",
+          "name": "Android 独立 QA",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": true,
+                "edit": true,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "qa"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-review-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-review-v0001",
+          "name": "Android 审查与裁决",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "review"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "preset-fused-android-evaluator-v0001",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "config": {
+          "id": "fused-android-evaluator-v0001",
+          "name": "Android 长期评估",
+          "description": "仅用于已登记的 Android 工作包；工具权限按职责限制。",
+          "order": 21,
+          "plugins": [
+            {
+              "id": "persona",
+              "name": "@deepseek-ai/dsh-persona",
+              "config": {
+                "prefix": "你是 Android 专责开发系统的一员。遵循已冻结的工作包、角色版本与当前工具契约。",
+                "complete": false,
+                "includeRuntimeContext": true
+              }
+            },
+            {
+              "id": "tool-fs",
+              "name": "@deepseek-ai/dsh-tool-fs",
+              "config": {
+                "read": true,
+                "readImage": true,
+                "write": false,
+                "edit": false,
+                "applyPatch": false
+              }
+            },
+            {
+              "id": "compaction",
+              "name": "cordis:group",
+              "group": true,
+              "isolate": {
+                "compaction": true,
+                "toolResultPruner": true
+              },
+              "config": [
+                {
+                  "id": "tool-result-pruner",
+                  "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+                  "config": {
+                    "thresholdChars": 6000,
+                    "headChars": 3000,
+                    "tailChars": 1000
+                  }
+                },
+                {
+                  "id": "context-maintenance",
+                  "name": "@local/fused-android-team-dsh/context-maintenance"
+                },
+                {
+                  "id": "compaction-basic",
+                  "name": "@deepseek-ai/dsh-compaction-basic",
+                  "config": {
+                    "auto": true,
+                    "thresholdRatio": 0.35,
+                    "headroomTokens": 4096,
+                    "retainTokens": 12000,
+                    "maxTokens": 4096,
+                    "compactionRetries": 1,
+                    "maxOverflowRetries": 1
+                  }
+                },
+                {
+                  "id": "command-compact",
+                  "name": "@deepseek-ai/dsh-command-compact"
+                }
+              ]
+            },
+            {
+              "id": "android-scope",
+              "name": "@local/fused-android-team-dsh/scope",
+              "config": {
+                "group": "evaluator"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

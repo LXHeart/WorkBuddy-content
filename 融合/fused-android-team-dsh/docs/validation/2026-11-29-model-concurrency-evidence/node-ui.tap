@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: real React panel sync and save retain an unselected current model and preserve QA fallback
+ok 1 - real React panel sync and save retain an unselected current model and preserve QA fallback
+  ---
+  duration_ms: 617.402084
+  type: 'test'
+  ...
+# Subtest: enable, role override, ordered backup and explicit disable preview match runtime selection
+ok 2 - enable, role override, ordered backup and explicit disable preview match runtime selection
+  ---
+  duration_ms: 1055.2075
+  type: 'test'
+  ...
+# Subtest: external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+ok 3 - external save conflicts preserve draft, sync is read-only and preset changes hide the panel
+  ---
+  duration_ms: 566.986542
+  type: 'test'
+  ...
+# Subtest: new session can directly select the current model, with Chinese roles and explicit authorization guidance
+ok 4 - new session can directly select the current model, with Chinese roles and explicit authorization guidance
+  ---
+  duration_ms: 535.771459
+  type: 'test'
+  ...
+# Subtest: unselected authorized role models are selectable; disabled models stay disabled
+ok 5 - unselected authorized role models are selectable; disabled models stay disabled
+  ---
+  duration_ms: 780.25525
+  type: 'test'
+  ...
+# Subtest: unselected authorized backup models are selectable; disabled models stay disabled
+ok 6 - unselected authorized backup models are selectable; disabled models stay disabled
+  ---
+  duration_ms: 796.145625
+  type: 'test'
+  ...
+# Subtest: model projection updates an already open blank-session panel and retains the draft
+ok 7 - model projection updates an already open blank-session panel and retains the draft
+  ---
+  duration_ms: 1005.724666
+  type: 'test'
+  ...
+# Subtest: model quota can be saved or cleared without selecting or authorizing the model
+ok 8 - model quota can be saved or cleared without selecting or authorizing the model
+  ---
+  duration_ms: 298.62475
+  type: 'test'
+  ...
+# Subtest: quota validation and concurrent save conflict retain the human draft
+ok 9 - quota validation and concurrent save conflict retain the human draft
+  ---
+  duration_ms: 292.903667
+  type: 'test'
+  ...
+# Subtest: project and quota saves preserve the other unsaved draft
+ok 10 - project and quota saves preserve the other unsaved draft
+  ---
+  duration_ms: 808.970708
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7179.785125

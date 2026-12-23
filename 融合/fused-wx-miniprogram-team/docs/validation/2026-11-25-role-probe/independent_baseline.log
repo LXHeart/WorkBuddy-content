@@ -1,0 +1,8 @@
+test_foreign_reference_preserves_owned_and_foreign_rows (__main__.RestoreBoundaryTests.test_foreign_reference_preserves_owned_and_foreign_rows) ... ok
+test_guard_is_observed_even_when_executor_fails (__main__.RestoreBoundaryTests.test_guard_is_observed_even_when_executor_fails) ... ok
+test_no_foreign_reference_allows_only_owned_row_removal (__main__.RestoreBoundaryTests.test_no_foreign_reference_allows_only_owned_row_removal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

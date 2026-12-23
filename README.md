@@ -1,108 +1,180 @@
-# WorkBuddy-content 工作规则
+# 多智能体团队工程化实践
 
-> **给新会话**:本仓库是「WorkBuddy 专家体系」的逆向档案库 + ZCode 移植工作区 + 融合实验区。
-> 做任何操作前先读完本文;背景与原理详见《[专家与专家团逆向介绍](专家与专家团逆向介绍.md)》,不必重复向用户询问已有约定。
-> 用户通常只会说"按规则逆向/移植/融合某个专家(团)",一切流程以本文为准。
+> 提示词构建管线 · 团队运行控制台 · DSH 原生运行时
+
+这是一个在求职准备期间、以 AI 编程助手为主要协作方完成的个人实践项目（半成品 / 研究性质）。它围绕一个具体问题展开：**当「多角色 AI 团队」以提示词、规则和 SOP 的形式运行时，能不能像工程项目一样去构建、安装、观测、变更和约束它？**
+
+仓库 `WorkBuddy-content` 是这段实践的完整工作区：6 套团队定义 + 3 个工程模块 + 过程记录与测试。
 
 ---
 
-## 一、项目定位与目录结构
+## 一、解决什么问题
+
+| 痛点 | 做法 | 对应模块 |
+|---|---|---|
+| 同一套团队定义要在多种 Agent 宿主（ZCode / Claude Code / Codex / pi / DeepSeek Harness）上运行，手改安装文件必然漂移 | 把提示词当源码：单一真源 → 生成器 → 哈希清单 → 手改守卫 → 快照回滚 | 提示词工具链（`融合/fused-mp-tooling/` + 各团 `tooling/`） |
+| 几十个席位各自用不同模型/思考档，出问题看不到用量、错误、派发流转；改配置又怕脚本直接写坏宿主文件 | 只读采集会话数据库 → 单文件面板（席位与模型 / 使用情况 / 派发流转 / 跨团交接）；所有变更必须走「确认闸门 + 构建管线」；额度耗尽按降级链切换并由新会话续跑 | 团队控制台 `fused-team-console` |
+| 只有提示词约束不了真实权限、评估公正与长任务可靠性 | 把关键不变量下沉到代码：持久控制器、评估队列（去重 + 租约 fencing）、多模型并行评估、路由授权校验、脱敏边界、进程级沙箱与停止证明 | DSH 原生运行时 `fused-android-team-dsh` |
+
+## 二、架构总览
+
+```mermaid
+flowchart LR
+  A["团队真源<br/>提示词设计稿 / references / templates / scripts"] --> B["构建与校验<br/>team_package.py · build_package.py"]
+  B -->|"manifest 哈希 · 漂移守卫 · 快照"| C["宿主安装件<br/>ZCode / Claude Code / Codex / pi"]
+  C --> D["运行期会话<br/>SQLite · 派发 · 评估"]
+  D -->|"只读采集 collect.py"| E["控制台面板<br/>panel-template.html"]
+  E -->|"确认式变更请求 v2"| F["fallback_ops / unlock_drift"]
+  F --> B
+  C --> G["DSH 原生运行时<br/>controller · queue · routing · containment"]
+  G --> D
+```
+
+- **数据流**：真源文件 → 纯函数渲染 → 安装件与快照 → 宿主运行 → SQLite 会话数据 → 面板与分析 →（经确认的）配置变更回到真源。
+- **只读优先**：采集器以 `mode=ro` 打开 SQLite、只读配置非凭据字段；脚本默认只做检查，写操作必须显式 `--apply` 且带备份。
+
+## 三、核心模块
+
+### 1. 提示词工具链（`融合/fused-mp-tooling/` + 各团 `tooling/`）
+
+- `team_package.py`（758 行，纯标准库）：把三套团队源稿渲染成 ZCode / Claude Code / Codex 三种产物；
+  - frontmatter 校验、本地链接重写与运行时引用闭包校验；
+  - `package-manifest.json` 记录生成器 / 配置 / 源文件 / 产物哈希；
+  - 安装件「被手改」时拒绝覆盖，`--apply` 前先备份、快照滚动保留最近 N 份；
+  - 三个宿主独立构建、错误汇总，一端失败不拖垮其他端。
+- `check_handoff.py`（135 行）：校验交接报告里内嵌的结构化快照（基线一致、独立证据、修复计数、写域冲突）。
+- 各团独立工具：`fused-android-team/tooling/`、`fused-wx-miniprogram-team/tooling/`（适配包构建 + 守卫式安装 + 测试）。
+- 测试：4 个测试文件 **87 个用例**。
+
+### 2. 团队控制台（`融合/fused-team-console/` + 插件快照 `融合/plugins/fused-team-console/`，v0.3.3）
+
+| 文件 | 行数 | 作用 |
+|---|---|---|
+| `scripts/collect.py` | 1,502 | 只读采集：配置面、模型目录、席位用量与错误、派发流转、跨团交接 |
+| `scripts/panel-template.html` | 1,707 | 单文件面板（原生 JS/CSS，零构建，可直接注入会话可视化容器） |
+| `scripts/fallback_ops.py` | 404 | 席位降级链记账（主模型 + 最多 2 个备用），写前备份与日志 |
+| `scripts/unlock_drift.py` | 263 | 一次性漂移解锁：以安装件现值合回配置并恢复生成器字节风格 |
+| `scripts/check_sync.py` | ~280 | 真源 / 直装件 / 插件快照 / 版本 四方一致性守卫 |
+| `tests/` | 4 个文件 | **70 个用例**（版本比对、推理档位、采集链、降级链） |
+
+面板四个页签：席位与模型（五团页签、整团批量切换、降级链）、使用情况（时间窗 / 项目筛选 / 错误下钻，保守正则标「疑似额度」）、派发流转（会话内甘特时间线）、跨团交接（按用量发现项目并扫描交接工件）。
+
+### 3. DSH 原生运行时（`融合/fused-android-team-dsh/`，v0.5.3）
+
+Node ESM 宿主插件（无第三方运行时依赖）+ 独立模型配置面板（v0.3.2，React 19 / jsdom 仅开发依赖）：
+
+- **角色与版本**：39 个细分角色 × 3 个不可变版本（117 个版本化技能目录，内容哈希锁定）；
+- **持久控制器**（`bundle/lib/controller.mjs`）：粒度门、精确读写域、独立验收，文件 / 共享缓存 / 设备资源隔离；
+- **评估队列**（`bundle/lib/queue.mjs`）：按 task / attempt / 策略 / 证据修订去重，租约 fencing，先落盘后确认，有界重试；
+- **并行评估**（`bundle/runtime/parallel-evaluation.mjs`）：同一份冻结证据由 N 个模型独立评估，再由主控综合；
+- **路由与配额**（`runtime/routing.mjs`、`runtime/model-concurrency.mjs`）：每次执行校验会话授权与角色范围；按「渠道 + 模型」限制请求并发；
+- **脱敏边界**（`bundle/lib/redaction.mjs`）：在持久化与模型输入边界净化凭据类内容；
+- **进程约束**（`runtime/process-containment.mjs`、`runtime/check-supervisor.py`）：macOS Seatbelt + waitpid 停止证明，未知清理结果 fail-closed；
+- **模型池面板**（`model-pool-panel/`）：项目级默认模型、角色覆盖、有序备用、实际选模预览，版本 CAS 保存。
+- 测试：34 个测试文件 / **417 个用例**。
+
+### 4. 团队定义资产（`融合/`）
+
+| 团队目录 | 角色规模 | 定位 |
+|---|---|---|
+| `fused-mp-req-team` | 主理人 + 5 席 | 需求与原型：需求澄清、PRD、可走查原型、开发前评审 |
+| `fused-mp-dev-team` | 主理人 + 9 席 | 开发：架构选型 → 契约先行 → 多端开发 → 三审盲审 + 评审官裁定 → ≤2 轮升级梯子 |
+| `fused-mp-test-team` | 主理人 + 5 席 | 独立验收：三档重验、证据分列、双端 GUI 串行、缺陷回流 |
+| `fused-android-team` | 13 个角色 | Android 优先的跨平台应用：需求 → 原型 → 开发 → 审查 → 测试 → 缺陷闭环 |
+| `fused-wx-miniprogram-team` | 35 个成员配置 | 微信小程序全流程：统一需求/原型、开发与独立验收 |
+| `fused-android-team-dsh` | 39 个角色 | DSH 原生 Android 开发系统（见上节） |
+
+每个团队都带 `README.md`、`提示词设计稿/`、`references/`、`templates/`、`history/`；三套小程序团队另有共享构建配置 `融合/fused-mp-tooling/package-config.json`。
+
+## 四、真实测试数据（2026-12-23 实测）
+
+| 检查 | 结果 |
+|---|---|
+| `融合/fused-mp-tooling`（`unittest discover`） | **87 通过 / 0 失败** |
+| `融合/fused-team-console/tests` | **70 通过 / 0 失败** |
+| `融合/fused-android-team/tooling` | **54 通过 / 0 失败** |
+| `融合/fused-wx-miniprogram-team/tooling` | **29 通过 / 0 失败** |
+| Python 合计 | **240 通过 / 0 失败** |
+| `scripts/check_portability.py` | 当前源码/文档/配置 0 处写死本机路径；生成快照与历史证据分类保留 |
+| `scripts/check_sync.py`（空主目录模拟全新 clone） | 全部通过（真源与插件快照 scripts 一致、三方版本一致、无写死版本号） |
+| `collect.py --drift` → `build_panel.py`（空主目录模拟） | 生成约 42 KB JSON 与约 137 KB 单文件 HTML 片段 |
+| dsh `node --test test/*.test.mjs`（拷贝到 `/tmp` 干净副本运行，约 174s） | **417 个用例：368 通过 / 22 失败 / 27 跳过**（失败集中在进程沙箱约束、验证-发布链路、配额/模型配置，见「边界」） |
+| `team_package.py` 默认只读检查（本机已安装环境） | 退出码 1：2 条历史参考链接（`融合/fused-mp-req-team/references/sources.md:8`）指向本机 `~/.claude/skills`，在全新 clone 上报 broken link（见「边界」） |
+
+## 五、如何运行与演示
+
+环境：Python 3.11+（Codex 目标用到标准库 `tomllib`）、Node 22（仅 dsh 测试需要）。Python 侧**零第三方依赖**。
+
+```sh
+git clone https://github.com/LXHeart/WorkBuddy-content.git
+cd WorkBuddy-content
+
+# 1) 一键跑核心检查（4 个 Python 套件 + 可移植性检查；只读、不联网）
+bash scripts/test_all.sh
+
+# 2) 控制台：只读采集 → 生成单文件面板片段
+python3 融合/fused-team-console/scripts/collect.py --drift \
+  --out /tmp/ftc-data.json --package-config 融合/fused-mp-tooling/package-config.json
+python3 融合/fused-team-console/scripts/build_panel.py \
+  --data /tmp/ftc-data.json --out /tmp/ftc-panel.html
+
+# 3) 同步守卫（全新 clone / 未安装直装件时直接通过）
+python3 融合/fused-team-console/scripts/check_sync.py
+
+# 4) 可移植性检查
+python3 scripts/check_portability.py
+
+# 5) dsh 运行时测试（可选，较慢，且当前存在已知失败项）
+cd 融合/fused-android-team-dsh/bundle && node --test test/*.test.mjs
+```
+
+> 说明：`--drift` 模式不需要宿主数据库；用量 / 派发流转页签需要本机有 ZCode 会话数据库（`~/.zcode/cli/db/db.sqlite`，缺失时优雅降级）。`融合/fused-team-console/preview/` 保留了旧版本（2026-11-05）的预览页面，仅作历史参考。
+
+## 六、AI 辅助开发的方法与个人贡献
+
+**这是一个「AI 辅助编程」实践项目**：我负责目标、设计、约束、审查与验收，AI 编程助手（多种模型与宿主）承担了大量代码 / 文档初稿与迭代执行。仓库里的过程记录本身就是方法的一部分。
+
+- **我的工作**：选题与问题定义；机制与规则设计（单一真源 + 生成物不可手改 + 哈希守卫 + 快照回滚；只读采集 + 确认式变更；评估队列 / 授权 / fail-closed 约束）；任务拆分与任务书；测试口径与验收；逐轮审查取舍与文档复核。
+- **协作方法**：
+  1. **以文件为状态**：决策表（`decisions.md` / README 决策点）、交接文档、检查点与 `WORKING-CONTEXT`，让新会话可续跑；
+  2. **单一真源 + 生成物只读**：配置改在 `package-config.json`，安装件只由生成器产出，手改会被守卫拒绝；
+  3. **可回滚**：每次同步前备份、快照滚动保留；解锁漂移有独立脚本与预览；
+  4. **测试当门禁**：240 个 Python 用例 + 417 个 Node 用例 + 可移植性检查；
+  5. **复盘驱动迭代**：`OPTIMIZATION-*.md` 与各团 `history/*/report.md` 记录「会话证据 → 问题清单 → 方案 → 实施 → 回归」的多轮循环。
+- **可以追问的细节**：可见 `融合/fused-mp-tooling/README.md`、`融合/fused-team-console/SKILL.md`、`融合/fused-android-team-dsh/bundle/lib/API.md` 与各模块测试。
+
+## 七、目录导航
 
 ```
 WorkBuddy-content/
-├── README.md                      ← 本规则文档
-├── 专家与专家团逆向介绍.md         ← 背景知识总览(原理/机制/市场清单,一般只读、按需增补)
-├── 专家/                          ← 单专家逆向档案区
-├── 专家团/                        ← 专家团逆向档案区
-│   ├── WorkBuddy专家团设计逆向报告.md   ← 原始逆向技术报告(只读)
-│   ├── expert_center.json               ← 市场全量清单(429 条,只读,查元数据用)
-│   ├── product-strategy-team-plugin.json ← manifest 样例(只读)
-│   └── <team-slug>/…                    ← 各团队档案,一个团队一个文件夹
-└── 融合/                          ← 融合实验区:组合出新专家团
+├── README.md                     ← 本文件
+├── scripts/                      ← 一键测试 test_all.sh、可移植性检查 check_portability.py
+├── docs/PORTABILITY.md           ← 本机路径处理约定、剩余风险与隐私提示
+└── 融合/
+    ├── README.md                 ← 六个团队与工具链索引
+    ├── fused-mp-req-team/        ← 需求与原型团队
+    ├── fused-mp-dev-team/        ← 开发团队
+    ├── fused-mp-test-team/       ← 测试与验收团队
+    ├── fused-android-team/       ← Android 优先的跨平台团队
+    ├── fused-wx-miniprogram-team/← 微信小程序全流程团队
+    ├── fused-mp-tooling/         ← 三团共享构建/安装/校验工具
+    ├── fused-team-console/       ← 团队控制台（源码真源）
+    ├── plugins/fused-team-console/ ← 控制台插件市场快照（v0.3.3）
+    └── fused-android-team-dsh/   ← DSH 原生 Android 运行时（bundle + 面板 + 文档 + 测试）
 ```
 
-## 二、归档规则(核心约定)
+仓库根下另有早期只读归档资料目录，与本文主线无关，未列入导航。
 
-### 专家团/ 与 专家/ 统一的建档模板
+## 八、完成度边界（诚实说明）
 
-每个专家(团)一个文件夹,**以市场插件 slug 命名**(如 `software-company`,纯 ASCII;中文名写进 README,不作文件夹名):
+- **半成品 / 研究性质**：项目持续迭代中；最新几个团队（Android、微信小程序全流程、DSH 运行时）还没有完成真实业务的端到端试点；DSH 的 Android GUI 验收与候选对照发布尚未执行。
+- **dsh 测试未全绿**：干净副本上 417 个用例中 368 通过、22 失败、27 跳过；失败集中在 macOS 进程沙箱约束、验证-发布链路与配额 / 模型配置相关用例，尚未定位修复。
+- **提示词质量缺少量化对照**：目前只有案例级复盘（轮次、缺陷、交接记录），没有固定任务集上的大规模 A/B 与统计显著性；下一步计划补「单 Agent vs 多角色团队」的对照与指标。
+- **`team_package.py` 默认检查依赖已安装环境**：本机上因 `融合/fused-mp-req-team/references/sources.md:8` 的 2 条本机技能链接失败；修改该生成源需配合 `--apply` 刷新安装件与快照，本工作区未执行。
+- **控制台与宿主耦合**：采集依赖 ZCode 会话 SQLite 的表结构；`preview/` 为旧版数据快照；面板片段需要宿主可视化容器渲染。
+- **本机路径与历史数据**：生成快照、历史证据与部分过程记录仍保留原始机器路径与个人会话记录（未删除）；处理约定、检查脚本与分享前建议见 `docs/PORTABILITY.md`。
 
-```
-专家团/<team-slug>/            (专家/ 同构,为 <expert-slug>/)
-├── README.md                  ← 身份卡:id/slug/中文名/分类/主理人/成员及人设/定位一两句
-├── 原版提示词/                 ← 官方原始 .md,逐字保留,禁止任何改动
-│   ├── <lead>.md
-│   └── <member>.md …
-├── plugin.json                ← (可选)manifest 原件,拿到就随档案归档
-├── skills/<name>/             ← (可选)bundle 自带技能原文,与该团队/专家强相关时镜像
-└── 移植zcode/                  ← 未移植时可暂缺;移植后必有
-    ├── ZCode移植说明.md        ← 机制映射、安装位置、用法、验证状态
-    ├── agents/…                ← ~/.zcode/agents/ 对应文件的快照
-    └── skills/<skill>/SKILL.md ← ~/.zcode/skills/ 对应文件的快照
-```
+## 九、许可与声明
 
-### 融合/
-
-```
-融合/<新团队名>/
-├── README.md          ← 定位 / 主理人人选 / 成员名单及各自来源(../专家/ 或 ../专家团/ 中的哪个)
-│                        / 编排规则(路由、SOP、质量关卡、轮次上限)
-└── 提示词设计稿/       ← 仅当成员是"重新设计的新人格"时存在(内化式融合);
-    └── *.md             可安装级提示词,WorkBuddy 风格 frontmatter,血统在 README 标注
-```
-
-成员提示词**引用**既有档案路径,不复制存放;例外:内化式融合(方法论吸收后重设计人格,如首例 fused-mp-req-team)在 `提示词设计稿/` 写新提示词,原版档案仍只引用不复制。
-
-### 铁律
-
-1. `原版提示词/`、各档案内原版文件(plugin.json、skills 原文等)与两个总档案(逆向报告、expert_center.json)**永不修改**;
-2. `移植zcode/` 内是**快照**,仅供归档对照;实际生效文件在 `~/.zcode/agents/`、`~/.zcode/skills/`,两者要同步更新;
-3. 新增团队档案后,在《专家与专家团逆向介绍》7.2 清单对应行加 `★` 标记(新专家则按需补充统计)。
-
-## 三、逆向流程(新专家/新团队 → 建档)
-
-1. **查元数据**:在 `专家团/expert_center.json` 中按中文名或 slug 找到条目,取出:`plugin`(slug)、`displayName.zh`、`categoryId`、`agentName`(主理人)、`members[]`(每人 `id`/人设/`promptFile`)、`isOPC`。
-2. **取原版提示词**,按优先级:
-   - ① 本地市场镜像(最全,含 manifest 与 skills 附加技能):
-     `~/.workbuddy/plugins/marketplaces/experts/plugins/<slug>/agents/*.md`;
-   - ② 本地启用缓存:`~/.workbuddy/plugins/cache/experts/<slug>/<version>/agents/*.md`(版本号取目录下最新;ID→slug 映射见 `~/.workbuddy/app/cache/experts/expert-bundle-map.json`);
-   - ③ **CDN 直拉(已验证可行,本地没有时的首选)**:
-     `https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/expert-marketplace/plugins/<slug>/agents/<agent>.md`,
-     manifest 在同路径 `.codebuddy-plugin/plugin.json`;成员文件名取市场条目/manifest 中的 `promptFile`;
-     ⚠️ **CDN 可能滞后于本地启用版本**(实测 we-chat-mini-program-developer CDN 停在 v1.0.0、本地已 v1.0.2)——多来源都有时**比对 manifest 版本号,以高者为准**;CDN 文件为 LF,本地缓存可能为 CRLF,比对内容需忽略行尾符;
-   - ④ 以上都不行 → 请用户在 WorkBuddy 应用里启用一次该专家,缓存生成后回来取。
-   - 截至 2026-10-29 本机市场镜像含 15 个 bundle:`code-review-team`、`content-writer`、`deep-research`、`design-engine`、`ex_kXnGMfUfWS6d`(=workspace-builder,非市场渠道启用时会以运行时 ID 命名目录)、`miniprogram-clouddev-expert`、`openspec-doc-team`、`product-strategy-team`、`senior-developer`、`software-architect`、`software-company`、`ui-design-fullstack-team`、`we-chat-mini-program-developer`、`workspace-builder`、`xhs-copywriting-team`。
-3. **建档**:按第二节模板创建 `专家团/<slug>/`(单专家则 `专家/<slug>/`),原版提示词原样放入 `原版提示词/`,写 `README.md` 身份卡。
-4. **更新清单**:介绍文档 7.2 加 `★`。
-
-## 四、移植 ZCode 流程(以既有先例 software-company 为参照)
-
-1. 通读该团队主理人提示词,把编排规则(路由表/SOP/质量关卡/反馈回路/轮次上限)**原样保留**,只做机制等价替换(完整映射表见介绍文档第五章):主理人→skill、成员→agents、`TeamCreate`/`SendMessage`→Agent 工具派发与自动回传。
-2. **安装生效文件**:
-   - 成员:`~/.zcode/agents/<agent>.md`(frontmatter 带 name/description/tools);
-   - 主理人:`~/.zcode/skills/<skill-name>/SKILL.md`(入口 `/` 命令 + 自然语言触发词)。
-   - 注意:agent/skill 在**会话启动时注册**,当个会话不可见,新会话才生效。
-3. **快照回档案**:把安装的文件复制进 `移植zcode/agents/`、`移植zcode/skills/<skill-name>/`,并写 `ZCode移植说明.md`(机制映射、安装位置、用法、验证状态)。
-4. 有条件时做冒烟验证(小需求实测一条工作流),把结果如实记入移植说明。
-
-## 五、融合流程(组合新专家团)
-
-1. 与用户确认:新团队定位、主理人人选、成员名单(各自来自 `专家/` 还是 `专家团/` 的哪个档案);
-2. 在 `融合/` 下建文件夹,写 README(定位/主理人/成员来源/编排规则);
-3. 编排规则照抄 WorkBuddy 设计模式:主理人=编排器、Hub-and-Spoke(成员不直连)、量化约束(任务数/轮次上限)、分级路由(宁快勿重);
-4. 若要实际可用,按第四节流程为融合团队安装 ZCode 文件(建议加 `fused-` 前缀避免与官方 slug 冲突)。
-
-## 六、关键路径速查
-
-| 用途 | 路径 |
-|---|---|
-| 市场全量清单(429 条) | 本仓库 `专家团/expert_center.json` |
-| WorkBuddy 本地市场镜像(最全) | `~/.workbuddy/plugins/marketplaces/experts/plugins/<slug>/`(manifest + agents + skills) |
-| WorkBuddy 已启用专家缓存 | `~/.workbuddy/plugins/cache/experts/<slug>/<version>/agents/*.md` |
-| ID → slug 映射 | `~/.workbuddy/app/cache/experts/expert-bundle-map.json` |
-| WorkBuddy 内置推荐索引 | `/Applications/WorkBuddy.app/Contents/Resources/app.asar.unpacked/resources/builtin-expert-recommendations/curated-experts.json` |
-| WorkBuddy 系统提示词模板 | `…/app.asar.unpacked/resources/templates/workbuddy-expert-prompt.tpl` |
-| 远程市场清单 CDN | `https://acc-1258344699.cos.accelerate.myqcloud.com/workbuddy/expert-marketplace/expert_center.json` |
-| 远程插件包 CDN(已验证) | 同上基础路径 + `plugins/<slug>/agents/<agent>.md`、`plugins/<slug>/.codebuddy-plugin/plugin.json` |
-| ZCode 生效 agents | `~/.zcode/agents/`(现有:software-pm / software-architect / software-engineer / software-qa) |
-| ZCode 生效 skills | `~/.zcode/skills/`(现有:software-team,入口 `/software-team`) |
+- 本仓库中自写的工具代码、脚本与文档用于个人学习与求职作品展示；如需复用请先联系作者确认。
+- 仓库内早期归档的第三方提示词、元数据与插件素材版权归原作者 / 原厂商所有，仅作个人研究记录，不在本项目开源许可范围内。

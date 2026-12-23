@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "slug": "fused-wx-miniprogram-team",
+  "version": "2026-11-22-console-v1",
+  "description": "微信小程序全流程专家团。统一需求澄清、PRD、交互原型、开发、独立验收及缺陷回归；关键阶段与用户确认，支持局部任务和续跑。入口 /fused-wx-miniprogram-team。",
+  "upstream_config": "../fused-mp-tooling/package-config.json",
+  "shared_sources": [
+    "concurrency.md",
+    "handoff-contract.md",
+    "runtime-evidence.md"
+  ],
+  "members": [
+    {
+      "phase": "req",
+      "source_id": "mp-req-analyst",
+      "id": "fused-wx-miniprogram-req-analyst",
+      "label": "需求分析师 写明白",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-designer",
+      "id": "fused-wx-miniprogram-req-designer",
+      "label": "视觉与交互设计专家 有格调",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-platform",
+      "id": "fused-wx-miniprogram-req-platform",
+      "label": "小程序平台把关 守得住",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-prototyper",
+      "id": "fused-wx-miniprogram-req-prototyper",
+      "label": "原型师 造得出",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "req",
+      "source_id": "mp-req-reviewer",
+      "id": "fused-wx-miniprogram-req-reviewer",
+      "label": "评审官 挑得准",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-adjudicator",
+      "id": "fused-wx-miniprogram-dev-adjudicator",
+      "label": "评审官 裁得准",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-admin-frontend",
+      "id": "fused-wx-miniprogram-dev-admin-frontend",
+      "label": "后台前端工程师 摆得平",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-architect",
+      "id": "fused-wx-miniprogram-dev-architect",
+      "label": "系统架构师 立得住",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-backend",
+      "id": "fused-wx-miniprogram-dev-backend",
+      "label": "后端工程师 撑得起",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-mini-frontend",
+      "id": "fused-wx-miniprogram-dev-mini-frontend",
+      "label": "小程序前端工程师 跑得顺",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-qa",
+      "id": "fused-wx-miniprogram-dev-qa",
+      "label": "QA 工程师 测得全",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-correct",
+      "id": "fused-wx-miniprogram-dev-reviewer-correct",
+      "label": "正确性审查员 挑得细",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "high"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-security",
+      "id": "fused-wx-miniprogram-dev-reviewer-security",
+      "label": "安全合规审查员 守得牢",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "dev",
+      "source_id": "mp-dev-reviewer-testing",
+      "id": "fused-wx-miniprogram-dev-reviewer-testing",
+      "label": "测试有效性审查员 疑得深",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      }
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-designer",
+      "id": "fused-wx-miniprogram-test-designer",
+      "label": "测试设计师 虑得周",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-individual-coding-plan/GLM-5.3",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-executor-web",
+      "id": "fused-wx-miniprogram-test-executor-web",
+      "label": "执行工程师(Web·API) 跑得遍",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      }
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-executor-mini",
+      "id": "fused-wx-miniprogram-test-executor-mini",
+      "label": "执行工程师(小程序端) 摸得着",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-adjudicator",
+      "id": "fused-wx-miniprogram-test-adjudicator",
+      "label": "裁决官 判得明",
+      "zcode_frontmatter": {
+        "model": "magpie/auto/glm-5.3",
+        "thoughtLevel": "xhigh"
+      }
+    },
+    {
+      "phase": "test",
+      "source_id": "mp-test-visual-judge",
+      "id": "fused-wx-miniprogram-test-visual-judge",
+      "label": "视觉判定员 看得清",
+      "zcode_frontmatter": {
+        "model": "account:bigmodel-start-plan/GLM-5.3-Flash",
+        "thoughtLevel": "max"
+      },
+      "fallbackChain": [
+        {
+          "model": "magpie/minimax-cn/MiniMax-M3.1-Flash",
+          "thoughtLevel": "max"
+        }
+      ]
+    }
+  ],
+  "owned_runtime": [
+    "references/control.md",
+    "references/workflow.md",
+    "references/runtime.md",
+    "references/record-check.md",
+    "templates/phase-checkpoint.md",
+    "templates/dispatch-brief.md",
+    "agents/openai.yaml"
+  ],
+  "install_policy": "artifacts_plus_guarded_zcode_installer",
+  "models": "per_seat_members_zcode_frontmatter"
+}

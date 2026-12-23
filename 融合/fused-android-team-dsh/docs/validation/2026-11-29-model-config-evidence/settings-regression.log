@@ -1,0 +1,71 @@
+✔ init waits for the actual human answer; unconfirmed execution has no task or slot side effects (2703.200584ms)
+✔ skip, refusal, custom text, malformed and pending answers never authorize execution (1334.875416ms)
+✔ concurrent initialization asks once; pool, authorization and current model changes invalidate receipt (1298.899834ms)
+✔ missing answerer, cancellation and stale answers fail closed (1259.711083ms)
+✔ authorization revoked while route resolution waits blocks dispatch before attempt or activation (1347.656166ms)
+✔ a child cannot request a root confirmation (1239.240042ms)
+✖ a refreshed confirmation cannot authorize a route selected before authorization changed (1373.822708ms)
+✔ panel applies future model preferences without touching active-work leases (272.151959ms)
+✔ human save rejects an enabled empty role selection without broadening it to all roles (67.25575ms)
+✔ disabled empty roles remain valid while legacy execution configuration stays compatible (53.657ms)
+✔ all-role availability summarizes scoped routes without weakening concrete dispatch or frozen routes (14.618167ms)
+✔ runtime status reports multiple role-scoped models without changing durable state (2168.818166ms)
+✔ readModelPool is read-only and exposes authorized routes and catalog roles (4.021125ms)
+✔ uninitialized save uses independent CAS and preserves engineering source and reasoning fields (68.77125ms)
+✔ new unauthorized route and unknown role are rejected (61.197792ms)
+✔ unchanged unauthorized disabled route can be retained, but re-enabling requires authorization (85.758292ms)
+✔ initialized model save preserves engineering setup, runtime record and all ledger bytes (281.96875ms)
+✔ model preferences never claim that engineering checks are configured (318.038ms)
+✔ business ledger changes and active work do not block a future model preference save (224.952ms)
+✔ an existing unauthorized route may only be preserved, disabled, or removed (67.02825ms)
+✔ completed comparisons and candidates remain immutable and do not block model saves (265.473375ms)
+✔ source-sync journal recovers a crash between source and frozen renames (413.569417ms)
+✔ workspace source symlink is refused without following it (8.60275ms)
+✔ panel exposes only a human command, with owned disposal and no tools dependency (2.315791ms)
+✔ mode query is true only for the exact Android lead root preset and fails closed (3.883875ms)
+✔ mode re-query follows same-session preset changes and recovers from Host lookup errors (2.274334ms)
+✔ read and save fail closed outside the exact Android lead root preset (10.870416ms)
+✔ human read and save return the same model-pool snapshot contract (48.174666ms)
+✔ sync discovers the full DSH catalog beyond three project routes without changing authorization or files (31.974958ms)
+✔ agent-initiated and child-session commands cannot mutate routing (8.166708ms)
+✔ invalid, oversized and aborted requests return explicit errors without writes (4.760625ms)
+✔ stale save reports a CAS error and preserves the committed configuration (62.933875ms)
+✔ portable fallback uses only the current authorized session and records its identity (4.495834ms)
+✔ fallback never bypasses disabled models or role restrictions; explicit routes are exact (0.3695ms)
+✔ latest authorization event wins and malformed configuration fails closed (0.71925ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 34
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10658.283125
+
+✖ failing tests:
+
+test at test/model-pool-confirmation.test.mjs:152:1
+✖ a refreshed confirmation cannot authorize a route selected before authorization changed (1373.822708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Fixed comparison route|authorized|route/i. Input:
+  
+  'Error: Model configuration changed before launch; retry dispatch with the new settings'
+  
+      at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-confirmation.test.mjs:170:3)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Model configuration changed before launch; retry dispatch with the new settings
+        at AndroidRuntime.assertModelSnapshot (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/adapter.mjs:122:60)
+        at file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/adapter.mjs:338:287
+        at resolveRoute (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/routing.mjs:90:28)
+        at async AndroidRuntime.dispatch (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/runtime/adapter.mjs:338:19)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///Users/LXH/claude/WorkBuddy-content/%E8%9E%8D%E5%90%88/fused-android-team-dsh/bundle/test/model-pool-confirmation.test.mjs:170:3)
+        at async Test.run (node:internal/test_runner/test:1125:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:787:7),
+    expected: /Fixed comparison route|authorized|route/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

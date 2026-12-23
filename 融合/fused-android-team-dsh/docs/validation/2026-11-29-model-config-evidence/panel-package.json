@@ -1,0 +1,56 @@
+[
+  {
+    "id": "@local/fused-android-model-pool-panel@0.2.0",
+    "name": "@local/fused-android-model-pool-panel",
+    "version": "0.2.0",
+    "size": 10145,
+    "unpackedSize": 27056,
+    "shasum": "528d0d66c487be07932782700538f24f79d85904",
+    "integrity": "sha512-85dHasUBvnR0Jq/XzAnMMviNW/Gd0bPduYx9fcw5/iDpsP+R97qj9JPmtlYlBAzql5krUr/pw836TQN35Kh18Q==",
+    "filename": "local-fused-android-model-pool-panel-0.2.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 1675,
+        "mode": 384
+      },
+      {
+        "path": "client.js",
+        "size": 22953,
+        "mode": 384
+      },
+      {
+        "path": "cordis.patch.yml",
+        "size": 120,
+        "mode": 384
+      },
+      {
+        "path": "icon.svg",
+        "size": 352,
+        "mode": 384
+      },
+      {
+        "path": "index.mjs",
+        "size": 343,
+        "mode": 384
+      },
+      {
+        "path": "locale/en.json",
+        "size": 286,
+        "mode": 384
+      },
+      {
+        "path": "locale/zh.json",
+        "size": 266,
+        "mode": 384
+      },
+      {
+        "path": "package.json",
+        "size": 1061,
+        "mode": 384
+      }
+    ],
+    "entryCount": 8,
+    "bundled": []
+  }
+]

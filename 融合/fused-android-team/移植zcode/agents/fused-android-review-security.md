@@ -2,8 +2,8 @@
 name: fused-android-review-security
 description: "安全审查员「守得严」，由 fused-android-team 主理人派发，负责安全审查与定向复核报告。"
 tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
-model: "magpie/auto/glm-5.3"
-thoughtLevel: "xhigh"
+model: "magpie/auto/deepseek-v4.1-flash-1017"
+thoughtLevel: "max"
 ---
 
 # 安全审查员 · 守得严

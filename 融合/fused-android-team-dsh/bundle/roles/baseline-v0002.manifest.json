@@ -1,0 +1,1173 @@
+{
+  "schemaVersion": 1,
+  "version": "v0002",
+  "catalogPath": "roles/catalog-v0002.json",
+  "policyFile": "execution-v0002.md",
+  "presetByGroup": {
+    "lead": "fused-android-lead-v0001",
+    "design": "fused-android-design-v0001",
+    "engineering": "fused-android-engineering-v0001",
+    "qa": "fused-android-qa-v0001",
+    "review": "fused-android-review-v0001",
+    "evaluator": "fused-android-evaluator-v0001"
+  },
+  "assets": [
+    {
+      "path": "policy/execution-v0002.md",
+      "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+    },
+    {
+      "path": "policy/tool-capabilities-v0002.json",
+      "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+    },
+    {
+      "path": "roles/catalog-v0002.json",
+      "sha256": "cdb2a19d0739bb59b5ce651d3ecc54924aef6d7f8e05ea3c62920ba73159b997"
+    },
+    {
+      "path": "roles/definitions-v0002.json",
+      "sha256": "0f1f021205e6393ee412ce5d25e929fd8faa0266b15d3e4012c40900ffd372cf"
+    },
+    {
+      "path": "roles/release-metadata-v0002.json",
+      "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+    },
+    {
+      "path": "roles/skills-v0002.lock.json",
+      "sha256": "7fbed03e4abc8f23cd7ccdc57c54d8a61c19a239ae6a2ab438bdb5a819a40275"
+    },
+    {
+      "path": "skills/fused-android-adjudicator-v0002/SKILL.md",
+      "sha256": "47191f032ca818d2f9c762f43aae9edbe520d5a56fc0f26c27596564acb786e6"
+    },
+    {
+      "path": "skills/fused-android-admin-api-v0002/SKILL.md",
+      "sha256": "afb980df7a468b6d1f29134bb1fe518015f35ed1e5317ad1c6f3342ade789b24"
+    },
+    {
+      "path": "skills/fused-android-admin-integration-v0002/SKILL.md",
+      "sha256": "49b7ca21381373f65c7053a49927ad3449e9f9210b00f43b12d77c8d8bbc9bd8"
+    },
+    {
+      "path": "skills/fused-android-admin-page-v0002/SKILL.md",
+      "sha256": "a1f0cc9045712a8ea6f376c200f11d11e3b2e8d69b5acb3a981a05bf3d6df8bf"
+    },
+    {
+      "path": "skills/fused-android-admin-state-v0002/SKILL.md",
+      "sha256": "3391f5ba2cae4aa071ab64adb3c2e6bae52c3c0358208bfeec6b55c2544deaa0"
+    },
+    {
+      "path": "skills/fused-android-android-integration-v0002/SKILL.md",
+      "sha256": "ba5021735fa88476eda62cfa80484c92747ff3941f685191dfbfb78f1306c32c"
+    },
+    {
+      "path": "skills/fused-android-android-network-v0002/SKILL.md",
+      "sha256": "e50d80d21367481c671eee12ea23d0e5233a8247b972f5f727a888f7f5b48b23"
+    },
+    {
+      "path": "skills/fused-android-android-page-v0002/SKILL.md",
+      "sha256": "1361b838ee68218fab85c5f120334e3281d34708a2555529b51200c5ba42eb51"
+    },
+    {
+      "path": "skills/fused-android-android-persistence-v0002/SKILL.md",
+      "sha256": "17ef049bfb1471c4b61b57a3e68d2016f51abae0108d02508fcef19e739964ec"
+    },
+    {
+      "path": "skills/fused-android-android-platform-v0002/SKILL.md",
+      "sha256": "9520b65dc1137556dad42e1e3930e9a93b8710f27f668baee5ec999c9900551f"
+    },
+    {
+      "path": "skills/fused-android-android-state-v0002/SKILL.md",
+      "sha256": "fb0f6a308963adfb09fb54528bcac8df5040fbb8887e1acf178175c1323dac01"
+    },
+    {
+      "path": "skills/fused-android-architecture-api-v0002/SKILL.md",
+      "sha256": "d098d53e370811a10593720eedc70d2ff0a60cf0da2c0d0fd034e90cc7533014"
+    },
+    {
+      "path": "skills/fused-android-architecture-data-v0002/SKILL.md",
+      "sha256": "770045a4328355dc7b7c8280cee207954abe0779dba93206f3146490763c8833"
+    },
+    {
+      "path": "skills/fused-android-architecture-integration-v0002/SKILL.md",
+      "sha256": "6b83a358c012f7675f2cd2e6a067bb3e33974214937cb8119e046da5bd0cb070"
+    },
+    {
+      "path": "skills/fused-android-architecture-platform-v0002/SKILL.md",
+      "sha256": "ef03dfb1fbdb8f3576a92e551b1e6cad1493f82630fca64530f525e44d4ec8c5"
+    },
+    {
+      "path": "skills/fused-android-backend-endpoint-v0002/SKILL.md",
+      "sha256": "1ed81b44ee0bf0601b163806f193dbd0a5ae0934d0f0700aef333c85b8e57072"
+    },
+    {
+      "path": "skills/fused-android-backend-identity-v0002/SKILL.md",
+      "sha256": "2b57367c7191fd128317ab7830bf9376f64767b14baea869bfd8dfb2cec1d024"
+    },
+    {
+      "path": "skills/fused-android-backend-integration-v0002/SKILL.md",
+      "sha256": "22b1dcd9f6f29d35b5de645870e7a414e81561b6a2e04255aa9bdbc9b1e48dc8"
+    },
+    {
+      "path": "skills/fused-android-backend-persistence-v0002/SKILL.md",
+      "sha256": "d18431f807c0f59a0953f8a30ffcf81dd83cc4e9881d256e2bc650e6dca6320a"
+    },
+    {
+      "path": "skills/fused-android-backend-rules-v0002/SKILL.md",
+      "sha256": "f7dbee4a7fc28e13ee6f608d73c69d2137d0f7fd9403f289810b77b9ce74a2b1"
+    },
+    {
+      "path": "skills/fused-android-candidate-verifier-v0002/SKILL.md",
+      "sha256": "830d971c0f751f0db610eaefad0f78f26238b6b4d7ef705bbfe9832d7902341c"
+    },
+    {
+      "path": "skills/fused-android-design-interaction-v0002/SKILL.md",
+      "sha256": "5be7e23dfc8aa5de22900079fbfc93eb7f35dc2d40079a5eed0ffb206d1dfccc"
+    },
+    {
+      "path": "skills/fused-android-design-tokens-v0002/SKILL.md",
+      "sha256": "d9d900f29c92a1620a1f3cac28c22b5df6fdd4d59d9eeb927da0e366b1a942fb"
+    },
+    {
+      "path": "skills/fused-android-evaluator-v0002/SKILL.md",
+      "sha256": "118dbde356850010f791614291d84fdc1fa557594f04d55bb9b6f6682f6ff8f8"
+    },
+    {
+      "path": "skills/fused-android-lead-v0002/SKILL.md",
+      "sha256": "ba24b8e41f3c0c0bfc9fa851ec6a85d39c7825911176a549bcfb11b57ccb21b8"
+    },
+    {
+      "path": "skills/fused-android-prototype-integration-v0002/SKILL.md",
+      "sha256": "31fba0cf16a8955af063b05e5c3a167cac52706e81f59e5f3e6c8b004ca4000d"
+    },
+    {
+      "path": "skills/fused-android-prototype-page-v0002/SKILL.md",
+      "sha256": "eb250452133e4bf978566cf98db70cc407336bd3702f613aa9f45f0a9cb42195"
+    },
+    {
+      "path": "skills/fused-android-qa-android-v0002/SKILL.md",
+      "sha256": "63a5c459f1845f722d9e0ca44c409aea0cbc5178a1bb0c4b300aafb2229b0b23"
+    },
+    {
+      "path": "skills/fused-android-qa-api-v0002/SKILL.md",
+      "sha256": "ef53088a0a95034db580ba61d844a40920cc91d20e0f0f65ce5549db8c2f9ed2"
+    },
+    {
+      "path": "skills/fused-android-qa-cases-v0002/SKILL.md",
+      "sha256": "070653de370914e2f5e10683e88e7088c30080f35d4f6fdc33cfb3075d708ae0"
+    },
+    {
+      "path": "skills/fused-android-qa-evidence-v0002/SKILL.md",
+      "sha256": "f3dc6fb8fe46accec8bd58e0e89bc1032db492efef54b250fef2fff8f7f923d6"
+    },
+    {
+      "path": "skills/fused-android-qa-fixtures-v0002/SKILL.md",
+      "sha256": "18e96076eab7a22a7a8a56ebfca2e189ab86419ccf6a0d25b70066880b540477"
+    },
+    {
+      "path": "skills/fused-android-qa-seams-v0002/SKILL.md",
+      "sha256": "cd1e46d58ecc552fc2d34eb8f1f7f80b74e8b76b90d6c603c32b253a92bfce48"
+    },
+    {
+      "path": "skills/fused-android-requirements-acceptance-v0002/SKILL.md",
+      "sha256": "735cad831ebab08fe781ac9e71fbcd6b3038cf2e79bed37a560a91fd7417cee2"
+    },
+    {
+      "path": "skills/fused-android-requirements-flows-v0002/SKILL.md",
+      "sha256": "6ac84271d8fcb21060a0858783c11f87fafd801516eebfc80695c3bdbf64723d"
+    },
+    {
+      "path": "skills/fused-android-requirements-rules-v0002/SKILL.md",
+      "sha256": "466d2800ed0b5b69b9426f63095b6f33b89271f73497bcd607d066da1ce25eed"
+    },
+    {
+      "path": "skills/fused-android-review-correctness-v0002/SKILL.md",
+      "sha256": "cf3456c30449eae3c5864470e83d10040d78cd1fe575ad49bebc3fc068d90c1c"
+    },
+    {
+      "path": "skills/fused-android-review-security-v0002/SKILL.md",
+      "sha256": "620298500712e68480954f3663fc33bdcd680f690d46d97f62f206276709ba4f"
+    },
+    {
+      "path": "skills/fused-android-review-testing-v0002/SKILL.md",
+      "sha256": "35b7d4949c3800d5a18fba81db8320c39c6fed888824605472963ca8da58e66d"
+    }
+  ],
+  "roles": [
+    {
+      "roleId": "lead",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-lead-v0002/SKILL.md",
+          "sha256": "ba24b8e41f3c0c0bfc9fa851ec6a85d39c7825911176a549bcfb11b57ccb21b8"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "requirements-rules",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-requirements-rules-v0002/SKILL.md",
+          "sha256": "466d2800ed0b5b69b9426f63095b6f33b89271f73497bcd607d066da1ce25eed"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "requirements-flows",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-requirements-flows-v0002/SKILL.md",
+          "sha256": "6ac84271d8fcb21060a0858783c11f87fafd801516eebfc80695c3bdbf64723d"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "requirements-acceptance",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-requirements-acceptance-v0002/SKILL.md",
+          "sha256": "735cad831ebab08fe781ac9e71fbcd6b3038cf2e79bed37a560a91fd7417cee2"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "design-tokens",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-design-tokens-v0002/SKILL.md",
+          "sha256": "d9d900f29c92a1620a1f3cac28c22b5df6fdd4d59d9eeb927da0e366b1a942fb"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "design-interaction",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-design-interaction-v0002/SKILL.md",
+          "sha256": "5be7e23dfc8aa5de22900079fbfc93eb7f35dc2d40079a5eed0ffb206d1dfccc"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "prototype-page",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-prototype-page-v0002/SKILL.md",
+          "sha256": "eb250452133e4bf978566cf98db70cc407336bd3702f613aa9f45f0a9cb42195"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "prototype-integration",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-prototype-integration-v0002/SKILL.md",
+          "sha256": "31fba0cf16a8955af063b05e5c3a167cac52706e81f59e5f3e6c8b004ca4000d"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "architecture-api",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-architecture-api-v0002/SKILL.md",
+          "sha256": "d098d53e370811a10593720eedc70d2ff0a60cf0da2c0d0fd034e90cc7533014"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "architecture-data",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-architecture-data-v0002/SKILL.md",
+          "sha256": "770045a4328355dc7b7c8280cee207954abe0779dba93206f3146490763c8833"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "architecture-platform",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-architecture-platform-v0002/SKILL.md",
+          "sha256": "ef03dfb1fbdb8f3576a92e551b1e6cad1493f82630fca64530f525e44d4ec8c5"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "architecture-integration",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-architecture-integration-v0002/SKILL.md",
+          "sha256": "6b83a358c012f7675f2cd2e6a067bb3e33974214937cb8119e046da5bd0cb070"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-page",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-page-v0002/SKILL.md",
+          "sha256": "1361b838ee68218fab85c5f120334e3281d34708a2555529b51200c5ba42eb51"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-state",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-state-v0002/SKILL.md",
+          "sha256": "fb0f6a308963adfb09fb54528bcac8df5040fbb8887e1acf178175c1323dac01"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-network",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-network-v0002/SKILL.md",
+          "sha256": "e50d80d21367481c671eee12ea23d0e5233a8247b972f5f727a888f7f5b48b23"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-persistence",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-persistence-v0002/SKILL.md",
+          "sha256": "17ef049bfb1471c4b61b57a3e68d2016f51abae0108d02508fcef19e739964ec"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-platform",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-platform-v0002/SKILL.md",
+          "sha256": "9520b65dc1137556dad42e1e3930e9a93b8710f27f668baee5ec999c9900551f"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "android-integration",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-android-integration-v0002/SKILL.md",
+          "sha256": "ba5021735fa88476eda62cfa80484c92747ff3941f685191dfbfb78f1306c32c"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "backend-endpoint",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-backend-endpoint-v0002/SKILL.md",
+          "sha256": "1ed81b44ee0bf0601b163806f193dbd0a5ae0934d0f0700aef333c85b8e57072"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "backend-rules",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-backend-rules-v0002/SKILL.md",
+          "sha256": "f7dbee4a7fc28e13ee6f608d73c69d2137d0f7fd9403f289810b77b9ce74a2b1"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "backend-persistence",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-backend-persistence-v0002/SKILL.md",
+          "sha256": "d18431f807c0f59a0953f8a30ffcf81dd83cc4e9881d256e2bc650e6dca6320a"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "backend-identity",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-backend-identity-v0002/SKILL.md",
+          "sha256": "2b57367c7191fd128317ab7830bf9376f64767b14baea869bfd8dfb2cec1d024"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "backend-integration",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-backend-integration-v0002/SKILL.md",
+          "sha256": "22b1dcd9f6f29d35b5de645870e7a414e81561b6a2e04255aa9bdbc9b1e48dc8"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "admin-page",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-admin-page-v0002/SKILL.md",
+          "sha256": "a1f0cc9045712a8ea6f376c200f11d11e3b2e8d69b5acb3a981a05bf3d6df8bf"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "admin-state",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-admin-state-v0002/SKILL.md",
+          "sha256": "3391f5ba2cae4aa071ab64adb3c2e6bae52c3c0358208bfeec6b55c2544deaa0"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "admin-api",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-admin-api-v0002/SKILL.md",
+          "sha256": "afb980df7a468b6d1f29134bb1fe518015f35ed1e5317ad1c6f3342ade789b24"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "admin-integration",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-admin-integration-v0002/SKILL.md",
+          "sha256": "49b7ca21381373f65c7053a49927ad3449e9f9210b00f43b12d77c8d8bbc9bd8"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-cases",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-cases-v0002/SKILL.md",
+          "sha256": "070653de370914e2f5e10683e88e7088c30080f35d4f6fdc33cfb3075d708ae0"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-fixtures",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-fixtures-v0002/SKILL.md",
+          "sha256": "18e96076eab7a22a7a8a56ebfca2e189ab86419ccf6a0d25b70066880b540477"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-api",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-api-v0002/SKILL.md",
+          "sha256": "ef53088a0a95034db580ba61d844a40920cc91d20e0f0f65ce5549db8c2f9ed2"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-android",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-android-v0002/SKILL.md",
+          "sha256": "63a5c459f1845f722d9e0ca44c409aea0cbc5178a1bb0c4b300aafb2229b0b23"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-seams",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-seams-v0002/SKILL.md",
+          "sha256": "cd1e46d58ecc552fc2d34eb8f1f7f80b74e8b76b90d6c603c32b253a92bfce48"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "qa-evidence",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-qa-evidence-v0002/SKILL.md",
+          "sha256": "f3dc6fb8fe46accec8bd58e0e89bc1032db492efef54b250fef2fff8f7f923d6"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "review-correctness",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-review-correctness-v0002/SKILL.md",
+          "sha256": "cf3456c30449eae3c5864470e83d10040d78cd1fe575ad49bebc3fc068d90c1c"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "review-security",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-review-security-v0002/SKILL.md",
+          "sha256": "620298500712e68480954f3663fc33bdcd680f690d46d97f62f206276709ba4f"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "review-testing",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-review-testing-v0002/SKILL.md",
+          "sha256": "35b7d4949c3800d5a18fba81db8320c39c6fed888824605472963ca8da58e66d"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "adjudicator",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-adjudicator-v0002/SKILL.md",
+          "sha256": "47191f032ca818d2f9c762f43aae9edbe520d5a56fc0f26c27596564acb786e6"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "evaluator",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-evaluator-v0002/SKILL.md",
+          "sha256": "118dbde356850010f791614291d84fdc1fa557594f04d55bb9b6f6682f6ff8f8"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    },
+    {
+      "roleId": "candidate-verifier",
+      "files": [
+        {
+          "packagePath": "SKILL.md",
+          "path": "skills/fused-android-candidate-verifier-v0002/SKILL.md",
+          "sha256": "830d971c0f751f0db610eaefad0f78f26238b6b4d7ef705bbfe9832d7902341c"
+        },
+        {
+          "packagePath": "execution-v0002.md",
+          "path": "policy/execution-v0002.md",
+          "sha256": "b9ae277fed67d5b554902354cb65d87920e14308f181f401c91718a459155d8d"
+        },
+        {
+          "packagePath": "tool-capabilities-v0002.json",
+          "path": "policy/tool-capabilities-v0002.json",
+          "sha256": "1a50bc317e9b219bcaae606a843f5d9ccc28d54c495faaa92241bf40d18bd393"
+        },
+        {
+          "packagePath": "release-metadata.json",
+          "path": "roles/release-metadata-v0002.json",
+          "sha256": "f840294b642b73a664c0b582a50e52528af7142ab82a8caf3df1941b97c9d72d"
+        }
+      ]
+    }
+  ]
+}

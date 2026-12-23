@@ -1,0 +1,22 @@
+{
+  "README.md": "356f0ab6abce1444889e0b208d26131413b2c471c4fd46e67d0e397b12ed91fc",
+  "package-config.json": "8684affb2f9e63a8641f2fde2ccb664625918473b1a923a9e28d47317969b51c",
+  "sources.lock.json": "958b82c45557b2630beb1628d76a9497e93364cbe0fef840853a3a87e9d658d1",
+  "提示词设计稿/wx-lead.md": "fd0e353f66f3a391d211e2c4f48ccdfc4dce21b75ff6ffefa30b53e4ed248b8f",
+  "docs/WORKING-CONTEXT.md": "8dc62061101f458845d4e672432bbe3f11440df84d053ff9747a486ffa90aff2",
+  "docs/validation/2026-12-01-optimization.md": "2114f1ebd2b6c49bb307d241a313250d39c50c60f044b629434470adc1712bce",
+  "tooling/build_package.py": "c189ce951467b1450fc93ab9fee59c25ed09d27716fdbbd714e783c94a0c3548",
+  "tooling/test_build_package.py": "288f76686f67442e9374af3248904dc73af8e29253eb2b295374edaf43d021b4",
+  "references/control.md": "a1b79d9604833468c5ddf318c7cb75ef14dfe64fd122a876dab9cae1ab3902fa",
+  "references/workflow.md": "6985ea1f3971a28824282b9caf3dbd43e2df24c0c7e49c6e1060933a8d458d20",
+  "references/runtime.md": "54526388b1397f8012f5618d7fc2ce55767ed645a86865ea4d9042787de30879",
+  "references/record-check.md": "5fa8b34c3340c49b5f93a079207ecf7994d49c8c0e56ecc388c47e4a412060fe",
+  "templates/phase-checkpoint.md": "70f775617c2add889fd71e4c47d7e1b4eb8e2fed04e38a7b4379acf200838fba",
+  "templates/dispatch-brief.md": "18e576e60931f2a381cd8b9b223db20431a39a3dba88ab8faa9c826c3138fd1d",
+  "agents/openai.yaml": "df846f6c3381d4ae65da640403ba7e722c433696ddae8d803de178c78a0b85a6",
+  "references/concurrency.md": "2818d6eebb946dc54b5902f84b05ccad252e3583d961ef81e5f42da0d7286f98",
+  "references/task-slicing.md": "7e07b6ccad7a8238b67fc8173482e051f3ff922b4ab8a4752821c849c658387b",
+  "references/evidence-boundaries.md": "f5b124cb332c29b1691e214fcc5442dff8f4240ffda8707b37923cfd1b18cb5e",
+  "references/delivery-loop.md": "605686f1aa1707d9bdd8988ce9563149c500c2dca6eb33ce6c4042f0c54bb042",
+  "references/business-quality.md": "199ccacfe08308378d6de8cade5d8675f7666f24c5dad0470c2e83ee4c71e6ef"
+}

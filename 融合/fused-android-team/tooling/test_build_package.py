@@ -12,6 +12,7 @@ spec.loader.exec_module(b)
 
 class BundleTests(unittest.TestCase):
     def test_host_formats_and_runtime_closure(self):
+        config_roles = {r['id']: r for r in b.check_source(b.ROOT)['roles']}
         for host in b.HOSTS:
             artifacts = b.render(b.ROOT, host)
             manifest = json.loads(artifacts['package-manifest.json'])
@@ -25,7 +26,53 @@ class BundleTests(unittest.TestCase):
                     role = tomllib.loads(data.decode())
                     self.assertEqual(set(role), {'name', 'description', 'developer_instructions'})
                     self.assertEqual(role['name'], Path(p).stem)
+                if host == 'pi' and p.startswith('agents/'):
+                    text = data.decode()
+                    self.assertTrue(text.startswith('---\n'))
+                    front, body = text[4:].split('\n---\n', 1)
+                    fields = dict(line.partition(': ')[::2] for line in front.splitlines())
+                    self.assertEqual(set(fields), {'name', 'description'})
+                    self.assertTrue(fields['name'].startswith('fused-android-'))
+                    self.assertEqual(fields['name'], Path(p).stem)
+                    self.assertEqual(json.loads(fields['description']),
+                                     config_roles[fields['name'][len('fused-'):]]['description'])
+                    self.assertTrue(body.strip())
             self.assertFalse(manifest['runtime_verified'])
+
+    def test_check_bundle_matches_current_sources_read_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / 'codex'
+            artifacts = b.render(b.ROOT, 'codex')
+            b.write_bundle(dest, artifacts)
+            b.check_bundle(dest, artifacts)
+            changed = dict(artifacts)
+            changed['skills/fused-android-team/SKILL.md'] += b'\nsource changed\n'
+            with self.assertRaisesRegex(ValueError, 'Stale generated file'):
+                b.check_bundle(dest, changed)
+            self.assertTrue((dest / 'skills/fused-android-team/SKILL.md').is_file())
+
+    def test_check_bundle_detects_unmanaged_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / 'pi'
+            artifacts = b.render(b.ROOT, 'pi')
+            b.write_bundle(dest, artifacts)
+            (dest / 'agents/fused-android-old.md').write_text('orphan')
+            with self.assertRaisesRegex(ValueError, 'file set differs'):
+                b.check_bundle(dest, artifacts)
+
+    def test_write_bundle_rejects_wrong_manifest_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / 'claude'
+            artifacts = b.render(b.ROOT, 'claude')
+            b.write_bundle(dest, artifacts)
+            manifest_path = dest / 'package-manifest.json'
+            manifest = json.loads(manifest_path.read_text())
+            manifest['host'] = 'zcode'
+            manifest_path.write_text(json.dumps(manifest))
+            tampered = manifest_path.read_bytes()
+            with self.assertRaisesRegex(ValueError, 'manifest identity'):
+                b.write_bundle(dest, artifacts)
+            self.assertEqual(manifest_path.read_bytes(), tampered)
 
     def test_relocated_bundle_links(self):
         with tempfile.TemporaryDirectory(prefix='android bundle ') as directory:
@@ -72,6 +119,20 @@ class BundleTests(unittest.TestCase):
                     b.write_bundle(dest, data)
                 after = {str(x.relative_to(dest)): x.read_bytes() for x in dest.rglob('*') if x.is_file()}
                 self.assertEqual(before, after)
+
+    def test_pi_bundle_overwrite_guard(self):
+        with tempfile.TemporaryDirectory() as directory:
+            dest = Path(directory) / 'pi'
+            data = b.render(b.ROOT, 'pi')
+            b.write_bundle(dest, data)
+            p = dest / 'agents/fused-android-analyst.md'
+            original = p.read_bytes()
+            p.write_text('---\nname: fused-android-analyst\nmodel: fake\n---\n\nhand edit')
+            tampered = p.read_bytes()
+            self.assertNotEqual(tampered, original)
+            with self.assertRaises(ValueError):
+                b.write_bundle(dest, data)
+            self.assertEqual(p.read_bytes(), tampered)
 
     def test_nonempty_unmanaged_destination_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,9 +1,9 @@
 {
-  "version": "2026-11-17-audit-v1",
+  "version": "2026-11-22-fallback-chain-v1",
   "team": "fused-mp-req-team",
   "source_root": "/Users/LXH/claude/WorkBuddy-content/融合/fused-mp-req-team",
   "install_root": "/Users/LXH/.zcode",
-  "config_sha256": "ab1baba1331de9fe41d9809da18f0be85a17bdd6fd13b4d2965bf7ae7eb89d0d",
+  "config_sha256": "4f055b85e085f0c0c6766e2cac35b912770c39f04b916805d872840ff1a86781",
   "generator_sha256": "4bdb02709bb9d50b07e67b8cf6ac5b1bdd55a8606b91f805b7f0725913618a43",
   "source_files": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "path": "references/runtime.md",
-      "sha256": "c86b06f7016974fb0e2096de1f5693516227187369f41b82ce9963a8c849c015"
+      "sha256": "12d206d3c593b578a5885ceba3b8c0f50c9c00280070c92a556f44bd6fdf6abb"
     },
     {
       "path": "references/sources.md",
@@ -76,7 +76,7 @@
     },
     {
       "path": "提示词设计稿/mp-req-lead.md",
-      "sha256": "3312219c50f6142fb4657c12d4ff8503242b90d1199b66588a07591ef9ba7a92"
+      "sha256": "95cc27ed25663abc0d4c23785fc440391d4225e1d243012da4ba7ee913c4d52b"
     },
     {
       "path": "提示词设计稿/mp-req-platform.md",
@@ -126,7 +126,7 @@
     },
     {
       "path": "skills/fused-mp-req-team/SKILL.md",
-      "sha256": "511dc5bfd39466244fb3aa69f5421b9fd9a61d70e0dd83b704bd4ef18303fbbb"
+      "sha256": "f431c6f11b67b3c4c950aa838ee9938b08710a5c81c6d62e841b727de8bd4e6d"
     },
     {
       "path": "skills/fused-mp-req-team/references/concurrency.md",
@@ -166,7 +166,7 @@
     },
     {
       "path": "skills/fused-mp-req-team/references/runtime.md",
-      "sha256": "7bcd0c82327bc4e3c92fa9e109895cbc4508a1a055f99edd0566dab77c7cdef7"
+      "sha256": "63c283871d77a506a6a3bb489473f19f17f9c76c65405c51000efd8be4b4d8c6"
     },
     {
       "path": "skills/fused-mp-req-team/references/sources.md",

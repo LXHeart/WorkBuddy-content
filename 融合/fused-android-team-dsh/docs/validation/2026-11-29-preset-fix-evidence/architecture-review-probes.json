@@ -1,0 +1,29 @@
+{
+  "roleScopedSummary": {
+    "statusEligible": 0,
+    "actualEngineer": "engineer",
+    "actualQa": "qa",
+    "reasons": [
+      "role-excluded",
+      "role-excluded"
+    ]
+  },
+  "emptyRoles": {
+    "saved": true,
+    "roles": [],
+    "evaluatorRoute": "engineer"
+  },
+  "blockerTransport": {
+    "localCode": "MODEL_POOL_BLOCKED",
+    "localDetail": {
+      "blockers": [
+        "active-attempt:live",
+        "held-lease:live"
+      ]
+    },
+    "wire": {
+      "code": "MODEL_POOL_BLOCKED",
+      "message": "Model-pool settings cannot be changed at this checkpoint"
+    }
+  }
+}
